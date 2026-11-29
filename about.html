@@ -28,13 +28,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/about.css?v=5a29901059e2">
+  <link rel="stylesheet" href="assets/about.css?v=ddf8e8fef61d">
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
   <!-- w4 nav assets:end -->
-  <script defer src="assets/about-effects.js?v=d58c94c5004a"></script>
+  <script defer src="assets/about-effects.js?v=bf292daacb4c"></script>
 </head>
 <body class="w4-about">
   <!-- w4 nav:start -->
@@ -121,36 +121,107 @@
   </div>
   <!-- w4 nav:end -->
   <main id="top">
-    <div class="w4-about-wrap w4-about-intro" data-about-reveal>
-      <h1>About web4biz</h1>
-      <p>I design B2B websites, custom tools and web apps. I help businesses present their offer clearly and build tools that fit the way they work.</p>
-    </div>
-    <section class="w4-about-section" id="what-i-do">
-      <div class="w4-about-wrap">
-        <div class="w4-about-heading" data-about-reveal>
-          <p>What I do</p>
-          <h2>Digital work for business.</h2>
-        </div>
-        <div class="w4-about-services">
-          <article data-about-reveal><h3>B2B websites + SEO</h3><p>Fast, search-ready websites that make your offer clear and guide the right customers to get in touch.</p></article>
-          <article data-about-reveal><h3>Custom online tools</h3><p>Interactive calculators and workflow tools built around real business rules, data and customer decisions.</p></article>
-          <article data-about-reveal><h3>Multilingual platforms &amp; apps</h3><p>Localised platforms and React applications that make complex journeys easier to complete.</p></article>
+    <div class="w4-about-wrap w4-about-intro">
+      <p class="about-kicker">About web4biz</p>
+      <div class="about-intro-grid">
+        <h1>From a clear offer to a useful enquiry.</h1>
+        <div class="about-lead">
+          <p>web4biz is an independent design and development practice for businesses. I build websites that explain what you offer and tools that let customers choose a service, calculate an option or work through a task.</p>
+          <p>I start by finding out what people are looking for and where they get stuck. That tells us whether you need a new site, a simple calculator or an app that guides people through several steps.</p>
         </div>
       </div>
-    </section>
-    <section class="w4-about-section" id="how-i-work">
+      <nav class="about-jump" aria-label="On this page">
+        <a href="#what-i-do">Website benefits</a>
+        <a href="#branze">Industries and projects</a>
+        <a href="#how-i-work">Working together</a>
+        <a href="#technologie">Technology</a>
+      </nav>
+    </div>
+
+    <section class="w4-about-section" id="what-i-do" aria-labelledby="benefits-title">
       <div class="w4-about-wrap">
-        <div class="w4-about-heading" data-about-reveal>
-          <p>How I work</p>
-          <h2>From business challenge to a working solution.</h2>
-        </div>
-        <ol class="w4-about-process">
-          <li data-about-reveal><h3>Discover</h3><p>Understand the customer decision, the sales bottleneck and the current workflow.</p></li>
-          <li data-about-reveal><h3>Structure</h3><p>Turn the business goal into clear architecture, content and a conversion path.</p></li>
-          <li data-about-reveal><h3>Build</h3><p>Choose practical technology: HTML and Alpine.js for lean experiences, or React for deeper workflows.</p></li>
-          <li data-about-reveal><h3>Improve</h3><p>Validate the experience, refine the details and keep the result practical to maintain.</p></li>
+        <h2 id="benefits-title">What does a business get from its own website?</h2>
+        <p class="about-section-lead">A good website answers the questions people would otherwise ask in their first email or phone call. It also gives your business a place to link to from proposals, ads and social profiles.</p>
+        <ul class="about-benefits">
+          <li><h3>Customers can choose the right service sooner</h3><p>With scope, examples and terms in one place, customers can see whether the offer fits before getting in touch. Your team can start the conversation with specifics.</p></li>
+          <li><h3>Your business has a place of its own online</h3><p>Dedicated service pages and organised content make answers easier to find in search. You can share your current offer and examples with a single link.</p></li>
+          <li><h3>Enquiries arrive with the details you need</h3><p>A form can collect the service, timing and specifications upfront. For recurring quotes, a calculator can work out an option and include the result in the enquiry.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="w4-about-section about-industries" id="branze" aria-labelledby="industries-title">
+      <div class="w4-about-wrap">
+        <h2 id="industries-title">Industries and projects</h2>
+        <p class="about-section-lead">An accounting client needs to pick a service. A freight customer needs to specify a shipment. A restaurant customer wants to scan the menu. Each decision calls for a different layout.</p>
+        <div class="industry-labels" aria-hidden="true"><span>Industry</span><span>Project</span><span>What the user can do</span></div>
+        <ul class="industry-list">
+          <li class="industry-row">
+            <span class="industry-field">Accounting</span>
+            <h3><a href="case-ckadrem-en.html">CK Ad Rem</a></h3>
+            <p>A business or non-profit follows its own route to the right accounting service and contacts the practice from that service page.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Transport and freight</span>
+            <h3><a href="case-adremt2-en.html">AD REM T2</a></h3>
+            <p>A shipper picks a destination on a map, checks the route and adds it to a freight enquiry.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Classic vehicles</span>
+            <h3><a href="case-pmclassics-en.html">PM Classics</a></h3>
+            <p>A collector filters vehicles, compares prices in their currency and enquires about a particular model.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Food and hospitality</span>
+            <h3><a href="case-piec-en.html">PIEC®</a></h3>
+            <p>A customer browses bakes by category and sees what is on offer before visiting.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Process improvement</span>
+            <h3><a href="case-gemba-en.html">GEMBA</a></h3>
+            <p>A team describes a problem at work, reviews a suggested Lean method and opens a plan for tackling it.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Office relocations</span>
+            <h3><a href="case-kubatura-en.html">KUBATURA · concept project</a></h3>
+            <p>The calculator checks the load volume and weight, estimates trips and prepares an inventory for a quote.</p>
+          </li>
+        </ul>
+        <a class="about-index-link" href="projects-en.html">See all projects <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="how-i-work" aria-labelledby="process-title">
+      <div class="w4-about-wrap">
+        <h2 id="process-title">How we work together</h2>
+        <p class="about-section-lead">I have over 10 years of experience across B2B, sales and operations. That is why I ask what happens to an enquiry after it is sent. The site needs to fit the way the team handles it.</p>
+        <ol class="about-process" role="list">
+          <li><h3>Agree on the goal and scope</h3><p>What should a visitor be able to do, and where do they get stuck? We review actual enquiries, existing materials and team tasks. Then we agree what the first version needs to do.</p></li>
+          <li><h3>Organise the content and workflow</h3><p>I map the site pages, form questions or calculator rules. We can check whether customers will find their answers and whether the team will get the details it needs.</p></li>
+          <li><h3>Build and test</h3><p>I test the journey on phones and desktops. For tools, we run typical cases and exceptions, such as a missing measurement or a number outside the allowed range.</p></li>
+          <li><h3>Launch and hand over</h3><p>We agree who updates the content, where enquiries go and what to watch after launch. You know what you can update yourself and where to ask for the next change.</p></li>
         </ol>
-        <p class="w4-about-proof" data-about-reveal>10+ years of experience across B2B, sales and operations. Agile PM · Lean Green Belt · ADKAR.</p>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="technologie" aria-labelledby="technologies-title">
+      <div class="w4-about-wrap">
+        <h2 id="technologies-title">Technology and where it fits</h2>
+        <p class="about-section-lead">I choose the technology based on what the site needs to do and who will maintain it. Here are examples from the portfolio.</p>
+        <dl class="technology-list">
+          <div class="technology-row"><dt>HTML, CSS, JavaScript and Bootstrap</dt><dd><strong>Service websites and content</strong><p>For service pages and forms that need a clear structure and straightforward maintenance. CK Ad Rem uses Bootstrap.</p></dd></div>
+          <div class="technology-row"><dt>Alpine.js, SVG and GeoJSON</dt><dd><strong>Calculators, configurators and maps</strong><p>Alpine.js runs the KUBATURA calculator interactions. AD REM T2 uses SVG and GeoJSON to display routes and let users choose one.</p></dd></div>
+          <div class="technology-row"><dt>React and Tailwind CSS</dt><dd><strong>Apps with multiple screens</strong><p>In GEMBA, React handles the steps from a problem description to a suggested method and work plan. Tailwind keeps the screens visually consistent.</p></dd></div>
+          <div class="technology-row"><dt>Framer</dt><dd><strong>Brand-led websites</strong><p>PIEC® uses Framer to bring the typography, menu and visual details together on one site.</p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="w4-about-section about-close" aria-labelledby="contact-title">
+      <div class="w4-about-wrap">
+        <h2 id="contact-title">What would you like to make easier?</h2>
+        <p class="about-section-lead">Send a link to your current site, a question a customer often asks or a short description of something your team does by hand today.</p>
+        <a class="about-contact-link" href="index-en.html#contact">Tell me about your project <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
