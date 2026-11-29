@@ -96,7 +96,7 @@
   <script src="projects-data.js?v=9f11dffd66f4"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/index.css?v=21777348d086">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
@@ -461,55 +461,33 @@
           <h2 class="section-title" x-text="lang === 'pl' ? 'Trzy proste pakiety projektowe.' : 'Three clear ways to build.'">Three clear ways to build.</h2>
         </div>
         <p style="max-width:400px; margin:0; color:var(--muted); font-size:14px; line-height:1.6;"
-          x-text="lang === 'pl' ? 'Kliknij wariant dopasowany do Twojego celu biznesowego - poniżej zobaczysz czas realizacji i jednym kliknięciem przeniesiesz go do formularza.' : 'Select the tier that matches your business goal to see estimated delivery time and transfer it to the contact form in one click.'">Select the tier that matches your business goal to see estimated delivery time and transfer it to the contact form in one click.</p>
+          x-text="lang === 'pl' ? 'Rozwiń pakiet, by zobaczyć zakres i przykład realizacji.' : 'Open a package to see the scope and an example project.'">Open a package to see the scope and an example project.</p>
       </div>
 
-      <!-- 3 Czytelne Karty Wyboru -->
-      <div class="tier-grid" role="radiogroup" :aria-label="lang === 'pl' ? 'Wybór pakietu wdrożeniowego' : 'Project tier selection'">
-        <template x-for="(tier, idx) in tiers" :key="tier.id">
-          <button type="button" class="tier-card tactile"
-            :class="selectedTier === tier.id ? 'is-active' : ''"
-            @click="selectedTier = tier.id"
-            :aria-pressed="selectedTier === tier.id">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px;">
-                <span class="tier-badge" x-text="'0' + (idx + 1) + ' · ' + tier.badge[lang]"></span>
-                <span class="tabular" style="font:600 11px var(--mono); color:var(--signal);" x-text="tier.timeline[lang]"></span>
-              </div>
-
-              <h3 style="margin:0 0 10px; font:600 24px/1.1 var(--display); letter-spacing:-0.04em;" x-text="tier.title[lang]"></h3>
-              <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.6;" x-text="tier.desc[lang]"></p>
-
+      <div class="tier-grid">
+        <template x-for="tier in tiers" :key="tier.id">
+          <details class="tier-card" name="project-tiers">
+            <summary class="tier-trigger">
+              <span class="tier-title" x-text="tier.title[lang]"></span>
+              <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
+              <span class="tier-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="tier-panel">
+              <p x-text="tier.desc[lang]"></p>
               <ul class="tier-bullets">
-                <template x-for="b in tier.bullets[lang]" :key="b">
-                  <li><i>✓</i><span x-text="b"></span></li>
+                <template x-for="bullet in tier.bullets[lang]" :key="bullet">
+                  <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
                 </template>
               </ul>
+              <div class="tier-actions">
+                <button type="button" class="btn-primary tactile" @click="selectedTier = tier.id; prefillContact()">
+                  <span x-text="lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Request a quote</span>
+                </button>
+                <span class="tier-example" x-text="tier.example[lang]"></span>
+              </div>
             </div>
-
-            <div style="padding-top:14px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; width:100%; font:500 10.5px var(--mono); color:var(--muted);">
-              <span x-text="tier.example[lang]"></span>
-              <strong style="color:var(--ink);" x-text="selectedTier === tier.id ? (lang === 'pl' ? '● WYBRANO' : '● SELECTED') : (lang === 'pl' ? 'WYBIERZ →' : 'SELECT →')"></strong>
-            </div>
-          </button>
+          </details>
         </template>
-      </div>
-
-      <!-- Czytelny pasek podsumowania wybranego pakietu -->
-      <div class="tier-summary-bar tabular">
-        <div>
-          <span style="font:500 10px var(--mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); display:block;"
-            x-text="lang === 'pl' ? 'Wybrany wariant projektu:' : 'Selected project tier:'">Selected project tier:</span>
-          <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-top:4px;">
-            <strong style="font:600 24px var(--display);" x-text="activeTierObj.title[lang]">B2B Website + Custom Interactive Tool</strong>
-            <span style="font:600 12px var(--mono); color:var(--signal);" x-text="'(' + activeTierObj.timeline[lang] + ')'">(Timeline: 2–3 weeks)</span>
-          </div>
-        </div>
-
-        <button type="button" class="btn-primary tactile" @click="prefillContact()">
-          <span x-text="lang === 'pl' ? 'Przejdź do wyceny tego wariantu' : 'Continue with this tier'">Continue with this tier</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
-        </button>
       </div>
 
     </div>
