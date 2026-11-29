@@ -10,9 +10,9 @@
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/o-firmie.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="website">
-  <meta name="description" content="Poznaj Artura Załuskę, ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
+  <meta name="description" content="Poznaj ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
   <meta property="og:title" content="O firmie | web4biz.pl">
-  <meta property="og:description" content="Poznaj Artura Załuskę, ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
+  <meta property="og:description" content="Poznaj ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
   <meta property="og:url" content="https://www.web4biz.pl/o-firmie.html">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:image" content="https://www.web4biz.pl/assets/share-web4biz.png">
@@ -22,18 +22,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.web4biz.pl/assets/share-web4biz.png">
   <meta name="twitter:title" content="O firmie | web4biz.pl">
-  <meta name="twitter:description" content="Poznaj Artura Załuskę, ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
+  <meta name="twitter:description" content="Poznaj ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.">
 
   <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/about.css?v=ad8e8f6773c2">
+  <link rel="stylesheet" href="assets/about.css?v=5a29901059e2">
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
   <!-- w4 nav assets:end -->
+  <script defer src="assets/about-effects.js?v=d58c94c5004a"></script>
 </head>
 <body class="w4-about">
   <!-- w4 nav:start -->
@@ -119,40 +120,52 @@
     </div>
   </div>
   <!-- w4 nav:end -->
-  <main>
-    <div class="w4-about-wrap w4-about-intro">
+  <main id="top">
+    <div class="w4-about-wrap w4-about-intro" data-about-reveal>
       <h1>O firmie</h1>
-      <p>Nazywam się Artur Załuska. Projektuję strony B2B, dedykowane narzędzia i aplikacje webowe. Pomagam firmom jasno pokazać ofertę i usprawnić pracę tam, gdzie przydaje się własne narzędzie.</p>
+      <p>Projektuję strony B2B, dedykowane narzędzia i aplikacje webowe. Pomagam firmom jasno pokazać ofertę i usprawnić pracę tam, gdzie przydaje się własne narzędzie.</p>
     </div>
     <section class="w4-about-section" id="what-i-do">
       <div class="w4-about-wrap">
-        <h2>Co robię</h2>
+        <div class="w4-about-heading" data-about-reveal>
+          <p>Co robię</p>
+          <h2>Cyfrowe rozwiązania dla firm.</h2>
+        </div>
         <div class="w4-about-services">
-          <article><h3>Strony B2B + SEO</h3><p>Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.</p></article>
-          <article><h3>Dedykowane narzędzia online</h3><p>Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.</p></article>
-          <article><h3>Wielojęzyczne platformy i aplikacje</h3><p>Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.</p></article>
+          <article data-about-reveal><h3>Strony B2B + SEO</h3><p>Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.</p></article>
+          <article data-about-reveal><h3>Dedykowane narzędzia online</h3><p>Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.</p></article>
+          <article data-about-reveal><h3>Wielojęzyczne platformy i aplikacje</h3><p>Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.</p></article>
         </div>
       </div>
     </section>
     <section class="w4-about-section" id="how-i-work">
       <div class="w4-about-wrap">
-        <h2>Jak pracuję</h2>
+        <div class="w4-about-heading" data-about-reveal>
+          <p>Jak pracuję</p>
+          <h2>Od wyzwania do działającego rozwiązania.</h2>
+        </div>
         <ol class="w4-about-process">
-          <li><h3>Poznaję</h3><p>Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.</p></li>
-          <li><h3>Porządkuję</h3><p>Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.</p></li>
-          <li><h3>Buduję</h3><p>Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.</p></li>
-          <li><h3>Ulepszam</h3><p>Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.</p></li>
+          <li data-about-reveal><h3>Poznaję</h3><p>Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.</p></li>
+          <li data-about-reveal><h3>Porządkuję</h3><p>Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.</p></li>
+          <li data-about-reveal><h3>Buduję</h3><p>Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.</p></li>
+          <li data-about-reveal><h3>Ulepszam</h3><p>Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.</p></li>
         </ol>
-        <p class="w4-about-proof">Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.</p>
+        <p class="w4-about-proof" data-about-reveal>Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.</p>
       </div>
     </section>
   </main>
-  <footer class="w4-about-footer">
-    <div class="w4-about-wrap">
-      <strong>web4biz.pl · Artur Załuska</strong>
-      <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
-      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+  <!-- w4 about footer:start -->
+  <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
+    <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+      <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+        <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+        <a href="#top">↑ Na górę</a>
+      </div>
     </div>
   </footer>
+  <!-- w4 about footer:end -->
 </body>
 </html>

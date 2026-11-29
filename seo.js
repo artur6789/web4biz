@@ -13,8 +13,8 @@ const web4bizSeo = (() => {
       en: ['Website and web app portfolio', 'Explore client work and concept projects, from a freight route calculator to an interactive pizza menu.']
     },
     about: {
-      pl: ['O firmie', 'Poznaj Artura Załuskę, ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.'],
-      en: ['About web4biz', 'Meet Artur Załuska and learn how web4biz builds B2B websites, online tools and web apps.']
+      pl: ['O firmie', 'Poznaj ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.'],
+      en: ['About web4biz', 'Learn how web4biz builds B2B websites, online tools and web apps.']
     },
     'polityka-prywatnosci': {
       pl: ['Polityka prywatności', 'Sprawdź, jak web4biz.pl przetwarza dane z formularza kontaktowego i korespondencji e-mail.'],
