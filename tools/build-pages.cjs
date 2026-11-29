@@ -150,30 +150,30 @@ for (const page of ['index', 'projects', 'case-study']) {
       for (const lang of ['pl', 'en']) {
         const scope = contextFor(controller, page, lang, project);
         const html = fill(head(template, page, lang, project), page, lang, scope);
-        write(fileName(project.id, lang), withSiteNavigation(caseFallback(html, project, lang), page, lang, project.id));
+        write(fileName(project.id, lang), withSiteNavigation(caseFallback(html, project, lang), page, lang, { count: projects.length }));
       }
     }
     // The historical query route remains a functioning entry point.
-    write(page + '.html', withSiteNavigation(head(original, page, 'pl', projects[0]), page, 'pl'));
+    write(page + '.html', withSiteNavigation(head(original, page, 'pl', projects[0]), page, 'pl', { count: projects.length }));
   } else {
     for (const lang of ['pl', 'en']) {
       const html = lang === 'pl' ? original : template;
       const scope = contextFor(controller, page, lang);
       let result = fill(head(html, page, lang), page, lang, scope);
-      write(page + (lang === 'en' ? '-en' : '') + '.html', withSiteNavigation(result, page, lang));
+      write(page + (lang === 'en' ? '-en' : '') + '.html', withSiteNavigation(result, page, lang, { count: projects.length }));
     }
   }
 }
 
 for (const [lang, file] of [['pl', 'polityka-prywatnosci.html'], ['en', 'privacy-policy.html']]) {
-  write(file, withSiteNavigation(head(read(file), 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang));
+  write(file, withSiteNavigation(head(read(file), 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang, { count: projects.length }));
 }
 
 for (const lang of ['pl', 'en']) {
   const file = seo.path('about', lang);
-  write(file, withSiteNavigation(head(read(file), 'about', lang), 'about', lang));
+  write(file, withSiteNavigation(head(read(file), 'about', lang), 'about', lang, { count: projects.length }));
 }
-write('404.html', withSiteNavigation(read('404.html'), '404', 'pl'));
+write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 
 for (const file of ['bdc-academy.html', 'hauhaus.html', 'kubatura.html', 'pmclassics.html']) {
   write(file, read(file).replace(/src="seo\.js(?:\?v=[a-f0-9]+)?"/,
