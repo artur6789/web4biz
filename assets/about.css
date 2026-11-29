@@ -8,65 +8,115 @@ html:has(.w4-about) {
 }
 .w4-about *, .w4-about *::before { box-sizing: border-box; }
 .w4-about-wrap, .w4-about > footer .page-wrap { width: min(1340px, calc(100% - 64px)); margin-inline: auto; }
-.w4-about-intro { padding-block: clamp(58px, 8vw, 108px) clamp(40px, 6vw, 82px); }
+.w4-about-intro { padding-block: clamp(42px, 6vw, 86px) clamp(28px, 4vw, 56px); }
 .w4-about-intro h1 {
   margin: 0;
-  font: 600 clamp(3.1rem, 8vw, 7rem)/1 'Space Grotesk', sans-serif;
+  font: 600 clamp(2.8rem, 7vw, 6rem)/1 'Space Grotesk', sans-serif;
   letter-spacing: -.07em;
 }
-.w4-about-intro p { margin: 20px 0 0; max-width: 65ch; color: var(--w4-muted); font-size: clamp(1.03rem, 2vw, 1.3rem); }
-.w4-about-section { border-top: 1px solid var(--w4-line); padding-block: clamp(64px, 7.5vw, 108px); }
-.w4-about-heading { margin-bottom: 54px; }
-.w4-about-heading p {
+.w4-about-intro p { margin: 16px 0 0; max-width: 62ch; color: var(--w4-muted); font-size: clamp(1rem, 1.6vw, 1.25rem); }
+.w4-about-section { border-top: 1px solid var(--w4-line); padding-block: clamp(28px, 5vw, 62px); }
+.w4-about-section h2 {
+  margin: 0 0 20px;
+  font: 600 clamp(1.75rem, 3.2vw, 2.8rem)/1.07 'Space Grotesk', sans-serif;
+  letter-spacing: -.05em;
+}
+.w4-scenario { margin-bottom: 18px; }
+.w4-scenario-heading {
   margin: 0;
-  color: var(--w4-signal);
-  font: 500 11px/1.4 'JetBrains Mono', monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font: 600 clamp(1.05rem, 1.8vw, 1.36rem)/1.27 'Space Grotesk', sans-serif;
 }
-.w4-about-heading h2 {
-  margin: 12px 0 0;
-  max-width: 850px;
-  font: 600 clamp(2.4rem, 4.6vw, 4.4rem)/.96 'Space Grotesk', sans-serif;
-  letter-spacing: -.07em;
+.w4-scenario-panel {
+  background: var(--w4-surface);
+  border: 1px solid var(--w4-line);
+  border-radius: 8px;
+  padding: clamp(17px, 3vw, 36px);
 }
-.w4-about-services, .w4-about-process { padding: 0; margin: 0; list-style: none; counter-reset: about-step; border-top: 1px solid var(--w4-line); }
-.w4-about-services article, .w4-about-process li {
-  counter-increment: about-step;
-  display: grid;
-  grid-template-columns: minmax(3ch, .15fr) minmax(0, 1fr) minmax(0, 1.03fr);
+.w4-scenario-panel h4 {
+  margin: 0 0 9px;
+  font: 600 clamp(1.32rem, 2.8vw, 2.25rem)/1.08 'Space Grotesk', sans-serif;
+  letter-spacing: -.04em;
+}
+.w4-scenario-panel p, .w4-scenario-start dd { margin: 0; color: var(--w4-muted); }
+.w4-scenario-start, .w4-scenario-example { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--w4-line); }
+.w4-scenario-start dt { margin-bottom: 4px; font-weight: 700; }
+.w4-scenario-example a { color: var(--w4-signal); font-weight: 700; text-underline-offset: .22em; }
+.w4-scenario-example p { margin-top: 4px; font-size: .91rem; }
+.w4-scenario-button {
+  display: flex;
   align-items: center;
-  gap: clamp(16px, 2.6vw, 42px);
-  padding: 38px clamp(12px, 2vw, 28px);
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 66px;
+  padding: 14px 17px;
+  border: 0;
   border-bottom: 1px solid var(--w4-line);
-  border-radius: 10px;
-  transition: background-color 260ms cubic-bezier(.22, 1, .36, 1);
+  border-radius: 8px;
+  color: var(--w4-ink);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 220ms cubic-bezier(.22,1,.36,1);
 }
-.w4-about-process li { grid-template-columns: minmax(3ch, .22fr) minmax(0, .7fr) minmax(0, 1.3fr); padding-block: 29px; }
-.w4-about-services article::before, .w4-about-process li::before {
-  content: counter(about-step, decimal-leading-zero);
-  color: var(--w4-muted);
-  font: 500 13px 'JetBrains Mono', monospace;
+.w4-scenario-button span { transition: transform 220ms cubic-bezier(.22,1,.36,1); }
+.w4-scenario-button span:last-child { color: var(--w4-signal); font-weight: 700; }
+.w4-scenario-button[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--w4-signal) 12%, var(--w4-surface));
+  border-bottom-color: var(--w4-signal);
 }
-.w4-about-section h3 { margin: 0; font: 500 clamp(1.65rem, 3.1vw, 3rem)/1.06 'Space Grotesk', sans-serif; letter-spacing: -.05em; text-wrap: balance; }
-.w4-about-process h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
-.w4-about-services article p, .w4-about-process li p { margin: 0; max-width: 520px; color: var(--w4-muted); line-height: 1.65; }
-.w4-about-proof { margin: 28px 0 0; color: var(--w4-muted); font: 500 11px/1.7 'JetBrains Mono', monospace; letter-spacing: .025em; }
 @media (hover: hover) and (pointer: fine) {
-  .w4-about-services article:hover, .w4-about-process li:hover {
-    background: color-mix(in srgb, var(--w4-surface) 70%, var(--w4-paper));
+  .w4-scenario-button:hover:not([aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--w4-surface) 72%, var(--w4-ink) 8%);
   }
+  .w4-scenario-button:hover span:first-child { transform: translateX(8px); }
 }
-@media (min-width: 721px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .w4-about-process li > *, .w4-about-process li::before { transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
-  .w4-about-process li:hover > *, .w4-about-process li:hover::before { transform: translateX(8px); }
+.w4-about main :focus-visible { outline: 2px solid var(--w4-signal); outline-offset: 3px; }
+.w4-scenarios[data-enhanced] .w4-scenario { margin-bottom: 0; }
+.w4-scenario-panel[hidden] { display: none; }
+.w4-scenario-panel.is-opening { animation: w4-scenario-open 200ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes w4-scenario-open { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 800px) {
+  .w4-scenarios[data-enhanced] {
+    display: grid;
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows: repeat(3, min-content) 1fr;
+    column-gap: clamp(22px, 4vw, 60px);
+  }
+  .w4-scenarios[data-enhanced] .w4-scenario { display: contents; }
+  .w4-scenarios[data-enhanced] .w4-scenario-heading { grid-column: 1; grid-row: var(--scenario-row); }
+  .w4-scenarios[data-enhanced] .w4-scenario-panel { grid-column: 2; grid-row: 1 / -1; align-self: start; }
 }
-.about-motion [data-about-reveal].is-inview { animation: about-reveal 720ms cubic-bezier(.22, 1, .36, 1) both; }
-.about-motion [data-about-reveal]:not(.is-inview) { opacity: 0; }
-.about-motion :is(.w4-about-services article, .w4-about-process li):nth-child(2) { animation-delay: 50ms; }
-.about-motion :is(.w4-about-services article, .w4-about-process li):nth-child(3) { animation-delay: 100ms; }
-.about-motion .w4-about-process li:nth-child(4) { animation-delay: 150ms; }
-@keyframes about-reveal { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 799px) {
+  .w4-scenarios[data-enhanced] .w4-scenario-panel { margin: 8px 0 14px; }
+}
+.w4-about-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-block: 22px 38px;
+  border-top: 1px solid var(--w4-line);
+}
+.w4-about-contact p { margin: 0; color: var(--w4-muted); }
+.w4-about-contact a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 16px;
+  border-radius: 6px;
+  background: var(--w4-accent);
+  color: var(--w4-contrast);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w4-scenario-button, .w4-scenario-button span { transition: none; }
+  .w4-scenario-button:hover span:first-child { transform: none; }
+  .w4-scenario-panel.is-opening { animation: none; }
+}
 
 /* Match the existing homepage footer styles and theme colors. */
 .w4-about > footer {
@@ -85,12 +135,4 @@ html:has(.w4-about) {
 
 @media (max-width: 720px) {
   .w4-about-wrap, .w4-about > footer .page-wrap { width: calc(100% - 28px); }
-  .w4-about-heading { margin-bottom: 34px; }
-  .w4-about-services article, .w4-about-process li { grid-template-columns: 2.5ch minmax(0,1fr); gap: 8px 14px; padding: 24px 8px; }
-  .w4-about-section h3 { font-size: 1.7rem; }
-  .w4-about-services article p, .w4-about-process li p { grid-column: 2; font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .about-motion [data-about-reveal] { opacity: 1 !important; animation: none !important; }
-  .w4-about-services article, .w4-about-process li { transition: none; }
 }
