@@ -8,7 +8,36 @@ html:has(.w4-about) {
 }
 .w4-about *, .w4-about *::before { box-sizing: border-box; }
 .w4-about-wrap, .w4-about > footer .page-wrap { width: min(1340px, calc(100% - 64px)); margin-inline: auto; }
-.w4-about-intro { padding-block: clamp(45px, 8vw, 108px) clamp(26px, 4vw, 58px); }
+.w4-about-intro {
+  --about-hero-bg: var(--w4-accent);
+  --about-hero-muted: #34422a;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(45px, 8vw, 108px) clamp(26px, 4vw, 58px);
+  background: var(--about-hero-bg);
+  color: var(--w4-ink);
+}
+[data-theme="forest"] .w4-about-intro {
+  --about-hero-bg: #18211b;
+  --about-hero-muted: #c2cbbd;
+}
+[data-theme="bento"] .w4-about-intro {
+  --about-hero-bg: var(--w4-paper);
+  --about-hero-muted: var(--w4-muted);
+}
+.w4-about-intro::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  opacity: 0.14;
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(115deg, rgba(0,0,0,0.45) 0%, transparent 65%);
+  mask-image: linear-gradient(115deg, rgba(0,0,0,0.45) 0%, transparent 65%);
+}
 .about-kicker, .industry-labels {
   margin: 0 0 14px;
   color: var(--w4-signal);
@@ -29,7 +58,7 @@ html:has(.w4-about) {
   letter-spacing: -.04em;
 }
 .w4-about h1 { max-width: 15ch; font-size: clamp(2.75rem, 6vw, 6.2rem); letter-spacing: -.075em; }
-.about-lead p { margin: 0 0 1em; max-width: 56ch; color: var(--w4-muted); }
+.about-lead p { margin: 0 0 1em; max-width: 56ch; color: var(--about-hero-muted); }
 .about-lead p:first-child { color: var(--w4-ink); font-size: clamp(1.06rem, 1.5vw, 1.28rem); }
 .about-lead p:last-child { margin-bottom: 0; }
 .about-jump { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: clamp(24px, 4vw, 48px); }
