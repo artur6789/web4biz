@@ -20,7 +20,25 @@ document.addEventListener('DOMContentLoaded', () => {
       return {
         direction: document.documentElement.dataset.theme,
         lang: web4bizSeo.language(),
-        mobileMenuOpen: false,
+        heroChoice: 'landing',
+        heroView: 'landing',
+        heroEnquiryType: '',
+        heroMotion: null,
+        heroCopy: {
+          landing: {
+            pl: { question: 'Potrzebujesz landing page’a?', answer: 'Jasne.', title: 'Potrzebujesz landing page’a? Jasne.', description: 'Jedna oferta. Jedna strona, która prowadzi do kontaktu.', action: 'Zaplanuj landing page', type: 'Landing page', prompt: 'Jaką ofertę ma przedstawić strona i co ma zrobić odwiedzający?' },
+            en: { question: 'Need a landing page?', answer: 'Got you.', title: 'Need a landing page? Got you.', description: 'One offer. One page that makes the next step clear.', action: 'Plan my landing page', type: 'Landing page', prompt: 'What offer should the page present, and what should visitors do next?' }
+          },
+          website: {
+            pl: { question: 'Potrzebujesz całej strony?', answer: 'Jasna sprawa.', title: 'Potrzebujesz całej strony? Jasna sprawa.', description: 'Daj swoim usługom, projektom i kontaktowi jedno wspólne miejsce.', action: 'Zaplanuj stronę firmową', type: 'Strona firmowa', prompt: 'Jakie usługi i materiały powinna pokazać Twoja strona?' },
+            en: { question: 'Need the whole site?', answer: 'Sure thing.', title: 'Need the whole site? Sure thing.', description: 'Give your services, projects and contact details a proper home.', action: 'Plan my website', type: 'Full website', prompt: 'What services and information should your website cover?' }
+          },
+          tool: {
+            pl: { question: 'Narzędzie albo aplikacja?', answer: 'Zbudujmy ją.', title: 'Narzędzie albo aplikacja? Zbudujmy ją.', description: 'Opowiedz, co Twoi klienci lub zespół chcą zrobić szybciej.', action: 'Opowiedz o narzędziu', type: 'Narzędzie lub aplikacja', prompt: 'Co narzędzie ma pomóc zrobić klientowi lub zespołowi?' },
+            en: { question: 'Need a tool or an app?', answer: 'Let’s build it.', title: 'Need a tool or an app? Let’s build it.', description: 'Tell me what your customers or team need to get done.', action: 'Tell me what it should do', type: 'Tool or app', prompt: 'What should the tool help your customers or team do?' }
+          }
+        },
+        heroDraft: '',
         emailCopied: false,
         projectsCount: projectsCount,
 
@@ -147,6 +165,45 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         },
 
+        init() {
+          this.$nextTick(() => {
+            this.heroMotion = createHomepageHero(this.$refs.heroStage,
+              id => { this.heroChoice = id; },
+              id => { this.heroView = id; });
+          });
+        },
+
+        selectHero(id) {
+          this.heroMotion?.select(id);
+        },
+
+        moveHeroOption(offset, event) {
+          const options = [...event.currentTarget.querySelectorAll('[data-hero-option]')];
+          const index = options.indexOf(event.target.closest('[data-hero-option]'));
+          if (index === -1) return;
+          const next = options[(index + offset + options.length) % options.length];
+          next.focus();
+          this.selectHero(next.dataset.heroOption);
+        },
+
+        prefillHeroContact() {
+          const choice = this.heroCopy[this.heroChoice][this.lang];
+          this.heroEnquiryType = choice.type;
+          if (!this.form.message.trim() || this.form.message === this.heroDraft) {
+            this.heroDraft = this.lang === 'pl'
+              ? `Dzień dobry, interesuje mnie projekt: ${choice.type}.\n\n${choice.prompt} `
+              : `Hi, I’m interested in a project: ${choice.type}.\n\n${choice.prompt} `;
+            this.form.message = this.heroDraft;
+          }
+          this.focusContact();
+        },
+
+        focusContact() {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+          document.getElementById('contact-name')?.focus({ preventScroll: true });
+        },
+
         get t() {
           return this.copy[this.lang];
         },
@@ -197,16 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
 
         prefillContact() {
+          this.heroEnquiryType = '';
           const tier = this.activeTierObj;
           if (this.lang === 'pl') {
             this.form.message = `Dzień dobry, interesuje mnie wariant: ${tier.title.pl} (${tier.timeline.pl}).\n\nKrótki opis mojego projektu: `;
           } else {
             this.form.message = `Hi, I am interested in the "${tier.title.en}" tier (${tier.timeline.en}).\n\nBrief description of my project: `;
           }
-          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-          setTimeout(() => {
-            document.getElementById('contact-name')?.focus({ preventScroll: true });
-          }, 420);
+          this.focusContact();
         },
 
         async sendMail() {
@@ -236,11 +291,13 @@ document.addEventListener('DOMContentLoaded', () => {
               },
               body: JSON.stringify({
                 _subject: this.lang === 'pl'
-                  ? `Nowe zapytanie (${this.activeTierObj.title.pl}) - web4biz.pl`
-                  : `New enquiry (${this.activeTierObj.title.en}) - web4biz.pl`,
+                  ? `Nowe zapytanie (${this.heroEnquiryType || this.activeTierObj.title.pl}) - web4biz.pl`
+                  : `New enquiry (${this.heroEnquiryType || this.activeTierObj.title.en}) - web4biz.pl`,
                 Imię: name,
                 Email: email,
-                Pakiet: this.activeTierObj.title[this.lang],
+                ...(this.heroEnquiryType
+                  ? { 'Typ projektu': this.heroEnquiryType }
+                  : { Pakiet: this.activeTierObj.title[this.lang] }),
                 Wiadomość: msg,
                 _template: 'table'
               })
@@ -256,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
               this.form.name = '';
               this.form.email = '';
               this.form.message = '';
+              this.heroEnquiryType = '';
             } else {
               throw new Error('FormSubmit error');
             }

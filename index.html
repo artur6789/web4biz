@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="pl" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" @keydown.escape.window="mobileMenuOpen = false" class="scroll-smooth">
+<html lang="pl" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
 <head>
+  <link rel="stylesheet" href="homepage-hero.css?v=b74dee32ca78">
+  <script src="homepage-hero.js?v=ed7229bb0962"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <style id="hero-punctuation">
@@ -1113,170 +1115,51 @@
   <script src="seo.js?v=8432dc6c64a5"></script>
 </head>
 
-<body>
-  <div class="portfolio-nav"><div class="page-wrap">
-<header class="nav-wrap">
-        <a href="#top" class="wordmark">
-          web<span class="wordmark-accent">4</span>biz<span>.pl</span>
-          <span class="wordmark-sub">by archie.</span>
-        </a>
-
-        <nav class="nav-links" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          <a href="projects.html" :href="web4bizSeo.link('projects.html', lang)" x-text="navProjectsLabel">Projekty (9)</a>
-          <a href="#what-i-do" x-text="t.navEstimator">Co robię</a>
-          <a href="#how-i-work" x-text="t.navAbout">Jak pracuję</a>
-          <a href="#contact" x-text="t.navContact">Kontakt</a>
-        </nav>
-
-        <div class="nav-actions">
-          <!-- Przełącznik języka PL / EN -->
-          <button type="button" class="lang-btn tactile" @click="toggleLang()"
-            :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-            x-text="lang === 'pl' ? 'EN' : 'PL'">EN</button>
-
-          <!-- Potrójny przełącznik widoku: 01 Słoneczko / 03 Półksiężyc / 02 Księżyc -->
-          <div class="theme-dock" role="group" :aria-label="lang === 'pl' ? 'Wybierz motyw kolorystyczny' : 'Choose color theme'">
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'editorial' ? 'is-active' : ''"
-              @click="setDirection('editorial')"
-              :title="lang === 'pl' ? 'Widok 01: Jasny (Lime & Paper)' : 'View 01: Light (Lime & Paper)'"
-              :aria-label="lang === 'pl' ? 'Widok 01' : 'View 01'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <circle cx="10" cy="10" r="3.6"/>
-                <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
-              </svg>
-            </button>
-
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'forest' ? 'is-active' : ''"
-              @click="setDirection('forest')"
-              :title="lang === 'pl' ? 'Widok 03: Półmrok (Forest & Brass)' : 'View 03: Dusk (Forest & Brass)'"
-              :aria-label="lang === 'pl' ? 'Widok 03' : 'View 03'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="10" cy="10" r="6.5"/>
-                <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
-              </svg>
-            </button>
-
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'bento' ? 'is-active' : ''"
-              @click="setDirection('bento')"
-              :title="lang === 'pl' ? 'Widok 02: Nocny (Obsidian & Cyan)' : 'View 02: Night (Obsidian & Cyan)'"
-              :aria-label="lang === 'pl' ? 'Widok 02' : 'View 02'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
-              </svg>
-            </button>
-          </div>
-
-          <a href="#estimator" class="nav-cta tactile">
-            <span x-text="t.navCta">Wyceń projekt</span>
-            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-          </a>
-
-          <!-- Przycisk menu na urządzeniach mobilnych (<= 720px) -->
-          <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
-            @click="mobileMenuOpen = !mobileMenuOpen"
-            :aria-expanded="mobileMenuOpen"
-            :aria-label="lang === 'pl' ? 'Otwórz menu nawigacji' : 'Toggle navigation menu'">
-            <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
-            </svg>
-            <svg x-show="mobileMenuOpen" x-cloak viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>
-            </svg>
-          </button>
-        </div>
-      </header>
-
-      <!-- Panel Nawigacji Mobilnej (Drawer) -->
-      <nav id="portfolio-mobile-menu" class="mobile-drawer" @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false" x-show="mobileMenuOpen" x-cloak
-           :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        <a href="projects.html" :href="web4bizSeo.link('projects.html', lang)" @click="mobileMenuOpen = false">
-          <span x-text="navProjectsLabel">Projekty (9)</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-        </a>
-        <a href="#what-i-do" @click="mobileMenuOpen = false">
-          <span x-text="t.navEstimator">Co robię</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="#how-i-work" @click="mobileMenuOpen = false">
-          <span x-text="t.navAbout">Jak pracuję</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="#contact" @click="mobileMenuOpen = false">
-          <span x-text="t.navContact">Kontakt</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="#estimator" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span x-text="t.navCta">Wyceń projekt</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-        </a>
-      </nav>
-  </div></div>
-
-  <!-- ═══ HERO SECTION + NAWIGACJA + MOBILE DRAWER ═══ -->
-  <section class="hero-section" id="top">
-    <div class="page-wrap">
-
-      <!-- Main Navigation -->
-      
-
-      <!-- 2-Column Hero Layout (wypełniony tekst domyślny pod SEO/GEO i zero CLS) -->
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span x-text="t.eyebrow">WEB4BIZ.PL · NIEZALEŻNA PRAKTYKA CYFROWA (POLSKA / EUROPA)</span>
-          </p>
-
-          <h1 class="hero-title">
-            <span class="line"><span class="line-inner" x-text="t.heroLine1">Strony.</span></span>
-            <span class="line"><span class="line-inner"><span x-text="t.heroLine2.slice(0, -1)">Narzędzia</span><span class="hero-tools-period">.</span></span></span>
-            <span class="line"><span class="line-inner" x-text="t.heroLine3">Aplikacje webowe.</span></span>
-          </h1>
-
-          <p class="hero-intro" x-text="t.heroIntro">Projektuję i tworzę strony internetowe, narzędzia online oraz aplikacje webowe dla firm.</p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn-primary tactile">
-              <span x-text="t.heroBtnPrimary">Porozmawiajmy o projekcie</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#work" class="btn-secondary tactile" x-text="t.heroBtnSecondary">Zobacz 4 wybrane projekty</a>
-          </div>
-
-          <div class="proof-row tabular">
-            <template x-for="item in t.proof" :key="item">
-              <span x-text="item"></span>
-            </template>
-          </div>
-        </div>
-
-        <aside class="hero-journey" data-reveal
-          :aria-label="lang === 'pl' ? 'Przykłady produktów cyfrowych' : 'Examples of digital products'">
-          <div class="hero-journey-head">
-            <p class="hero-journey-label" x-text="lang === 'pl' ? 'CO MOGĘ DLA CIEBIE ZBUDOWAĆ' : 'WHAT I CAN BUILD FOR YOU'">CO MOGĘ DLA CIEBIE ZBUDOWAĆ</p>
-          </div>
-          <h2 class="hero-journey-title" x-text="lang === 'pl' ? 'Rozwiązania cyfrowe dopasowane do Twojego biznesu.' : 'Digital solutions shaped around your business.'">Rozwiązania cyfrowe dopasowane do Twojego biznesu.</h2>
-          <ol class="hero-journey-steps">
-            <li class="hero-journey-step">
-              <span class="hero-journey-number">01</span>
-              <div><h3 x-text="lang === 'pl' ? 'Strony internetowe' : 'Websites'">Strony internetowe</h3><p x-text="lang === 'pl' ? 'Jasno przedstawiają ofertę i pomagają klientom zrobić kolejny krok.' : 'Explain your offer clearly and help customers take the next step.'">Jasno przedstawiają ofertę i pomagają klientom zrobić kolejny krok.</p></div>
-            </li>
-            <li class="hero-journey-step">
-              <span class="hero-journey-number">02</span>
-              <div><h3 x-text="lang === 'pl' ? 'Narzędzia online' : 'Online tools'">Narzędzia online</h3><p x-text="lang === 'pl' ? 'Ułatwiają klientom wybór i zdejmują powtarzalne zadania z zespołu.' : 'Make decisions easier for customers and reduce repetitive work for your team.'">Ułatwiają klientom wybór i zdejmują powtarzalne zadania z zespołu.</p></div>
-            </li>
-            <li class="hero-journey-step">
-              <span class="hero-journey-number">03</span>
-              <div><h3 x-text="lang === 'pl' ? 'Aplikacje webowe' : 'Web apps'">Aplikacje webowe</h3><p x-text="lang === 'pl' ? 'Łączą ludzi, dane i procesy w jednym dostępnym miejscu.' : 'Bring people, data and workflows together in one accessible place.'">Łączą ludzi, dane i procesy w jednym dostępnym miejscu.</p></div>
-            </li>
-          </ol>
-          <p class="hero-journey-note"><span aria-hidden="true">↗</span><span x-text="lang === 'pl' ? 'Od pierwszej rozmowy do wdrożenia.' : 'From the first conversation to launch.'">Od pierwszej rozmowy do wdrożenia.</span></p>
-        </aside>
-
+<body class="homepage">
+  <header class="pendulum-nav">
+    <div class="pendulum-nav-inner">
+      <a href="#top" class="pendulum-brand" aria-label="web4biz.pl"><span aria-hidden="true">w<span>4</span></span> web4biz<span class="pendulum-brand-domain">.pl</span></a>
+      <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
+        <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
+        <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Strona firmowa</span></button>
+        <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Narzędzie / apka</span></button>
       </div>
+      <nav class="pendulum-nav-links" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
+        <a href="projects.html" :href="web4bizSeo.link('projects.html', lang)" x-text="lang === 'pl' ? 'Projekty' : 'Projects'">Projekty</a>
+        <button type="button" @click="toggleLang()" :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'" x-text="lang === 'pl' ? 'EN' : 'PL'">EN</button>
+        <a href="#contact" class="pendulum-nav-contact" x-text="t.navContact">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+  <section class="pendulum-stage" id="top" x-ref="heroStage" :aria-label="lang === 'pl' ? 'Co mogę dla Ciebie zbudować' : 'What I can build for you'">
+    <h1 class="pendulum-sr-only" aria-live="polite" x-text="heroCopy[heroView][lang].title">Potrzebujesz landing page’a? Jasne.</h1>
+    <div class="pendulum-layer is-current" data-hero-layer="landing" aria-hidden="true">
+      <div class="pendulum-copy">
+        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Strony, narzędzia i aplikacje dla firm</p>
+        <p class="pendulum-title"><span x-text="heroCopy.landing[lang].question">Potrzebujesz landing page’a?</span><strong x-text="heroCopy.landing[lang].answer">Jasne.</strong></p>
+        <p class="pendulum-description" x-text="heroCopy.landing[lang].description">Jedna oferta. Jedna strona, która prowadzi do kontaktu.</p>
+      </div>
+    </div>
+    <div class="pendulum-layer" data-hero-layer="website" aria-hidden="true">
+      <div class="pendulum-copy">
+        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Strony, narzędzia i aplikacje dla firm</p>
+        <p class="pendulum-title"><span x-text="heroCopy.website[lang].question">Potrzebujesz całej strony?</span><strong x-text="heroCopy.website[lang].answer">Jasna sprawa.</strong></p>
+        <p class="pendulum-description" x-text="heroCopy.website[lang].description">Daj swoim usługom, projektom i kontaktowi jedno wspólne miejsce.</p>
+      </div>
+    </div>
+    <div class="pendulum-layer" data-hero-layer="tool" aria-hidden="true">
+      <div class="pendulum-copy">
+        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Strony, narzędzia i aplikacje dla firm</p>
+        <p class="pendulum-title"><span x-text="heroCopy.tool[lang].question">Narzędzie albo aplikacja?</span><strong x-text="heroCopy.tool[lang].answer">Zbudujmy ją.</strong></p>
+        <p class="pendulum-description" x-text="heroCopy.tool[lang].description">Opowiedz, co Twoi klienci lub zespół chcą zrobić szybciej.</p>
+      </div>
+    </div>
+    <div class="pendulum-rig" aria-hidden="true"><div class="pendulum-cord"></div><div class="pendulum-grip"><span>web</span><strong>4</strong></div></div>
+    <div class="pendulum-actions">
+      <a class="pendulum-cta" href="#contact" @click.prevent="prefillHeroContact()" x-text="heroCopy[heroChoice][lang].action">Zaplanuj landing page</a>
+      <a class="pendulum-work-link" href="#work" x-text="lang === 'pl' ? 'Zobacz wybrane projekty' : 'See selected projects'">Zobacz wybrane projekty</a>
     </div>
   </section>
 
@@ -1732,6 +1615,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
     <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
       <span class="footer-contact"><strong>web4biz.pl · Artur Załuska</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
@@ -1739,6 +1624,11 @@
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="polityka-prywatnosci.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Polityka prywatności</a>
+        <div class="pendulum-themes" role="group" :aria-label="lang === 'pl' ? 'Motyw strony' : 'Page theme'">
+          <button type="button" @click="setDirection('editorial')" :aria-pressed="direction === 'editorial'" x-text="lang === 'pl' ? 'Jasny' : 'Light'">Jasny</button>
+          <button type="button" @click="setDirection('forest')" :aria-pressed="direction === 'forest'" x-text="lang === 'pl' ? 'Leśny' : 'Forest'">Leśny</button>
+          <button type="button" @click="setDirection('bento')" :aria-pressed="direction === 'bento'" x-text="lang === 'pl' ? 'Ciemny' : 'Dark'">Ciemny</button>
+        </div>
         <a href="#top" x-text="lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Na górę</a>
       </div>
     </div>
@@ -1768,7 +1658,25 @@
       return {
         direction: document.documentElement.dataset.theme,
         lang: web4bizSeo.language(),
-        mobileMenuOpen: false,
+        heroChoice: 'landing',
+        heroView: 'landing',
+        heroEnquiryType: '',
+        heroMotion: null,
+        heroCopy: {
+          landing: {
+            pl: { question: 'Potrzebujesz landing page’a?', answer: 'Jasne.', title: 'Potrzebujesz landing page’a? Jasne.', description: 'Jedna oferta. Jedna strona, która prowadzi do kontaktu.', action: 'Zaplanuj landing page', type: 'Landing page', prompt: 'Jaką ofertę ma przedstawić strona i co ma zrobić odwiedzający?' },
+            en: { question: 'Need a landing page?', answer: 'Got you.', title: 'Need a landing page? Got you.', description: 'One offer. One page that makes the next step clear.', action: 'Plan my landing page', type: 'Landing page', prompt: 'What offer should the page present, and what should visitors do next?' }
+          },
+          website: {
+            pl: { question: 'Potrzebujesz całej strony?', answer: 'Jasna sprawa.', title: 'Potrzebujesz całej strony? Jasna sprawa.', description: 'Daj swoim usługom, projektom i kontaktowi jedno wspólne miejsce.', action: 'Zaplanuj stronę firmową', type: 'Strona firmowa', prompt: 'Jakie usługi i materiały powinna pokazać Twoja strona?' },
+            en: { question: 'Need the whole site?', answer: 'Sure thing.', title: 'Need the whole site? Sure thing.', description: 'Give your services, projects and contact details a proper home.', action: 'Plan my website', type: 'Full website', prompt: 'What services and information should your website cover?' }
+          },
+          tool: {
+            pl: { question: 'Narzędzie albo aplikacja?', answer: 'Zbudujmy ją.', title: 'Narzędzie albo aplikacja? Zbudujmy ją.', description: 'Opowiedz, co Twoi klienci lub zespół chcą zrobić szybciej.', action: 'Opowiedz o narzędziu', type: 'Narzędzie lub aplikacja', prompt: 'Co narzędzie ma pomóc zrobić klientowi lub zespołowi?' },
+            en: { question: 'Need a tool or an app?', answer: 'Let’s build it.', title: 'Need a tool or an app? Let’s build it.', description: 'Tell me what your customers or team need to get done.', action: 'Tell me what it should do', type: 'Tool or app', prompt: 'What should the tool help your customers or team do?' }
+          }
+        },
+        heroDraft: '',
         emailCopied: false,
         projectsCount: projectsCount,
 
@@ -1895,6 +1803,45 @@
           }
         },
 
+        init() {
+          this.$nextTick(() => {
+            this.heroMotion = createHomepageHero(this.$refs.heroStage,
+              id => { this.heroChoice = id; },
+              id => { this.heroView = id; });
+          });
+        },
+
+        selectHero(id) {
+          this.heroMotion?.select(id);
+        },
+
+        moveHeroOption(offset, event) {
+          const options = [...event.currentTarget.querySelectorAll('[data-hero-option]')];
+          const index = options.indexOf(event.target.closest('[data-hero-option]'));
+          if (index === -1) return;
+          const next = options[(index + offset + options.length) % options.length];
+          next.focus();
+          this.selectHero(next.dataset.heroOption);
+        },
+
+        prefillHeroContact() {
+          const choice = this.heroCopy[this.heroChoice][this.lang];
+          this.heroEnquiryType = choice.type;
+          if (!this.form.message.trim() || this.form.message === this.heroDraft) {
+            this.heroDraft = this.lang === 'pl'
+              ? `Dzień dobry, interesuje mnie projekt: ${choice.type}.\n\n${choice.prompt} `
+              : `Hi, I’m interested in a project: ${choice.type}.\n\n${choice.prompt} `;
+            this.form.message = this.heroDraft;
+          }
+          this.focusContact();
+        },
+
+        focusContact() {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+          document.getElementById('contact-name')?.focus({ preventScroll: true });
+        },
+
         get t() {
           return this.copy[this.lang];
         },
@@ -1945,16 +1892,14 @@
         },
 
         prefillContact() {
+          this.heroEnquiryType = '';
           const tier = this.activeTierObj;
           if (this.lang === 'pl') {
             this.form.message = `Dzień dobry, interesuje mnie wariant: ${tier.title.pl} (${tier.timeline.pl}).\n\nKrótki opis mojego projektu: `;
           } else {
             this.form.message = `Hi, I am interested in the "${tier.title.en}" tier (${tier.timeline.en}).\n\nBrief description of my project: `;
           }
-          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-          setTimeout(() => {
-            document.getElementById('contact-name')?.focus({ preventScroll: true });
-          }, 420);
+          this.focusContact();
         },
 
         async sendMail() {
@@ -1984,11 +1929,13 @@
               },
               body: JSON.stringify({
                 _subject: this.lang === 'pl'
-                  ? `Nowe zapytanie (${this.activeTierObj.title.pl}) - web4biz.pl`
-                  : `New enquiry (${this.activeTierObj.title.en}) - web4biz.pl`,
+                  ? `Nowe zapytanie (${this.heroEnquiryType || this.activeTierObj.title.pl}) - web4biz.pl`
+                  : `New enquiry (${this.heroEnquiryType || this.activeTierObj.title.en}) - web4biz.pl`,
                 Imię: name,
                 Email: email,
-                Pakiet: this.activeTierObj.title[this.lang],
+                ...(this.heroEnquiryType
+                  ? { 'Typ projektu': this.heroEnquiryType }
+                  : { Pakiet: this.activeTierObj.title[this.lang] }),
                 Wiadomość: msg,
                 _template: 'table'
               })
@@ -2004,6 +1951,7 @@
               this.form.name = '';
               this.form.email = '';
               this.form.message = '';
+              this.heroEnquiryType = '';
             } else {
               throw new Error('FormSubmit error');
             }
