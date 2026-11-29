@@ -385,7 +385,7 @@ window.WEB4BIZ_DATA = {
         "tools",
         "react"
       ],
-      "url": "https://lean-guide-flow.base44.app",
+      "url": "https://www.web4biz.pl/gemba/",
       "external": true,
       "shortName": {
         "pl": "玄 GEMBA",
