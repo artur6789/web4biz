@@ -12,6 +12,10 @@ const web4bizSeo = (() => {
       pl: ['Portfolio stron internetowych i aplikacji webowych', 'Zobacz realizacje i projekty koncepcyjne, od planera tras po interaktywne menu pizzerii.'],
       en: ['Website and web app portfolio', 'Explore client work and concept projects, from a freight route calculator to an interactive pizza menu.']
     },
+    about: {
+      pl: ['O firmie', 'Poznaj Artura Załuskę, ofertę web4biz i sposób pracy nad stronami B2B, narzędziami online i aplikacjami.'],
+      en: ['About web4biz', 'Meet Artur Załuska and learn how web4biz builds B2B websites, online tools and web apps.']
+    },
     'polityka-prywatnosci': {
       pl: ['Polityka prywatności', 'Sprawdź, jak web4biz.pl przetwarza dane z formularza kontaktowego i korespondencji e-mail.'],
       en: ['Privacy policy', 'Learn how web4biz.pl processes data from the contact form and email correspondence.']
@@ -42,6 +46,9 @@ const web4bizSeo = (() => {
   function route() {
     const file = basename();
     const match = file.match(casePattern);
+    if (file === 'o-firmie.html' || file === 'about.html') {
+      return { page: 'about', lang: file === 'about.html' ? 'en' : 'pl', project: null };
+    }
     const page = file === 'case-study.html' || match ? 'case-study' : file.replace(/(-en)?\.html$/, '');
     return {
       page,
@@ -66,6 +73,7 @@ const web4bizSeo = (() => {
     if (page === 'polityka-prywatnosci') return lang === 'pl' ? 'polityka-prywatnosci.html' : 'privacy-policy.html';
     if (page === 'index') return lang === 'pl' ? './' : 'index-en.html';
     if (page === 'projects') return lang === 'pl' ? 'projects.html' : 'projects-en.html';
+    if (page === 'about') return lang === 'pl' ? 'o-firmie.html' : 'about.html';
     return page + '.html' + (lang === 'pl' ? '' : '?lang=' + lang);
   }
   function canonical(page, lang, project) {
@@ -81,6 +89,7 @@ const web4bizSeo = (() => {
     const file = relativePath || 'index.html';
     const match = file.match(casePattern);
     const page = match || file === 'case-study.html' ? 'case-study'
+      : file === 'o-firmie.html' ? 'about'
       : file === 'privacy-policy.html' ? 'polityka-prywatnosci' : file.replace(/(-en)?\.html$/, '');
     if (page !== 'case-study' && !pages[page]) return href;
     const id = url.searchParams.get('project') || (match && match[1]);
@@ -155,7 +164,7 @@ const web4bizSeo = (() => {
       }
     }
   }
-  return { route, language, link, metadata, caseSchema, apply, updateUrl, shareImage };
+  return { route, language, path, link, metadata, caseSchema, apply, updateUrl, shareImage };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = web4bizSeo;
 if (typeof window !== 'undefined') window.web4bizSeo = web4bizSeo;

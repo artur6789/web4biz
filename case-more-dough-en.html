@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" :lang="lang" x-data="caseStudyApp()" :data-theme="direction" @keydown.escape.window="mobileMenuOpen = false" class="scroll-smooth">
+<html lang="en" :lang="lang" x-data="caseStudyApp()" :data-theme="direction" class="scroll-smooth">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -108,112 +108,34 @@
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=8432dc6c64a5"></script>
+  <script src="seo.js?v=24731fa117bb"></script>
+  <!-- w4 nav assets:start -->
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=4bc44f14528d">
+  <script defer src="/assets/site-navigation.js?v=d7de6efda5be"></script>
+  <!-- w4 nav assets:end -->
 </head>
 
 <body>
-  <div class="portfolio-nav"><div class="page-wrap">
-<div class="nav-wrap">
-        <a href="index-en.html" :href="web4bizSeo.link('index.html', lang)" class="wordmark">
-          web<span class="wordmark-accent">4</span>biz<span>.pl</span>
-          <span class="wordmark-sub">by archie.</span>
-        </a>
-
-        <nav class="nav-links" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          <a href="projects-en.html" :href="web4bizSeo.link('projects.html', lang)" class="is-current" x-text="navProjectsLabel">Projects (9)</a>
-          <a href="index-en.html#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" x-text="lang === 'pl' ? 'Pakiety i wycena' : 'Tiers & Pricing'">Tiers &amp; Pricing</a>
-          <a href="index-en.html#how-i-work" :href="web4bizSeo.link('index.html#how-i-work', lang)" x-text="lang === 'pl' ? 'Jak pracuję' : 'How I work'">How I work</a>
-          <a href="index-en.html#contact" :href="web4bizSeo.link('index.html#contact', lang)" x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Contact</a>
-        </nav>
-
-        <div class="nav-actions">
-          <button type="button" class="lang-btn tactile" @click="toggleLang()"
-            :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-            x-text="lang === 'pl' ? 'EN' : 'PL'">PL</button>
-
-          <div class="theme-dock" role="group" :aria-label="lang === 'pl' ? 'Wybierz motyw kolorystyczny' : 'Choose color theme'">
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'editorial' ? 'is-active' : ''"
-              @click="setDirection('editorial')"
-              :title="lang === 'pl' ? 'Widok 01: Jasny (Lime & Paper)' : 'View 01: Light (Lime & Paper)'"
-              :aria-label="lang === 'pl' ? 'Widok 01' : 'View 01'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <circle cx="10" cy="10" r="3.6"/>
-                <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
-              </svg>
-            </button>
-
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'forest' ? 'is-active' : ''"
-              @click="setDirection('forest')"
-              :title="lang === 'pl' ? 'Widok 03: Półmrok (Forest & Brass)' : 'View 03: Dusk (Forest & Brass)'"
-              :aria-label="lang === 'pl' ? 'Widok 03' : 'View 03'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="10" cy="10" r="6.5"/>
-                <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
-              </svg>
-            </button>
-
-            <button type="button" class="theme-icon-btn tactile"
-              :class="direction === 'bento' ? 'is-active' : ''"
-              @click="setDirection('bento')"
-              :title="lang === 'pl' ? 'Widok 02: Nocny (Obsidian & Cyan)' : 'View 02: Night (Obsidian & Cyan)'"
-              :aria-label="lang === 'pl' ? 'Widok 02' : 'View 02'">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
-              </svg>
-            </button>
-          </div>
-
-          <a href="index-en.html#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" class="nav-cta tactile">
-            <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Start a project</span>
-            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-          </a>
-
-          <!-- Przycisk menu na urządzeniach mobilnych (<= 720px) -->
-          <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
-            @click="mobileMenuOpen = !mobileMenuOpen"
-            :aria-expanded="mobileMenuOpen"
-            :aria-label="lang === 'pl' ? 'Otwórz menu nawigacji' : 'Toggle navigation menu'">
-            <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
-            </svg>
-            <svg x-show="mobileMenuOpen" x-cloak viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Panel Nawigacji Mobilnej (Drawer) -->
-      <nav id="portfolio-mobile-menu" class="mobile-drawer" @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false" x-show="mobileMenuOpen" x-cloak
-           :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        <a href="index-en.html" :href="web4bizSeo.link('index.html', lang)" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Strona główna' : 'Homepage'">Homepage</span>
-          <span aria-hidden="true">←</span>
-        </a>
-        <a href="projects-en.html" :href="web4bizSeo.link('projects.html', lang)" @click="mobileMenuOpen = false">
-          <span x-text="navProjectsLabel">Projects (9)</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-        </a>
-        <a href="index-en.html#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Pakiety i wycena' : 'Tiers & Pricing'">Tiers &amp; Pricing</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="index-en.html#how-i-work" :href="web4bizSeo.link('index.html#how-i-work', lang)" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Jak pracuję' : 'How I work'">How I work</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="index-en.html#contact" :href="web4bizSeo.link('index.html#contact', lang)" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Contact</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="index-en.html#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Start a project</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-        </a>
+  <!-- w4 nav:start -->
+  <header class="w4-nav">
+    <div class="w4-nav-inner">
+      <a class="w4-nav-brand" href="/index-en.html">web<span>4</span>biz.pl</a>
+      <nav class="w4-nav-links" aria-label="Main navigation">
+        <a href="/projects-en.html" aria-current="true">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/index-en.html#contact">Contact</a>
       </nav>
-  </div></div>
+      <div class="w4-nav-controls">
+        <a class="w4-nav-language" data-w4-language href="/case-more-dough-pl.html" :href="'/' + web4bizSeo.path('case-study', lang === 'pl' ? 'en' : 'pl', projectId)" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+        <select class="w4-nav-theme" aria-label="Page theme" hidden>
+          <option value="editorial">Light</option>
+          <option value="forest">Forest</option>
+          <option value="bento">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <!-- w4 nav:end -->
 
   <!-- Reading Progress Bar -->
   <div class="progress-bar" :style="`transform: scaleX(${scrollProgress})`" aria-hidden="true"></div>
@@ -732,6 +654,6 @@
     </div>
   </footer>
 
-  <script src="assets/case-study.js"></script>
+  <script src="assets/case-study.js?v=c4be4884a562"></script>
 </body>
 </html>

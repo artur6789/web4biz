@@ -208,10 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
           return this.copy[this.lang];
         },
 
-        get navProjectsLabel() {
-          return this.lang === 'pl' ? `Projekty (${this.projectsCount})` : `Projects (${this.projectsCount})`;
-        },
-
         get activeTierObj() {
           return this.tiers.find(item => item.id === this.selectedTier) || this.tiers[1];
         },
@@ -220,13 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
           document.documentElement.classList.add('theme-selected');
           this.direction = dir;
           try { localStorage.setItem('w4b_theme', dir); } catch { /* Keep the selection for this visit. */ }
-        },
-
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('index', this.lang);
-          this.updateDocumentMetadata();
         },
 
         updateDocumentMetadata() {
