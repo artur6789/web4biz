@@ -724,120 +724,119 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    /* Watermelon Card Split Accordion, adapted to the homepage theme tokens. */
+    /* Watermelon pricing pattern with an independent disclosure in each plan. */
     .tier-grid {
-      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(12px, 2vw, 24px);
+      margin-top: 32px;
     }
     .tier-card {
+      grid-row: span 3;
+      display: grid;
+      grid-template-rows: subgrid;
+      min-width: 0;
+      padding: clamp(17px, 2.4vw, 30px);
       border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .tier-card + .tier-card:not([open]) { border-top: 0; }
-    .tier-card:first-of-type,
-    .tier-card[open] + .tier-card {
-      border-top: 1px solid var(--line);
-      border-top-left-radius: var(--card-radius);
-      border-top-right-radius: var(--card-radius);
-    }
-    .tier-card:last-child,
-    .tier-card:has(+ .tier-card[open]) {
-      border-bottom-left-radius: var(--card-radius);
-      border-bottom-right-radius: var(--card-radius);
-    }
-    .tier-card[open] {
-      margin-block: 10px;
-      border: 1px solid color-mix(in srgb, var(--signal) 55%, var(--line));
       border-radius: var(--card-radius);
-      background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+      background: var(--surface);
+      transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
-    .tier-card[open]:first-of-type { margin-top: 0; }
-    .tier-card[open]:last-child { margin-bottom: 0; }
+    .tier-card.is-featured {
+      border-color: var(--btn-bg);
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    }
+    .tier-card:focus-within, .tier-card:has(details[open]) { border-color: var(--signal); }
+    .tier-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font: 600 0.72rem/1.45 var(--mono);
+    }
+    .tier-badge { color: var(--muted); }
+    .tier-card.is-featured .tier-badge { color: var(--btn-ink); background: var(--btn-bg); padding: 3px 7px; border-radius: var(--btn-radius); }
+    .tier-timeline { color: var(--signal); }
+    .tier-title {
+      margin: 17px 0 10px;
+      font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
+      letter-spacing: -0.035em;
+    }
+    .tier-intro p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font: 400 0.9375rem/1.55 var(--sans);
+    }
+    .tier-card .tier-quote { width: 100%; min-height: 44px; justify-content: center; }
+    .tier-card:not(.is-featured) .tier-quote { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .tier-disclosure { margin-top: 12px; }
     .tier-trigger {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto 36px;
+      grid-template-columns: minmax(0, 1fr) 24px;
       align-items: center;
-      gap: 20px;
-      padding: 20px clamp(16px, 3vw, 28px);
-      border-radius: inherit;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
       list-style: none;
       cursor: pointer;
+      color: var(--muted);
+      font: 600 0.875rem var(--sans);
     }
     .tier-trigger::-webkit-details-marker { display: none; }
-    .tier-trigger:focus-visible {
-      outline: 2px solid var(--signal);
-      outline-offset: -3px;
-    }
-    .tier-title {
-      font: 600 clamp(1.12rem, 2.2vw, 1.55rem)/1.16 var(--display);
-      letter-spacing: -0.03em;
-    }
-    .tier-timeline {
-      color: var(--signal);
-      font: 600 0.8rem var(--mono);
-    }
+    .tier-trigger:focus-visible, .tier-quote:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
     .tier-chevron {
-      width: 36px;
-      height: 36px;
+      width: 24px;
+      height: 24px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--line);
       border-radius: 50%;
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
       color: var(--ink);
-      transition: background-color 160ms var(--ease-out-quart), color 160ms var(--ease-out-quart);
     }
     .tier-chevron::before {
       content: "";
-      width: 9px;
-      height: 9px;
-      margin-top: -4px;
+      width: 7px;
+      height: 7px;
       border: solid currentColor;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-      transition: transform 180ms var(--ease-out-quart);
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 170ms var(--ease-out-quart);
     }
-    .tier-card[open] .tier-chevron, .tier-trigger:active .tier-chevron {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-    }
-    .tier-card[open] .tier-chevron::before { transform: translateY(4px) rotate(225deg); }
+    .tier-disclosure[open] .tier-chevron { background: var(--btn-bg); color: var(--btn-ink); }
+    .tier-disclosure[open] .tier-chevron::before { transform: translateY(2px) rotate(225deg); }
+    .tier-disclosure:not([open]) .tier-when-open,
+    .tier-disclosure[open] .tier-when-closed { display: none; }
     @media (hover: hover) and (pointer: fine) {
-      .tier-trigger:hover .tier-title { color: var(--signal); }
-      .tier-trigger:hover .tier-chevron { border-color: var(--signal); }
+      .tier-trigger:hover { color: var(--ink); }
+      .tier-card:not(.is-featured) .tier-quote:hover { border-color: var(--signal); }
     }
-    .tier-panel {
-      margin-inline: clamp(16px, 3vw, 28px);
-      padding-block: 18px 24px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.9375rem;
-      line-height: 1.55;
-    }
-    .tier-card[open] .tier-panel { animation: tier-reveal 190ms var(--ease-out-quart) both; }
+    .tier-panel { padding-top: 4px; }
+    .tier-disclosure[open] .tier-panel { animation: tier-reveal 180ms var(--ease-out-quart) both; }
     @keyframes tier-reveal {
-      from { opacity: 0; transform: translateY(-4px); }
+      from { opacity: 0; transform: translateY(-3px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .tier-panel > p { max-width: 74ch; margin: 0; }
     .tier-bullets {
       list-style: none;
       padding: 0;
-      margin: 14px 0 20px;
+      margin: 0 0 14px;
       display: grid;
-      gap: 7px;
+      gap: 8px;
       color: var(--ink);
+      font: 400 0.875rem/1.5 var(--sans);
     }
-    .tier-bullets li { display: flex; gap: 9px; }
+    .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
     .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
-    .tier-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-    .tier-example { font: 500 0.8rem/1.45 var(--mono); }
-    @media (max-width: 580px) {
-      .tier-trigger { grid-template-columns: minmax(0, 1fr) 36px; gap: 7px 12px; padding-block: 16px; }
-      .tier-timeline { grid-column: 1; }
-      .tier-chevron { grid-column: 2; grid-row: 1 / span 2; }
+    .tier-example { margin: 0; color: var(--muted); font: 500 0.72rem/1.45 var(--mono); }
+    @media (max-width: 860px) {
+      .tier-grid { grid-template-columns: 1fr; gap: 12px; }
+      .tier-card { grid-row: auto; grid-template-rows: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .tier-card[open] .tier-panel { animation: none; }
-      .tier-chevron, .tier-chevron::before { transition: none; }
+      .tier-disclosure[open] .tier-panel { animation: none; }
+      .tier-card, .tier-chevron::before { transition: none; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -1513,27 +1512,35 @@
 
       <div class="tier-grid">
         <template x-for="tier in tiers" :key="tier.id">
-          <details class="tier-card" name="project-tiers">
-            <summary class="tier-trigger">
-              <span class="tier-title" x-text="tier.title[lang]"></span>
-              <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
-              <span class="tier-chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="tier-panel">
-              <p x-text="tier.desc[lang]"></p>
-              <ul class="tier-bullets">
-                <template x-for="bullet in tier.bullets[lang]" :key="bullet">
-                  <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
-                </template>
-              </ul>
-              <div class="tier-actions">
-                <button type="button" class="btn-primary tactile" @click="selectedTier = tier.id; prefillContact()">
-                  <span x-text="lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Zapytaj o wycenę</span>
-                </button>
-                <span class="tier-example" x-text="tier.example[lang]"></span>
+          <article class="tier-card" :class="{ 'is-featured': tier.id === 'tools' }">
+            <div class="tier-intro">
+              <div class="tier-meta">
+                <span class="tier-badge" x-text="tier.badge[lang]"></span>
+                <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
               </div>
+              <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
+              <p x-text="tier.desc[lang]"></p>
             </div>
-          </details>
+            <button type="button" class="tier-quote btn-primary tactile"
+              :aria-describedby="'tier-title-' + tier.id" @click="selectedTier = tier.id; prefillContact()">
+              <span x-text="lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Zapytaj o wycenę</span>
+            </button>
+            <details class="tier-disclosure">
+              <summary class="tier-trigger" :aria-describedby="'tier-title-' + tier.id">
+                <span class="tier-when-closed" x-text="lang === 'pl' ? 'Zobacz zakres' : 'View details'">Zobacz zakres</span>
+                <span class="tier-when-open" x-text="lang === 'pl' ? 'Zwiń zakres' : 'Hide details'">Zwiń zakres</span>
+                <span class="tier-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="tier-panel">
+                <ul class="tier-bullets">
+                  <template x-for="bullet in tier.bullets[lang]" :key="bullet">
+                    <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
+                  </template>
+                </ul>
+                <p class="tier-example" x-text="tier.example[lang]"></p>
+              </div>
+            </details>
+          </article>
         </template>
       </div>
 
