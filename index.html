@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
 <head>
-  <link rel="stylesheet" href="homepage-hero.css?v=b74dee32ca78">
+  <link rel="stylesheet" href="homepage-hero.css?v=c5c03b1d595f">
   <script src="homepage-hero.js?v=ed7229bb0962"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -724,83 +724,119 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
+    /* Watermelon pricing pattern with an independent disclosure in each plan. */
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 36px;
-      align-items: stretch;
+      column-gap: clamp(12px, 2vw, 24px);
+      margin-top: 32px;
     }
     .tier-card {
-      position: relative;
-      border: 1.5px solid var(--line);
+      grid-row: span 3;
+      display: grid;
+      grid-template-rows: subgrid;
+      min-width: 0;
+      padding: clamp(17px, 2.4vw, 30px);
+      border: 1px solid var(--line);
       border-radius: var(--card-radius);
       background: var(--surface);
-      padding: 28px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      cursor: pointer;
+      transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
-    .tier-card.is-active {
+    .tier-card.is-featured {
       border-color: var(--btn-bg);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.1);
-      background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface));
     }
-    [data-theme="bento"] .tier-card.is-active,
-    [data-theme="forest"] .tier-card.is-active {
-      background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+    .tier-card:focus-within, .tier-card:has(details[open]) { border-color: var(--signal); }
+    .tier-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font: 600 0.72rem/1.45 var(--mono);
     }
-    .tier-badge {
-      display: inline-flex;
+    .tier-badge { color: var(--muted); }
+    .tier-card.is-featured .tier-badge { color: var(--btn-ink); background: var(--btn-bg); padding: 3px 7px; border-radius: var(--btn-radius); }
+    .tier-timeline { color: var(--signal); }
+    .tier-title {
+      margin: 17px 0 10px;
+      font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
+      letter-spacing: -0.035em;
+    }
+    .tier-intro p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font: 400 0.9375rem/1.55 var(--sans);
+    }
+    .tier-card .tier-quote { width: 100%; min-height: 44px; justify-content: center; }
+    .tier-card:not(.is-featured) .tier-quote { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .tier-disclosure { margin-top: 12px; }
+    .tier-trigger {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24px;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--btn-radius);
-      font: 600 10px var(--mono);
-      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      cursor: pointer;
+      color: var(--muted);
+      font: 600 0.875rem var(--sans);
     }
-    .tier-card.is-active .tier-badge {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
+    .tier-trigger::-webkit-details-marker { display: none; }
+    .tier-trigger:focus-visible, .tier-quote:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    .tier-chevron {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      color: var(--ink);
+    }
+    .tier-chevron::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 170ms var(--ease-out-quart);
+    }
+    .tier-disclosure[open] .tier-chevron { background: var(--btn-bg); color: var(--btn-ink); }
+    .tier-disclosure[open] .tier-chevron::before { transform: translateY(2px) rotate(225deg); }
+    .tier-disclosure:not([open]) .tier-when-open,
+    .tier-disclosure[open] .tier-when-closed { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .tier-trigger:hover { color: var(--ink); }
+      .tier-card:not(.is-featured) .tier-quote:hover { border-color: var(--signal); }
+    }
+    .tier-panel { padding-top: 4px; }
+    .tier-disclosure[open] .tier-panel { animation: tier-reveal 180ms var(--ease-out-quart) both; }
+    @keyframes tier-reveal {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .tier-bullets {
       list-style: none;
-      margin: 18px 0 22px;
-      padding: 16px 0 0;
-      border-top: 1px solid var(--line);
+      padding: 0;
+      margin: 0 0 14px;
       display: grid;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--ink);
-    }
-    .tier-bullets li {
-      display: flex;
-      align-items: flex-start;
       gap: 8px;
-      line-height: 1.45;
+      color: var(--ink);
+      font: 400 0.875rem/1.5 var(--sans);
     }
-    .tier-bullets li i {
-      font-style: normal;
-      font-family: var(--mono);
-      color: var(--signal);
-      font-weight: 700;
+    .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
+    .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
+    .tier-example { margin: 0; color: var(--muted); font: 500 0.72rem/1.45 var(--mono); }
+    @media (max-width: 860px) {
+      .tier-grid { grid-template-columns: 1fr; gap: 12px; }
+      .tier-card { grid-row: auto; grid-template-rows: auto; }
     }
-    [data-theme="bento"] .tier-bullets li i,
-    [data-theme="forest"] .tier-bullets li i { color: var(--accent); }
-
-    .tier-summary-bar {
-      margin-top: 24px;
-      padding: 24px 28px;
-      border-radius: var(--card-radius);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+    @media (prefers-reduced-motion: reduce) {
+      .tier-disclosure[open] .tier-panel { animation: none; }
+      .tier-card, .tier-chevron::before { transition: none; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -915,7 +951,7 @@
     }
 
     @media (max-width: 1024px) {
-      .hero-grid, .contact-grid, .tier-grid { grid-template-columns: 1fr; }
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
       .span-7, .span-5, .span-4 { grid-column: span 6; }
     }
 
@@ -963,8 +999,6 @@
       .project-grid .project-card { grid-column: 1; }
       .project-grid .project-art-box { height: 250px; min-height: 250px; flex-basis: 250px; }
       .project-body { padding: 18px; }
-      .tier-card { padding: 22px 18px; }
-      .tier-summary-bar { padding: 18px; }
       .contact-grid { gap: 36px; }
       .contact-heading { font-size: clamp(2.5rem, 12vw, 3.4rem) !important; }
     }
@@ -1112,28 +1146,42 @@
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=8432dc6c64a5"></script>
+  <script src="seo.js?v=24731fa117bb"></script>
+  <!-- w4 nav assets:start -->
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=4bc44f14528d">
+  <script defer src="/assets/site-navigation.js?v=d7de6efda5be"></script>
+  <!-- w4 nav assets:end -->
 </head>
 
 <body class="homepage">
-  <header class="pendulum-nav">
-    <div class="pendulum-nav-inner">
-      <a href="#top" class="pendulum-brand" aria-label="web4biz.pl"><span aria-hidden="true">w<span>4</span></span> web4biz<span class="pendulum-brand-domain">.pl</span></a>
-      <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
-        <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
-        <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Strona firmowa</span></button>
-        <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Narzędzie / apka</span></button>
-      </div>
-      <nav class="pendulum-nav-links" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-        <a href="projects.html" :href="web4bizSeo.link('projects.html', lang)" x-text="lang === 'pl' ? 'Projekty' : 'Projects'">Projekty</a>
-        <button type="button" @click="toggleLang()" :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'" x-text="lang === 'pl' ? 'EN' : 'PL'">EN</button>
-        <a href="#contact" class="pendulum-nav-contact" x-text="t.navContact">Kontakt</a>
+  <!-- w4 nav:start -->
+  <header class="w4-nav">
+    <div class="w4-nav-inner">
+      <a class="w4-nav-brand" href="/">web<span>4</span>biz.pl</a>
+      <nav class="w4-nav-links" aria-label="Główna nawigacja">
+        <a href="/projects.html">Realizacje</a>
+        <a href="/o-firmie.html">O firmie</a>
+        <a href="/#contact">Kontakt</a>
       </nav>
+      <div class="w4-nav-controls">
+        <a class="w4-nav-language" data-w4-language href="/index-en.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        <select class="w4-nav-theme" aria-label="Motyw strony" hidden>
+          <option value="editorial">Jasny</option>
+          <option value="forest">Leśny</option>
+          <option value="bento">Ciemny</option>
+        </select>
+      </div>
     </div>
   </header>
+  <!-- w4 nav:end -->
 
   <main id="content">
   <section class="pendulum-stage" id="top" x-ref="heroStage" :aria-label="lang === 'pl' ? 'Co mogę dla Ciebie zbudować' : 'What I can build for you'">
+    <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
+      <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
+      <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Strona firmowa</span></button>
+      <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Narzędzie / apka</span></button>
+    </div>
     <h1 class="pendulum-sr-only" aria-live="polite" x-text="heroCopy[heroView][lang].title">Potrzebujesz landing page’a? Jasne.</h1>
     <div class="pendulum-layer is-current" data-hero-layer="landing" aria-hidden="true">
       <div class="pendulum-copy">
@@ -1403,66 +1451,6 @@
     </div>
   </section>
 
-  <!-- ═══ WHAT I DO ═══ -->
-  <section class="what-i-do-section section-pad" id="what-i-do">
-    <div class="page-wrap">
-      <div class="service-section-heading" data-reveal>
-        <p class="section-kicker" x-text="lang === 'pl' ? '02 / CO ROBIĘ' : '02 / WHAT I DO'">02 / CO ROBIĘ</p>
-        <h2 class="section-title" x-text="lang === 'pl' ? 'Cyfrowe rozwiązania dla firm.' : 'Digital work for business.'">Cyfrowe rozwiązania dla firm.</h2>
-      </div>
-      <div class="service-list">
-        <article class="service-row" data-reveal>
-          <span class="service-number">01</span>
-          <h3 x-text="lang === 'pl' ? 'Strony B2B + SEO' : 'B2B websites + SEO'">Strony B2B + SEO</h3>
-          <p x-text="lang === 'pl' ? 'Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.' : 'Fast, search-ready websites that make your offer clear and guide the right customers to get in touch.'">Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.</p>
-        </article>
-        <article class="service-row" data-reveal>
-          <span class="service-number">02</span>
-          <h3 x-text="lang === 'pl' ? 'Dedykowane narzędzia online' : 'Custom online tools'">Dedykowane narzędzia online</h3>
-          <p x-text="lang === 'pl' ? 'Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.' : 'Interactive calculators and workflow tools built around real business rules, data and customer decisions.'">Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.</p>
-        </article>
-        <article class="service-row" data-reveal>
-          <span class="service-number">03</span>
-          <h3 x-text="lang === 'pl' ? 'Wielojęzyczne platformy i aplikacje' : 'Multilingual platforms & apps'">Wielojęzyczne platformy i aplikacje</h3>
-          <p x-text="lang === 'pl' ? 'Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.' : 'Localised platforms and React applications that make complex journeys easier to complete.'">Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ HOW I WORK ═══ -->
-  <section class="how-i-work-section section-pad" id="how-i-work">
-    <div class="page-wrap">
-      <div class="service-section-heading" data-reveal>
-        <p class="section-kicker" x-text="lang === 'pl' ? '03 / JAK PRACUJĘ' : '03 / HOW I WORK'">03 / JAK PRACUJĘ</p>
-        <h2 class="section-title" x-text="lang === 'pl' ? 'Od wyzwania do działającego rozwiązania.' : 'From business challenge to a working solution.'">Od wyzwania do działającego rozwiązania.</h2>
-      </div>
-      <div class="process-list">
-        <article class="process-row" data-reveal>
-          <span class="process-number">01</span>
-          <h3 x-text="lang === 'pl' ? 'Poznaję' : 'Discover'">Poznaję</h3>
-          <p x-text="lang === 'pl' ? 'Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.' : 'Understand the customer decision, the sales bottleneck and the current workflow.'">Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">02</span>
-          <h3 x-text="lang === 'pl' ? 'Porządkuję' : 'Structure'">Porządkuję</h3>
-          <p x-text="lang === 'pl' ? 'Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.' : 'Turn the business goal into clear architecture, content and a conversion path.'">Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">03</span>
-          <h3 x-text="lang === 'pl' ? 'Buduję' : 'Build'">Buduję</h3>
-          <p x-text="lang === 'pl' ? 'Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.' : 'Choose practical technology: HTML and Alpine.js for lean experiences, or React for deeper workflows.'">Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">04</span>
-          <h3 x-text="lang === 'pl' ? 'Ulepszam' : 'Improve'">Ulepszam</h3>
-          <p x-text="lang === 'pl' ? 'Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.' : 'Validate the experience, refine the details and keep the result practical to maintain.'">Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.</p>
-        </article>
-      </div>
-      <p class="process-proof" data-reveal x-text="lang === 'pl' ? 'Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.' : '10+ years of experience across B2B, sales and operations. Agile PM · Lean Green Belt · ADKAR.'">Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.</p>
-    </div>
-  </section>
-
   <!-- ═══ SECTION 04: WYBÓR 3 PAKIETÓW PROJEKTOWYCH ═══ -->
   <section class="services-section section-pad" id="estimator">
     <div class="page-wrap">
@@ -1473,55 +1461,41 @@
           <h2 class="section-title" x-text="lang === 'pl' ? 'Trzy proste pakiety projektowe.' : 'Three clear ways to build.'">Trzy proste pakiety projektowe.</h2>
         </div>
         <p style="max-width:400px; margin:0; color:var(--muted); font-size:14px; line-height:1.6;"
-          x-text="lang === 'pl' ? 'Kliknij wariant dopasowany do Twojego celu biznesowego - poniżej zobaczysz czas realizacji i jednym kliknięciem przeniesiesz go do formularza.' : 'Select the tier that matches your business goal to see estimated delivery time and transfer it to the contact form in one click.'">Kliknij wariant dopasowany do Twojego celu biznesowego - poniżej zobaczysz czas realizacji i jednym kliknięciem przeniesiesz go do formularza.</p>
+          x-text="lang === 'pl' ? 'Rozwiń pakiet, by zobaczyć zakres i przykład realizacji.' : 'Open a package to see the scope and an example project.'">Rozwiń pakiet, by zobaczyć zakres i przykład realizacji.</p>
       </div>
 
-      <!-- 3 Czytelne Karty Wyboru -->
-      <div class="tier-grid" role="radiogroup" :aria-label="lang === 'pl' ? 'Wybór pakietu wdrożeniowego' : 'Project tier selection'">
-        <template x-for="(tier, idx) in tiers" :key="tier.id">
-          <button type="button" class="tier-card tactile"
-            :class="selectedTier === tier.id ? 'is-active' : ''"
-            @click="selectedTier = tier.id"
-            :aria-pressed="selectedTier === tier.id">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px;">
-                <span class="tier-badge" x-text="'0' + (idx + 1) + ' · ' + tier.badge[lang]"></span>
-                <span class="tabular" style="font:600 11px var(--mono); color:var(--signal);" x-text="tier.timeline[lang]"></span>
+      <div class="tier-grid">
+        <template x-for="tier in tiers" :key="tier.id">
+          <article class="tier-card" :class="{ 'is-featured': tier.id === 'tools' }">
+            <div class="tier-intro">
+              <div class="tier-meta">
+                <span class="tier-badge" x-text="tier.badge[lang]"></span>
+                <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
               </div>
-
-              <h3 style="margin:0 0 10px; font:600 24px/1.1 var(--display); letter-spacing:-0.04em;" x-text="tier.title[lang]"></h3>
-              <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.6;" x-text="tier.desc[lang]"></p>
-
-              <ul class="tier-bullets">
-                <template x-for="b in tier.bullets[lang]" :key="b">
-                  <li><i>✓</i><span x-text="b"></span></li>
-                </template>
-              </ul>
+              <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
+              <p x-text="tier.desc[lang]"></p>
             </div>
-
-            <div style="padding-top:14px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; width:100%; font:500 10.5px var(--mono); color:var(--muted);">
-              <span x-text="tier.example[lang]"></span>
-              <strong style="color:var(--ink);" x-text="selectedTier === tier.id ? (lang === 'pl' ? '● WYBRANO' : '● SELECTED') : (lang === 'pl' ? 'WYBIERZ →' : 'SELECT →')"></strong>
-            </div>
-          </button>
+            <button type="button" class="tier-quote btn-primary tactile"
+              :aria-describedby="'tier-title-' + tier.id" @click="selectedTier = tier.id; prefillContact()">
+              <span x-text="lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Zapytaj o wycenę</span>
+            </button>
+            <details class="tier-disclosure">
+              <summary class="tier-trigger" :aria-describedby="'tier-title-' + tier.id">
+                <span class="tier-when-closed" x-text="lang === 'pl' ? 'Zobacz zakres' : 'View details'">Zobacz zakres</span>
+                <span class="tier-when-open" x-text="lang === 'pl' ? 'Zwiń zakres' : 'Hide details'">Zwiń zakres</span>
+                <span class="tier-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="tier-panel">
+                <ul class="tier-bullets">
+                  <template x-for="bullet in tier.bullets[lang]" :key="bullet">
+                    <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
+                  </template>
+                </ul>
+                <p class="tier-example" x-text="tier.example[lang]"></p>
+              </div>
+            </details>
+          </article>
         </template>
-      </div>
-
-      <!-- Czytelny pasek podsumowania wybranego pakietu -->
-      <div class="tier-summary-bar tabular">
-        <div>
-          <span style="font:500 10px var(--mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); display:block;"
-            x-text="lang === 'pl' ? 'Wybrany wariant projektu:' : 'Selected project tier:'">Wybrany wariant projektu:</span>
-          <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-top:4px;">
-            <strong style="font:600 24px var(--display);" x-text="activeTierObj.title[lang]">Strona B2B + Dedykowane Narzędzie Online</strong>
-            <span style="font:600 12px var(--mono); color:var(--signal);" x-text="'(' + activeTierObj.timeline[lang] + ')'">(Czas: 2–3 tygodnie)</span>
-          </div>
-        </div>
-
-        <button type="button" class="btn-primary tactile" @click="prefillContact()">
-          <span x-text="lang === 'pl' ? 'Przejdź do wyceny tego wariantu' : 'Continue with this tier'">Przejdź do wyceny tego wariantu</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
-        </button>
       </div>
 
     </div>
@@ -1624,11 +1598,6 @@
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="polityka-prywatnosci.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Polityka prywatności</a>
-        <div class="pendulum-themes" role="group" :aria-label="lang === 'pl' ? 'Motyw strony' : 'Page theme'">
-          <button type="button" @click="setDirection('editorial')" :aria-pressed="direction === 'editorial'" x-text="lang === 'pl' ? 'Jasny' : 'Light'">Jasny</button>
-          <button type="button" @click="setDirection('forest')" :aria-pressed="direction === 'forest'" x-text="lang === 'pl' ? 'Leśny' : 'Forest'">Leśny</button>
-          <button type="button" @click="setDirection('bento')" :aria-pressed="direction === 'bento'" x-text="lang === 'pl' ? 'Ciemny' : 'Dark'">Ciemny</button>
-        </div>
         <a href="#top" x-text="lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Na górę</a>
       </div>
     </div>
@@ -1846,10 +1815,6 @@
           return this.copy[this.lang];
         },
 
-        get navProjectsLabel() {
-          return this.lang === 'pl' ? `Projekty (${this.projectsCount})` : `Projects (${this.projectsCount})`;
-        },
-
         get activeTierObj() {
           return this.tiers.find(item => item.id === this.selectedTier) || this.tiers[1];
         },
@@ -1858,13 +1823,6 @@
           document.documentElement.classList.add('theme-selected');
           this.direction = dir;
           try { localStorage.setItem('w4b_theme', dir); } catch { /* Keep the selection for this visit. */ }
-        },
-
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('index', this.lang);
-          this.updateDocumentMetadata();
         },
 
         updateDocumentMetadata() {

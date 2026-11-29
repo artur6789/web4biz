@@ -10,6 +10,7 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content);
 const seo = require('../seo.js');
+const withSiteNavigation = require('./site-navigation.cjs');
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
@@ -65,13 +66,14 @@ function layers(template, page) {
   fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
   template = template.replace(/<style>([\s\S]*?)<\/style>/, (_, css) => {
     write(asset + '.css', css.trim() + '\n');
-    return '<link rel="stylesheet" href="' + asset + '.css">';
+    const version = page === 'index' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
+    return '<link rel="stylesheet" href="' + asset + '.css' + version + '">';
   });
   template = template.replace(/<script>([\s\S]*?)<\/script>/g, (tag, js) => {
     if (!/function (web4bizApp|projectsPageApp|caseStudyApp)\(\)/.test(js)) return tag;
     controller = js;
     write(asset + '.js', js.trim() + '\n');
-    const version = page === 'case-study' ? '' : '?v=' + createHash('sha256').update(js).digest('hex').slice(0, 12);
+    const version = '?v=' + createHash('sha256').update(js).digest('hex').slice(0, 12);
     return '<script src="' + asset + '.js' + version + '"></script>';
   });
   return { template, controller };
@@ -148,24 +150,30 @@ for (const page of ['index', 'projects', 'case-study']) {
       for (const lang of ['pl', 'en']) {
         const scope = contextFor(controller, page, lang, project);
         const html = fill(head(template, page, lang, project), page, lang, scope);
-        write(fileName(project.id, lang), caseFallback(html, project, lang));
+        write(fileName(project.id, lang), withSiteNavigation(caseFallback(html, project, lang), page, lang, project.id));
       }
     }
     // The historical query route remains a functioning entry point.
-    write(page + '.html', head(original, page, 'pl', projects[0]));
+    write(page + '.html', withSiteNavigation(head(original, page, 'pl', projects[0]), page, 'pl'));
   } else {
     for (const lang of ['pl', 'en']) {
       const html = lang === 'pl' ? original : template;
       const scope = contextFor(controller, page, lang);
       let result = fill(head(html, page, lang), page, lang, scope);
-      write(page + (lang === 'en' ? '-en' : '') + '.html', result);
+      write(page + (lang === 'en' ? '-en' : '') + '.html', withSiteNavigation(result, page, lang));
     }
   }
 }
 
 for (const [lang, file] of [['pl', 'polityka-prywatnosci.html'], ['en', 'privacy-policy.html']]) {
-  write(file, head(read(file), 'polityka-prywatnosci', lang));
+  write(file, withSiteNavigation(head(read(file), 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang));
 }
+
+for (const lang of ['pl', 'en']) {
+  const file = seo.path('about', lang);
+  write(file, withSiteNavigation(head(read(file), 'about', lang), 'about', lang));
+}
+write('404.html', withSiteNavigation(read('404.html'), '404', 'pl'));
 
 for (const file of ['bdc-academy.html', 'hauhaus.html', 'kubatura.html', 'pmclassics.html']) {
   write(file, read(file).replace(/src="seo\.js(?:\?v=[a-f0-9]+)?"/,
@@ -173,7 +181,7 @@ for (const file of ['bdc-academy.html', 'hauhaus.html', 'kubatura.html', 'pmclas
 }
 
 const sitemap = [
-  ...['index', 'projects', 'polityka-prywatnosci'].flatMap(page =>
+  ...['index', 'projects', 'about', 'polityka-prywatnosci'].flatMap(page =>
     ['pl', 'en'].map(lang => seo.metadata(page, lang).url)),
   ...projects.flatMap(project => ['pl', 'en'].map(lang => seo.metadata('case-study', lang, project).url))
 ];

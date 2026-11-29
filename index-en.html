@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
 <head>
-  <link rel="stylesheet" href="homepage-hero.css?v=b74dee32ca78">
+  <link rel="stylesheet" href="homepage-hero.css?v=c5c03b1d595f">
   <script src="homepage-hero.js?v=ed7229bb0962"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -96,32 +96,46 @@
   <script src="projects-data.js?v=9f11dffd66f4"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/index.css?v=dbcdf4d706e9">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=8432dc6c64a5"></script>
+  <script src="seo.js?v=24731fa117bb"></script>
+  <!-- w4 nav assets:start -->
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=4bc44f14528d">
+  <script defer src="/assets/site-navigation.js?v=d7de6efda5be"></script>
+  <!-- w4 nav assets:end -->
 </head>
 
 <body class="homepage">
-  <header class="pendulum-nav">
-    <div class="pendulum-nav-inner">
-      <a href="#top" class="pendulum-brand" aria-label="web4biz.pl"><span aria-hidden="true">w<span>4</span></span> web4biz<span class="pendulum-brand-domain">.pl</span></a>
-      <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
-        <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
-        <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Full website</span></button>
-        <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Tool / app</span></button>
-      </div>
-      <nav class="pendulum-nav-links" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-        <a href="projects-en.html" :href="web4bizSeo.link('projects.html', lang)" x-text="lang === 'pl' ? 'Projekty' : 'Projects'">Projects</a>
-        <button type="button" @click="toggleLang()" :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'" x-text="lang === 'pl' ? 'EN' : 'PL'">PL</button>
-        <a href="#contact" class="pendulum-nav-contact" x-text="t.navContact">Contact</a>
+  <!-- w4 nav:start -->
+  <header class="w4-nav">
+    <div class="w4-nav-inner">
+      <a class="w4-nav-brand" href="/index-en.html">web<span>4</span>biz.pl</a>
+      <nav class="w4-nav-links" aria-label="Main navigation">
+        <a href="/projects-en.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/index-en.html#contact">Contact</a>
       </nav>
+      <div class="w4-nav-controls">
+        <a class="w4-nav-language" data-w4-language href="/" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+        <select class="w4-nav-theme" aria-label="Page theme" hidden>
+          <option value="editorial">Light</option>
+          <option value="forest">Forest</option>
+          <option value="bento">Dark</option>
+        </select>
+      </div>
     </div>
   </header>
+  <!-- w4 nav:end -->
 
   <main id="content">
   <section class="pendulum-stage" id="top" x-ref="heroStage" :aria-label="lang === 'pl' ? 'Co mogę dla Ciebie zbudować' : 'What I can build for you'">
+    <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
+      <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
+      <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Full website</span></button>
+      <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Tool / app</span></button>
+    </div>
     <h1 class="pendulum-sr-only" aria-live="polite" x-text="heroCopy[heroView][lang].title">Need a landing page? Got you.</h1>
     <div class="pendulum-layer is-current" data-hero-layer="landing" aria-hidden="true">
       <div class="pendulum-copy">
@@ -391,66 +405,6 @@
     </div>
   </section>
 
-  <!-- ═══ WHAT I DO ═══ -->
-  <section class="what-i-do-section section-pad" id="what-i-do">
-    <div class="page-wrap">
-      <div class="service-section-heading" data-reveal>
-        <p class="section-kicker" x-text="lang === 'pl' ? '02 / CO ROBIĘ' : '02 / WHAT I DO'">02 / WHAT I DO</p>
-        <h2 class="section-title" x-text="lang === 'pl' ? 'Cyfrowe rozwiązania dla firm.' : 'Digital work for business.'">Digital work for business.</h2>
-      </div>
-      <div class="service-list">
-        <article class="service-row" data-reveal>
-          <span class="service-number">01</span>
-          <h3 x-text="lang === 'pl' ? 'Strony B2B + SEO' : 'B2B websites + SEO'">B2B websites + SEO</h3>
-          <p x-text="lang === 'pl' ? 'Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.' : 'Fast, search-ready websites that make your offer clear and guide the right customers to get in touch.'">Fast, search-ready websites that make your offer clear and guide the right customers to get in touch.</p>
-        </article>
-        <article class="service-row" data-reveal>
-          <span class="service-number">02</span>
-          <h3 x-text="lang === 'pl' ? 'Dedykowane narzędzia online' : 'Custom online tools'">Custom online tools</h3>
-          <p x-text="lang === 'pl' ? 'Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.' : 'Interactive calculators and workflow tools built around real business rules, data and customer decisions.'">Interactive calculators and workflow tools built around real business rules, data and customer decisions.</p>
-        </article>
-        <article class="service-row" data-reveal>
-          <span class="service-number">03</span>
-          <h3 x-text="lang === 'pl' ? 'Wielojęzyczne platformy i aplikacje' : 'Multilingual platforms & apps'">Multilingual platforms &amp; apps</h3>
-          <p x-text="lang === 'pl' ? 'Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.' : 'Localised platforms and React applications that make complex journeys easier to complete.'">Localised platforms and React applications that make complex journeys easier to complete.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ HOW I WORK ═══ -->
-  <section class="how-i-work-section section-pad" id="how-i-work">
-    <div class="page-wrap">
-      <div class="service-section-heading" data-reveal>
-        <p class="section-kicker" x-text="lang === 'pl' ? '03 / JAK PRACUJĘ' : '03 / HOW I WORK'">03 / HOW I WORK</p>
-        <h2 class="section-title" x-text="lang === 'pl' ? 'Od wyzwania do działającego rozwiązania.' : 'From business challenge to a working solution.'">From business challenge to a working solution.</h2>
-      </div>
-      <div class="process-list">
-        <article class="process-row" data-reveal>
-          <span class="process-number">01</span>
-          <h3 x-text="lang === 'pl' ? 'Poznaję' : 'Discover'">Discover</h3>
-          <p x-text="lang === 'pl' ? 'Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.' : 'Understand the customer decision, the sales bottleneck and the current workflow.'">Understand the customer decision, the sales bottleneck and the current workflow.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">02</span>
-          <h3 x-text="lang === 'pl' ? 'Porządkuję' : 'Structure'">Structure</h3>
-          <p x-text="lang === 'pl' ? 'Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.' : 'Turn the business goal into clear architecture, content and a conversion path.'">Turn the business goal into clear architecture, content and a conversion path.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">03</span>
-          <h3 x-text="lang === 'pl' ? 'Buduję' : 'Build'">Build</h3>
-          <p x-text="lang === 'pl' ? 'Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.' : 'Choose practical technology: HTML and Alpine.js for lean experiences, or React for deeper workflows.'">Choose practical technology: HTML and Alpine.js for lean experiences, or React for deeper workflows.</p>
-        </article>
-        <article class="process-row" data-reveal>
-          <span class="process-number">04</span>
-          <h3 x-text="lang === 'pl' ? 'Ulepszam' : 'Improve'">Improve</h3>
-          <p x-text="lang === 'pl' ? 'Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.' : 'Validate the experience, refine the details and keep the result practical to maintain.'">Validate the experience, refine the details and keep the result practical to maintain.</p>
-        </article>
-      </div>
-      <p class="process-proof" data-reveal x-text="lang === 'pl' ? 'Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.' : '10+ years of experience across B2B, sales and operations. Agile PM · Lean Green Belt · ADKAR.'">10+ years of experience across B2B, sales and operations. Agile PM · Lean Green Belt · ADKAR.</p>
-    </div>
-  </section>
-
   <!-- ═══ SECTION 04: WYBÓR 3 PAKIETÓW PROJEKTOWYCH ═══ -->
   <section class="services-section section-pad" id="estimator">
     <div class="page-wrap">
@@ -461,55 +415,41 @@
           <h2 class="section-title" x-text="lang === 'pl' ? 'Trzy proste pakiety projektowe.' : 'Three clear ways to build.'">Three clear ways to build.</h2>
         </div>
         <p style="max-width:400px; margin:0; color:var(--muted); font-size:14px; line-height:1.6;"
-          x-text="lang === 'pl' ? 'Kliknij wariant dopasowany do Twojego celu biznesowego - poniżej zobaczysz czas realizacji i jednym kliknięciem przeniesiesz go do formularza.' : 'Select the tier that matches your business goal to see estimated delivery time and transfer it to the contact form in one click.'">Select the tier that matches your business goal to see estimated delivery time and transfer it to the contact form in one click.</p>
+          x-text="lang === 'pl' ? 'Rozwiń pakiet, by zobaczyć zakres i przykład realizacji.' : 'Open a package to see the scope and an example project.'">Open a package to see the scope and an example project.</p>
       </div>
 
-      <!-- 3 Czytelne Karty Wyboru -->
-      <div class="tier-grid" role="radiogroup" :aria-label="lang === 'pl' ? 'Wybór pakietu wdrożeniowego' : 'Project tier selection'">
-        <template x-for="(tier, idx) in tiers" :key="tier.id">
-          <button type="button" class="tier-card tactile"
-            :class="selectedTier === tier.id ? 'is-active' : ''"
-            @click="selectedTier = tier.id"
-            :aria-pressed="selectedTier === tier.id">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px;">
-                <span class="tier-badge" x-text="'0' + (idx + 1) + ' · ' + tier.badge[lang]"></span>
-                <span class="tabular" style="font:600 11px var(--mono); color:var(--signal);" x-text="tier.timeline[lang]"></span>
+      <div class="tier-grid">
+        <template x-for="tier in tiers" :key="tier.id">
+          <article class="tier-card" :class="{ 'is-featured': tier.id === 'tools' }">
+            <div class="tier-intro">
+              <div class="tier-meta">
+                <span class="tier-badge" x-text="tier.badge[lang]"></span>
+                <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
               </div>
-
-              <h3 style="margin:0 0 10px; font:600 24px/1.1 var(--display); letter-spacing:-0.04em;" x-text="tier.title[lang]"></h3>
-              <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.6;" x-text="tier.desc[lang]"></p>
-
-              <ul class="tier-bullets">
-                <template x-for="b in tier.bullets[lang]" :key="b">
-                  <li><i>✓</i><span x-text="b"></span></li>
-                </template>
-              </ul>
+              <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
+              <p x-text="tier.desc[lang]"></p>
             </div>
-
-            <div style="padding-top:14px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; width:100%; font:500 10.5px var(--mono); color:var(--muted);">
-              <span x-text="tier.example[lang]"></span>
-              <strong style="color:var(--ink);" x-text="selectedTier === tier.id ? (lang === 'pl' ? '● WYBRANO' : '● SELECTED') : (lang === 'pl' ? 'WYBIERZ →' : 'SELECT →')"></strong>
-            </div>
-          </button>
+            <button type="button" class="tier-quote btn-primary tactile"
+              :aria-describedby="'tier-title-' + tier.id" @click="selectedTier = tier.id; prefillContact()">
+              <span x-text="lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Request a quote</span>
+            </button>
+            <details class="tier-disclosure">
+              <summary class="tier-trigger" :aria-describedby="'tier-title-' + tier.id">
+                <span class="tier-when-closed" x-text="lang === 'pl' ? 'Zobacz zakres' : 'View details'">View details</span>
+                <span class="tier-when-open" x-text="lang === 'pl' ? 'Zwiń zakres' : 'Hide details'">Hide details</span>
+                <span class="tier-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="tier-panel">
+                <ul class="tier-bullets">
+                  <template x-for="bullet in tier.bullets[lang]" :key="bullet">
+                    <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
+                  </template>
+                </ul>
+                <p class="tier-example" x-text="tier.example[lang]"></p>
+              </div>
+            </details>
+          </article>
         </template>
-      </div>
-
-      <!-- Czytelny pasek podsumowania wybranego pakietu -->
-      <div class="tier-summary-bar tabular">
-        <div>
-          <span style="font:500 10px var(--mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); display:block;"
-            x-text="lang === 'pl' ? 'Wybrany wariant projektu:' : 'Selected project tier:'">Selected project tier:</span>
-          <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-top:4px;">
-            <strong style="font:600 24px var(--display);" x-text="activeTierObj.title[lang]">B2B Website + Custom Interactive Tool</strong>
-            <span style="font:600 12px var(--mono); color:var(--signal);" x-text="'(' + activeTierObj.timeline[lang] + ')'">(Timeline: 2–3 weeks)</span>
-          </div>
-        </div>
-
-        <button type="button" class="btn-primary tactile" @click="prefillContact()">
-          <span x-text="lang === 'pl' ? 'Przejdź do wyceny tego wariantu' : 'Continue with this tier'">Continue with this tier</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>
-        </button>
       </div>
 
     </div>
@@ -612,16 +552,11 @@
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="privacy-policy.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Privacy policy</a>
-        <div class="pendulum-themes" role="group" :aria-label="lang === 'pl' ? 'Motyw strony' : 'Page theme'">
-          <button type="button" @click="setDirection('editorial')" :aria-pressed="direction === 'editorial'" x-text="lang === 'pl' ? 'Jasny' : 'Light'">Light</button>
-          <button type="button" @click="setDirection('forest')" :aria-pressed="direction === 'forest'" x-text="lang === 'pl' ? 'Leśny' : 'Forest'">Forest</button>
-          <button type="button" @click="setDirection('bento')" :aria-pressed="direction === 'bento'" x-text="lang === 'pl' ? 'Ciemny' : 'Dark'">Dark</button>
-        </div>
         <a href="#top" x-text="lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Back to top</a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/index.js?v=41012aca3c6c"></script>
+  <script src="assets/index.js?v=0d9bca06d265"></script>
 </body>
 </html>

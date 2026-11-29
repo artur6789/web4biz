@@ -17,17 +17,12 @@ function projectsPageApp() {
       return {
         direction: document.documentElement.dataset.theme,
         lang: web4bizSeo.language(),
-        mobileMenuOpen: false,
         activeFilter: 'all',
         projectsList: sharedProjects,
         baseFilters: baseFilters,
 
         get projectsCount() {
           return this.projectsList.length;
-        },
-
-        get navProjectsLabel() {
-          return this.lang === 'pl' ? `Projekty (${this.projectsCount})` : `Projects (${this.projectsCount})`;
         },
 
         get filterTabs() {
@@ -72,13 +67,6 @@ function projectsPageApp() {
           document.documentElement.classList.add('theme-selected');
           this.direction = dir;
           try { localStorage.setItem('w4b_theme', dir); } catch { /* Keep the selection for this visit. */ }
-        },
-
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('projects', this.lang);
-          this.updateDocumentMetadata();
         },
 
         updateDocumentMetadata() {

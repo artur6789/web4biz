@@ -15,7 +15,6 @@ function caseStudyApp() {
       return {
         direction: document.documentElement.dataset.theme,
         lang: web4bizSeo.language(),
-        mobileMenuOpen: false,
         scrollProgress: 0,
         projectId: initialProject,
         projectOrder: projectOrder,
@@ -68,10 +67,6 @@ function caseStudyApp() {
 
         get projectsCount() {
           return this.projectOrder.length;
-        },
-
-        get navProjectsLabel() {
-          return this.lang === 'pl' ? `Projekty (${this.projectsCount})` : `Projects (${this.projectsCount})`;
         },
 
         get backProjectsLabel() {
@@ -188,13 +183,6 @@ function caseStudyApp() {
           document.documentElement.classList.add('theme-selected');
           this.direction = dir;
           try { localStorage.setItem('w4b_theme', dir); } catch { /* Keep the selection for this visit. */ }
-        },
-
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('case-study', this.lang, this.projectId);
-          this.updateDocumentTitle();
         },
 
         init() {
