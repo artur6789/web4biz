@@ -100,7 +100,7 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
   text-transform: uppercase;
 }
 
-.w4-nav .w4-nav .nav-links {
+.w4-nav .nav-links {
   display: flex;
   align-items: center;
   gap: 32px;
@@ -120,7 +120,7 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
 }
 .w4-nav .nav-links a[aria-current]::after, .w4-nav .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-.w4-nav .w4-nav .nav-actions { display: flex; align-items: center; gap: 10px; }
+.w4-nav .nav-actions { display: flex; align-items: center; gap: 10px; }
 .w4-nav .lang-btn {
   height: 38px;
   min-width: 44px;
@@ -137,7 +137,7 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
   border-color: var(--btn-bg);
 }
 
-.w4-nav .w4-nav .theme-dock {
+.w4-nav .theme-dock {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -167,7 +167,7 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
 }
 .w4-nav .theme-icon-btn svg { width: 16px; height: 16px; }
 
-.w4-nav .w4-nav .nav-cta {
+.w4-nav .nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
