@@ -14,6 +14,7 @@ function caseStudyApp() {
 
       return {
         direction: document.documentElement.dataset.theme,
+        mobileMenuOpen: false,
         lang: web4bizSeo.language(),
         scrollProgress: 0,
         projectId: initialProject,
@@ -147,6 +148,13 @@ function caseStudyApp() {
         get nextProjectId() {
           const idx = this.projectOrder.indexOf(this.projectId);
           return this.projectOrder[(idx + 1) % this.projectOrder.length];
+        },
+
+        toggleLang() {
+          this.lang = this.lang === 'pl' ? 'en' : 'pl';
+          localStorage.setItem('lang', this.lang);
+          web4bizSeo.updateUrl('case-study', this.lang, this.projectId);
+          this.updateDocumentTitle();
         },
 
         updateDocumentTitle() {
