@@ -13,7 +13,7 @@ const seo = require('../seo.js');
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
-const sharedAssetVersions = Object.fromEntries(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js']
+const sharedAssetVersions = Object.fromEntries(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js', 'homepage-hero.css', 'homepage-hero.js']
   .map(file => [file, createHash('sha256').update(read(file)).digest('hex').slice(0, 12)]));
 vm.runInNewContext(projectData, dataContext);
 vm.runInNewContext(read('project-previews.js'), dataContext);
@@ -140,7 +140,7 @@ function caseFallback(html, project, lang) {
 for (const page of ['index', 'projects', 'case-study']) {
   const original = read(page + '.html').replace(/src="projects-data\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="projects-data.js?v=' + projectDataVersion + '"')
-    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js)(?:\?v=[a-f0-9]+)?"/g,
+    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js|homepage-hero\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g,
       (_, attr, file) => attr + '="' + file + '?v=' + sharedAssetVersions[file] + '"');
   const { template, controller } = layers(original, page);
   if (page === 'case-study') {
