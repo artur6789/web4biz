@@ -28,13 +28,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/about.css?v=c7f020d5d968">
+  <link rel="stylesheet" href="assets/about.css?v=2dde844da735">
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
   <!-- w4 nav assets:end -->
-  <script defer src="assets/about-effects.js?v=965bb89ef776"></script>
+  <script defer src="assets/about-effects.js?v=bf292daacb4c"></script>
 </head>
 <body class="w4-about">
   <!-- w4 nav:start -->
@@ -121,66 +121,111 @@
   </div>
   <!-- w4 nav:end -->
   <main id="top">
-    <div class="w4-about-wrap w4-about-intro">
-      <h1>O firmie</h1>
-      <p>Projektuję strony, narzędzia i aplikacje dla firm. Wybierz sytuację, która przypomina Twoją, i zobacz, od czego możemy zacząć.</p>
-    </div>
-    <section class="w4-about-section" id="what-i-do" aria-labelledby="about-situations-title">
-      <div class="w4-about-wrap" id="how-i-work">
-        <h2 id="about-situations-title">Co chcesz usprawnić?</h2>
-        <div class="w4-scenarios">
-          <div class="w4-scenario" style="--scenario-row: 1">
-            <h3 class="w4-scenario-heading" id="situation-ckadrem"><span>Klienci nie rozumieją naszej oferty</span></h3>
-            <div class="w4-scenario-panel" id="answer-ckadrem" role="region" aria-labelledby="situation-ckadrem">
-              <h4>Strona, która porządkuje ofertę</h4>
-              <p>Klient szybko znajduje usługę, której potrzebuje, i wie, jak o nią zapytać.</p>
-              <dl class="w4-scenario-start">
-                <dt>Od czego zaczynamy</dt>
-                <dd>Spisujemy pytania, które klienci najczęściej zadają przed zakupem.</dd>
-              </dl>
-              <div class="w4-scenario-example">
-                <a href="case-ckadrem-pl.html">Zobacz przykład · CK Ad Rem<span aria-hidden="true"> →</span></a>
-                <p>Osobne ścieżki dla firm i fundacji prowadzą do właściwej usługi księgowej.</p>
-              </div>
-            </div>
-          </div>
-          <div class="w4-scenario" style="--scenario-row: 2">
-            <h3 class="w4-scenario-heading" id="situation-kubatura"><span>Za dużo robimy ręcznie</span></h3>
-            <div class="w4-scenario-panel" id="answer-kubatura" role="region" aria-labelledby="situation-kubatura">
-              <h4>Narzędzie do powtarzalnej pracy</h4>
-              <p>Kalkulator lub konfigurator zbiera dane i wykonuje obliczenia, które Twój zespół robi dziś ręcznie.</p>
-              <dl class="w4-scenario-start">
-                <dt>Od czego zaczynamy</dt>
-                <dd>Wybieramy jedną czynność, która często się powtarza i zabiera czas.</dd>
-              </dl>
-              <div class="w4-scenario-example">
-                <a href="case-kubatura-pl.html">Zobacz przykład · KUBATURA<span aria-hidden="true"> →</span></a>
-                <p>Kalkulator ładunku szacuje liczbę kursów i przygotowuje listę wyposażenia do wyceny.</p>
-              </div>
-            </div>
-          </div>
-          <div class="w4-scenario" style="--scenario-row: 3">
-            <h3 class="w4-scenario-heading" id="situation-gemba"><span>Potrzebujemy aplikacji do konkretnego zadania</span></h3>
-            <div class="w4-scenario-panel" id="answer-gemba" role="region" aria-labelledby="situation-gemba">
-              <h4>Aplikacja, która prowadzi przez zadanie</h4>
-              <p>Użytkownik widzi kolejne kroki i wie, jaką decyzję ma podjąć na każdym etapie.</p>
-              <dl class="w4-scenario-start">
-                <dt>Od czego zaczynamy</dt>
-                <dd>Rozpisujemy, co użytkownik chce osiągnąć, jakie ma dane i gdzie potrzebuje pomocy.</dd>
-              </dl>
-              <div class="w4-scenario-example">
-                <a href="case-gemba-pl.html">Zobacz przykład · GEMBA<span aria-hidden="true"> →</span></a>
-                <p>Zespół opisuje problem. Aplikacja proponuje metodę Lean i pokazuje kolejne kroki.</p>
-              </div>
-            </div>
+    <div class="w4-about-intro">
+      <div class="w4-about-wrap">
+        <p class="about-kicker">O firmie</p>
+        <div class="about-intro-grid">
+          <h1>Od jasnej oferty do konkretnego zapytania.</h1>
+          <div class="about-lead">
+            <p>web4biz to niezależna praktyka projektowa dla firm. Tworzę strony, na których klient szybko rozumie ofertę, oraz narzędzia i aplikacje, dzięki którym może samodzielnie dobrać usługę, policzyć wariant albo przejść przez zadanie.</p>
+            <p>Najpierw ustalam, czego ludzie szukają i gdzie dziś się zatrzymują. Z tej rozmowy wynika, czy potrzebna jest nowa strona, prosty kalkulator czy aplikacja z kilkoma etapami.</p>
           </div>
         </div>
+        <nav class="about-jump" aria-label="Na tej stronie">
+          <a href="#what-i-do">Korzyści ze strony</a>
+          <a href="#branze">Branże i projekty</a>
+          <a href="#how-i-work">Sposób pracy</a>
+          <a href="#technologie">Technologie</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="w4-about-section" id="what-i-do" aria-labelledby="benefits-title">
+      <div class="w4-about-wrap">
+        <h2 id="benefits-title">Po co firmie własna strona?</h2>
+        <p class="about-section-lead">Dobra strona odpowiada na pytania, które normalnie padłyby w pierwszym mailu albo przez telefon. Daje też firmie miejsce, do którego można linkować z ofert, reklam i profili społecznościowych.</p>
+        <ul class="about-benefits">
+          <li><h3>Klient szybciej wybiera właściwą usługę</h3><p>Gdy zakres, przykłady i warunki są w jednym miejscu, klient może ocenić, czy oferta jest dla niego, zanim napisze. Zespół może zacząć rozmowę od konkretów.</p></li>
+          <li><h3>Firma ma własne miejsce w sieci</h3><p>Osobne podstrony usług i uporządkowana treść ułatwiają znalezienie odpowiedzi w wyszukiwarce. Aktualny opis oferty i realizacji można podać dalej jednym linkiem.</p></li>
+          <li><h3>Zapytanie zawiera dane potrzebne do odpowiedzi</h3><p>Formularz może zebrać od razu typ usługi, termin i parametry zamówienia. Przy powtarzalnych wycenach kalkulator może dodatkowo policzyć wariant i dołączyć wynik do zapytania.</p></li>
+        </ul>
       </div>
     </section>
-    <div class="w4-about-wrap w4-about-contact">
-      <p>Opisz, co dziś zajmuje za dużo czasu albo gdzie klienci się gubią.</p>
-      <a href="index.html#contact">Opowiedz mi o swoim projekcie<span aria-hidden="true"> →</span></a>
-    </div>
+
+    <section class="w4-about-section about-industries" id="branze" aria-labelledby="industries-title">
+      <div class="w4-about-wrap">
+        <h2 id="industries-title">Branże i projekty</h2>
+        <p class="about-section-lead">W księgowości trzeba pomóc wybrać usługę. W spedycji liczą się parametry zapytania. W gastronomii klient chce szybko sprawdzić menu. Każda z tych decyzji wymaga innego układu strony.</p>
+        <div class="industry-labels" aria-hidden="true"><span>Branża</span><span>Projekt</span><span>Co może zrobić użytkownik</span></div>
+        <ul class="industry-list">
+          <li class="industry-row">
+            <span class="industry-field">Księgowość</span>
+            <h3><a href="case-ckadrem-pl.html">CK Ad Rem</a></h3>
+            <p>Firma lub fundacja wybiera swoją ścieżkę, znajduje usługę księgową i kontaktuje się z biurem bezpośrednio z jej opisu.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Transport i spedycja</span>
+            <h3><a href="case-adremt2-pl.html">AD REM T2</a></h3>
+            <p>Zleceniodawca wybiera kierunek na mapie, sprawdza trasę i przenosi ją do zapytania o przewóz.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Motoryzacja klasyczna</span>
+            <h3><a href="case-pmclassics-pl.html">PM Classics</a></h3>
+            <p>Kolekcjoner filtruje pojazdy, sprawdza ceny w swojej walucie i pyta o konkretny egzemplarz.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Gastronomia</span>
+            <h3><a href="case-piec-pl.html">PIEC®</a></h3>
+            <p>Klient przegląda wypieki według kategorii i poznaje ofertę przed wizytą.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Doskonalenie procesów</span>
+            <h3><a href="case-gemba-pl.html">GEMBA</a></h3>
+            <p>Zespół opisuje problem z pracy, poznaje sugerowaną metodę Lean i otwiera plan działania.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Relokacje biur</span>
+            <h3><a href="case-kubatura-pl.html">KUBATURA · projekt koncepcyjny</a></h3>
+            <p>Kalkulator bilansuje objętość i masę wyposażenia, szacuje liczbę kursów i przygotowuje listę do wyceny.</p>
+          </li>
+        </ul>
+        <a class="about-index-link" href="projects.html">Zobacz wszystkie projekty <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="how-i-work" aria-labelledby="process-title">
+      <div class="w4-about-wrap">
+        <h2 id="process-title">Jak wygląda współpraca?</h2>
+        <p class="about-section-lead">Mam ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Dlatego pytam też o to, co dzieje się z zapytaniem po jego wysłaniu. Strona ma pasować do sposobu pracy zespołu, który ją później obsługuje.</p>
+        <ol class="about-process" role="list">
+          <li><h3>Ustalamy cel i zakres</h3><p>Co ma zrobić odwiedzający i gdzie dziś się gubi? Omawiamy realne zapytania, materiały i zadania zespołu. Ustalamy najważniejszy cel i zakres pierwszej wersji.</p></li>
+          <li><h3>Układam treść i przebieg zadania</h3><p>Rozpisuję podstrony, pytania w formularzu albo sposób działania kalkulatora. Możemy sprawdzić, czy klient znajdzie odpowiedź i czy zespół dostanie dane potrzebne do kolejnego kroku.</p></li>
+          <li><h3>Buduję i sprawdzam</h3><p>Testuję ścieżkę na telefonie i komputerze. Przy narzędziach przechodzimy przez typowe przypadki i wyjątki, na przykład brak wymiaru lub wartość spoza zakresu.</p></li>
+          <li><h3>Wdrażam i przekazuję</h3><p>Ustalamy, kto aktualizuje treści, dokąd trafiają zapytania i co warto obserwować po starcie. Wiesz, co możesz zmieniać samodzielnie i gdzie zgłosić kolejną zmianę.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="technologie" aria-labelledby="technologies-title">
+      <div class="w4-about-wrap">
+        <h2 id="technologies-title">Technologie i ich zastosowanie</h2>
+        <p class="about-section-lead">Technologię dobieram do tego, co ma robić strona i kto będzie ją utrzymywał. Oto przykłady z portfolio.</p>
+        <dl class="technology-list">
+          <div class="technology-row"><dt>HTML, CSS, JavaScript i Bootstrap</dt><dd><strong>Strony ofertowe i treści</strong><p>Do stron usługowych i formularzy, gdzie ważne są przejrzysta struktura i prosty zakres utrzymania. Bootstrap jest użyty w CK Ad Rem.</p></dd></div>
+          <div class="technology-row"><dt>Alpine.js, SVG i GeoJSON</dt><dd><strong>Kalkulatory, konfiguratory i mapy</strong><p>Alpine.js obsługuje interakcje w kalkulatorze KUBATURA. W AD REM T2 SVG i GeoJSON służą do wyświetlania i wyboru trasy.</p></dd></div>
+          <div class="technology-row"><dt>React i Tailwind CSS</dt><dd><strong>Aplikacje z wieloma ekranami</strong><p>W GEMBA React obsługuje przejście od opisu problemu do metody i planu pracy. Tailwind porządkuje styl poszczególnych ekranów.</p></dd></div>
+          <div class="technology-row"><dt>Framer</dt><dd><strong>Strony z naciskiem na oprawę wizualną</strong><p>W PIEC® pozwala spiąć typografię, układ menu i detale wizualne w jedną stronę marki.</p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="w4-about-section about-close" aria-labelledby="contact-title">
+      <div class="w4-about-wrap">
+        <h2 id="contact-title">Co chcesz ułatwić klientom albo zespołowi?</h2>
+        <p class="about-section-lead">Na początek wystarczy adres obecnej strony, przykład pytania od klienta albo opis czynności wykonywanej dziś ręcznie.</p>
+        <a class="about-contact-link" href="index.html#contact">Opowiedz mi o projekcie <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
   <!-- w4 about footer:start -->
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
