@@ -136,6 +136,8 @@ module.exports = function withSiteNavigation(html, page, lang, { count }) {
   return html
     .replace(/href="\/?assets\/(about|utility-pages)\.css(?:\?v=[a-f0-9]+)?"/,
       (_, name) => 'href="' + versionedAsset(name + '.css') + '"')
+    .replace(/src="assets\/about-effects\.js(?:\?v=[a-f0-9]+)?"/,
+      () => 'src="' + versionedAsset('about-effects.js') + '"')
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
       '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,

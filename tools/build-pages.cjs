@@ -169,9 +169,22 @@ for (const [lang, file] of [['pl', 'polityka-prywatnosci.html'], ['en', 'privacy
   write(file, withSiteNavigation(head(read(file), 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang, { count: projects.length }));
 }
 
+const homepageFooter = read('index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0];
+function aboutFooter(html, lang) {
+  const footer = homepageFooter
+    .replace('web4biz.pl · Artur Załuska', 'web4biz.pl')
+    .replace(/\s+x-text="[^"]*"/g, '')
+    .replace(/\s+:href="[^"]*"/g, '')
+    .replace('href="polityka-prywatnosci.html"', 'href="' + seo.path('polityka-prywatnosci', lang) + '"')
+    .replace('>Polityka prywatności<', lang === 'pl' ? '>Polityka prywatności<' : '>Privacy policy<')
+    .replace('>↑ Na górę<', lang === 'pl' ? '>↑ Na górę<' : '>↑ Back to top<');
+  return html.replace(/<!-- w4 about footer:start -->[\s\S]*?<!-- w4 about footer:end -->/,
+    '<!-- w4 about footer:start -->\n  ' + footer + '\n  <!-- w4 about footer:end -->');
+}
+
 for (const lang of ['pl', 'en']) {
   const file = seo.path('about', lang);
-  write(file, withSiteNavigation(head(read(file), 'about', lang), 'about', lang, { count: projects.length }));
+  write(file, withSiteNavigation(aboutFooter(head(read(file), 'about', lang), lang), 'about', lang, { count: projects.length }));
 }
 write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 
