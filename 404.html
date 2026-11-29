@@ -5,30 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nie znaleziono strony | web4biz.pl</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/utility-pages.css?v=c3accb4cbd72">
+  <link rel="icon" href="/web4biz/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="/web4biz/assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/web4biz/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/web4biz/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/web4biz/assets/utility-pages.css?v=c3accb4cbd72">
   <!-- w4 nav assets:start -->
-  <link rel="stylesheet" href="/assets/site-navigation.css?v=211de09e76df">
-  <script src="/assets/site-navigation.js?v=718fefad4ee4"></script>
-  <script defer src="/vendor/alpine-3.17.5.min.js"></script>
+  <link rel="stylesheet" href="/web4biz/assets/site-navigation.css?v=f6a781a32a69">
+  <script src="/web4biz/assets/site-navigation.js?v=9391ba60c78a"></script>
+  <script defer src="/web4biz/vendor/alpine-3.17.5.min.js"></script>
   <!-- w4 nav assets:end -->
 </head>
 <body class="w4-utility">
   <!-- w4 nav:start -->
-  <div class="portfolio-nav w4-nav" x-data="web4bizUtilityNav('pl', '/index-en.html')" @keydown.escape.window="mobileMenuOpen = false">
+  <div class="portfolio-nav w4-nav" x-data="web4bizUtilityNav('pl', 'index-en.html')" @keydown.escape.window="mobileMenuOpen = false">
     <div class="page-wrap">
       <header class="nav-wrap">
-        <a href="/" :href="web4bizNavHref('index', lang)" class="wordmark">
+        <a href="/web4biz/" :href="web4bizNavHref('index', lang)" class="wordmark">
           web<span class="wordmark-accent">4</span>biz<span>.pl</span>
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Główna nawigacja" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          <a href="/projects.html" :href="web4bizNavHref('projects', lang, '')" x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</a>
-          <a href="/o-firmie.html" :href="web4bizNavHref('about', lang, '')" x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</a>
-          <a href="/#contact" :href="web4bizNavHref('index', lang, '#contact')" x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</a>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="/web4biz/projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="/web4biz/o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="/web4biz/#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
           <button type="button" class="lang-btn tactile" @click="toggleLang()"
@@ -72,7 +70,7 @@
             </button>
           </div>
 
-          <a href="/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
+          <a href="/web4biz/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
             <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
@@ -93,10 +91,8 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        <a href="/projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
-        <a href="/o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span><span aria-hidden="true">→</span></a>
-        <a href="/#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span><span aria-hidden="true">→</span></a>
-        <a href="/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="/web4biz/projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="/web4biz/o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="/web4biz/#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
+        <a href="/web4biz/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
         </a>
@@ -108,14 +104,14 @@
     <h1>Nie znaleziono strony</h1>
     <p>Adres mógł się zmienić lub zawierać literówkę.</p>
     <nav class="utility-actions" aria-label="Nawigacja">
-      <a href="/">Strona główna</a>
-      <a href="/projects.html">Zobacz projekty</a>
-      <a href="/#contact">Kontakt</a>
+      <a href="/web4biz/">Strona główna</a>
+      <a href="/web4biz/projects.html">Zobacz projekty</a>
+      <a href="/web4biz/#contact">Kontakt</a>
     </nav>
   </main>
   <footer class="utility-footer">
     <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
-    <a href="/polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="/web4biz/polityka-prywatnosci.html">Polityka prywatności</a>
   </footer>
 </body>
 </html>

@@ -6,34 +6,41 @@ const seo = require('../seo.js');
 function versionedAsset(file) {
   const asset = 'assets/' + file;
   const hash = createHash('sha256').update(readFileSync(join(__dirname, '..', asset))).digest('hex').slice(0, 12);
-  return '/' + asset + '?v=' + hash;
+  return asset + '?v=' + hash;
 }
 
 const [style, script] = ['site-navigation.css', 'site-navigation.js'].map(versionedAsset);
 
-function navHtml(page, lang, count) {
+function navHtml(page, lang, count, prefix) {
   const pl = lang === 'pl';
-  const home = pl ? '/' : '/index-en.html';
+  const home = prefix ? prefix + (pl ? '' : 'index-en.html') : (pl ? 'index.html' : 'index-en.html');
   const other = pl ? 'en' : 'pl';
   const utility = ['about', 'polityka-prywatnosci', '404'].includes(page);
   const utilityScope = utility
-    ? ` x-data="web4bizUtilityNav('${lang}', '${page === '404' ? '/index-en.html' : '/' + seo.path(page, other)}')"`
+    ? ` x-data="web4bizUtilityNav('${lang}', '${page === '404' ? 'index-en.html' : seo.path(page, other)}')"`
     : '';
   const links = [
-    { page: 'projects', url: pl ? '/projects.html' : '/projects-en.html',
+    { page: 'projects', url: prefix + seo.path('projects', lang),
       copy: `${pl ? 'Projekty' : 'Projects'} (${count})`, expression: `(lang === 'pl' ? 'Projekty' : 'Projects') + ' (${count})'` },
-    { page: 'about', url: pl ? '/o-firmie.html' : '/about.html',
+    { page: 'about', url: prefix + seo.path('about', lang),
       copy: pl ? 'O firmie' : 'About', expression: "lang === 'pl' ? 'O firmie' : 'About'" },
     { page: 'index', hash: '#contact', url: home + '#contact',
       copy: pl ? 'Kontakt' : 'Contact', expression: "lang === 'pl' ? 'Kontakt' : 'Contact'" }
   ];
   const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>';
-  function navLink(link, mobile) {
-    const current = !link.hash && page === link.page ? ' aria-current="page"'
-      : link.page === 'projects' && page === 'case-study' ? ' aria-current="true"' : '';
-    const onClick = mobile ? ' @click="mobileMenuOpen = false"' : '';
-    const label = mobile ? `<span x-text="${link.expression}">${link.copy}</span>${link.page === 'projects' ? arrow : '<span aria-hidden="true">→</span>'}` : link.copy;
-    return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}${mobile ? '' : ` x-text="${link.expression}"`}>${label}</a>`;
+  const icons = {
+    projects: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/>',
+    about: '<path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/>',
+    index: '<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/>'
+  };
+  function tabs(mobile) {
+    const items = links.map(link => {
+      const current = !link.hash && page === link.page ? ' aria-current="page"'
+        : link.page === 'projects' && page === 'case-study' ? ' aria-current="true"' : '';
+      const onClick = mobile ? ' @click="mobileMenuOpen = false"' : '';
+      return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[link.page]}</svg><span x-text="${link.expression}">${link.copy}</span></a>`;
+    });
+    return `<div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span>${items.join('')}</div>`;
   }
   return `  <div class="portfolio-nav w4-nav"${utilityScope} @keydown.escape.window="mobileMenuOpen = false">
     <div class="page-wrap">
@@ -43,7 +50,7 @@ function navHtml(page, lang, count) {
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="${pl ? 'Główna nawigacja' : 'Main navigation'}" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          ${links.map(link => navLink(link, false)).join('\n          ')}
+          ${tabs(false)}
         </nav>
         <div class="nav-actions">
           <button type="button" class="lang-btn tactile" @click="toggleLang()"
@@ -108,7 +115,7 @@ function navHtml(page, lang, count) {
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        ${links.map(link => navLink(link, true)).join('\n        ')}
+        ${tabs(true)}
         <a href="${home}#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">${pl ? 'Wyceń projekt' : 'Start a project'}</span>
           ${arrow}
@@ -119,13 +126,21 @@ function navHtml(page, lang, count) {
 }
 
 module.exports = function withSiteNavigation(html, page, lang, { count }) {
+  // 404 can be served for a missing nested URL, so its links use the deployment root.
+  const prefix = page === '404' ? (process.env.WEB4BIZ_BASE_PATH || '/web4biz/') : '';
   const alpine = ['about', 'polityka-prywatnosci', '404'].includes(page)
-    ? '\n  <script defer src="/vendor/alpine-3.17.5.min.js"></script>' : '';
+    ? `\n  <script defer src="${prefix}vendor/alpine-3.17.5.min.js"></script>` : '';
+  if (page === '404') {
+    html = html.replace(/(href|src)="(?:\/web4biz)?\//g, '$1="');
+  }
   return html
     .replace(/href="\/?assets\/(about|utility-pages)\.css(?:\?v=[a-f0-9]+)?"/,
       (_, name) => 'href="' + versionedAsset(name + '.css') + '"')
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
-      '<!-- w4 nav:start -->\n' + navHtml(page, lang, count) + '\n  <!-- w4 nav:end -->')
+      '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
-      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}\n  <!-- w4 nav assets:end -->`);
+      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}\n  <!-- w4 nav assets:end -->`)
+    .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)
+    .replace(/(href|src)="\/?((?:assets\/[^"]+)|favicon\.ico|apple-touch-icon\.png|(?:polityka-prywatnosci|privacy-policy)\.html)"/g,
+      (_, attr, url) => `${attr}="${prefix}${url}"`);
 };

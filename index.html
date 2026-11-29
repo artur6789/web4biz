@@ -1146,10 +1146,10 @@
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=24731fa117bb"></script>
+  <script src="seo.js?v=7444864e5d7b"></script>
   <!-- w4 nav assets:start -->
-  <link rel="stylesheet" href="/assets/site-navigation.css?v=211de09e76df">
-  <script src="/assets/site-navigation.js?v=718fefad4ee4"></script>
+  <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
+  <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <!-- w4 nav assets:end -->
 </head>
 
@@ -1158,14 +1158,12 @@
   <div class="portfolio-nav w4-nav" @keydown.escape.window="mobileMenuOpen = false">
     <div class="page-wrap">
       <header class="nav-wrap">
-        <a href="/" :href="web4bizNavHref('index', lang)" class="wordmark">
+        <a href="index.html" :href="web4bizNavHref('index', lang)" class="wordmark">
           web<span class="wordmark-accent">4</span>biz<span>.pl</span>
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Główna nawigacja" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          <a href="/projects.html" :href="web4bizNavHref('projects', lang, '')" x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</a>
-          <a href="/o-firmie.html" :href="web4bizNavHref('about', lang, '')" x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</a>
-          <a href="/#contact" :href="web4bizNavHref('index', lang, '#contact')" x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</a>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
           <button type="button" class="lang-btn tactile" @click="toggleLang()"
@@ -1209,7 +1207,7 @@
             </button>
           </div>
 
-          <a href="/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
+          <a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
             <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
@@ -1230,10 +1228,8 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        <a href="/projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
-        <a href="/o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span><span aria-hidden="true">→</span></a>
-        <a href="/#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span><span aria-hidden="true">→</span></a>
-        <a href="/#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
+        <a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
         </a>
