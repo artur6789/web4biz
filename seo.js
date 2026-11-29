@@ -71,13 +71,16 @@ const web4bizSeo = (() => {
   function path(page, lang, project) {
     if (page === 'case-study') return caseFile(project, lang);
     if (page === 'polityka-prywatnosci') return lang === 'pl' ? 'polityka-prywatnosci.html' : 'privacy-policy.html';
-    if (page === 'index') return lang === 'pl' ? './' : 'index-en.html';
+    if (page === 'index') {
+      if (lang !== 'pl') return 'index-en.html';
+      return typeof location !== 'undefined' && location.protocol === 'file:' ? 'index.html' : './';
+    }
     if (page === 'projects') return lang === 'pl' ? 'projects.html' : 'projects-en.html';
     if (page === 'about') return lang === 'pl' ? 'o-firmie.html' : 'about.html';
     return page + '.html' + (lang === 'pl' ? '' : '?lang=' + lang);
   }
   function canonical(page, lang, project) {
-    return new URL(path(page, lang, project), base).href;
+    return new URL(page === 'index' && lang === 'pl' ? './' : path(page, lang, project), base).href;
   }
   function link(href, lang) {
     if (!href || href.startsWith('#') || /^(?:[a-z]+:|\/\/)/i.test(href)) return href;
