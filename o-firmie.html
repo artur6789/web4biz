@@ -28,13 +28,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/about.css?v=5a29901059e2">
+  <link rel="stylesheet" href="assets/about.css?v=c7f020d5d968">
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
   <!-- w4 nav assets:end -->
-  <script defer src="assets/about-effects.js?v=d58c94c5004a"></script>
+  <script defer src="assets/about-effects.js?v=965bb89ef776"></script>
 </head>
 <body class="w4-about">
   <!-- w4 nav:start -->
@@ -121,38 +121,66 @@
   </div>
   <!-- w4 nav:end -->
   <main id="top">
-    <div class="w4-about-wrap w4-about-intro" data-about-reveal>
+    <div class="w4-about-wrap w4-about-intro">
       <h1>O firmie</h1>
-      <p>Projektuję strony B2B, dedykowane narzędzia i aplikacje webowe. Pomagam firmom jasno pokazać ofertę i usprawnić pracę tam, gdzie przydaje się własne narzędzie.</p>
+      <p>Projektuję strony, narzędzia i aplikacje dla firm. Wybierz sytuację, która przypomina Twoją, i zobacz, od czego możemy zacząć.</p>
     </div>
-    <section class="w4-about-section" id="what-i-do">
-      <div class="w4-about-wrap">
-        <div class="w4-about-heading" data-about-reveal>
-          <p>Co robię</p>
-          <h2>Cyfrowe rozwiązania dla firm.</h2>
-        </div>
-        <div class="w4-about-services">
-          <article data-about-reveal><h3>Strony B2B + SEO</h3><p>Szybkie, widoczne w wyszukiwarkach strony, które jasno pokazują ofertę i pomagają właściwym klientom nawiązać kontakt.</p></article>
-          <article data-about-reveal><h3>Dedykowane narzędzia online</h3><p>Interaktywne narzędzia i rozwiązania usprawniające pracę, oparte na regułach biznesowych, danych i decyzjach klientów.</p></article>
-          <article data-about-reveal><h3>Wielojęzyczne platformy i aplikacje</h3><p>Wielojęzyczne platformy i aplikacje webowe, które ułatwiają przejście przez złożone procesy.</p></article>
+    <section class="w4-about-section" id="what-i-do" aria-labelledby="about-situations-title">
+      <div class="w4-about-wrap" id="how-i-work">
+        <h2 id="about-situations-title">Co chcesz usprawnić?</h2>
+        <div class="w4-scenarios">
+          <div class="w4-scenario" style="--scenario-row: 1">
+            <h3 class="w4-scenario-heading" id="situation-ckadrem"><span>Klienci nie rozumieją naszej oferty</span></h3>
+            <div class="w4-scenario-panel" id="answer-ckadrem" role="region" aria-labelledby="situation-ckadrem">
+              <h4>Strona, która porządkuje ofertę</h4>
+              <p>Klient szybko znajduje usługę, której potrzebuje, i wie, jak o nią zapytać.</p>
+              <dl class="w4-scenario-start">
+                <dt>Od czego zaczynamy</dt>
+                <dd>Spisujemy pytania, które klienci najczęściej zadają przed zakupem.</dd>
+              </dl>
+              <div class="w4-scenario-example">
+                <a href="case-ckadrem-pl.html">Zobacz przykład · CK Ad Rem<span aria-hidden="true"> →</span></a>
+                <p>Osobne ścieżki dla firm i fundacji prowadzą do właściwej usługi księgowej.</p>
+              </div>
+            </div>
+          </div>
+          <div class="w4-scenario" style="--scenario-row: 2">
+            <h3 class="w4-scenario-heading" id="situation-kubatura"><span>Za dużo robimy ręcznie</span></h3>
+            <div class="w4-scenario-panel" id="answer-kubatura" role="region" aria-labelledby="situation-kubatura">
+              <h4>Narzędzie do powtarzalnej pracy</h4>
+              <p>Kalkulator lub konfigurator zbiera dane i wykonuje obliczenia, które Twój zespół robi dziś ręcznie.</p>
+              <dl class="w4-scenario-start">
+                <dt>Od czego zaczynamy</dt>
+                <dd>Wybieramy jedną czynność, która często się powtarza i zabiera czas.</dd>
+              </dl>
+              <div class="w4-scenario-example">
+                <a href="case-kubatura-pl.html">Zobacz przykład · KUBATURA<span aria-hidden="true"> →</span></a>
+                <p>Kalkulator ładunku szacuje liczbę kursów i przygotowuje listę wyposażenia do wyceny.</p>
+              </div>
+            </div>
+          </div>
+          <div class="w4-scenario" style="--scenario-row: 3">
+            <h3 class="w4-scenario-heading" id="situation-gemba"><span>Potrzebujemy aplikacji do konkretnego zadania</span></h3>
+            <div class="w4-scenario-panel" id="answer-gemba" role="region" aria-labelledby="situation-gemba">
+              <h4>Aplikacja, która prowadzi przez zadanie</h4>
+              <p>Użytkownik widzi kolejne kroki i wie, jaką decyzję ma podjąć na każdym etapie.</p>
+              <dl class="w4-scenario-start">
+                <dt>Od czego zaczynamy</dt>
+                <dd>Rozpisujemy, co użytkownik chce osiągnąć, jakie ma dane i gdzie potrzebuje pomocy.</dd>
+              </dl>
+              <div class="w4-scenario-example">
+                <a href="case-gemba-pl.html">Zobacz przykład · GEMBA<span aria-hidden="true"> →</span></a>
+                <p>Zespół opisuje problem. Aplikacja proponuje metodę Lean i pokazuje kolejne kroki.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-    <section class="w4-about-section" id="how-i-work">
-      <div class="w4-about-wrap">
-        <div class="w4-about-heading" data-about-reveal>
-          <p>Jak pracuję</p>
-          <h2>Od wyzwania do działającego rozwiązania.</h2>
-        </div>
-        <ol class="w4-about-process">
-          <li data-about-reveal><h3>Poznaję</h3><p>Rozumiem decyzje klientów, bariery sprzedażowe i obecny sposób pracy zespołu.</p></li>
-          <li data-about-reveal><h3>Porządkuję</h3><p>Przekładam cel biznesowy na architekturę, treść i jasną ścieżkę działania.</p></li>
-          <li data-about-reveal><h3>Buduję</h3><p>Dobieram technologię do zadania: HTML i Alpine.js dla prostych rozwiązań lub React dla rozbudowanych procesów.</p></li>
-          <li data-about-reveal><h3>Ulepszam</h3><p>Sprawdzam działanie, dopracowuję szczegóły i dbam o to, by rozwiązanie było łatwe w utrzymaniu.</p></li>
-        </ol>
-        <p class="w4-about-proof" data-about-reveal>Ponad 10 lat doświadczenia w B2B, sprzedaży i operacjach. Agile PM · Lean Green Belt · ADKAR.</p>
-      </div>
-    </section>
+    <div class="w4-about-wrap w4-about-contact">
+      <p>Opisz, co dziś zajmuje za dużo czasu albo gdzie klienci się gubią.</p>
+      <a href="index.html#contact">Opowiedz mi o swoim projekcie<span aria-hidden="true"> →</span></a>
+    </div>
   </main>
   <!-- w4 about footer:start -->
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
