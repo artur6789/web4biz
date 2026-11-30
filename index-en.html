@@ -1,13 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
 <head>
-  <link rel="stylesheet" href="homepage-hero.css?v=5c19390e74a1">
-  <script src="homepage-hero.js?v=ed7229bb0962"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <style id="hero-punctuation">
-    html[lang="pl"] .hero-title .hero-tools-period { margin-inline-start: .035em; }
-  </style>
   <style id="initial-colors">
     html { color-scheme: light; background-color: #f4f2e9; color: #172019; }
     html[data-theme="forest"] { color-scheme: dark; background-color: #141a16; color: #f0f2e9; }
@@ -96,7 +91,7 @@
   <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=554792b0975c">
+  <link rel="stylesheet" href="assets/index.css?v=ba47b237e77b">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
@@ -109,7 +104,7 @@
   <!-- w4 nav assets:end -->
 </head>
 
-<body class="homepage">
+<body>
   <!-- w4 nav:start -->
   <div class="portfolio-nav w4-nav" @keydown.escape.window="mobileMenuOpen = false">
     <div class="page-wrap">
@@ -194,39 +189,37 @@
   </div>
   <!-- w4 nav:end -->
 
-  <main id="content">
-  <section class="pendulum-stage" id="top" x-ref="heroStage" :aria-label="lang === 'pl' ? 'Co mogę dla Ciebie zbudować' : 'What I can build for you'">
-    <div class="pendulum-options" role="group" :aria-label="lang === 'pl' ? 'Wybierz typ projektu' : 'Choose a project type'" @keydown.arrow-left.prevent="moveHeroOption(-1, $event)" @keydown.arrow-right.prevent="moveHeroOption(1, $event)">
-      <button class="pendulum-option" type="button" data-hero-option="landing" aria-pressed="true" :aria-pressed="heroChoice === 'landing'" @click="selectHero('landing')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Landing page' : 'Landing page'">Landing page</span></button>
-      <button class="pendulum-option" type="button" data-hero-option="website" aria-pressed="false" :aria-pressed="heroChoice === 'website'" @click="selectHero('website')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Strona firmowa' : 'Full website'">Full website</span></button>
-      <button class="pendulum-option" type="button" data-hero-option="tool" aria-pressed="false" :aria-pressed="heroChoice === 'tool'" @click="selectHero('tool')"><span class="pendulum-option-mark" aria-hidden="true"></span><span x-text="lang === 'pl' ? 'Narzędzie / apka' : 'Tool / app'">Tool / app</span></button>
-    </div>
-    <h1 class="pendulum-sr-only" aria-live="polite" x-text="heroCopy[heroView][lang].title">Need a landing page? Got you.</h1>
-    <div class="pendulum-layer is-current" data-hero-layer="landing" aria-hidden="true">
-      <div class="pendulum-copy">
-        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Websites, tools and apps for businesses</p>
-        <p class="pendulum-title"><span x-text="heroCopy.landing[lang].question">Need a landing page?</span><strong x-text="heroCopy.landing[lang].answer">Got you.</strong></p>
-        <p class="pendulum-description" x-text="heroCopy.landing[lang].description">One offer. One page that makes the next step clear.</p>
+  <!-- ═══ HERO SECTION + NAWIGACJA + MOBILE DRAWER ═══ -->
+  <section class="hero-section" id="top">
+    <div class="page-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span x-text="t.eyebrow">WEB4BIZ.PL · INDEPENDENT DIGITAL PRACTICE (POLAND / EUROPE)</span>
+        </p>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="line-inner" x-text="t.heroLine1">Websites.</span></span>
+          <span class="line"><span class="line-inner hero-word-accent" x-text="t.heroLine2">Tools.</span></span>
+          <span class="line"><span class="line-inner" x-text="t.heroLine3">Web apps.</span></span>
+        </h1>
+
+        <p class="hero-intro" x-text="t.heroIntro">I design and build websites, online tools and web apps for businesses.</p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary tactile">
+            <span x-text="t.heroBtnPrimary">Let’s discuss your project</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#work" class="btn-secondary tactile" x-text="t.heroBtnSecondary">See 4 selected projects</a>
+        </div>
+
+        <div class="proof-row tabular">
+          <template x-for="item in t.proof" :key="item">
+            <span x-text="item"></span>
+          </template>
+        </div>
       </div>
-    </div>
-    <div class="pendulum-layer" data-hero-layer="website" aria-hidden="true">
-      <div class="pendulum-copy">
-        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Websites, tools and apps for businesses</p>
-        <p class="pendulum-title"><span x-text="heroCopy.website[lang].question">Need the whole site?</span><strong x-text="heroCopy.website[lang].answer">Sure thing.</strong></p>
-        <p class="pendulum-description" x-text="heroCopy.website[lang].description">Give your services, projects and contact details a proper home.</p>
-      </div>
-    </div>
-    <div class="pendulum-layer" data-hero-layer="tool" aria-hidden="true">
-      <div class="pendulum-copy">
-        <p class="pendulum-caption" x-text="lang === 'pl' ? 'Strony, narzędzia i aplikacje dla firm' : 'Websites, tools and apps for businesses'">Websites, tools and apps for businesses</p>
-        <p class="pendulum-title"><span x-text="heroCopy.tool[lang].question">Need a tool or an app?</span><strong x-text="heroCopy.tool[lang].answer">Let’s build it.</strong></p>
-        <p class="pendulum-description" x-text="heroCopy.tool[lang].description">Tell me what your customers or team need to get done.</p>
-      </div>
-    </div>
-    <div class="pendulum-rig" aria-hidden="true"><div class="pendulum-cord"></div><div class="pendulum-grip"><span>web</span><strong>4</strong></div></div>
-    <div class="pendulum-actions">
-      <a class="pendulum-cta" href="#contact" @click.prevent="prefillHeroContact()" x-text="heroCopy[heroChoice][lang].action">Plan my landing page</a>
-      <a class="pendulum-work-link" href="#work" x-text="lang === 'pl' ? 'Zobacz wybrane projekty' : 'See selected projects'">See selected projects</a>
     </div>
   </section>
 
@@ -617,8 +610,6 @@
     </div>
   </section>
 
-  </main>
-
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
     <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
       <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
@@ -631,6 +622,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=3b53522d7505"></script>
+  <script src="assets/index.js?v=19e37303c121"></script>
 </body>
 </html>
