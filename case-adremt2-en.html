@@ -101,14 +101,14 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="projects-data.js?v=9f11dffd66f4"></script>
+  <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/case-study.css">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=4ea3786c7de5"></script>
+  <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -228,7 +228,7 @@
         </div>
       </div>
 
-      <p class="case-kicker" x-text="lang === 'pl' ? 'Realizacja' : 'Case study'">Case study</p>
+      <p class="case-kicker" x-text="currentCase.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : (lang === 'pl' ? 'Realizacja' : 'Case study')">Case study</p>
       <h1 class="case-title" x-text="currentCase.shortName[lang]">AD REM T2</h1>
       <dl class="project-facts case-facts">
         <div><dt x-text="lang === 'pl' ? 'Branża' : 'Industry'">Industry</dt><dd x-text="currentCase.industry[lang]">Freight and logistics</dd></div>

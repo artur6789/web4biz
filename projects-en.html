@@ -141,14 +141,14 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=9f11dffd66f4"></script>
+  <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/projects.css">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=4ea3786c7de5"></script>
+  <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -259,7 +259,7 @@
           </p>
           <h1 class="archive-title">
             <span x-text="lang === 'pl' ? 'Wszystkie ' : 'All '">All </span>
-            <i x-text="lang === 'pl' ? 'projekty.' : 'projects.'">projects.</i>
+            <span class="archive-title-accent" x-text="lang === 'pl' ? 'projekty.' : 'projects.'">projects.</span>
           </h1>
         </div>
         <p class="archive-lead" x-text="lang === 'pl'
@@ -340,7 +340,7 @@
                   <dd x-text="project.tool[lang]">Route estimator</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">AD REM T2 - Transport, Logistics &amp; Freight</h2>
               <p x-text="project.cardDesc[lang]">A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry.</p>
             </div>
@@ -377,7 +377,7 @@
                   <dd x-text="project.tool[lang]">Accounting service guide</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">Ad Rem Accounting Centre</h2>
               <p x-text="project.cardDesc[lang]">Separate routes for businesses and non-profits lead visitors from their type of organisation to the accounting service they need.</p>
             </div>
@@ -413,7 +413,7 @@
                   <dd x-text="project.tool[lang]">Inventory and enquiry builder</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">PM Classics</h2>
               <p x-text="project.cardDesc[lang]">Collectors filter vehicles, compare prices in their preferred currency and carry a specific model into an enquiry.</p>
             </div>
@@ -482,7 +482,7 @@
                   <dd x-text="project.tool[lang]">Load planner</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Concept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">KUBATURA - Corporate Office Relocation</h2>
               <p x-text="project.cardDesc[lang]">A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief.</p>
             </div>
@@ -526,7 +526,7 @@
                   <dd x-text="project.tool[lang]">Lean method finder</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">玄 GEMBA - Lean &amp; Six Sigma Workspace</h2>
               <p x-text="project.cardDesc[lang]">A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it.</p>
             </div>
@@ -561,7 +561,7 @@
                   <dd x-text="project.tool[lang]">Training brief builder</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Concept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">BDC Academy - automotive BDC training</h2>
               <p x-text="project.cardDesc[lang]">A dealership manager selects modules for the team and prepares one enquiry with the chosen programmes and training format.</p>
             </div>
@@ -596,7 +596,7 @@
                   <dd x-text="project.tool[lang]">Daycare planner</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Concept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">HAUHAUS - neighbourhood dog daycare</h2>
               <p x-text="project.cardDesc[lang]">Owners explore a typical day, choose a care plan and transfer their dog’s profile into an introductory visit form.</p>
             </div>
@@ -633,7 +633,7 @@
                   <dd x-text="project.tool[lang]">Bakery range guide</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">PIEC® - No-Nonsense Sourdough</h2>
               <p x-text="project.cardDesc[lang]">PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range.</p>
             </div>
@@ -673,7 +673,7 @@
                   <dd x-text="project.tool[lang]">Shareable pizza tray builder</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Concept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h2 x-text="project.cardTitle[lang]">More Dough - pizza shop and interactive tray</h2>
               <p x-text="project.cardDesc[lang]">A concept site for a street pizza counter. Pick your slices, see the tray total and send your combination to friends.</p>
             </div>

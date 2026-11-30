@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" :lang="lang" x-data="web4bizApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
 <head>
-  <link rel="stylesheet" href="homepage-hero.css?v=c5c03b1d595f">
+  <link rel="stylesheet" href="homepage-hero.css?v=5c19390e74a1">
   <script src="homepage-hero.js?v=ed7229bb0962"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -93,14 +93,14 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js (bez zbędnego GSAP) -->
-  <script src="projects-data.js?v=9f11dffd66f4"></script>
+  <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=dbcdf4d706e9">
+  <link rel="stylesheet" href="assets/index.css?v=7aab321e8b20">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=4ea3786c7de5"></script>
+  <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -302,7 +302,7 @@
                   <dd x-text="project.tool[lang]">Route estimator</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h3 x-text="project.cardTitle[lang]">AD REM T2 - Transport, Logistics &amp; Freight</h3>
               <p x-text="project.cardDesc[lang]">A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry.</p>
             </div>
@@ -371,7 +371,7 @@
                   <dd x-text="project.tool[lang]">Load planner</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Concept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h3 x-text="project.cardTitle[lang]">KUBATURA - Corporate Office Relocation</h3>
               <p x-text="project.cardDesc[lang]">A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief.</p>
             </div>
@@ -415,7 +415,7 @@
                   <dd x-text="project.tool[lang]">Lean method finder</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h3 x-text="project.cardTitle[lang]">玄 GEMBA - Lean &amp; Six Sigma Workspace</h3>
               <p x-text="project.cardDesc[lang]">A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it.</p>
             </div>
@@ -453,7 +453,7 @@
                   <dd x-text="project.tool[lang]">Bakery range guide</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
               <h3 x-text="project.cardTitle[lang]">PIEC® - No-Nonsense Sourdough</h3>
               <p x-text="project.cardDesc[lang]">PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range.</p>
             </div>
@@ -483,7 +483,12 @@
 
       <div class="tier-grid">
         <template x-for="tier in tiers" :key="tier.id">
-          <article class="tier-card" :class="{ 'is-featured': tier.id === 'tools' }">
+          <article class="tier-card"
+            :class="{ 'is-featured': tier.id === 'tools', 'is-highlighted': (hoveredTier || highlightedTier) === tier.id }"
+            @pointerenter="if ($event.pointerType === 'mouse' && matchMedia('(any-hover: hover)').matches) hoveredTier = tier.id"
+            @pointerdown="if ($event.pointerType !== 'mouse') hoveredTier = ''"
+            @pointerleave="if (hoveredTier === tier.id) hoveredTier = ''"
+            @click="highlightedTier = tier.id">
             <div class="tier-intro">
               <div class="tier-meta">
                 <span class="tier-badge" x-text="tier.badge[lang]"></span>
@@ -620,6 +625,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=df6a969de0f4"></script>
+  <script src="assets/index.js?v=e93c58931d80"></script>
 </body>
 </html>

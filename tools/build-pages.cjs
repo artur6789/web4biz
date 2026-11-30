@@ -182,9 +182,19 @@ function aboutFooter(html, lang) {
     '<!-- w4 about footer:start -->\n  ' + footer + '\n  <!-- w4 about footer:end -->');
 }
 
+function aboutProjectLabels(html, lang) {
+  return html.replace(/(<h3><a href="case-([\w-]+)-(?:pl|en)\.html">[^<]+<\/a>)(?:<span class="about-project-type">[^<]+<\/span>)?(<\/h3>)/g,
+    (_, heading, id, end) => {
+      const label = projects.find(project => project.id === id)?.concept
+        ? '<span class="about-project-type">' + (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') + '</span>'
+        : '';
+      return heading + label + end;
+    });
+}
+
 for (const lang of ['pl', 'en']) {
   const file = seo.path('about', lang);
-  write(file, withSiteNavigation(aboutFooter(head(read(file), 'about', lang), lang), 'about', lang, { count: projects.length }));
+  write(file, withSiteNavigation(aboutFooter(head(aboutProjectLabels(read(file), lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
 }
 write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 

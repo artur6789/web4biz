@@ -44,6 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsCount: projectsCount,
 
         selectedTier: 'tools',
+        hoveredTier: '',
+        highlightedTier: '',
         form: { name: '', email: '', message: '', honey: '' },
         formStatus: 'idle',
         formFeedback: '',

@@ -110,13 +110,13 @@
 .pendulum-title {
   margin: 0;
   max-width: 14ch;
-  font: 700 clamp(54px, 8.55vw, 132px)/.9 var(--display);
+  font: 600 clamp(54px, 8.55vw, 132px)/.9 var(--display);
   letter-spacing: -.082em;
   text-wrap: balance;
 }
 
 .pendulum-title span, .pendulum-title strong { display: block; }
-.pendulum-title strong { color: var(--stage-signal); }
+.pendulum-title strong { color: var(--stage-signal); font-weight: inherit; }
 
 .pendulum-description {
   margin: clamp(16px, 3vw, 28px) 0 0;

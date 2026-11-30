@@ -26,9 +26,9 @@
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/case-hauhaus-pl.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="article">
-  <meta name="description" content="A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
+  <meta name="description" content="Concept project. A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
   <meta property="og:title" content="HAUHAUS - Dog daycare planner | web4biz.pl">
-  <meta property="og:description" content="A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
+  <meta property="og:description" content="Concept project. A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
   <meta property="og:url" content="https://www.web4biz.pl/case-hauhaus-en.html">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://www.web4biz.pl/assets/share-web4biz.png">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.web4biz.pl/assets/share-web4biz.png">
   <meta name="twitter:title" content="HAUHAUS - Dog daycare planner | web4biz.pl">
-  <meta name="twitter:description" content="A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
+  <meta name="twitter:description" content="Concept project. A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.">
 
   <meta name="robots" content="index, follow"/>
 
@@ -57,7 +57,7 @@
     {
       "@type": "Article",
       "headline": "HAUHAUS - dog daycare, garden and care",
-      "description": "A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.",
+      "description": "Concept project. A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.",
       "inLanguage": "en",
       "mainEntityOfPage": "https://www.web4biz.pl/case-hauhaus-en.html",
       "author": {
@@ -101,14 +101,14 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="projects-data.js?v=9f11dffd66f4"></script>
+  <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/case-study.css">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=4ea3786c7de5"></script>
+  <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -228,7 +228,7 @@
         </div>
       </div>
 
-      <p class="case-kicker" x-text="lang === 'pl' ? 'Realizacja' : 'Case study'">Case study</p>
+      <p class="case-kicker" x-text="currentCase.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : (lang === 'pl' ? 'Realizacja' : 'Case study')">Concept project</p>
       <h1 class="case-title" x-text="currentCase.shortName[lang]">HAUHAUS</h1>
       <dl class="project-facts case-facts">
         <div><dt x-text="lang === 'pl' ? 'Branża' : 'Industry'">Industry</dt><dd x-text="currentCase.industry[lang]">Dog daycare</dd></div>

@@ -209,6 +209,7 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "pmclassics",
+      "concept": true,
       "num": "03",
       "year": "2026",
       "categories": [
@@ -634,6 +635,7 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "piec",
+      "concept": true,
       "num": "08",
       "year": "2026",
       "categories": [
