@@ -896,28 +896,6 @@
       align-items: center;
       gap: 10px;
     }
-    .copy-pill {
-      min-height: 36px;
-      padding: 0 13px;
-      border-radius: var(--btn-radius);
-      border: 1px solid color-mix(in srgb, var(--hero-ink) 28%, transparent);
-      background: color-mix(in srgb, var(--hero-ink) 6%, transparent);
-      color: var(--hero-ink);
-      font: 600 11px var(--mono);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .copy-pill:hover {
-      border-color: var(--hero-ink);
-      background: color-mix(in srgb, var(--hero-ink) 12%, transparent);
-    }
-    .copy-pill.is-copied {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border-color: var(--btn-bg);
-    }
     .social-row {
       display: flex;
       flex-wrap: wrap;
@@ -1162,9 +1140,9 @@
   <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
-  <link rel="stylesheet" href="assets/footer-email.css?v=1139270fec3d">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
-  <script defer src="assets/footer-email.js?v=cccc58d8bb8b"></script>
+  <link rel="stylesheet" href="assets/contact-email.css?v=5e9aedcd63b2">
+  <script defer src="assets/contact-email.js?v=cccc58d8bb8b"></script>
   <!-- w4 nav assets:end -->
 </head>
 
@@ -1599,10 +1577,14 @@
         <!-- Bezpośredni kontakt: Kopiuj e-mail + LinkedIn + Instagram + SLA -->
         <div class="contact-direct-card">
           <div class="contact-email-row">
-            <a href="mailto:kontakt@web4biz.pl" style="font:600 15px var(--display); text-decoration:underline; text-underline-offset:4px;">kontakt@web4biz.pl</a>
-            <button type="button" class="copy-pill tactile" :class="emailCopied ? 'is-copied' : ''" @click="copyEmail()">
-              <span x-text="emailCopied ? (lang === 'pl' ? 'Skopiowano ✓' : 'Copied ✓') : (lang === 'pl' ? 'Kopiuj e-mail' : 'Copy email')">Kopiuj e-mail</span>
-            </button>
+            <span class="email-toast">
+              <span class="email-toast-controls">
+                <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
+                <button type="button" aria-label="Kopiuj adres e-mail" hidden>Kopiuj</button>
+              </span>
+              <span class="email-toast-message" aria-hidden="true"></span>
+              <span class="email-toast-announcement" role="status"></span>
+            </span>
           </div>
 
           <div class="social-row">
@@ -1676,14 +1658,7 @@
 
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
     <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-      <span class="footer-contact"><strong>web4biz.pl · Artur Załuska</strong> <!-- w4 footer email:start --><span class="email-toast">
-        <span class="email-toast-controls">
-          <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
-          <button type="button" aria-label="Kopiuj adres e-mail" hidden>Kopiuj</button>
-        </span>
-        <span class="email-toast-message" aria-hidden="true"></span>
-        <span class="email-toast-announcement" role="status"></span>
-      </span><!-- w4 footer email:end --></span>
+      <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
@@ -1737,7 +1712,6 @@
           }
         },
         heroDraft: '',
-        emailCopied: false,
         projectsCount: projectsCount,
 
         selectedTier: 'tools',
@@ -1927,26 +1901,6 @@
 
         updateDocumentMetadata() {
           web4bizSeo.apply('index', this.lang);
-        },
-
-        async copyEmail() {
-          const email = shared.brand.email;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(email);
-            } else {
-              const tmp = document.createElement('input');
-              tmp.value = email;
-              document.body.appendChild(tmp);
-              tmp.select();
-              document.execCommand('copy');
-              document.body.removeChild(tmp);
-            }
-            this.emailCopied = true;
-            setTimeout(() => { this.emailCopied = false; }, 2500);
-          } catch (e) {
-            window.location.href = 'mailto:' + email;
-          }
         },
 
         prefillContact() {

@@ -2,7 +2,6 @@ const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const seo = require('../seo.js');
-const withFooterEmail = require('./footer-email.cjs');
 
 function versionedAsset(file) {
   const asset = 'assets/' + file;
@@ -10,7 +9,7 @@ function versionedAsset(file) {
   return asset + '?v=' + hash;
 }
 
-const [style, script, footerStyle, footerScript] = ['site-navigation.css', 'site-navigation.js', 'footer-email.css', 'footer-email.js'].map(versionedAsset);
+const [style, script, contactStyle, contactScript] = ['site-navigation.css', 'site-navigation.js', 'contact-email.css', 'contact-email.js'].map(versionedAsset);
 
 function navHtml(page, lang, count, prefix) {
   const pl = lang === 'pl';
@@ -134,7 +133,10 @@ module.exports = function withSiteNavigation(html, page, lang, { count }) {
   if (page === '404') {
     html = html.replace(/(href|src)="(?:\/web4biz)?\//g, '$1="');
   }
-  return withFooterEmail(html, lang)
+  const contact = page === 'index'
+    ? `\n  <link rel="stylesheet" href="${contactStyle}">\n  <script defer src="${contactScript}"></script>`
+    : '';
+  return html
     .replace(/href="\/?assets\/(about|utility-pages)\.css(?:\?v=[a-f0-9]+)?"/,
       (_, name) => 'href="' + versionedAsset(name + '.css') + '"')
     .replace(/src="assets\/about-effects\.js(?:\?v=[a-f0-9]+)?"/,
@@ -142,7 +144,7 @@ module.exports = function withSiteNavigation(html, page, lang, { count }) {
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
       '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
-      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <link rel="stylesheet" href="${footerStyle}">\n  <script src="${script}"></script>${alpine}\n  <script defer src="${footerScript}"></script>\n  <!-- w4 nav assets:end -->`)
+      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <!-- w4 nav assets:end -->`)
     .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)
     .replace(/(href|src)="\/?((?:assets\/[^"]+)|favicon\.ico|apple-touch-icon\.png|(?:polityka-prywatnosci|privacy-policy)\.html)"/g,
       (_, attr, url) => `${attr}="${prefix}${url}"`);

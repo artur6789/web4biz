@@ -797,28 +797,6 @@
       align-items: center;
       gap: 10px;
     }
-    .copy-pill {
-      min-height: 36px;
-      padding: 0 13px;
-      border-radius: var(--btn-radius);
-      border: 1px solid color-mix(in srgb, var(--hero-ink) 28%, transparent);
-      background: color-mix(in srgb, var(--hero-ink) 6%, transparent);
-      color: var(--hero-ink);
-      font: 600 11px var(--mono);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .copy-pill:hover {
-      border-color: var(--hero-ink);
-      background: color-mix(in srgb, var(--hero-ink) 12%, transparent);
-    }
-    .copy-pill.is-copied {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border-color: var(--btn-bg);
-    }
     .social-row {
       display: flex;
       flex-wrap: wrap;

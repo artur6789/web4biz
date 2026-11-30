@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         },
         heroDraft: '',
-        emailCopied: false,
         projectsCount: projectsCount,
 
         selectedTier: 'tools',
@@ -230,26 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateDocumentMetadata() {
           web4bizSeo.apply('index', this.lang);
-        },
-
-        async copyEmail() {
-          const email = shared.brand.email;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(email);
-            } else {
-              const tmp = document.createElement('input');
-              tmp.value = email;
-              document.body.appendChild(tmp);
-              tmp.select();
-              document.execCommand('copy');
-              document.body.removeChild(tmp);
-            }
-            this.emailCopied = true;
-            setTimeout(() => { this.emailCopied = false; }, 2500);
-          } catch (e) {
-            window.location.href = 'mailto:' + email;
-          }
         },
 
         prefillContact() {
