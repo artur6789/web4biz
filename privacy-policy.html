@@ -31,8 +31,10 @@
   <link rel="stylesheet" href="assets/utility-pages.css?v=c3accb4cbd72">
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
+  <link rel="stylesheet" href="assets/footer-email.css?v=1139270fec3d">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
+  <script defer src="assets/footer-email.js?v=cccc58d8bb8b"></script>
   <!-- w4 nav assets:end -->
 </head>
 <body class="w4-utility">
@@ -137,7 +139,14 @@
   </main>
   <footer class="utility-footer">
     <strong>web4biz.pl · Artur Załuska</strong>
-    <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
+    <!-- w4 footer email:start --><span class="email-toast">
+        <span class="email-toast-controls">
+          <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a>
+          <button type="button" aria-label="Copy email address" hidden>Copy</button>
+        </span>
+        <span class="email-toast-message" aria-hidden="true"></span>
+        <span class="email-toast-announcement" role="status"></span>
+      </span><!-- w4 footer email:end -->
   </footer>
 </body>
 </html>
