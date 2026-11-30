@@ -66,7 +66,7 @@ function layers(template, page) {
   fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
   template = template.replace(/<style>([\s\S]*?)<\/style>/, (_, css) => {
     write(asset + '.css', css.trim() + '\n');
-    const version = page === 'index' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
+    const version = page !== 'case-study' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
     return '<link rel="stylesheet" href="' + asset + '.css' + version + '">';
   });
   template = template.replace(/<script>([\s\S]*?)<\/script>/g, (tag, js) => {
