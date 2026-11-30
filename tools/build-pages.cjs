@@ -14,7 +14,7 @@ const withSiteNavigation = require('./site-navigation.cjs');
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
-const sharedAssetVersions = Object.fromEntries(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js', 'homepage-hero.css', 'homepage-hero.js']
+const sharedAssetVersions = Object.fromEntries(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js']
   .map(file => [file, createHash('sha256').update(read(file)).digest('hex').slice(0, 12)]));
 vm.runInNewContext(projectData, dataContext);
 vm.runInNewContext(read('project-previews.js'), dataContext);
@@ -66,7 +66,7 @@ function layers(template, page) {
   fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
   template = template.replace(/<style>([\s\S]*?)<\/style>/, (_, css) => {
     write(asset + '.css', css.trim() + '\n');
-    const version = page === 'index' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
+    const version = page !== 'case-study' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
     return '<link rel="stylesheet" href="' + asset + '.css' + version + '">';
   });
   template = template.replace(/<script>([\s\S]*?)<\/script>/g, (tag, js) => {
@@ -142,7 +142,7 @@ function caseFallback(html, project, lang) {
 for (const page of ['index', 'projects', 'case-study']) {
   const original = read(page + '.html').replace(/src="projects-data\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="projects-data.js?v=' + projectDataVersion + '"')
-    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js|homepage-hero\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g,
+    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js)(?:\?v=[a-f0-9]+)?"/g,
       (_, attr, file) => attr + '="' + file + '?v=' + sharedAssetVersions[file] + '"');
   const { template, controller } = layers(original, page);
   if (page === 'case-study') {
@@ -182,9 +182,19 @@ function aboutFooter(html, lang) {
     '<!-- w4 about footer:start -->\n  ' + footer + '\n  <!-- w4 about footer:end -->');
 }
 
+function aboutProjectLabels(html, lang) {
+  return html.replace(/(<h3><a href="case-([\w-]+)-(?:pl|en)\.html">[^<]+<\/a>)(?:<span class="about-project-type">[^<]+<\/span>)?(<\/h3>)/g,
+    (_, heading, id, end) => {
+      const label = projects.find(project => project.id === id)?.concept
+        ? '<span class="about-project-type">' + (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') + '</span>'
+        : '';
+      return heading + label + end;
+    });
+}
+
 for (const lang of ['pl', 'en']) {
   const file = seo.path('about', lang);
-  write(file, withSiteNavigation(aboutFooter(head(read(file), 'about', lang), lang), 'about', lang, { count: projects.length }));
+  write(file, withSiteNavigation(aboutFooter(head(aboutProjectLabels(read(file), lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
 }
 write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 

@@ -860,7 +860,7 @@
     [data-theme="bento"] .case-next > span,
     [data-theme="forest"] .case-next > span { color: var(--accent); }
     .case-next > strong {
-      font: 500 clamp(2.1rem, 4.6vw, 4.4rem)/0.98 var(--display);
+      font: 600 clamp(2.1rem, 4.6vw, 4.4rem)/0.98 var(--display);
       letter-spacing: -0.07em;
     }
 

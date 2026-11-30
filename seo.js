@@ -109,7 +109,8 @@ const web4bizSeo = (() => {
       ? [project.shortName[lang] + ' - ' + (project.seoTopic?.[lang] || (lang === 'pl' ? 'opis realizacji' : 'case study')), project.subtitle[lang]]
       : pages[page][lang];
     return {
-      title: entry[0] + ' | ' + brand, description: entry[1],
+      title: entry[0] + ' | ' + brand,
+      description: (project?.concept ? (lang === 'pl' ? 'Projekt koncepcyjny. ' : 'Concept project. ') : '') + entry[1],
       url: canonical(page, lang, project?.id), locale: { pl: 'pl_PL', en: 'en_GB', no: 'nb_NO' }[lang],
       alternates: Object.fromEntries(languages(page).map(code => [code, canonical(page, code, project?.id)]))
     };

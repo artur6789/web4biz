@@ -54,6 +54,7 @@ html:has(.w4-about) {
 .w4-about h1, .w4-about h2, .w4-about main h3 {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
   line-height: 1.06;
   letter-spacing: -.04em;
 }
@@ -105,6 +106,13 @@ html:has(.w4-about) {
 .industry-labels { margin: 20px 0 8px; padding-inline: 12px; }
 .industry-row { padding: 14px 12px; border-bottom: 1px solid var(--w4-line); }
 .about-industries .industry-row h3 { font-size: clamp(1rem, 1.52vw, 1.28rem); }
+.about-project-type {
+  display: block;
+  margin-top: 4px;
+  color: var(--w4-muted);
+  font: 600 .75rem/1.4 'DM Sans', sans-serif;
+  letter-spacing: 0;
+}
 .industry-field { color: var(--w4-ink); font-weight: 650; }
 .industry-row a, .about-index-link { color: var(--w4-signal); text-underline-offset: .25em; }
 .about-index-link, .about-contact-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 10px; font-weight: 700; }

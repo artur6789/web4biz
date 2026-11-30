@@ -141,7 +141,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=9f11dffd66f4"></script>
+  <script src="projects-data.js?v=ef4fc1d6188e"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <style>
@@ -260,11 +260,11 @@
     /* ═══════════════════════════════════════════════════════════════════
        2. MASTHEAD + NAWIGACJA + MOBILE DRAWER
        ═══════════════════════════════════════════════════════════════════ */
-    .archive-masthead {
+    section.archive-masthead {
       position: relative;
       background: var(--hero-bg);
       color: var(--hero-ink);
-      padding: 20px 0 64px;
+      padding-block: clamp(45px, 8vw, 108px) clamp(26px, 4vw, 58px);
       isolation: isolate;
       border-bottom: 1px solid var(--line);
       transition: background-color 240ms var(--ease-out-quart), color 240ms var(--ease-out-quart);
@@ -440,16 +440,6 @@
       font-weight: 700;
     }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font: 600 12px var(--mono);
-      margin-bottom: 24px;
-      opacity: 0.85;
-    }
-    .back-link:hover { opacity: 1; }
-
     .masthead-row {
       display: flex;
       flex-wrap: wrap;
@@ -476,16 +466,12 @@
 
     .archive-title {
       margin: 0;
-      font: 600 clamp(2.8rem, 6vw, 5.4rem)/0.92 var(--display);
+      font: 600 clamp(2.75rem, 6vw, 6.2rem)/1.06 var(--display);
       letter-spacing: -0.075em;
       max-width: 820px;
     }
-    .archive-title i {
-      font-weight: 400;
-      font-style: italic;
-    }
-    [data-theme="bento"] .archive-title i,
-    [data-theme="forest"] .archive-title i { color: var(--accent); }
+    [data-theme="bento"] .archive-title .archive-title-accent,
+    [data-theme="forest"] .archive-title .archive-title-accent { color: var(--accent); }
 
     .archive-lead {
       max-width: 420px;
@@ -836,7 +822,6 @@
     @media (max-width: 720px) {
       .page-wrap { width: calc(100% - 28px); }
       .section-pad { padding-block: 56px; }
-      .archive-masthead { padding: 12px 0 44px; }
 
       .nav-wrap { height: 64px; margin-bottom: 24px; gap: 8px; }
       .wordmark { font-size: 20px; }
@@ -846,7 +831,6 @@
       .lang-btn { height: 34px; min-width: 38px; padding: 0 9px; }
       .theme-icon-btn { width: 28px; height: 28px; }
 
-      .archive-title { font-size: clamp(2.15rem, 10vw, 2.9rem); line-height: 0.96; }
       .archive-lead { font-size: 14.5px; }
 
       .row-art-box { height: auto; min-height: 250px; }
@@ -874,7 +858,7 @@
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=4ea3786c7de5"></script>
+  <script src="seo.js?v=c5d8efda6d42"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -970,13 +954,6 @@
   <section class="archive-masthead" id="top">
     <div class="page-wrap">
 
-      
-
-      <a href="./" :href="web4bizSeo.link('index.html', lang)" class="back-link tactile">
-        <span aria-hidden="true">←</span>
-        <span x-text="lang === 'pl' ? 'Powrót na stronę główną' : 'Back to homepage'">Powrót na stronę główną</span>
-      </a>
-
       <div class="masthead-row">
         <div>
           <p class="eyebrow">
@@ -985,7 +962,7 @@
           </p>
           <h1 class="archive-title">
             <span x-text="lang === 'pl' ? 'Wszystkie ' : 'All '">Wszystkie </span>
-            <i x-text="lang === 'pl' ? 'projekty.' : 'projects.'">projekty.</i>
+            <span class="archive-title-accent" x-text="lang === 'pl' ? 'projekty.' : 'projects.'">projekty.</span>
           </h1>
         </div>
         <p class="archive-lead" x-text="lang === 'pl'
@@ -1066,7 +1043,7 @@
                   <dd x-text="project.tool[lang]">Kalkulator trasy</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">AD REM T2 - Transport, logistyka i spedycja</h2>
               <p x-text="project.cardDesc[lang]">Klient wybiera kierunek na mapie, sprawdza trasę z Warszawy i przenosi ją do zapytania o przewóz.</p>
             </div>
@@ -1103,7 +1080,7 @@
                   <dd x-text="project.tool[lang]">Dobór usług księgowych</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">Ad Rem Centrum Księgowe</h2>
               <p x-text="project.cardDesc[lang]">Osobne ścieżki dla firm i organizacji społecznych prowadzą od rodzaju działalności do właściwej usługi księgowej.</p>
             </div>
@@ -1139,7 +1116,7 @@
                   <dd x-text="project.tool[lang]">Katalog z briefem</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">PM Classics</h2>
               <p x-text="project.cardDesc[lang]">Kolekcjoner filtruje pojazdy, porównuje ceny w wybranej walucie i przenosi konkretny model do zapytania.</p>
             </div>
@@ -1208,7 +1185,7 @@
                   <dd x-text="project.tool[lang]">Kalkulator ładunku</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Koncept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">KUBATURA - Relokacje Biur i Archiwów</h2>
               <p x-text="project.cardDesc[lang]">Kalkulator sprawdza objętość i masę wyposażenia biura, szacuje liczbę kursów i przygotowuje listę do wyceny.</p>
             </div>
@@ -1252,7 +1229,7 @@
                   <dd x-text="project.tool[lang]">Dobór metody Lean</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h2 x-text="project.cardTitle[lang]">玄 GEMBA - Diagnostyka Lean &amp; Six Sigma</h2>
               <p x-text="project.cardDesc[lang]">Zespół opisuje problem własnymi słowami, poznaje sugerowaną metodę Lean i otwiera plan pracy nad usprawnieniem.</p>
             </div>
@@ -1287,7 +1264,7 @@
                   <dd x-text="project.tool[lang]">Dobór szkoleń</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Koncept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">BDC Academy - szkolenia dla BDC w automotive</h2>
               <p x-text="project.cardDesc[lang]">Kierownik BDC dobiera moduły dla swojego zespołu i przygotowuje jedno zapytanie z wybranymi szkoleniami i formą zajęć.</p>
             </div>
@@ -1322,7 +1299,7 @@
                   <dd x-text="project.tool[lang]">Planer opieki</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Koncept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">HAUHAUS - kameralne psiedszkole</h2>
               <p x-text="project.cardDesc[lang]">Opiekun poznaje rytm dnia, dobiera wariant pobytu i przenosi profil psa do formularza dnia adaptacyjnego.</p>
             </div>
@@ -1359,7 +1336,7 @@
                   <dd x-text="project.tool[lang]">Katalog wypieków</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''"></span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">PIEC® - Niegrzeczny chleb</h2>
               <p x-text="project.cardDesc[lang]">Wyraziste nazwy i typografia budują tożsamość PIEC®, a czytelne kategorie pokazują klientowi, jakie wypieki kryją się za marką.</p>
             </div>
@@ -1399,7 +1376,7 @@
                   <dd x-text="project.tool[lang]">Kreator blachy pizzy</dd>
                 </div>
               </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Koncept' : 'Concept') : ''">Koncept</span>
+              <span class="project-concept" x-text="project.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">More Dough - pizzeria z kreatorem blachy</h2>
               <p x-text="project.cardDesc[lang]">Strona fikcyjnego okienka z pizzą. Wybierasz kawałki, widzisz cenę całej blachy i wysyłasz swój skład ekipie.</p>
             </div>
@@ -1434,7 +1411,7 @@
 
   <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
     <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-      <span class="footer-contact"><strong>web4biz.pl · Artur Załuska</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
+      <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
