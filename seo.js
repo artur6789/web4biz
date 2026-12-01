@@ -40,6 +40,11 @@ const web4bizSeo = (() => {
   const languages = page => page === 'pmclassics' ? ['pl', 'en', 'no'] : ['pl', 'en'];
   const caseFile = (project, lang) => 'case-' + project + '-' + lang + '.html';
   const casePattern = /^case-([a-z0-9-]+)-(pl|en)\.html$/;
+  const demoPages = new Set(['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']);
+  function demoPage(pathname) {
+    const slug = pathname.match(/(?:^|\/)demos\/([\w-]+)\/(?:index\.html)?$/)?.[1];
+    return demoPages.has(slug) ? slug : null;
+  }
   const basename = () => location.pathname.split('/').pop() || 'index.html';
 
   function route() {
@@ -48,7 +53,8 @@ const web4bizSeo = (() => {
     if (file === 'o-firmie.html' || file === 'about.html') {
       return { page: 'about', lang: file === 'about.html' ? 'en' : 'pl', project: null };
     }
-    const page = file === 'case-study.html' || match ? 'case-study' : file.replace(/(-en)?\.html$/, '');
+    const page = file === 'case-study.html' || match ? 'case-study'
+      : demoPage(location.pathname) || file.replace(/(-en)?\.html$/, '');
     return {
       page,
       project: new URLSearchParams(location.search).get('project') || (match && match[1]),
@@ -76,7 +82,8 @@ const web4bizSeo = (() => {
     }
     if (page === 'projects') return lang === 'pl' ? 'projects.html' : 'projects-en.html';
     if (page === 'about') return lang === 'pl' ? 'o-firmie.html' : 'about.html';
-    return page + '.html' + (lang === 'pl' ? '' : '?lang=' + lang);
+    const file = demoPages.has(page) ? 'demos/' + page + '/index.html' : page + '.html';
+    return file + (lang === 'pl' ? '' : '?lang=' + lang);
   }
   function canonical(page, lang, project) {
     return new URL(page === 'index' && lang === 'pl' ? './' : path(page, lang, project), base).href;
@@ -87,12 +94,13 @@ const web4bizSeo = (() => {
     const rootPath = new URL(base).pathname;
     if (!url.pathname.startsWith(rootPath)) return href;
     const relativePath = url.pathname.slice(rootPath.length);
-    if (relativePath.includes('/')) return href;
+    const demo = demoPage(relativePath);
+    if (!demo && relativePath.includes('/')) return href;
     const file = relativePath || 'index.html';
     const match = file.match(casePattern);
     const page = match || file === 'case-study.html' ? 'case-study'
       : file === 'o-firmie.html' ? 'about'
-      : file === 'privacy-policy.html' ? 'polityka-prywatnosci' : file.replace(/(-en)?\.html$/, '');
+      : file === 'privacy-policy.html' ? 'polityka-prywatnosci' : demo || file.replace(/(-en)?\.html$/, '');
     if (page !== 'case-study' && !pages[page]) return href;
     const id = url.searchParams.get('project') || (match && match[1]);
     if (page === 'case-study' && !id) return href;
@@ -149,8 +157,9 @@ const web4bizSeo = (() => {
     if (project) document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(caseSchema(project, lang));
   }
   function updateUrl(page, lang, project, push = false) {
-    const url = new URL(path(page, lang, project), location.href);
     const previous = new URL(location.href);
+    const destination = path(page, lang, project);
+    const url = new URL(demoPages.has(page) ? destination.split('/').pop() : destination, location.href);
     previous.searchParams.delete('project');
     previous.searchParams.delete('lang');
     previous.searchParams.forEach((value, key) => url.searchParams.append(key, value));
