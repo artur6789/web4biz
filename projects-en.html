@@ -142,7 +142,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=326989a14d6d"></script>
+  <script src="projects-data.js?v=606db417685b"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/projects.css?v=6eb21a9a28e9">
@@ -527,7 +527,7 @@
             </div>
             <div class="row-actions">
               <a class="btn-card-primary tactile" href="case-studies/gemba/en.html" :href="web4bizSeo.link('case-study.html?project=gemba', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Read case study</span> →</a>
-              <a class="btn-card-secondary tactile" href="https://www.web4biz.pl/gemba/" :href="web4bizSeo.link('https://www.web4biz.pl/gemba/', lang)" target="_blank" rel="noopener noreferrer"><span x-text="projectLinkLabel(lang)">Open website</span> ↗</a>
+              <a class="btn-card-secondary tactile" href="https://www.web4biz.pl/gemba/" :href="web4bizSeo.link('https://www.web4biz.pl/gemba/', lang)" target="_blank" rel="noopener noreferrer"><span x-text="lang === 'it' ? project.liveLabel.it : projectLinkLabel(lang)">Open website</span> ↗</a>
             </div>
           </div>
         </article>
