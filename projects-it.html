@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it" :lang="lang" x-data="projectsPageApp()" x-init="$nextTick(() => updateDocumentMetadata())" :data-theme="direction" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style id="mobile-project-preview">
+    @media (max-width: 960px) {
+      /* Give the graphic a grid row even when its absolutely positioned art
+         does not contribute to its parent's size. */
+      .row-art-box.preview-link { width: 100%; aspect-ratio: auto; }
+      .row-art-box.preview-link::before { content: ""; display: block; padding-top: 54.05%; }
+    }
+    @supports not (font-size: 1cqw) {
+      @media (max-width: 960px) {
+        .row-art-box.preview-link .pv-canvas {
+          width: 100%;
+          height: 100%;
+          font-size: calc(1vw - .32px);
+        }
+      }
+    }
+  </style>
+  <style id="initial-colors">
+    html { color-scheme: light; background-color: #f4f2e9; color: #172019; }
+    html[data-theme="forest"] { color-scheme: dark; background-color: #141a16; color: #f0f2e9; }
+    html[data-theme="bento"] { color-scheme: dark; background-color: #07090b; color: #f4f6f8; }
+  </style>
+  <script>
+    (() => {
+      let theme = 'editorial';
+      try {
+        const saved = localStorage.getItem('w4b_theme');
+        if (saved === 'forest' || saved === 'bento') theme = saved;
+      } catch { /* Storage may be unavailable in private browsing. */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <title>Portfolio di siti web e applicazioni | web4biz.pl</title>
+  <link rel="canonical" href="https://www.web4biz.pl/projects-it.html">
+  <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/projects.html">
+  <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/projects-en.html">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/projects-it.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/projects.html">
+  <meta property="og:site_name" content="web4biz.pl">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Esplora progetti reali e concept, da un pianificatore di tratte a un menù per pizza con teglia interattiva.">
+  <meta property="og:title" content="Portfolio di siti web e applicazioni | web4biz.pl">
+  <meta property="og:description" content="Esplora progetti reali e concept, da un pianificatore di tratte a un menù per pizza con teglia interattiva.">
+  <meta property="og:url" content="https://www.web4biz.pl/projects-it.html">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz-it.png?v=3814e44aaebd">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="web4biz.pl – siti e strumenti per aziende B2B">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz-it.png?v=3814e44aaebd">
+  <meta name="twitter:title" content="Portfolio di siti web e applicazioni | web4biz.pl">
+  <meta name="twitter:description" content="Esplora progetti reali e concept, da un pianificatore di tratte a un menù per pizza con teglia interattiva.">
+
+  <meta name="robots" content="index, follow"/>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+
+  <!-- OpenGraph & Social Preview -->
+
+  <!-- Dane strukturalne Schema.org (CollectionPage + ItemList) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Portfolio di siti web e applicazioni | web4biz.pl",
+  "description": "Esplora progetti reali e concept, da un pianificatore di tratte a un menù per pizza con teglia interattiva.",
+  "inLanguage": "it",
+  "url": "https://www.web4biz.pl/projects-it.html",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "AD REM T2 – Trasporti, logistica e spedizioni",
+        "url": "https://www.web4biz.pl/case-studies/adremt2/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "CK Ad Rem – Studio contabile",
+        "url": "https://www.web4biz.pl/case-studies/ckadrem/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "PM Classics",
+        "url": "https://www.web4biz.pl/case-studies/pmclassics/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "KUBATURA – Traslochi aziendali",
+        "url": "https://www.web4biz.pl/case-studies/kubatura/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "玄 GEMBA – Strumenti Lean e Six Sigma",
+        "url": "https://www.web4biz.pl/case-studies/gemba/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "BDC Academy – Formazione BDC per l’auto",
+        "url": "https://www.web4biz.pl/case-studies/bdcacademy/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "HAUHAUS – Centro diurno di quartiere per cani",
+        "url": "https://www.web4biz.pl/case-studies/hauhaus/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "PIEC® – Pane a lievitazione naturale",
+        "url": "https://www.web4biz.pl/case-studies/piec/it.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "More Dough – Pizzeria e teglia interattiva",
+        "url": "https://www.web4biz.pl/case-studies/more-dough/it.html"
+      }
+    ]
+  }
+}
+  </script>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/space-grotesk-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <!-- Wspólne dane projektów + Alpine.js -->
+  <script src="projects-data.js?v=326989a14d6d"></script>
+  <script defer src="vendor/alpine-3.17.5.min.js"></script>
+
+  <link rel="stylesheet" href="assets/projects.css?v=6eb21a9a28e9">
+  <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
+  <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
+  <script src="project-previews.js?v=f9c46e5459cf"></script>
+  <script src="seo.js?v=6f236ea2aec9"></script>
+  <!-- w4 nav assets:start -->
+  <link rel="stylesheet" href="assets/site-navigation.css?v=9240ec87a3f6">
+  <script src="assets/site-navigation.js?v=2ec3a1638a7c"></script>
+  <!-- w4 nav assets:end -->
+</head>
+
+<body>
+  <!-- w4 nav:start -->
+  <div class="portfolio-nav w4-nav" @keydown.escape.window="mobileMenuOpen = false">
+    <div class="page-wrap">
+      <header class="nav-wrap">
+        <a href="index-it.html" :href="web4bizNavHref('index', lang)" class="wordmark">
+          web<span class="wordmark-accent">4</span>biz<span>.pl</span>
+          <span class="wordmark-sub">by archie.</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigazione principale">
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-it.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Progetti (9)</span></a><a href="chi-sono.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>Chi sono</span></a><a href="index-it.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contatti</span></a></div>
+        </nav>
+        <div class="nav-actions">
+          <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
+            <summary class="lang-btn tactile" aria-label="Cambia lingua">IT</summary>
+            <div class="locale-options"><a href="projects.html" hreflang="pl" lang="pl">Polski</a><a href="projects-en.html" hreflang="en" lang="en">English</a><a href="projects-it.html" hreflang="it" lang="it" aria-current="page">Italiano</a></div>
+          </details>
+
+          <div class="theme-dock" role="group" aria-label="Scegli il tema">
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'editorial' ? 'is-active' : ''"
+              :aria-pressed="direction === 'editorial'"
+              @click="setDirection('editorial')"
+              title="Tema 01: Chiaro (Lime & Paper)"
+              aria-label="Tema 01">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="10" cy="10" r="3.6"/>
+                <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
+              </svg>
+            </button>
+
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'forest' ? 'is-active' : ''"
+              :aria-pressed="direction === 'forest'"
+              @click="setDirection('forest')"
+              title="Tema 03: Verde scuro (Forest & Brass)"
+              aria-label="Tema 03">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="6.5"/>
+                <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
+              </svg>
+            </button>
+
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'bento' ? 'is-active' : ''"
+              :aria-pressed="direction === 'bento'"
+              @click="setDirection('bento')"
+              title="Tema 02: Notte (Obsidian & Cyan)"
+              aria-label="Tema 02">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <a href="index-it.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
+            <span>Parliamo del progetto</span>
+            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+          </a>
+
+          <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            :aria-expanded="mobileMenuOpen"
+            aria-label="Apri o chiudi il menu">
+            <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+            </svg>
+            <svg x-show="mobileMenuOpen" x-cloak viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
+        @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
+        aria-label="Menu mobile">
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-it.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Progetti (9)</span></a><a href="chi-sono.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>Chi sono</span></a><a href="index-it.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contatti</span></a></div>
+        <a href="index-it.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+          <span>Parliamo del progetto</span>
+          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <!-- w4 nav:end -->
+
+  <!-- ═══ MASTHEAD + NAWIGACJA + MOBILE DRAWER ═══ -->
+  <section class="archive-masthead" id="top">
+    <div class="page-wrap">
+
+      <div class="masthead-row">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span x-text="lang === 'it' ? &quot;PORTFOLIO PROGETTI · WEB4BIZ.PL&quot; : lang === 'pl' ? 'KATALOG REALIZACJI · WEB4BIZ.PL' : 'PROJECT ARCHIVE · WEB4BIZ.PL'">PORTFOLIO PROGETTI · WEB4BIZ.PL</span>
+          </p>
+          <h1 class="archive-title">
+            <span x-text="lang === 'it' ? &quot;Tutti i &quot; : lang === 'pl' ? 'Wszystkie ' : 'All '">Tutti i </span>
+            <span class="archive-title-accent" x-text="lang === 'it' ? &quot;progetti.&quot; : lang === 'pl' ? 'projekty.' : 'projects.'">progetti.</span>
+          </h1>
+        </div>
+        <p class="archive-lead" x-text="lang === 'it' ? &quot;Tutti i siti B2B, i calcolatori interattivi e le applicazioni web su misura. Apri i progetti o leggi i casi studio per scoprire come sono stati realizzati.&quot; : lang === 'pl'
+          ? 'Pełne zestawienie stron B2B, interaktywnych kalkulatorów oraz aplikacji webowych. Każdy projekt możesz otworzyć na żywo lub przeanalizować od kuchni w Case Study.'
+          : 'Complete archive of B2B websites, interactive estimators, and custom web applications. Launch every live build or explore the architecture behind it in the Case Study.'">Tutti i siti B2B, i calcolatori interattivi e le applicazioni web su misura. Apri i progetti o leggi i casi studio per scoprire come sono stati realizzati.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ KATALOG PROJEKTÓW (RÓWNE, DUŻE KAFELKI - JEDEN POD DRUGIM) ═══ -->
+  <main class="section-pad">
+    <div class="page-wrap">
+
+      <!-- Filtry kategorii + dynamiczny licznik pasujących projektów -->
+      <div class="filter-row">
+        <div class="filter-bar" role="group" :aria-label="lang === 'it' ? &quot;Filtra i progetti&quot; : lang === 'pl' ? 'Filtruj projekty' : 'Filter projects'">
+          <template x-for="f in filterTabs" :key="f.id">
+            <button type="button" class="filter-pill tactile"
+              :class="activeFilter === f.id ? 'is-active' : ''"
+              :aria-pressed="activeFilter === f.id"
+              @click="activeFilter = f.id"
+              x-text="f.label[lang]"></button>
+          </template>
+        </div>
+        <span class="results-meta tabular" x-text="resultsCounterLabel">PROGETTI NEL PORTFOLIO: 09</span>
+      </div>
+
+      <!-- Stos projektów - jednakowe rozmiary, jeden pod drugim -->
+      <div class="projects-stack">
+
+        <!-- ═══ 01. AD REM T2 ═══ -->
+        <article class="project-row-card" x-show="matchesFilter('adremt2')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'adremt2')}">
+          <a class="row-art-box preview-link" href="case-studies/adremt2/it.html" :href="web4bizSeo.link('case-study.html?project=adremt2', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-adremt2" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-route-map">
+      <div class="pv-top"><span>Europa / percorsi</span><span>VARSAVIA / HUB</span></div>
+      <svg viewBox="0 0 760 490" aria-hidden="true">
+                  <path class="pv-map-land" d="m101 76 41-25 34 8 24-23 39 12 28 31 34-8 30 18 27-9 30 21 41-12 30 22 43-5 24 23 43-2 23 29 40 14 13 32-19 25-35 7-5 30-28 15-12 34-34 12-15 32-39 6-20 27-37-4-20-26-31-5-18-24-36-2-19-24-31-4-13-24-32-14-10-25-32-13-15-28-35-9-9-28-31-6-12-24 20-26Z"/>
+                  <path class="pv-map-land pv-map-land-secondary" d="m73 256 38 7 28 27-10 34-33 20-30-21-9-34Zm209 172 31-22 35 9 8 22-27 21-34-7Zm286 24 32-18 25 10-12 25-31 8Zm-75-436 34-13 30 15-13 25-32-4Z"/>
+                  <g class="pv-map-borders">
+                    <path d="m199 79 21 48 39 22 25-19 34 26-9 47 28 26-10 37-31 17 2 41-32 19-17 42"/>
+                    <path d="m263 79 20 52 38 25 37-12 26 29-8 37 34 22-9 34-36 17 1 43-28 22"/>
+                    <path d="m344 91 11 42 39 23 19 39-22 30 27 25-7 39 28 26-17 39"/>
+                    <path d="m419 103 20 39 34 16 15 38-18 33 25 27-6 39 31 18"/>
+                    <path d="m493 105 18 46 36 13 15 40-20 26 26 27-12 40 26 20"/>
+                    <path d="m568 126 23 37 36 11 15 31-16 33 27 31-16 37"/>
+                  </g>
+                  <path class="pv-map-poland" d="m480 193 30-14 34 8 18 25 31 7 7 33-17 25 5 31-26 20-31-8-20 13-27-15-17-25-24-8-5-27 18-20Z"/>
+                  <g class="pv-map-cities">
+                    <circle cx="534" cy="235" r="7"/><circle cx="367" cy="252" r="6"/><circle cx="284" cy="287" r="6"/>
+                    <circle cx="412" cy="353" r="6"/><circle cx="225" cy="226" r="6"/><circle cx="319" cy="238" r="6"/>
+                  </g>
+                  <circle class="pv-map-start" cx="534" cy="235" r="10"/>
+                  <text class="pv-map-label" x="550" y="240">VARSAVIA / HUB</text>
+                </svg>
+    </div>
+    <div class="pv-route-copy">
+      <small>Anteprima del percorso</small>
+      <strong>Dove?</strong>
+      <p>Scegli una destinazione sulla mappa per vedere il percorso da Varsavia.</p>
+      <small class="pv-highlight">Dispatch disponibile 24 ore su 24</small>
+    </div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Trasporti e logistica</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">JavaScript · SVG · GeoJSON</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Stima della tratta</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
+              <h2 x-text="project.cardTitle[lang]">AD REM T2 – Trasporti, logistica e spedizioni</h2>
+              <p x-text="project.cardDesc[lang]">Il cliente sceglie una destinazione, verifica la tratta da Varsavia e la allega alla richiesta di trasporto.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/adremt2/it.html" :href="web4bizSeo.link('case-study.html?project=adremt2', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="https://adremt2.pl/index2.html" :href="web4bizSeo.link('https://adremt2.pl/index2.html', lang)" target="_blank" rel="noopener noreferrer"><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ 02. CK AD REM ═══ -->
+        <article class="project-row-card" x-show="matchesFilter('ckadrem')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'ckadrem')}">
+          <a class="row-art-box preview-link" href="case-studies/ckadrem/it.html" :href="web4bizSeo.link('case-study.html?project=ckadrem', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-ckadrem" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top"><span>Ad Rem · Centro di contabilità</span><span>Varsavia</span></div>
+      <div class="pv-ck-copy"><small>B2B &amp; NGO</small>
+      <strong>Contabilità che ti permette <em>Dormire in modo sano.</em></strong>
+      <p>Contabilità per commercianti, aziende, fondazioni e associazioni.</p></div>
+      <div class="pv-ck-actions"><b>Prenota una consultazione</b><span>Per no-profit</span></div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Contabilità</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">Bootstrap 5</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Guida al servizio contabile</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
+              <h2 x-text="project.cardTitle[lang]">CK Ad Rem – Studio contabile</h2>
+              <p x-text="project.cardDesc[lang]">Percorsi distinti per aziende ed enti non profit aiutano a trovare rapidamente il servizio contabile pertinente.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/ckadrem/it.html" :href="web4bizSeo.link('case-study.html?project=ckadrem', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="https://ck-adrem.pl" :href="web4bizSeo.link('https://ck-adrem.pl', lang)" target="_blank" rel="noopener noreferrer"><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ 03. PM CLASSICS (CZYSTA CIEMNA KARTA BEZ OBRAZKA Z WIKIPEDII) ═══ -->
+        <article class="project-row-card" x-show="matchesFilter('pmclassics')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'pmclassics')}">
+          <a class="row-art-box preview-link" href="case-studies/pmclassics/it.html" :href="web4bizSeo.link('case-study.html?project=pmclassics', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-pmclassics" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top"><span>PM Classics</span><span>PL · EN · NO</span></div>
+      <div class="pv-pm-copy"><small>L'arte del restauro</small>
+        <strong>Una nuova vita per<br><em>i classici.</em></strong></div>
+      <div class="pv-top"><span>Garage virtuale</span><span>EUR · PLN · NOK</span></div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Veicoli d’epoca</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">Alpine.js · Tailwind CSS</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Catalogo e modulo per le richieste</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">PM Classics</h2>
+              <p x-text="project.cardDesc[lang]">I collezionisti filtrano gli annunci, confrontano i prezzi nella loro valuta e includono un modello specifico nella richiesta.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/pmclassics/it.html" :href="web4bizSeo.link('case-study.html?project=pmclassics', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/pmclassics/index.html?lang=it" :href="web4bizSeo.link('demos/pmclassics/index.html', lang)" ><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ 04. KUBATURA B2B ═══ -->
+        <article class="project-row-card" x-show="matchesFilter('kubatura')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'kubatura')}">
+          <a class="row-art-box preview-link" href="case-studies/kubatura/it.html" :href="web4bizSeo.link('case-study.html?project=kubatura', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-kubatura" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top"><span><b>B2B</b> KUBATURA.</span><span>24 m³ / 3.5 t</span></div>
+      <strong class="pv-truck-title"><em>Sposta il tuo ufficio nel fine settimana.</em><br>Di nuovo alla scrivania lunedi'.</strong>
+      <div class="pv-truck-panel"><svg viewBox="0 0 460 114" aria-hidden="true">
+                <line x1="6" y1="101" x2="454" y2="101" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M10 99 L42 84 H54 V90 L16 101 Z" fill="#ea580c"/>
+                <rect x="22" y="69" width="17" height="14" rx="2" fill="#ea580c"/>
+                <line x1="25" y1="73" x2="36" y2="73" stroke="#ffffff" stroke-width="1.5"/>
+                <rect x="54" y="8" width="272" height="82" rx="3" fill="#f8f9fb" stroke="#181a1f" stroke-width="2"/>
+                <g stroke="#e2e8f0" stroke-width="1">
+                  <line x1="108" y1="8" x2="108" y2="90"/>
+                  <line x1="162" y1="8" x2="162" y2="90"/>
+                  <line x1="216" y1="8" x2="216" y2="90"/>
+                  <line x1="270" y1="8" x2="270" y2="90"/>
+                  <line x1="54" y1="35" x2="326" y2="35"/>
+                  <line x1="54" y1="63" x2="326" y2="63"/>
+                </g>
+                <rect x="275" y="66" width="46" height="21" rx="2" fill="#181a1f"/>
+                <rect x="221" y="66" width="46" height="21" rx="2" fill="#ea580c"/>
+                <rect x="167" y="66" width="46" height="21" rx="2" fill="#181a1f"/>
+                <rect x="113" y="66" width="46" height="21" rx="2" fill="#181a1f"/>
+                <rect x="59" y="66" width="46" height="21" rx="2" fill="#ea580c"/>
+                <rect x="275" y="39" width="46" height="21" rx="2" fill="#ea580c"/>
+                <rect x="221" y="39" width="46" height="21" rx="2" fill="#181a1f"/>
+                <rect x="167" y="39" width="46" height="21" rx="2" fill="#ea580c"/>
+                <rect x="113" y="39" width="46" height="21" rx="2" fill="#181a1f"/>
+                <rect x="275" y="12" width="46" height="20" rx="2" fill="#181a1f"/>
+                <rect x="221" y="12" width="46" height="20" rx="2" fill="#181a1f"/>
+                <path d="M330 90 H426 V58 L400 28 H330 Z" fill="#181a1f"/>
+                <path d="M344 36 H392 L412 56 H344 Z" fill="#334155"/>
+                <rect x="330" y="66" width="96" height="6" fill="#ea580c"/>
+                <circle cx="108" cy="95" r="12" fill="#181a1f" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="108" cy="95" r="4.5" fill="#94a3b8"/>
+                <circle cx="384" cy="95" r="12" fill="#181a1f" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="384" cy="95" r="4.5" fill="#94a3b8"/>
+              </svg>
+        <div class="pv-top"><span>Carico · 19.8 m³ (83%)</span><span>Peso · 1,980 kg</span></div>
+      </div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Traslochi di uffici</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">Alpine.js · SVG</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Pianificatore di carico</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">KUBATURA – Traslochi aziendali</h2>
+              <p x-text="project.cardDesc[lang]">Il calcolatore verifica volume e peso dell’inventario, stima i viaggi e prepara una richiesta con l’elenco delle attrezzature.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/kubatura/it.html" :href="web4bizSeo.link('case-study.html?project=kubatura', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/kubatura/index.html?lang=it" :href="web4bizSeo.link('demos/kubatura/index.html', lang)" ><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ 05. 玄 GEMBA ═══ -->
+        <article class="project-row-card" x-show="matchesFilter('gemba')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'gemba')}">
+          <a class="row-art-box preview-link" href="case-studies/gemba/it.html" :href="web4bizSeo.link('case-study.html?project=gemba', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-gemba" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-gemba-story">
+      <small><i></i>Pensiero magro · TPS · Six Sigma</small>
+      <div><strong>Descrivi il problema.<em>Trova il metodo.</em></strong>
+        <p>Descrivi cosa va storto al lavoro. GEMBA ti suggerisce un metodo e ti guida attraverso i passaggi successivi.</p></div>
+      <div class="pv-gemba-stats"><div><b>47</b><small>Metodi</small></div><div><b>70+</b><small>Termini</small></div><div><b>5</b><small>Passi</small></div></div>
+    </div>
+    <div class="pv-gemba-form">
+      <div class="pv-top"><span>Descrivi il problema</span><span>Discussione</span></div>
+      <div class="pv-gemba-input"><span>Cosa sta succedendo al lavoro?</span><span>Dove succede? (opzionale)</span></div>
+      <div class="pv-gemba-options"><small>Prova uno.</small><div><span>Si ferma su ogni turno</span><span>Gli ordini ci vogliono settimane per spedire</span><span>Lo stesso difetto continua a tornare</span></div></div>
+      <div class="pv-gemba-submit"><span>Usa le tue parole.</span><b>Trova il mio metodo</b></div>
+    </div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Miglioramento dei processi</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">React · Tailwind CSS</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Selezione del metodo Lean</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
+              <h2 x-text="project.cardTitle[lang]">玄 GEMBA – Strumenti Lean e Six Sigma</h2>
+              <p x-text="project.cardDesc[lang]">Il team descrive il problema con parole proprie, consulta il metodo Lean suggerito e apre un piano di lavoro.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/gemba/it.html" :href="web4bizSeo.link('case-study.html?project=gemba', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="https://www.web4biz.pl/gemba/" :href="web4bizSeo.link('https://www.web4biz.pl/gemba/', lang)" target="_blank" rel="noopener noreferrer"><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row-card" x-show="matchesFilter('bdcacademy')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'bdcacademy')}">
+          <a class="row-art-box preview-link" href="case-studies/bdcacademy/it.html" :href="web4bizSeo.link('case-study.html?project=bdcacademy', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-bdcacademy" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top"><span>BDC Academy</span><span>Automobilismo</span></div>
+      <div class="pv-bdc-copy"><small>Formazione di concessionari</small>
+        <strong>Costruzioni<br>meglio. <em>BDC.</em></strong></div>
+      <div class="pv-top"><span>Vendite · Servizio · Finanza</span><span>BDC Academy</span></div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Formazione di concessionari</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">HTML · CSS · Alpine.js</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Composizione del programma formativo</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">BDC Academy – Formazione BDC per l’auto</h2>
+              <p x-text="project.cardDesc[lang]">Il responsabile di concessionaria seleziona i moduli per il team e prepara una sola richiesta con programmi e formato scelti.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/bdcacademy/it.html" :href="web4bizSeo.link('case-study.html?project=bdcacademy', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/bdc-academy/index.html?lang=it" :href="web4bizSeo.link('demos/bdc-academy/index.html', lang)" ><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row-card" x-show="matchesFilter('hauhaus')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'hauhaus')}">
+          <a class="row-art-box preview-link" href="case-studies/hauhaus/it.html" :href="web4bizSeo.link('case-study.html?project=hauhaus', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-hauhaus" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top"><span>Hauhaus</span><span>Varsavia</span></div>
+      <div class="pv-hau-copy"><small>Centro diurno per cani con giardino</small>
+        <strong>Più serenità.<br><em>Un cane più felice.</em></strong></div>
+      <div class="pv-top"><span>Giardino · 800 m2</span><span>In diretta</span></div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Centro diurno per cani</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">HTML · CSS · Alpine.js</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Pianificatore diurno</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">HAUHAUS – Centro diurno di quartiere per cani</h2>
+              <p x-text="project.cardDesc[lang]">I proprietari esplorano la giornata tipo, scelgono un piano e trasferiscono il profilo del cane nel modulo per la prima visita.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/hauhaus/it.html" :href="web4bizSeo.link('case-study.html?project=hauhaus', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/hauhaus/index.html?lang=it" :href="web4bizSeo.link('demos/hauhaus/index.html', lang)" ><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row-card" x-show="matchesFilter('piec')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'piec')}">
+          <a class="row-art-box preview-link" href="case-studies/piec/it.html" :href="web4bizSeo.link('case-study.html?project=piec', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-piec" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-top pv-piec-head"><b><img src="assets/piec-logo.png" alt="">PIEC®</b>
+      <small>Fornaio per l'inutile</small></div>
+      <div class="pv-piec-copy"><small>Panificio di agrodolce Artigianato</small>
+        <strong>No-nonsense<br>Agrodolce.</strong>
+        <p>Niente scorciatoie, solo pane davvero buono.</p></div>
+      <div class="pv-piec-range"><div><b>La ribellione</b><small>Tossico</small></div><div><b>Croissant Chaos</b><small>Materio</small></div><div><b>Brioche Baby</b><small>Dolcezza</small></div><div><b>Baguette ribelli</b><small>Crusty</small></div></div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Ristorazione</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">Framer</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Guida ai prodotti del forno</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">PIEC® – Pane a lievitazione naturale</h2>
+              <p x-text="project.cardDesc[lang]">PIEC® combina nomi e tipografia distintivi con categorie chiare, per aiutare il visitatore a riconoscere il marchio e scoprire l’offerta.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/piec/it.html" :href="web4bizSeo.link('case-study.html?project=piec', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="https://rotating-baguette-637711.framer.app/" :href="web4bizSeo.link('https://rotating-baguette-637711.framer.app/', lang)" target="_blank" rel="noopener noreferrer"><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row-card" x-show="matchesFilter('more-dough')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'more-dough')}">
+          <a class="row-art-box preview-link" href="case-studies/more-dough/it.html" :href="web4bizSeo.link('case-study.html?project=more-dough', lang)" aria-label="More Dough - case study" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-more-dough" lang="it" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-dough-copy">
+        <small>More Dough</small>
+        <strong>Componi la tua teglia.</strong>
+        <div class="pv-dough-options"><div><span>Pomodoro e basilico</span><b>14 zł</b></div><div><span>Pepperoni</span><b>18 zł</b></div><div><span>Patate e rosmarino</span><b>16 zł</b></div></div>
+      </div>
+      <div class="pv-dough-tray">
+        <img src="demos/more-dough/assets/img/blacha/okienko-720.webp" alt="" width="720" height="720" loading="lazy">
+        <img class="pv-dough-piece" src="demos/more-dough/assets/img/blacha/pomidor-384.webp" alt="" width="384" height="384" loading="lazy"><img class="pv-dough-piece" src="demos/more-dough/assets/img/blacha/pepperoni-384.webp" alt="" width="384" height="384" loading="lazy"><img class="pv-dough-piece" src="demos/more-dough/assets/img/blacha/ziemniak-384.webp" alt="" width="384" height="384" loading="lazy"><img class="pv-dough-piece" src="demos/more-dough/assets/img/blacha/pomidor-384.webp" alt="" width="384" height="384" loading="lazy">
+      </div></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Settore</dt>
+                  <dd x-text="project.industry[lang]">Ristorazione</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Tecnologia</dt>
+                  <dd x-text="project.technology[lang]">Astro · TypeScript · CSS</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
+                  <dd x-text="project.tool[lang]">Configuratore per comporre la teglia</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
+              <h2 x-text="project.cardTitle[lang]">More Dough – Pizzeria e teglia interattiva</h2>
+              <p x-text="project.cardDesc[lang]">Un sito concettuale per una pizzeria al taglio. Scegli i tranci, controlla il totale e manda la tua combinazione agli amici.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/more-dough/it.html" :href="web4bizSeo.link('case-study.html?project=more-dough', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/more-dough/it.html" :href="web4bizSeo.link('demos/more-dough/index.html', lang)" :hreflang="lang === 'it' ? 'it' : 'pl'"><span x-text="projectLinkLabel(lang)">Apri il sito</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ DOLNY BANER CTA ═══ -->
+  <section class="cta-band">
+    <div class="page-wrap cta-band-inner">
+      <div>
+        <p class="eyebrow" style="margin-bottom:10px;">
+          <span class="eyebrow-dot"></span>
+          <span x-text="lang === 'it' ? &quot;HAI UN PROGETTO IN MENTE?&quot; : lang === 'pl' ? 'KOLEJNY PROJEKT MOŻE BYĆ TWÓJ' : 'READY FOR YOUR BUILD?'">HAI UN PROGETTO IN MENTE?</span>
+        </p>
+        <h2 style="margin:0; font:600 clamp(1.9rem, 3.6vw, 3.1rem)/1.02 var(--display); letter-spacing:-0.06em;"
+          x-text="lang === 'it' ? &quot;Progettiamo uno strumento per la tua azienda.&quot; : lang === 'pl' ? 'Porozmawiajmy o narzędziu dla Twojej firmy.' : 'Let’s build a tool tailored to your business.'">Progettiamo uno strumento per la tua azienda.</h2>
+      </div>
+      <a href="index-it.html#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" class="btn-primary tactile">
+        <span x-text="lang === 'it' ? &quot;Scegli un pacchetto e chiedi un preventivo&quot; : lang === 'pl' ? 'Wybierz pakiet i wyceń projekt' : 'Choose a tier &amp; get a quote'">Scegli un pacchetto e chiedi un preventivo</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
+    <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+      <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+        <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="informativa-privacy.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'it' ? &quot;Informativa sulla privacy&quot; : lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Informativa sulla privacy</a>
+        <a href="#top" x-text="lang === 'it' ? &quot;↑ Torna in alto&quot; : lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Torna in alto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/projects.js?v=75585ae5ba8b"></script>
+</body>
+</html>

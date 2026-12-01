@@ -11,21 +11,19 @@ function versionedAsset(file) {
 
 const [style, script, contactStyle, contactScript] = ['site-navigation.css', 'site-navigation.js', 'contact-email.css', 'contact-email.js'].map(versionedAsset);
 
-function navHtml(page, lang, count, prefix) {
-  const pl = lang === 'pl';
-  const home = prefix ? prefix + (pl ? '' : 'index-en.html') : (pl ? 'index.html' : 'index-en.html');
-  const other = pl ? 'en' : 'pl';
+function navHtml(page, lang, count, prefix, project) {
+  const localize = (pl, en, it) => ({ pl, en, it })[lang];
+  const home = prefix + (lang === 'pl' ? 'index.html' : seo.path('index', lang));
   const utility = ['about', 'polityka-prywatnosci', '404'].includes(page);
-  const utilityScope = utility
-    ? ` x-data="web4bizUtilityNav('${lang}', '${page === '404' ? 'index-en.html' : seo.path(page, other)}')"`
-    : '';
+  const utilityScope = utility ? ` x-data="web4bizUtilityNav('${lang}')"` : '';
+  const localePage = page === 'case-study' && !project ? 'index' : page;
+  const localeLinks = [['pl', 'Polski'], ['en', 'English'], ['it', 'Italiano']].map(([code, name]) =>
+    `<a href="${prefix + (localePage === 'index' && code === 'pl' ? 'index.html' : seo.path(localePage, code, project))}" hreflang="${code}" lang="${code}"${lang === code ? ' aria-current="page"' : ''}>${name}</a>`
+  ).join('');
   const links = [
-    { page: 'projects', url: prefix + seo.path('projects', lang),
-      copy: `${pl ? 'Projekty' : 'Projects'} (${count})`, expression: `(lang === 'pl' ? 'Projekty' : 'Projects') + ' (${count})'` },
-    { page: 'about', url: prefix + seo.path('about', lang),
-      copy: pl ? 'O firmie' : 'About', expression: "lang === 'pl' ? 'O firmie' : 'About'" },
-    { page: 'index', hash: '#contact', url: home + '#contact',
-      copy: pl ? 'Kontakt' : 'Contact', expression: "lang === 'pl' ? 'Kontakt' : 'Contact'" }
+    { page: 'projects', url: prefix + seo.path('projects', lang), copy: `${localize('Projekty', 'Projects', 'Progetti')} (${count})` },
+    { page: 'about', url: prefix + seo.path('about', lang), copy: localize('O firmie', 'About', 'Chi sono') },
+    { page: 'index', hash: '#contact', url: home + '#contact', copy: localize('Kontakt', 'Contact', 'Contatti') }
   ];
   const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>';
   const icons = {
@@ -38,7 +36,7 @@ function navHtml(page, lang, count, prefix) {
       const current = !link.hash && page === link.page ? ' aria-current="page"'
         : link.page === 'projects' && page === 'case-study' ? ' aria-current="true"' : '';
       const onClick = mobile ? ' @click="mobileMenuOpen = false"' : '';
-      return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[link.page]}</svg><span x-text="${link.expression}">${link.copy}</span></a>`;
+      return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[link.page]}</svg><span>${link.copy}</span></a>`;
     });
     return `<div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span>${items.join('')}</div>`;
   }
@@ -49,21 +47,22 @@ function navHtml(page, lang, count, prefix) {
           web<span class="wordmark-accent">4</span>biz<span>.pl</span>
           <span class="wordmark-sub">by archie.</span>
         </a>
-        <nav class="nav-links" aria-label="${pl ? 'Główna nawigacja' : 'Main navigation'}" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
+        <nav class="nav-links" aria-label="${localize('Główna nawigacja', 'Main navigation', 'Navigazione principale')}">
           ${tabs(false)}
         </nav>
         <div class="nav-actions">
-          <button type="button" class="lang-btn tactile" @click="toggleLang()"
-            :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-            x-text="lang === 'pl' ? 'EN' : 'PL'">${pl ? 'EN' : 'PL'}</button>
+          <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
+            <summary class="lang-btn tactile" aria-label="${localize('Zmień język', 'Change language', 'Cambia lingua')}">${lang.toUpperCase()}</summary>
+            <div class="locale-options">${localeLinks}</div>
+          </details>
 
-          <div class="theme-dock" role="group" :aria-label="lang === 'pl' ? 'Wybierz motyw kolorystyczny' : 'Choose color theme'">
+          <div class="theme-dock" role="group" aria-label="${localize('Wybierz motyw kolorystyczny', 'Choose color theme', 'Scegli il tema')}">
             <button type="button" class="theme-icon-btn tactile"
               :class="direction === 'editorial' ? 'is-active' : ''"
               :aria-pressed="direction === 'editorial'"
               @click="setDirection('editorial')"
-              :title="lang === 'pl' ? 'Widok 01: Jasny (Lime & Paper)' : 'View 01: Light (Lime & Paper)'"
-              :aria-label="lang === 'pl' ? 'Widok 01' : 'View 01'">
+              title="${localize('Widok 01: Jasny (Lime & Paper)', 'View 01: Light (Lime & Paper)', 'Tema 01: Chiaro (Lime & Paper)')}"
+              aria-label="${localize('Widok 01', 'View 01', 'Tema 01')}">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                 <circle cx="10" cy="10" r="3.6"/>
                 <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
@@ -74,8 +73,8 @@ function navHtml(page, lang, count, prefix) {
               :class="direction === 'forest' ? 'is-active' : ''"
               :aria-pressed="direction === 'forest'"
               @click="setDirection('forest')"
-              :title="lang === 'pl' ? 'Widok 03: Półmrok (Forest & Brass)' : 'View 03: Dusk (Forest & Brass)'"
-              :aria-label="lang === 'pl' ? 'Widok 03' : 'View 03'">
+              title="${localize('Widok 03: Półmrok (Forest & Brass)', 'View 03: Dusk (Forest & Brass)', 'Tema 03: Verde scuro (Forest & Brass)')}"
+              aria-label="${localize('Widok 03', 'View 03', 'Tema 03')}">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="10" cy="10" r="6.5"/>
                 <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
@@ -86,8 +85,8 @@ function navHtml(page, lang, count, prefix) {
               :class="direction === 'bento' ? 'is-active' : ''"
               :aria-pressed="direction === 'bento'"
               @click="setDirection('bento')"
-              :title="lang === 'pl' ? 'Widok 02: Nocny (Obsidian & Cyan)' : 'View 02: Night (Obsidian & Cyan)'"
-              :aria-label="lang === 'pl' ? 'Widok 02' : 'View 02'">
+              title="${localize('Widok 02: Nocny (Obsidian & Cyan)', 'View 02: Night (Obsidian & Cyan)', 'Tema 02: Notte (Obsidian & Cyan)')}"
+              aria-label="${localize('Widok 02', 'View 02', 'Tema 02')}">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
               </svg>
@@ -95,14 +94,14 @@ function navHtml(page, lang, count, prefix) {
           </div>
 
           <a href="${home}#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
-            <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">${pl ? 'Wyceń projekt' : 'Start a project'}</span>
+            <span>${localize('Wyceń projekt', 'Start a project', 'Parliamo del progetto')}</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
 
           <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
             @click="mobileMenuOpen = !mobileMenuOpen"
             :aria-expanded="mobileMenuOpen"
-            :aria-label="lang === 'pl' ? 'Otwórz menu nawigacji' : 'Toggle navigation menu'">
+            aria-label="${localize('Otwórz menu nawigacji', 'Toggle navigation menu', 'Apri o chiudi il menu')}">
             <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
             </svg>
@@ -114,10 +113,10 @@ function navHtml(page, lang, count, prefix) {
       </header>
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
-        :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
+        aria-label="${localize('Menu mobilne', 'Mobile navigation', 'Menu mobile')}">
         ${tabs(true)}
         <a href="${home}#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">${pl ? 'Wyceń projekt' : 'Start a project'}</span>
+          <span>${localize('Wyceń projekt', 'Start a project', 'Parliamo del progetto')}</span>
           ${arrow}
         </a>
       </nav>
@@ -125,7 +124,7 @@ function navHtml(page, lang, count, prefix) {
   </div>`;
 }
 
-module.exports = function withSiteNavigation(html, page, lang, { count }) {
+module.exports = function withSiteNavigation(html, page, lang, { count, project }) {
   // 404 can be served for a missing nested URL, so its links use the deployment root.
   const prefix = page === '404' ? (process.env.WEB4BIZ_BASE_PATH || '/web4biz/') : '';
   const alpine = ['about', 'polityka-prywatnosci', '404'].includes(page)
@@ -142,7 +141,7 @@ module.exports = function withSiteNavigation(html, page, lang, { count }) {
     .replace(/src="assets\/about-effects\.js(?:\?v=[a-f0-9]+)?"/,
       () => 'src="' + versionedAsset('about-effects.js') + '"')
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
-      '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix) + '\n  <!-- w4 nav:end -->')
+      '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix, project) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
       `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <!-- w4 nav assets:end -->`)
     .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)

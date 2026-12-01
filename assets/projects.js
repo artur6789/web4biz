@@ -8,10 +8,10 @@ function projectsPageApp() {
         { id: 'gemba', categories: ['tools', 'react'] }
       ];
       const baseFilters = shared.filters || [
-        { id: 'b2b',   label: { pl: 'Strony B2B & SEO',    en: 'B2B & SEO Websites' } },
-        { id: 'tools', label: { pl: 'Dodatkowe narzędzia', en: 'Custom Web Tools' } },
-        { id: 'react', label: { pl: 'Aplikacje webowe', en: 'Web applications' } },
-        { id: 'brand', label: { pl: 'Marki i usługi lokalne', en: 'Consumer brands & local services' } }
+        { id: 'b2b',   label: { pl: 'Strony B2B & SEO',    en: 'B2B & SEO Websites', it: "Siti B2B e SEO" } },
+        { id: 'tools', label: { pl: 'Dodatkowe narzędzia', en: 'Custom Web Tools', it: "Strumenti web su misura" } },
+        { id: 'react', label: { pl: 'Aplikacje webowe', en: 'Web applications', it: "Applicazioni web" } },
+        { id: 'brand', label: { pl: 'Marki i usługi lokalne', en: 'Consumer brands & local services', it: "Marchi e servizi locali" } }
       ];
 
       return {
@@ -32,7 +32,8 @@ function projectsPageApp() {
               id: 'all',
               label: {
                 pl: `Wszystkie projekty (${this.projectsCount})`,
-                en: `All projects (${this.projectsCount})`
+                en: `All projects (${this.projectsCount})`,
+                it: `Tutti i progetti (${this.projectsCount})`
               }
             },
             ...this.baseFilters
@@ -40,7 +41,7 @@ function projectsPageApp() {
         },
 
         projectLinkLabel(language) {
-          return language === 'pl' ? 'Otwórz stronę' : 'Open website';
+          return language === 'it' ? "Apri il sito" : language === 'pl' ? 'Otwórz stronę' : 'Open website';
         },
 
         matchesFilter(projectId) {
@@ -58,9 +59,9 @@ function projectsPageApp() {
           const total = String(this.projectsCount).padStart(2, '0');
           const shown = String(this.visibleCount).padStart(2, '0');
           if (this.activeFilter === 'all') {
-            return this.lang === 'pl' ? `PROJEKTY W PORTFOLIO: ${total}` : `PORTFOLIO PROJECTS: ${total}`;
+            return this.lang === 'it' ? `PROGETTI NEL PORTFOLIO: ${total}` : this.lang === 'pl' ? `PROJEKTY W PORTFOLIO: ${total}` : `PORTFOLIO PROJECTS: ${total}`;
           }
-          return this.lang === 'pl' ? `WIDOCZNE: ${shown} / ${total}` : `SHOWING: ${shown} / ${total}`;
+          return this.lang === 'it' ? `VISUALIZZATI: ${shown} / ${total}` : this.lang === 'pl' ? `WIDOCZNE: ${shown} / ${total}` : `SHOWING: ${shown} / ${total}`;
         },
 
         setDirection(dir) {
@@ -69,12 +70,6 @@ function projectsPageApp() {
           try { localStorage.setItem('w4b_theme', dir); } catch { /* Keep the selection for this visit. */ }
         },
 
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('projects', this.lang);
-          this.updateDocumentMetadata();
-        },
 
         updateDocumentMetadata() {
           web4bizSeo.apply('projects', this.lang);

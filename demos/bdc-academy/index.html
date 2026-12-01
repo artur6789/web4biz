@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://www.web4biz.pl/demos/bdc-academy/index.html">
   <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/demos/bdc-academy/index.html">
   <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/demos/bdc-academy/index.html?lang=en">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/demos/bdc-academy/index.html?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/demos/bdc-academy/index.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="website">
@@ -734,7 +735,7 @@
       }
     }
   </style>
-  <script src="../../seo.js?v=06c6356400bc"></script>
+  <script src="../../seo.js?v=6f236ea2aec9"></script>
 </head>
 
 <body>
@@ -742,24 +743,26 @@
 
   <!-- ═══ MINIMAL FLOATING GLASS NAVBAR ═══ -->
   <div class="floating-nav-wrap" :class="{ 'is-hidden': navHidden }">
-    <nav class="floating-nav" :aria-label="lang === 'pl' ? 'Nawigacja główna' : 'Main navigation'">
+    <nav class="floating-nav" :aria-label="lang === 'it' ? &quot;Navigazione principale&quot; : lang === 'pl' ? 'Nawigacja główna' : 'Main navigation'">
       <a href="#top" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>BDC Academy</span>
       </a>
 
       <div class="nav-center">
-        <a href="#programs" x-text="lang === 'pl' ? 'Programy szkoleń (7)' : 'Training Programs (7)'"></a>
-        <a href="#formats" x-text="lang === 'pl' ? 'Formuła współpracy' : 'How We Work'"></a>
+        <a href="#programs" x-text="lang === 'it' ? &quot;Programmi di formazione (7)&quot; : lang === 'pl' ? 'Programy szkoleń (7)' : 'Training Programs (7)'"></a>
+        <a href="#formats" x-text="lang === 'it' ? &quot;Come lavoriamo&quot; : lang === 'pl' ? 'Formuła współpracy' : 'How We Work'"></a>
       </div>
 
       <div class="nav-right">
-        <button type="button" class="pill-lang tactile" @click="toggleLang()"
-          :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-          x-text="lang === 'pl' ? 'EN' : 'PL'"></button>
+        <select class="pill-lang tactile" aria-label="PL / EN / IT" :value="lang" @change="setLang($event.target.value)">
+          <option value="pl">PL</option>
+          <option value="en">EN</option>
+          <option value="it">IT</option>
+        </select>
 
         <a href="#book" class="pill-cta tactile">
-          <span x-text="lang === 'pl' ? 'Zamów szkolenie' : 'Book Training'"></span>
+          <span x-text="lang === 'it' ? &quot;Prenota la formazione&quot; : lang === 'pl' ? 'Zamów szkolenie' : 'Book Training'"></span>
           <span class="tabular" x-show="selectedIds.length > 0" x-text="'(' + selectedIds.length + ')'"></span>
         </a>
       </div>
@@ -775,38 +778,38 @@
       <div class="wrap hero-content">
         <div class="hero-badge reveal-hero">
           <span class="brand-dot" style="width:6px; height:6px;" aria-hidden="true"></span>
-          <span x-text="lang === 'pl' ? 'SZKOLENIA AUTOMOTIVE BDC · SPRZEDAŻ · SERWIS · F&I' : 'AUTOMOTIVE BDC TRAINING · SALES · SERVICE · F&I'"></span>
+          <span x-text="lang === 'it' ? &quot;FORMAZIONE BDC AUTOMOTIVE · VENDITE · ASSISTENZA · F&amp;I&quot; : lang === 'pl' ? 'SZKOLENIA AUTOMOTIVE BDC · SPRZEDAŻ · SERWIS · F&amp;I' : 'AUTOMOTIVE BDC TRAINING · SALES · SERVICE · F&amp;I'"></span>
         </div>
 
-        <h1 class="hero-h1 reveal-hero" x-text="lang === 'pl'
+        <h1 class="hero-h1 reveal-hero" x-text="lang === 'it' ? &quot;Dalla richiesta alla visita in concessionaria.&quot; : lang === 'pl'
           ? 'Zamień każdy lead dealera w wizytę w salonie.'
           : 'Turn Every Dealership Lead Into a Showroom Arrival.'">Zamień każdy lead dealera w wizytę w salonie.</h1>
 
-        <p class="hero-sub reveal-hero" x-text="lang === 'pl'
-          ? 'Praktyczne szkolenia dla działów Business Development Center w stacjach dealerskich. Wybierz konkretne moduły dla konsultantów Sprzedaży, Serwisu, Części, F&I oraz Kierowników BDC.'
-          : 'Hands-on training for automotive dealership Contact Centers. Select tailored modules for Sales, Service, Parts, F&I consultants, and BDC Managers.'"></p>
+        <p class="hero-sub reveal-hero" x-text="lang === 'it' ? &quot;Formazione pratica per i Contact Center dei concessionari automobilistici. Seleziona moduli su misura per Sales, Service, Parts, consulenti F&amp;I e manager BDC.&quot; : lang === 'pl'
+          ? 'Praktyczne szkolenia dla działów Business Development Center w stacjach dealerskich. Wybierz konkretne moduły dla konsultantów Sprzedaży, Serwisu, Części, F&amp;I oraz Kierowników BDC.'
+          : 'Hands-on training for automotive dealership Contact Centers. Select tailored modules for Sales, Service, Parts, F&amp;I consultants, and BDC Managers.'"></p>
 
         <div class="hero-actions reveal-hero">
           <a href="#programs" class="btn-cyan tactile">
-            <span x-text="lang === 'pl' ? 'Wybierz programy szkoleń' : 'Select Training Programs'"></span>
+            <span x-text="lang === 'it' ? &quot;Scegli i moduli&quot; : lang === 'pl' ? 'Wybierz programy szkoleń' : 'Select Training Programs'"></span>
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
           </a>
-          <a href="#formats" class="btn-secondary tactile" x-text="lang === 'pl' ? 'Jak szkolimy zespoły' : 'How We Train Teams'"></a>
+          <a href="#formats" class="btn-secondary tactile" x-text="lang === 'it' ? &quot;Come formiamo i team&quot; : lang === 'pl' ? 'Jak szkolimy zespoły' : 'How We Train Teams'"></a>
         </div>
       </div>
 
       <div class="wrap hero-visual-arc reveal-hero">
         <div class="arc-stat">
-          <span x-text="lang === 'pl' ? '01 / DOŚWIADCZENIE' : '01 / TRACK RECORD'"></span>
-          <strong x-text="lang === 'pl' ? '10+ lat budowy i coachingu BDC u liderów rynku' : '10+ years building & coaching top dealer BDCs'"></strong>
+          <span x-text="lang === 'it' ? &quot;01 / ESPERIENZA SUL CAMPO&quot; : lang === 'pl' ? '01 / DOŚWIADCZENIE' : '01 / TRACK RECORD'"></span>
+          <strong x-text="lang === 'it' ? &quot;Oltre 10 anni di esperienza nella creazione e formazione dei team BDC delle concessionarie&quot; : lang === 'pl' ? '10+ lat budowy i coachingu BDC u liderów rynku' : '10+ years building &amp; coaching top dealer BDCs'"></strong>
         </div>
         <div class="arc-stat">
-          <span x-text="lang === 'pl' ? '02 / ZAKRES STACJI' : '02 / FULL DEALERSHIP'"></span>
-          <strong x-text="lang === 'pl' ? 'Sprzedaż · Serwis · Części · F&I · Liderzy' : 'Sales · Service · Parts · F&I · Leadership'"></strong>
+          <span x-text="lang === 'it' ? &quot;02 / TUTTA LA CONCESSIONARIA&quot; : lang === 'pl' ? '02 / ZAKRES STACJI' : '02 / FULL DEALERSHIP'"></span>
+          <strong x-text="lang === 'it' ? &quot;Vendite · Assistenza · Ricambi · F&amp;I · Leadership&quot; : lang === 'pl' ? 'Sprzedaż · Serwis · Części · F&amp;I · Liderzy' : 'Sales · Service · Parts · F&amp;I · Leadership'"></strong>
         </div>
         <div class="arc-stat">
-          <span x-text="lang === 'pl' ? '03 / REZULTAT' : '03 / MEASURABLE LIFT'"></span>
-          <strong x-text="lang === 'pl' ? 'Szybszy Speed-to-Lead, wyższy Show Rate i marża' : 'Faster Speed-to-Lead, higher Show Rate & gross'"></strong>
+          <span x-text="lang === 'it' ? &quot;03 / MISURAZIONE&quot; : lang === 'pl' ? '03 / REZULTAT' : '03 / MEASURABLE LIFT'"></span>
+          <strong x-text="lang === 'it' ? &quot;Risposte più rapide, più clienti agli appuntamenti e margini migliori&quot; : lang === 'pl' ? 'Szybszy Speed-to-Lead, wyższy Show Rate i marża' : 'Faster Speed-to-Lead, higher Show Rate &amp; gross'"></strong>
         </div>
       </div>
     </section>
@@ -816,24 +819,24 @@
       <div class="wrap">
         <div class="sec-header reveal">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '01 / WYBIERZ ZAKRES SZKOLENIA' : '01 / SELECT TRAINING MODULES'"></span>
-            <h2 class="sec-h2" x-text="lang === 'pl' ? 'Programy dla każdego działu BDC.' : 'Programs built for every BDC role.'"></h2>
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;01 / SCEGLI I MODULI DI FORMAZIONE&quot; : lang === 'pl' ? '01 / WYBIERZ ZAKRES SZKOLENIA' : '01 / SELECT TRAINING MODULES'"></span>
+            <h2 class="sec-h2" x-text="lang === 'it' ? &quot;Un programma per ogni ruolo del BDC.&quot; : lang === 'pl' ? 'Programy dla każdego działu BDC.' : 'Programs built for every BDC role.'"></h2>
           </div>
-          <p class="sec-desc" x-text="lang === 'pl'
+          <p class="sec-desc" x-text="lang === 'it' ? &quot;Seleziona i moduli che servono alla concessionaria. Li ritroverai automaticamente nella richiesta di formazione.&quot; : lang === 'pl'
             ? 'Zaznacz szkolenia, których potrzebuje Twój zespół. Wybrane moduły trafią bezpośrednio do konfiguratora wyceny na dole strony.'
             : 'Click to select the modules your dealership needs. Selected programs populate your training brief automatically.'"></p>
         </div>
 
         <!-- Role Category Filter -->
-        <div class="filter-bar" role="group" :aria-label="lang === 'pl' ? 'Filtruj szkolenia' : 'Filter programs'">
+        <div class="filter-bar" role="group" :aria-label="lang === 'it' ? &quot;Filtra i programmi&quot; : lang === 'pl' ? 'Filtruj szkolenia' : 'Filter programs'">
           <button type="button" class="filter-pill tactile" :class="filter === 'all' ? 'is-active' : ''" @click="filter = 'all'"
-            x-text="lang === 'pl' ? 'Wszystkie (7)' : 'All Programs (7)'"></button>
+            x-text="lang === 'it' ? &quot;Tutti i programmi (7)&quot; : lang === 'pl' ? 'Wszystkie (7)' : 'All Programs (7)'"></button>
           <button type="button" class="filter-pill tactile" :class="filter === 'agents' ? 'is-active' : ''" @click="filter = 'agents'"
-            x-text="lang === 'pl' ? 'Konsultanci i Specjaliści (4)' : 'Department Specialists (4)'"></button>
+            x-text="lang === 'it' ? &quot;Specialisti del Dipartimento (4)&quot; : lang === 'pl' ? 'Konsultanci i Specjaliści (4)' : 'Department Specialists (4)'"></button>
           <button type="button" class="filter-pill tactile" :class="filter === 'skills' ? 'is-active' : ''" @click="filter = 'skills'"
-            x-text="lang === 'pl' ? 'Domykanie i Kompetencje Miękkie (2)' : 'Closing & Soft Skills (2)'"></button>
+            x-text="lang === 'it' ? &quot;Chiusura e competenze relazionali (2)&quot; : lang === 'pl' ? 'Domykanie i Kompetencje Miękkie (2)' : 'Closing &amp; Soft Skills (2)'"></button>
           <button type="button" class="filter-pill tactile" :class="filter === 'management' ? 'is-active' : ''" @click="filter = 'management'"
-            x-text="lang === 'pl' ? 'Kierownicy BDC (1)' : 'BDC Managers (1)'"></button>
+            x-text="lang === 'it' ? 'BDC Managers (1)' : lang === 'pl' ? 'Kierownicy BDC (1)' : 'BDC Managers (1)'"></button>
         </div>
 
         <!-- 7 Bento Program Cards -->
@@ -861,8 +864,8 @@
                   <svg x-show="isSelected(prog.id)" class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                   <svg x-show="!isSelected(prog.id)" class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                   <span x-text="isSelected(prog.id)
-                    ? (lang === 'pl' ? 'Wybrano do programu' : 'Selected in plan')
-                    : (lang === 'pl' ? 'Wybierz to szkolenie' : 'Select this training')"></span>
+                    ? (lang === 'it' ? &quot;Aggiunto al programma&quot; : lang === 'pl' ? 'Wybrano do programu' : 'Selected in plan')
+                    : (lang === 'it' ? &quot;Aggiungi questo modulo&quot; : lang === 'pl' ? 'Wybierz to szkolenie' : 'Select this training')"></span>
                 </button>
               </div>
             </article>
@@ -876,10 +879,10 @@
       <div class="wrap">
         <div class="sec-header reveal">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '02 / FORMUŁA WDROŻENIA' : '02 / ENGAGEMENT FORMATS'"></span>
-            <h2 class="sec-h2" x-text="lang === 'pl' ? 'Trzy sposoby współpracy ze stacją.' : 'Three ways to train your dealership.'"></h2>
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;02 / FORMAZIONE PROFESSIONALE&quot; : lang === 'pl' ? '02 / FORMUŁA WDROŻENIA' : '02 / ENGAGEMENT FORMATS'"></span>
+            <h2 class="sec-h2" x-text="lang === 'it' ? &quot;Tre modalità di formazione in concessionaria.&quot; : lang === 'pl' ? 'Trzy sposoby współpracy ze stacją.' : 'Three ways to train your dealership.'"></h2>
           </div>
-          <p class="sec-desc" x-text="lang === 'pl'
+          <p class="sec-desc" x-text="lang === 'it' ? &quot;Ogni sessione è costruita attorno ai lead live della tua concessionaria, alle registrazioni delle chiamate e alla teoria generica del flusso di lavoro CRM-zero.&quot; : lang === 'pl'
             ? 'Pracujemy na realnych leadach, nagraniach rozmów i procesach Twojego CRM - zero teoretycznych slajdów oderwanych od realiów salonu.'
             : 'Every session is built around your dealership’s live leads, call recordings, and CRM workflow-zero generic theory.'"></p>
         </div>
@@ -887,35 +890,35 @@
         <div class="formats-grid">
           <article class="format-card reveal">
             <div>
-              <span class="prog-num">FORMAT 01</span>
-              <h3 x-text="lang === 'pl' ? 'Audyt Tajemniczego Klienta BDC' : 'BDC Mystery Shopper Audit'"></h3>
-              <p x-text="lang === 'pl'
+              <span class="prog-num"><span x-text="lang === 'it' ? 'FORMATO 01' : 'FORMAT 01'">FORMAT 01</span></span>
+              <h3 x-text="lang === 'it' ? 'BDC Mystery Shopper Audit' : lang === 'pl' ? 'Audyt Tajemniczego Klienta BDC' : 'BDC Mystery Shopper Audit'"></h3>
+              <p x-text="lang === 'it' ? &quot;Facciamo un punto di riferimento per la velocità di risposta in tempo reale, la gestione del telefono, i follow-up e-mail e la consegna dello showroom / servizio prima dell'inizio dell'allenamento.&quot; : lang === 'pl'
                 ? 'Sprawdzamy realny czas reakcji (Speed-to-Lead), jakość rozmów telefonicznych, korespondencję e-mail oraz przekazanie klienta do salonu i serwisu.'
                 : 'We benchmark your live lead response speed, phone handling, email follow-ups, and showroom/service handoff before training starts.'"></p>
             </div>
-            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'pl' ? 'Raport + nagrania + rekomendacje' : 'Full diagnostic report + call scorecards'"></span>
+            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'it' ? &quot;Resoconto diagnostico completo + cartoline di chiamata&quot; : lang === 'pl' ? 'Raport + nagrania + rekomendacje' : 'Full diagnostic report + call scorecards'"></span>
           </article>
 
           <article class="format-card reveal">
             <div>
-              <span class="prog-num">FORMAT 02</span>
-              <h3 x-text="lang === 'pl' ? 'Warsztaty Stacjonarne w Salonie' : 'On-Site Dealership Workshops'"></h3>
-              <p x-text="lang === 'pl'
-                ? 'Intensywne 1- lub 2-dniowe szkolenia warsztatowe bezpośrednio w Twojej stacji dealerskiej, podzielone na role (Sprzedaż, Serwis, Części, F&I).'
+              <span class="prog-num"><span x-text="lang === 'it' ? 'FORMATO 02' : 'FORMAT 02'">FORMAT 02</span></span>
+              <h3 x-text="lang === 'it' ? &quot;Workshop in concessionaria&quot; : lang === 'pl' ? 'Warsztaty Stacjonarne w Salonie' : 'On-Site Dealership Workshops'"></h3>
+              <p x-text="lang === 'it' ? &quot;Workshop intensivi di gioco di ruolo di 1 o 2 giorni consegnati in loco presso la tua concessionaria per ogni team specializzato BDC.&quot; : lang === 'pl'
+                ? 'Intensywne 1- lub 2-dniowe szkolenia warsztatowe bezpośrednio w Twojej stacji dealerskiej, podzielone na role (Sprzedaż, Serwis, Części, F&amp;I).'
                 : 'Intensive 1- or 2-day hands-on role-play workshops delivered on-site at your dealership for each specialized BDC team.'"></p>
             </div>
-            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'pl' ? 'Gotowe Talk-Tracki i checklisty CRM' : 'Custom Talk-Tracks & CRM checklists'"></span>
+            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'it' ? &quot;Script di conversazione e checklist CRM su misura&quot; : lang === 'pl' ? 'Gotowe Talk-Tracki i checklisty CRM' : 'Custom Talk-Tracks &amp; CRM checklists'"></span>
           </article>
 
           <article class="format-card reveal">
             <div>
-              <span class="prog-num">FORMAT 03</span>
-              <h3 x-text="lang === 'pl' ? 'Wdrożenie 90-Dniowe i Coaching Lidera' : '90-Day Rollout & Manager Coaching'"></h3>
-              <p x-text="lang === 'pl'
+              <span class="prog-num"><span x-text="lang === 'it' ? 'FORMATO 03' : 'FORMAT 03'">FORMAT 03</span></span>
+              <h3 x-text="lang === 'it' ? &quot;Piano di 90 giorni e coaching per responsabili&quot; : lang === 'pl' ? 'Wdrożenie 90-Dniowe i Coaching Lidera' : '90-Day Rollout &amp; Manager Coaching'"></h3>
+              <p x-text="lang === 'it' ? &quot;Creazione o turnaround BDC end-to-end: assunzione di simulazioni, onboarding di agenti 30-60-90 e coaching KPI settimanale per il tuo BDC Manager.&quot; : lang === 'pl'
                 ? 'Budowa lub reorganizacja działu BDC od podstaw: rekrutacja przez symulacje, plan onboardingu 30-60-90 oraz cotygodniowy coaching Kierownika BDC.'
                 : 'End-to-end BDC build or turnaround: simulation hiring, 30-60-90 agent onboarding, and weekly KPI coaching for your BDC Manager.'"></p>
             </div>
-            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'pl' ? 'Dla pojedynczych stacji i grup dealerskich' : 'Single rooftops & multi-brand groups'"></span>
+            <span style="font:500 12px var(--mono); color:var(--cyan-bright);" x-text="lang === 'it' ? &quot;Singole concessionarie e gruppi multimarca&quot; : lang === 'pl' ? 'Dla pojedynczych stacji i grup dealerskich' : 'Single rooftops &amp; multi-brand groups'"></span>
           </article>
         </div>
       </div>
@@ -926,9 +929,9 @@
       <div class="wrap">
         <div class="booking-box">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '03 / REZERWACJA TERMINU' : '03 / REQUEST TRAINING'"></span>
-            <h2 class="sec-h2" style="margin-bottom:14px;" x-text="lang === 'pl' ? 'Zarezerwuj szkolenie dla swojego zespołu BDC.' : 'Book training for your BDC team.'"></h2>
-            <p class="sec-desc" style="margin-bottom:20px;" x-text="lang === 'pl'
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;03 / RICHIESTA FORMAZIONE&quot; : lang === 'pl' ? '03 / REZERWACJA TERMINU' : '03 / REQUEST TRAINING'"></span>
+            <h2 class="sec-h2" style="margin-bottom:14px;" x-text="lang === 'it' ? &quot;Richiedi la formazione per il tuo team BDC.&quot; : lang === 'pl' ? 'Zarezerwuj szkolenie dla swojego zespołu BDC.' : 'Book training for your BDC team.'"></h2>
+            <p class="sec-desc" style="margin-bottom:20px;" x-text="lang === 'it' ? &quot;Commuta i moduli qui sotto per modificare la selezione, inserire i dettagli della concessionaria e inviare la richiesta.&quot; : lang === 'pl'
               ? 'Kliknij moduły poniżej, aby dodać lub usunąć je z zapytania, uzupełnij dane stacji i wyślij brief.'
               : 'Toggle modules below to adjust your selection, enter your dealership details, and send your request.'"></p>
 
@@ -945,41 +948,41 @@
 
             <div style="padding-top:20px; border-top:1px solid var(--border); font-size:13px; color:var(--ink-muted); line-height:1.6;">
               <strong style="color:var(--ink); display:block;">Artur Załuska · BDC Academy</strong>
-              <span x-text="lang === 'pl' ? 'Trener Automotive Contact Center & Agile Delivery Lead' : 'Automotive Contact Center Trainer & Agile Delivery Lead'"></span><br />
+              <span x-text="lang === 'it' ? 'Automotive Contact Center Trainer &amp; Agile Delivery Lead' : lang === 'pl' ? 'Trener Automotive Contact Center &amp; Agile Delivery Lead' : 'Automotive Contact Center Trainer &amp; Agile Delivery Lead'"></span><br />
               <a href="mailto:kontakt@web4biz.pl" style="color:var(--cyan-bright); text-decoration:underline;">kontakt@web4biz.pl</a>
             </div>
           </div>
 
           <form class="form-grid" @submit.prevent="submitBooking()">
             <div>
-              <label class="field-label" for="dealer-name" x-text="lang === 'pl' ? 'Imię, nazwisko i nazwa dealera' : 'Your name & dealership'"></label>
+              <label class="field-label" for="dealer-name" x-text="lang === 'it' ? &quot;Il tuo nome e concessionaria&quot; : lang === 'pl' ? 'Imię, nazwisko i nazwa dealera' : 'Your name &amp; dealership'"></label>
               <input id="dealer-name" type="text" class="field-input" x-model="form.dealer" required
-                :placeholder="lang === 'pl' ? 'np. Jan Kowalski · Auto Group Warszawa' : 'e.g. John Smith · Metro Motors'" />
+                :placeholder="lang === 'it' ? &quot;ad esempio John Smith · Metro Motors&quot; : lang === 'pl' ? 'np. Jan Kowalski · Auto Group Warszawa' : 'e.g. John Smith · Metro Motors'" />
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="field-label" for="dealer-email" x-text="lang === 'pl' ? 'Służbowy e-mail' : 'Work email'"></label>
+                <label class="field-label" for="dealer-email" x-text="lang === 'it' ? &quot;E-mail di lavoro&quot; : lang === 'pl' ? 'Służbowy e-mail' : 'Work email'"></label>
                 <input id="dealer-email" type="email" class="field-input" x-model="form.email" required placeholder="name@dealership.com" />
               </div>
               <div>
-                <label class="field-label" for="dealer-format" x-text="lang === 'pl' ? 'Formuła' : 'Format'"></label>
+                <label class="field-label" for="dealer-format" x-text="lang === 'it' ? &quot;Formato&quot; : lang === 'pl' ? 'Formuła' : 'Format'"></label>
                 <select id="dealer-format" class="field-input" x-model="form.format">
-                  <option value="On-Site Workshop" x-text="lang === 'pl' ? 'Warsztat w salonie' : 'On-Site Workshop'"></option>
-                  <option value="Mystery Audit" x-text="lang === 'pl' ? 'Audyt BDC' : 'BDC Mystery Audit'"></option>
-                  <option value="90-Day Rollout" x-text="lang === 'pl' ? 'Wdrożenie 90-dniowe' : '90-Day Rollout'"></option>
+                  <option value="On-Site Workshop" x-text="lang === 'it' ? &quot;Workshop in concessionaria&quot; : lang === 'pl' ? 'Warsztat w salonie' : 'On-Site Workshop'"></option>
+                  <option value="Mystery Audit" x-text="lang === 'it' ? &quot;Audit BDC con cliente in incognito&quot; : lang === 'pl' ? 'Audyt BDC' : 'BDC Mystery Audit'"></option>
+                  <option value="90-Day Rollout" x-text="lang === 'it' ? &quot;Piano di 90 giorni&quot; : lang === 'pl' ? 'Wdrożenie 90-dniowe' : '90-Day Rollout'"></option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="dealer-notes" x-text="lang === 'pl' ? 'Dodatkowe informacje (liczba osób, marki, cel)' : 'Notes (team size, brands, main goal)'"></label>
+              <label class="field-label" for="dealer-notes" x-text="lang === 'it' ? &quot;Note (dimensione del team, marchi, obiettivo principale)&quot; : lang === 'pl' ? 'Dodatkowe informacje (liczba osób, marki, cel)' : 'Notes (team size, brands, main goal)'"></label>
               <textarea id="dealer-notes" class="field-input" x-model="form.notes"
-                :placeholder="lang === 'pl' ? 'np. 8 konsultantów BDC (sprzedaż + serwis), zależy nam na podniesieniu Show Rate i jakości przekazywania leadów...' : 'e.g. 8 BDC agents across sales & service, looking to improve show rate and CRM handoffs...'"></textarea>
+                :placeholder="lang === 'it' ? &quot;Ad esempio, 8 agenti BDC in tutte le vendite e il servizio, cercando di migliorare il tasso di esposizione e CRM handoffs...&quot; : lang === 'pl' ? 'np. 8 konsultantów BDC (sprzedaż + serwis), zależy nam na podniesieniu Show Rate i jakości przekazywania leadów...' : 'e.g. 8 BDC agents across sales &amp; service, looking to improve show rate and CRM handoffs...'"></textarea>
             </div>
 
             <button type="submit" class="btn-cyan tactile" style="width:100%; justify-content:center;">
-              <span x-text="lang === 'pl' ? 'Wyślij zapytanie o szkolenie (' + selectedIds.length + ')' : 'Send Training Request (' + selectedIds.length + ')'"></span>
+              <span x-text="lang === 'it' ? 'Invia richiesta di formazione (' + selectedIds.length + ')' : lang === 'pl' ? 'Wyślij zapytanie o szkolenie (' + selectedIds.length + ')' : 'Send Training Request (' + selectedIds.length + ')'"></span>
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </button>
           </form>
@@ -992,17 +995,17 @@
   <div class="selection-dock" x-show="selectedIds.length > 0" x-cloak>
     <div style="font-size:13px; font-weight:600; color:var(--ink);">
       <span class="tabular" style="color:var(--cyan-bright); font-weight:800;" x-text="selectedIds.length"></span>
-      <span x-text="lang === 'pl' ? ' wybrane programy szkoleniowe BDC' : ' BDC training programs selected'"></span>
+      <span x-text="lang === 'it' ? &quot; Programmi di formazione BDC selezionati&quot; : lang === 'pl' ? ' wybrane programy szkoleniowe BDC' : ' BDC training programs selected'"></span>
     </div>
     <a href="#book" class="btn-cyan tactile" style="min-height:40px; padding:0 18px; font-size:13px;">
-      <span x-text="lang === 'pl' ? 'Przejdź do wyceny →' : 'Configure & Book →'"></span>
+      <span x-text="lang === 'it' ? &quot;Configura e prenota →&quot; : lang === 'pl' ? 'Przejdź do wyceny →' : 'Configure &amp; Book →'"></span>
     </a>
   </div>
 
   <footer style="border-top:1px solid var(--border); padding:28px 0; font:500 12px var(--mono); color:var(--ink-muted);">
     <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
       <span><strong style="color:var(--ink);">BDC Academy</strong> · Artur Załuska</span>
-      <span>© 2026 BDC Academy · Automotive Contact Center Training</span>
+      <span><span x-text="lang === 'it' ? '© 2026 BDC Academy · Formazione per contact center automotive' : '© 2026 BDC Academy · Automotive Contact Center Training'">© 2026 BDC Academy · Automotive Contact Center Training</span></span>
     </div>
   </footer>
 
@@ -1028,12 +1031,13 @@
             group: 'agents',
             wide: false,
             tag: 'SALES BDC',
-            duration: { pl: '1–2 dni', en: '1–2 Days' },
-            short: { pl: '01 · Sprzedaż', en: '01 · Sales BDC' },
-            title: { pl: 'Konsultanci Sprzedaży (Sales BDC)', en: 'Sales BDC Consultants' },
+            duration: { pl: '1–2 dni', en: '1–2 Days', it: "1–2 Giorni" },
+            short: { pl: '01 · Sprzedaż', en: '01 · Sales BDC', it: "01 · Vendite BDC" },
+            title: { pl: 'Konsultanci Sprzedaży (Sales BDC)', en: 'Sales BDC Consultants', it: "Consulenti BDC vendite" },
             summary: {
               pl: 'Skuteczna obsługa zapytań o auta nowe, używane (CPO) i odkup (trade-in) od pierwszej minuty po przekazanie klienta do salonu.',
-              en: 'High-conversion handling of new, used (CPO), and trade-in leads from first response to showroom arrival.'
+              en: 'High-conversion handling of new, used (CPO), and trade-in leads from first response to showroom arrival.',
+              it: "Gestione ad alta conversione di nuovi, usati (CPO) e trade-in lead dalla prima risposta all'arrivo dello showroom."
             },
             outcomes: {
               pl: [
@@ -1047,6 +1051,12 @@
                 '5-step natural qualification without sounding like an interrogation',
                 'Cold-lead re-engagement using price, stock, and trade-in triggers',
                 'Actionable CRM handoff notes so showroom advisors are fully prepared'
+              ],
+              it: [
+                "Risposte veloci su misura per l'intento dell'acquirente",
+                "5 passaggi di qualificazione naturale senza sembrare un interrogatorio",
+                "Riimpegno a freddo utilizzando trigger di prezzo, azioni e trade-in",
+                "Note di handoff CRM attuabili in modo che i consulenti dello showroom siano completamente preparati"
               ]
             }
           },
@@ -1056,12 +1066,13 @@
             group: 'agents',
             wide: false,
             tag: 'SERVICE BDC',
-            duration: { pl: '1–2 dni', en: '1–2 Days' },
-            short: { pl: '02 · Serwis', en: '02 · Service BDC' },
-            title: { pl: 'Konsultanci Serwisu (Service BDC)', en: 'Service BDC Advisors' },
+            duration: { pl: '1–2 dni', en: '1–2 Days', it: "1–2 Giorni" },
+            short: { pl: '02 · Serwis', en: '02 · Service BDC', it: "02 · Servizio BDC" },
+            title: { pl: 'Konsultanci Serwisu (Service BDC)', en: 'Service BDC Advisors', it: "Consulenti BDC assistenza" },
             summary: {
               pl: 'Zamiana biernej recepcji telefonicznej w proaktywne doradztwo serwisowe, które zapełnia podnośniki i podnosi wartość zlecenia (RO).',
-              en: 'Transforming reactive phone scheduling into proactive service advisory that fills bays and raises repair order value.'
+              en: 'Transforming reactive phone scheduling into proactive service advisory that fills bays and raises repair order value.',
+              it: "Trasformare la pianificazione reattiva del telefono in un servizio di consulenza proattiva che riempie le baie e aumenta il valore dell'ordine di riparazione."
             },
             outcomes: {
               pl: [
@@ -1075,6 +1086,12 @@
                 'Inbound upselling of seasonal packages and inspections during booking',
                 'Proactive retention outreach by mileage, warranty expiry, and recalls',
                 'Balancing shop bay capacity and courtesy-car scheduling'
+              ],
+              it: [
+                "Comunicare il valore di manutenzione in un linguaggio chiaro e affidabile",
+                "Upselling in entrata di pacchetti stagionali e ispezioni durante la prenotazione",
+                "Estensione proattiva della conservazione per chilometraggio, scadenza della garanzia e richiami",
+                "Capacità della baia del negozio di equilibratura e programmazione dell'automobile di cortesia"
               ]
             }
           },
@@ -1084,12 +1101,13 @@
             group: 'agents',
             wide: false,
             tag: 'PARTS & ACCESSORIES',
-            duration: { pl: '1 dzień', en: '1 Day' },
-            short: { pl: '03 · Części i Akcesoria', en: '03 · Parts & Accessories' },
-            title: { pl: 'Dział Części i Akcesoriów', en: 'Parts & Accessories BDC' },
+            duration: { pl: '1 dzień', en: '1 Day', it: "1 giorno" },
+            short: { pl: '03 · Części i Akcesoria', en: '03 · Parts & Accessories', it: "03 · Parti e accessori" },
+            title: { pl: 'Dział Części i Akcesoriów', en: 'Parts & Accessories BDC', it: "Ricambi e accessori BDC" },
             summary: {
               pl: 'Aktywna sprzedaż akcesoriów przed odbiorem auta oraz pełna synchronizacja dostępności części między BDC, serwisem i magazynem.',
-              en: 'Proactive pre-delivery accessory sales and zero-delay parts alignment between BDC, service, and warehouse.'
+              en: 'Proactive pre-delivery accessory sales and zero-delay parts alignment between BDC, service, and warehouse.',
+              it: "Vendita di accessori pre-consegna proattiva e allineamento delle parti a zero ritardi tra BDC, assistenza e magazzino."
             },
             outcomes: {
               pl: [
@@ -1103,6 +1121,12 @@
                 'Pre-visit parts availability checks to eliminate service bay delays',
                 'Outbound seasonal tire, wheel, and kit campaigns',
                 'Streamlined order workflow and faster parts inventory turnover'
+              ],
+              it: [
+                "Proposta di accessori prima della consegna del veicolo",
+                "Verifica disponibilità parti pre-visita per eliminare i ritardi della baia di servizio",
+                "Campagne per pneumatici, ruote e kit stagionali",
+                "Flusso di lavoro dell'ordine semplificato e fatturato dell'inventario delle parti più veloci"
               ]
             }
           },
@@ -1112,12 +1136,13 @@
             group: 'agents',
             wide: false,
             tag: 'F&I BDC',
-            duration: { pl: '1 dzień', en: '1 Day' },
-            short: { pl: '04 · Finanse (F&I)', en: '04 · F&I BDC' },
-            title: { pl: 'Finanse i Ubezpieczenia (F&I)', en: 'Finance & Insurance (F&I)' },
+            duration: { pl: '1 dzień', en: '1 Day', it: "1 giorno" },
+            short: { pl: '04 · Finanse (F&I)', en: '04 · F&I BDC', it: '04 · F&I BDC' },
+            title: { pl: 'Finanse i Ubezpieczenia (F&I)', en: 'Finance & Insurance (F&I)', it: "Finanza e Assicurazione (F&I)" },
             summary: {
               pl: 'Rozmowy o budżecie, racie miesięcznej, ubezpieczeniu GAP i przedłużonej gwarancji budujące zaufanie przed spotkaniem w salonie.',
-              en: 'Framing monthly payments, GAP protection, and extended warranties transparently to boost F&I penetration.'
+              en: 'Framing monthly payments, GAP protection, and extended warranties transparently to boost F&I penetration.',
+              it: "Framing pagamenti mensili, protezione GAP e garanzie estese in modo trasparente per aumentare la penetrazione di F & I."
             },
             outcomes: {
               pl: [
@@ -1131,6 +1156,12 @@
                 'Early value seeding for GAP insurance and extended service plans',
                 'Structured lease-maturity outreach 3–6 months prior to contract end',
                 'Clear, no-surprise financial communication that builds buyer trust'
+              ],
+              it: [
+                "Passaggio dalla contrattazione del prezzo degli adesivi al budget mensile per la mobilità",
+                "Veda di valore anticipato per l'assicurazione GAP e piani di servizio estesi",
+                "Sensibilizzazione strutturata di locazione-maturità 3-6 mesi prima della fine del contratto",
+                "Comunicazione finanziaria chiara e senza sorprese che costruisce la fiducia degli acquirenti"
               ]
             }
           },
@@ -1140,12 +1171,13 @@
             group: 'skills',
             wide: false,
             tag: 'CLOSING & SHOW-RATE',
-            duration: { pl: '1 dzień (Intensywny)', en: '1 Day Intensive' },
-            short: { pl: '05 · Domykanie & Show Rate', en: '05 · Closing & Show Rate' },
-            title: { pl: 'Domykanie Wizyt i Show Rate', en: 'Closing & Show-Rate Mastery' },
+            duration: { pl: '1 dzień (Intensywny)', en: '1 Day Intensive', it: "1 giorno Intensivo" },
+            short: { pl: '05 · Domykanie & Show Rate', en: '05 · Closing & Show Rate', it: "05 · Chiusura e Show Rate" },
+            title: { pl: 'Domykanie Wizyt i Show Rate', en: 'Closing & Show-Rate Mastery', it: "Chiusura e presenza agli appuntamenti" },
             summary: {
               pl: 'Jak zamieniać luźne rozmowy w potwierdzone wizyty, na które klienci faktycznie przyjeżdżają (72%–85% Show Rate).',
-              en: 'Turning tentative inquiries into high-commitment showroom appointments that actually show up (72%–85% Show Rate).'
+              en: 'Turning tentative inquiries into high-commitment showroom appointments that actually show up (72%–85% Show Rate).',
+              it: "Trasformare le indagini provvisorie in appuntamenti di showroom ad alto impegno che in realtà si presentano (72%-85% Show Rate)."
             },
             outcomes: {
               pl: [
@@ -1159,6 +1191,12 @@
                 'Neutralizing “Just looking” and lowest-price objections calmly',
                 'When / Where / Who / Why confirmations that lock in attendance',
                 'Guilt-free No-Show recovery workflow to rebook missed visits'
+              ],
+              it: [
+                "Struttura di conversazione di prenotazione in 6 passaggi con un chiaro valore della visita",
+                "Neutralizzante “Solo cercando” e le obiezioni a basso prezzo con calma",
+                "Quando / Dove / Chi / Perché conferme che bloccano la presenza",
+                "Nessun flusso di lavoro di recupero di Guilt-free No-Show per prenotare le visite perse"
               ]
             }
           },
@@ -1168,12 +1206,13 @@
             group: 'skills',
             wide: false,
             tag: 'SOFT SKILLS & EQ',
-            duration: { pl: '1–2 dni', en: '1–2 Days' },
-            short: { pl: '06 · Szkolenia Miękkie & EQ', en: '06 · Soft Skills & EQ' },
-            title: { pl: 'Szkolenia Miękkie i Psychologia Klienta', en: 'Soft Skills & Customer Psychology' },
+            duration: { pl: '1–2 dni', en: '1–2 Days', it: "1–2 Giorni" },
+            short: { pl: '06 · Szkolenia Miękkie & EQ', en: '06 · Soft Skills & EQ', it: '06 · Soft Skills & EQ' },
+            title: { pl: 'Szkolenia Miękkie i Psychologia Klienta', en: 'Soft Skills & Customer Psychology', it: "Competenze relazionali e psicologia del cliente" },
             summary: {
               pl: 'Inteligencja emocjonalna, rozbrajanie trudnych rozmów reklamacyjnych, aktywne słuchanie oraz zarządzanie czasem w szczycie ruchu.',
-              en: 'Emotional intelligence, de-escalating frustrated callers, deep active listening, and peak-hour time management.'
+              en: 'Emotional intelligence, de-escalating frustrated callers, deep active listening, and peak-hour time management.',
+              it: "Intelligenza emotiva, gestione delle tensioni con i clienti, ascolto attivo e organizzazione nei momenti di maggiore affluenza."
             },
             outcomes: {
               pl: [
@@ -1187,6 +1226,12 @@
                 'De-escalating upset callers over service delays or delivery timelines',
                 'Active listening to uncover unspoken buyer objections',
                 'Agent resilience and daily task batching under high lead volume'
+              ],
+              it: [
+                "Bilanciamento delle specifiche razionali con i driver emotivi nell'acquisto automobilistico",
+                "De-escalando i chiamanti sconvolti su ritardi di servizio o tempistiche di consegna",
+                "Ascolto attivo di scoprire obiezioni di compratore inespresse",
+                "Responsabilità dell'agente e lotti di attività giornalieri sotto il volume di piombo elevato"
               ]
             }
           },
@@ -1196,12 +1241,13 @@
             group: 'management',
             wide: true,
             tag: 'BDC LEADERSHIP & KPI',
-            duration: { pl: '2 dni + wdrożenie', en: '2 Days + Rollout' },
-            short: { pl: '07 · Kierownicy BDC', en: '07 · BDC Managers' },
-            title: { pl: 'Kierownicy BDC: Praca z Ludźmi, Raportowanie i Mierzenie Efektów', en: 'BDC Managers: People Leadership, Reporting & KPI Management' },
+            duration: { pl: '2 dni + wdrożenie', en: '2 Days + Rollout', it: "2 giorni + Rollout" },
+            short: { pl: '07 · Kierownicy BDC', en: '07 · BDC Managers', it: "07 · Responsabili BDC" },
+            title: { pl: 'Kierownicy BDC: Praca z Ludźmi, Raportowanie i Mierzenie Efektów', en: 'BDC Managers: People Leadership, Reporting & KPI Management', it: "BDC Managers: Leadership delle persone, Reporting & KPI Management" },
             summary: {
               pl: 'Kompleksowy program dla Szefów BDC i Dyrektorów Stacji: rekrutacja oparta na symulacjach, wdrożenie 30-60-90, coaching z nagrań oraz zarządzanie całym łańcuchem konwersji.',
-              en: 'Executive leadership program for BDC Managers and GMs: simulation hiring, 30-60-90 onboarding, call coaching, and full-funnel KPI governance.'
+              en: 'Executive leadership program for BDC Managers and GMs: simulation hiring, 30-60-90 onboarding, call coaching, and full-funnel KPI governance.',
+              it: "Programma di leadership esecutiva per manager e GM BDC: assunzione di simulazioni, onboarding 30-60-90, call coaching e governance KPI full-funnel."
             },
             outcomes: {
               pl: [
@@ -1215,6 +1261,12 @@
                 '30-60-90 day structured onboarding that accelerates agent ramp-up',
                 'Weekly evidence-based 1-on-1 coaching from call recordings and CRM hygiene',
                 'Managing the full KPI chain (Speed-to-Lead → Contact → Booked → Show → Sale/RO)'
+              ],
+              it: [
+                "Assunzioni basate sulla simulazione (test e-mail, gioco di ruolo telefonico, giorno di prova) con scorecard",
+                "Inserimento strutturato a 30, 60 e 90 giorni per rendere autonomi i nuovi operatori",
+                "Coaching 1-on-1 settimanale basato sull'evidenza dalle registrazioni delle chiamate e dall'igiene CRM",
+                "Gestione dell'intera catena KPI (Speed-to-Lead  Contatto  Prenotato  Mostra  Vendita/RO)"
               ]
             }
           }
@@ -1237,8 +1289,8 @@
           }
         },
 
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
+        setLang(lang) {
+          this.lang = lang;
           localStorage.setItem('lang', this.lang);
           web4bizSeo.updateUrl('bdc-academy', this.lang);
         },
@@ -1249,11 +1301,11 @@
             .map(p => '• ' + p.title[this.lang])
             .join('\n');
 
-          const subject = this.lang === 'pl'
+          const subject = this.lang === 'it' ? `Richiesta di formazione BDC Academy – ${this.form.dealer}` : this.lang === 'pl'
             ? `Zapytanie o szkolenie BDC Academy - ${this.form.dealer}`
             : `BDC Academy Training Enquiry - ${this.form.dealer}`;
 
-          const body = this.lang === 'pl'
+          const body = this.lang === 'it' ? `Buongiorno,\n\nNome / Concessionaria: ${this.form.dealer}\nE-mail: ${this.form.email}\nFormato: ${this.form.format}\n\nProgrammi scelti:\n${chosen || '• Da definire insieme'}\n\nNote:\n${this.form.notes}` : this.lang === 'pl'
             ? `Dzień dobry Arturze,\n\nZgłaszający / Dealer: ${this.form.dealer}\nE-mail: ${this.form.email}\nFormuła: ${this.form.format}\n\nWybrane programy szkoleniowe:\n${chosen || '• Do ustalenia podczas rozmowy'}\n\nDodatkowe informacje:\n${this.form.notes}`
             : `Hi Artur,\n\nName / Dealership: ${this.form.dealer}\nEmail: ${this.form.email}\nFormat: ${this.form.format}\n\nSelected Training Programs:\n${chosen || '• To be discussed'}\n\nNotes:\n${this.form.notes}`;
 

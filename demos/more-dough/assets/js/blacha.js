@@ -53,6 +53,18 @@
     return url;
   }
 
+  const it = document.documentElement.lang === "it";
+  const names = { pomidor: "Pomodoro, amico", pepperoni: "Pepperoni a volontà", ziemniak: "Patate in buccia" };
+  const pizzaName = item => it ? names[item.id] : item.name;
+  const say = (pl, italian) => it ? italian : pl;
+  document.querySelector(".pizza-locale")?.addEventListener("click", event => {
+    const link = event.currentTarget;
+    const url = new URL(link.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    link.href = url.href;
+  });
+
   // more-dough-export/bundle-src/scripts/tray.ts
   var root = document.querySelector("#blacha");
   var items = new Map(menu.map((item) => [item.id, item]));
@@ -83,7 +95,7 @@
       const asset = "./assets/img/blacha/" + item.id;
       image.srcset = asset + "-384.webp 384w, " + asset + ".webp 627w";
       image.src = asset + ".webp";
-      button.setAttribute("aria-label", "Zdejmij: " + item.name + ", miejsce " + (index + 1));
+      button.setAttribute("aria-label", say("Zdejmij: ", "Rimuovi: ") + pizzaName(item) + say(", miejsce ", ", posizione ") + (index + 1));
       if (index === addedIndex && !reduceMotion.matches) {
         image.decode().then(() => {
           if (button.dataset.item !== id || reduceMotion.matches) return;
@@ -101,7 +113,7 @@
     });
     const count = slots.filter(Boolean).length;
     const total = slots.reduce((sum, id) => sum + (items.get(id ?? "")?.price ?? 0), 0);
-    countLabel.textContent = count + " z " + traySize;
+    countLabel.textContent = count + say(" z ", " di ") + traySize;
     totalLabel.textContent = formatPrice(total);
     addButtons.forEach((button) => button.setAttribute("aria-disabled", String(count === slots.length)));
     share.disabled = clear.disabled = count === 0;
@@ -113,40 +125,40 @@
     if (!isLocalFile) history.replaceState(null, "", url);
     fallback.hidden = true;
     render(addedIndex);
-    status.textContent = message + " Razem " + totalLabel.textContent + ".";
+    status.textContent = message + say(" Razem ", " Totale: ") + totalLabel.textContent + ".";
   }
   addButtons.forEach((button) => button.addEventListener("click", () => {
     const index = slots.indexOf(null);
     if (index < 0) {
-      status.textContent = "Blacha pe\u0142na. Usu\u0144 kawa\u0142ek, \u017Ceby zrobi\u0107 miejsce.";
+      status.textContent = say("Blacha pe\u0142na. Usu\u0144 kawa\u0142ek, \u017Ceby zrobi\u0107 miejsce.", "La teglia è piena. Rimuovi un trancio per fare spazio.");
       return;
     }
     const item = items.get(button.dataset.add);
     slots[index] = item.id;
-    update("Na blasze: " + item.name + ".", index);
+    update(say("Na blasze: ", "In teglia: ") + pizzaName(item) + ".", index);
   }));
   slotButtons.forEach((button, index) => button.addEventListener("click", () => {
     const previous = slots[index];
     slots[index] = null;
-    update("Kawa\u0142ek zdj\u0119ty.");
+    update(say("Kawa\u0142ek zdj\u0119ty.", "Trancio rimosso."));
     addButtons.find((control) => control.dataset.add === previous)?.focus({ preventScroll: true });
   }));
   clear.addEventListener("click", () => {
     slots.fill(null);
-    update("Blacha pusta.");
+    update(say("Blacha pusta.", "Teglia svuotata."));
     addButtons[0].focus();
   });
   share.addEventListener("click", async () => {
     const link = trayUrl(location.href, slots).href;
     try {
       await navigator.clipboard.writeText(link);
-      status.textContent = "Link skopiowany. Teraz pi\u0142ka po stronie ekipy.";
+      status.textContent = say("Link skopiowany. Teraz pi\u0142ka po stronie ekipy.", "Link copiato. Mandalo agli amici!");
     } catch {
       shareUrl.value = link;
       fallback.hidden = false;
       shareUrl.focus();
       shareUrl.select();
-      status.textContent = "Skopiuj zaznaczony link.";
+      status.textContent = say("Skopiuj zaznaczony link.", "Copia il link selezionato.");
     }
   });
   window.addEventListener("popstate", () => {

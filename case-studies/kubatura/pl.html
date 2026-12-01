@@ -23,6 +23,7 @@
   <link rel="canonical" href="https://www.web4biz.pl/case-studies/kubatura/pl.html">
   <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/case-studies/kubatura/pl.html">
   <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/case-studies/kubatura/en.html">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/case-studies/kubatura/it.html">
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/case-studies/kubatura/pl.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="article">
@@ -101,17 +102,17 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=b4bf4422de00"></script>
+  <script src="../../projects-data.js?v=326989a14d6d"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="../../assets/case-study.css">
   <link rel="stylesheet" href="../../project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="../../portfolio-layout.css?v=eaa2490b17e7"/>
-  <script src="../../project-previews.js?v=3d84ad528975"></script>
-  <script src="../../seo.js?v=06c6356400bc"></script>
+  <script src="../../project-previews.js?v=f9c46e5459cf"></script>
+  <script src="../../seo.js?v=6f236ea2aec9"></script>
   <!-- w4 nav assets:start -->
-  <link rel="stylesheet" href="../../assets/site-navigation.css?v=f6a781a32a69">
-  <script src="../../assets/site-navigation.js?v=9391ba60c78a"></script>
+  <link rel="stylesheet" href="../../assets/site-navigation.css?v=9240ec87a3f6">
+  <script src="../../assets/site-navigation.js?v=2ec3a1638a7c"></script>
   <!-- w4 nav assets:end -->
 </head>
 
@@ -124,21 +125,22 @@
           web<span class="wordmark-accent">4</span>biz<span>.pl</span>
           <span class="wordmark-sub">by archie.</span>
         </a>
-        <nav class="nav-links" aria-label="Główna nawigacja" :aria-label="lang === 'pl' ? 'Główna nawigacja' : 'Main navigation'">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="../../o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="../../index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
+        <nav class="nav-links" aria-label="Główna nawigacja">
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="../../o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="../../index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
-          <button type="button" class="lang-btn tactile" @click="toggleLang()"
-            :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-            x-text="lang === 'pl' ? 'EN' : 'PL'">EN</button>
+          <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
+            <summary class="lang-btn tactile" aria-label="Zmień język">PL</summary>
+            <div class="locale-options"><a href="../../case-studies/kubatura/pl.html" hreflang="pl" lang="pl" aria-current="page">Polski</a><a href="../../case-studies/kubatura/en.html" hreflang="en" lang="en">English</a><a href="../../case-studies/kubatura/it.html" hreflang="it" lang="it">Italiano</a></div>
+          </details>
 
-          <div class="theme-dock" role="group" :aria-label="lang === 'pl' ? 'Wybierz motyw kolorystyczny' : 'Choose color theme'">
+          <div class="theme-dock" role="group" aria-label="Wybierz motyw kolorystyczny">
             <button type="button" class="theme-icon-btn tactile"
               :class="direction === 'editorial' ? 'is-active' : ''"
               :aria-pressed="direction === 'editorial'"
               @click="setDirection('editorial')"
-              :title="lang === 'pl' ? 'Widok 01: Jasny (Lime & Paper)' : 'View 01: Light (Lime & Paper)'"
-              :aria-label="lang === 'pl' ? 'Widok 01' : 'View 01'">
+              title="Widok 01: Jasny (Lime & Paper)"
+              aria-label="Widok 01">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                 <circle cx="10" cy="10" r="3.6"/>
                 <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
@@ -149,8 +151,8 @@
               :class="direction === 'forest' ? 'is-active' : ''"
               :aria-pressed="direction === 'forest'"
               @click="setDirection('forest')"
-              :title="lang === 'pl' ? 'Widok 03: Półmrok (Forest & Brass)' : 'View 03: Dusk (Forest & Brass)'"
-              :aria-label="lang === 'pl' ? 'Widok 03' : 'View 03'">
+              title="Widok 03: Półmrok (Forest & Brass)"
+              aria-label="Widok 03">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="10" cy="10" r="6.5"/>
                 <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
@@ -161,8 +163,8 @@
               :class="direction === 'bento' ? 'is-active' : ''"
               :aria-pressed="direction === 'bento'"
               @click="setDirection('bento')"
-              :title="lang === 'pl' ? 'Widok 02: Nocny (Obsidian & Cyan)' : 'View 02: Night (Obsidian & Cyan)'"
-              :aria-label="lang === 'pl' ? 'Widok 02' : 'View 02'">
+              title="Widok 02: Nocny (Obsidian & Cyan)"
+              aria-label="Widok 02">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
               </svg>
@@ -170,14 +172,14 @@
           </div>
 
           <a href="../../index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
-            <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
+            <span>Wyceń projekt</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
 
           <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
             @click="mobileMenuOpen = !mobileMenuOpen"
             :aria-expanded="mobileMenuOpen"
-            :aria-label="lang === 'pl' ? 'Otwórz menu nawigacji' : 'Toggle navigation menu'">
+            aria-label="Otwórz menu nawigacji">
             <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
             </svg>
@@ -189,10 +191,10 @@
       </header>
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
-        :aria-label="lang === 'pl' ? 'Menu mobilne' : 'Mobile navigation'">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span x-text="(lang === 'pl' ? 'Projekty' : 'Projects') + ' (9)'">Projekty (9)</span></a><a href="../../o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span x-text="lang === 'pl' ? 'O firmie' : 'About'">O firmie</span></a><a href="../../index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span x-text="lang === 'pl' ? 'Kontakt' : 'Contact'">Kontakt</span></a></div>
+        aria-label="Menu mobilne">
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="../../o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="../../index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         <a href="../../index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span x-text="lang === 'pl' ? 'Wyceń projekt' : 'Start a project'">Wyceń projekt</span>
+          <span>Wyceń projekt</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
         </a>
       </nav>
@@ -214,7 +216,7 @@
           <span x-text="backProjectsLabel">Wszystkie projekty (9)</span>
         </a>
 
-        <div class="project-switcher" role="tablist" x-ref="switcherList" :aria-label="lang === 'pl' ? 'Przełącz Case Study' : 'Switch Case Study'">
+        <div class="project-switcher" role="tablist" x-ref="switcherList" :aria-label="lang === 'it' ? &quot;Scegli il caso studio&quot; : lang === 'pl' ? 'Przełącz Case Study' : 'Switch Case Study'">
           <template x-for="(id, idx) in projectOrder" :key="id">
             <button type="button" class="switch-pill tactile"
               role="tab"
@@ -228,12 +230,12 @@
         </div>
       </div>
 
-      <p class="case-kicker" x-text="currentCase.concept ? (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : (lang === 'pl' ? 'Realizacja' : 'Case study')">Projekt koncepcyjny</p>
+      <p class="case-kicker" x-text="currentCase.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : (lang === 'it' ? &quot;Caso studio&quot; : lang === 'pl' ? 'Realizacja' : 'Case study')">Projekt koncepcyjny</p>
       <h1 class="case-title" x-text="currentCase.shortName[lang]">KUBATURA</h1>
       <dl class="project-facts case-facts">
-        <div><dt x-text="lang === 'pl' ? 'Branża' : 'Industry'">Branża</dt><dd x-text="currentCase.industry[lang]">Przeprowadzki biur</dd></div>
-        <div><dt x-text="lang === 'pl' ? 'Technologia' : 'Technology'">Technologia</dt><dd x-text="currentCase.technology[lang]">Alpine.js · SVG</dd></div>
-        <div><dt x-text="lang === 'pl' ? 'Narzędzie' : 'Tool'">Narzędzie</dt><dd x-text="currentCase.tool[lang]">Kalkulator ładunku</dd></div>
+        <div><dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Branża</dt><dd x-text="currentCase.industry[lang]">Przeprowadzki biur</dd></div>
+        <div><dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technologia</dt><dd x-text="currentCase.technology[lang]">Alpine.js · SVG</dd></div>
+        <div><dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Narzędzie</dt><dd x-text="currentCase.tool[lang]">Kalkulator ładunku</dd></div>
       </dl>
       <p class="case-subtitle" x-text="currentCase.subtitle[lang]">Osoba planująca przeprowadzkę biura wpisuje liczbę mebli i sprzętu, sprawdza objętość oraz masę ładunku i dołącza listę do zapytania o wycenę.</p>
 
@@ -279,21 +281,21 @@
     </div></div>
       </div>
       <a class="case-tool-link" x-show="projectId === 'more-dough'" x-cloak
-         :href="web4bizSeo.siteHref(currentCase.url)" hreflang="pl">
+         :href="web4bizSeo.link(currentCase.url, lang)" :hreflang="lang === 'it' ? 'it' : 'pl'">
         <span aria-hidden="true">▸</span>
-        <span x-text="lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</span>
+        <span x-text="lang === 'it' ? &quot;Prova lo strumento&quot; : lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</span>
       </a>
       <details class="case-demo" x-ref="demo" x-show="['adremt2','kubatura','gemba'].includes(projectId)" x-cloak>
-        <summary x-text="lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</summary>
+        <summary x-text="lang === 'it' ? &quot;Prova lo strumento&quot; : lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</summary>
         <div class="case-hero-art"><div class="case-art-frame">
           <div x-show="projectId === 'adremt2'" x-cloak class="art-route-split">
             <div class="art-route-map-box">
               <div class="art-micro-header">
                 <span style="display:inline-flex; align-items:center; gap:6px;">
                   <i style="width:7px; height:7px; border-radius:50%; background:#d90429; display:inline-block;"></i>
-                  <span x-text="lang === 'pl' ? 'INTERAKTYWNA MAPA TRAS - KLIKNIJ LUB NAJEDŹ NA MIASTO' : 'INTERACTIVE ROUTE MAP - HOVER OR CLICK ANY CITY'">INTERAKTYWNA MAPA TRAS - KLIKNIJ LUB NAJEDŹ NA MIASTO</span>
+                  <span x-text="lang === 'it' ? &quot;MAPPA INTERATTIVA DELLE TRATTE · SCEGLI UNA CITTÀ&quot; : lang === 'pl' ? 'INTERAKTYWNA MAPA TRAS - KLIKNIJ LUB NAJEDŹ NA MIASTO' : 'INTERACTIVE ROUTE MAP - HOVER OR CLICK ANY CITY'">INTERAKTYWNA MAPA TRAS - KLIKNIJ LUB NAJEDŹ NA MIASTO</span>
                 </span>
-                <span style="color:#d90429; font-weight:700;" x-text="lang === 'pl' ? '◉ WARSZAWA (BAZA)' : '◉ WARSAW (HUB)'">◉ WARSZAWA (BAZA)</span>
+                <span style="color:#d90429; font-weight:700;" x-text="lang === 'it' ? &quot;◉ VARSAVIA (HUB)&quot; : lang === 'pl' ? '◉ WARSZAWA (BAZA)' : '◉ WARSAW (HUB)'">◉ WARSZAWA (BAZA)</span>
               </div>
 
               <svg class="route-map-graphic" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:32px 0 0; height:calc(100% - 32px);">
@@ -334,27 +336,27 @@
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 2 ? 'is-selected' : ''" @click="selectedCityIdx = 2" @mouseenter="selectedCityIdx = 2">
                   <circle class="map-hub-dot" cx="375" cy="365" r="7"/>
-                  <text class="map-hub-name" x="375" y="386" text-anchor="middle" x-text="lang === 'pl' ? 'Mediolan' : 'Milan'">Mediolan</text>
+                  <text class="map-hub-name" x="375" y="386" text-anchor="middle" x-text="lang === 'it' ? &quot;Milano&quot; : lang === 'pl' ? 'Mediolan' : 'Milan'">Mediolan</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 3 ? 'is-selected' : ''" @click="selectedCityIdx = 3" @mouseenter="selectedCityIdx = 3">
                   <circle class="map-hub-dot" cx="245" cy="285" r="7"/>
-                  <text class="map-hub-name" x="233" y="290" text-anchor="end" x-text="lang === 'pl' ? 'Paryż' : 'Paris'">Paryż</text>
+                  <text class="map-hub-name" x="233" y="290" text-anchor="end" x-text="lang === 'it' ? &quot;Parigi&quot; : lang === 'pl' ? 'Paryż' : 'Paris'">Paryż</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 4 ? 'is-selected' : ''" @click="selectedCityIdx = 4" @mouseenter="selectedCityIdx = 4">
                   <circle class="map-hub-dot" cx="468" cy="318" r="7"/>
-                  <text class="map-hub-name" x="480" y="323" text-anchor="start" x-text="lang === 'pl' ? 'Wiedeń' : 'Vienna'">Wiedeń</text>
+                  <text class="map-hub-name" x="480" y="323" text-anchor="start" x-text="lang === 'it' ? 'Vienna' : lang === 'pl' ? 'Wiedeń' : 'Vienna'">Wiedeń</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 5 ? 'is-selected' : ''" @click="selectedCityIdx = 5" @mouseenter="selectedCityIdx = 5">
                   <circle class="map-hub-dot" cx="438" cy="270" r="7"/>
-                  <text class="map-hub-name" x="426" y="274" text-anchor="end" x-text="lang === 'pl' ? 'Praga' : 'Prague'">Praga</text>
+                  <text class="map-hub-name" x="426" y="274" text-anchor="end" x-text="lang === 'it' ? &quot;Praga&quot; : lang === 'pl' ? 'Praga' : 'Prague'">Praga</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 6 ? 'is-selected' : ''" @click="selectedCityIdx = 6" @mouseenter="selectedCityIdx = 6">
                   <circle class="map-hub-dot" cx="485" cy="120" r="7"/>
-                  <text class="map-hub-name" x="485" y="105" text-anchor="middle" x-text="lang === 'pl' ? 'Sztokholm' : 'Stockholm'">Sztokholm</text>
+                  <text class="map-hub-name" x="485" y="105" text-anchor="middle" x-text="lang === 'it' ? &quot;Stoccolma&quot; : lang === 'pl' ? 'Sztokholm' : 'Stockholm'">Sztokholm</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 7 ? 'is-selected' : ''" @click="selectedCityIdx = 7" @mouseenter="selectedCityIdx = 7">
                   <circle class="map-hub-dot" cx="155" cy="395" r="7"/>
-                  <text class="map-hub-name" x="155" y="415" text-anchor="middle" x-text="lang === 'pl' ? 'Madryt' : 'Madrid'">Madryt</text>
+                  <text class="map-hub-name" x="155" y="415" text-anchor="middle" x-text="lang === 'it' ? 'Madrid' : lang === 'pl' ? 'Madryt' : 'Madrid'">Madryt</text>
                 </g>
 
                 <g :transform="`translate(${(534 + activeCity.x) / 2}, ${(235 + activeCity.y) / 2 - 10})`" style="pointer-events:none;">
@@ -364,23 +366,23 @@
 
                 <circle class="map-pulse-ring" cx="534" cy="235" r="10"/>
                 <circle class="route-map-start" cx="534" cy="235" r="10"/>
-                <text class="route-map-label" x="550" y="240" x-text="lang === 'pl' ? 'WARSZAWA' : 'WARSAW'">WARSZAWA</text>
+                <text class="route-map-label" x="550" y="240" x-text="lang === 'it' ? &quot;VARSAVIA&quot; : lang === 'pl' ? 'WARSZAWA' : 'WARSAW'">WARSZAWA</text>
               </svg>
             </div>
 
             <div class="art-route-panel">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <span style="font:600 10px var(--mono); color:#d90429;" x-text="lang === 'pl' ? '↳ KALKULATOR TRASY I FLOTY' : '↳ ROUTE & FLEET CALCULATOR'">↳ KALKULATOR TRASY I FLOTY</span>
+                  <span style="font:600 10px var(--mono); color:#d90429;" x-text="lang === 'it' ? &quot;↳ CALCOLATORE DI TRATTE E MEZZI&quot; : lang === 'pl' ? '↳ KALKULATOR TRASY I FLOTY' : '↳ ROUTE &amp; FLEET CALCULATOR'">↳ KALKULATOR TRASY I FLOTY</span>
                   <span style="font:600 9.5px var(--mono); color:#555b53;" x-text="activeCity.country.split(' · ')[0] + ' · ' + new Intl.DisplayNames([lang], {type: 'region'}).of(activeCity.country.slice(0,2))">NL · Holandia</span>
                 </div>
-                <h3 style="margin:0 0 8px; font:700 22px/1.05 var(--display); color:#172019;" x-text="lang === 'pl' ? 'Dokąd jedziemy?' : 'Where to next?'">Dokąd jedziemy?</h3>
+                <h3 style="margin:0 0 8px; font:700 22px/1.05 var(--display); color:#172019;" x-text="lang === 'it' ? &quot;Qual è la destinazione?&quot; : lang === 'pl' ? 'Dokąd jedziemy?' : 'Where to next?'">Dokąd jedziemy?</h3>
 
                 <div class="fleet-switch" style="margin-bottom:10px;">
                   <button type="button" class="fleet-btn" :class="fleetType === 'bus' ? 'is-active' : ''" @click="fleetType = 'bus'"
-                    x-text="lang === 'pl' ? 'BUS EXPRESS (1.5t)' : 'EXPRESS VAN (1.5t)'">BUS EXPRESS (1.5t)</button>
+                    x-text="lang === 'it' ? &quot;FURGONE EXPRESS (1,5 t)&quot; : lang === 'pl' ? 'BUS EXPRESS (1.5t)' : 'EXPRESS VAN (1.5t)'">BUS EXPRESS (1.5t)</button>
                   <button type="button" class="fleet-btn" :class="fleetType === 'ftl' ? 'is-active' : ''" @click="fleetType = 'ftl'"
-                    x-text="lang === 'pl' ? 'NACZEPA FTL (24t)' : 'FTL SEMI-TRUCK (24t)'">NACZEPA FTL (24t)</button>
+                    x-text="lang === 'it' ? &quot;AUTOARTICOLATO FTL (24 t)&quot; : lang === 'pl' ? 'NACZEPA FTL (24t)' : 'FTL SEMI-TRUCK (24t)'">NACZEPA FTL (24t)</button>
                 </div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:4px;">
@@ -395,21 +397,21 @@
 
               <div class="tabular" style="padding:10px 12px; background:#f8f9f7; border:1px solid #e1e4de; border-radius:5px; font:600 11.5px/1.45 var(--mono); color:#172019;">
                 <div style="display:flex; justify-content:space-between; color:#555b53; font-size:9.5px; margin-bottom:3px;">
-                  <span x-text="lang === 'pl' ? 'WYBRANA RELACJA:' : 'SELECTED CORRIDOR:'">WYBRANA RELACJA:</span>
+                  <span x-text="lang === 'it' ? &quot;TRATTA SELEZIONATA:&quot; : lang === 'pl' ? 'WYBRANA RELACJA:' : 'SELECTED CORRIDOR:'">WYBRANA RELACJA:</span>
                   <span x-text="fleetType === 'bus' ? 'DOOR-TO-DOOR EXPRESS' : 'FTL 13.6M STANDARD'">DOOR-TO-DOOR EXPRESS</span>
                 </div>
                 <div style="font-size:13px; font-weight:700;">
-                  <span x-text="(lang === 'pl' ? 'Warszawa → ' : 'Warsaw → ') + activeCity.name[lang]">Warszawa → Rotterdam</span>
+                  <span x-text="(lang === 'it' ? &quot;Varsavia → &quot; : lang === 'pl' ? 'Warszawa → ' : 'Warsaw → ') + activeCity.name[lang]">Warszawa → Rotterdam</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; margin-top:4px; padding-top:4px; border-top:1px dashed #d5d8d2;">
                   <span><b style="color:#d90429;" x-text="activeCity.km + ' km'">1 180 km</b> <small style="color:#555b53;" x-text="'(' + activeCity.highway + ')'">(A2 · A1)</small></span>
-                  <span style="color:#172019;" x-text="(lang === 'pl' ? 'Czas: ' : 'ETA: ') + (fleetType === 'bus' ? activeCity.busTime : activeCity.ftlTime).replace('prom', lang === 'pl' ? 'prom' : 'ferry').replace('2 kier.', lang === 'pl' ? '2 kier.' : '2 drivers')">Czas: 12h 30m</span>
+                  <span style="color:#172019;" x-text="(lang === 'it' ? &quot;ARRIVO STIMATO: &quot; : lang === 'pl' ? 'Czas: ' : 'ETA: ') + (fleetType === 'bus' ? activeCity.busTime : activeCity.ftlTime).replace('prom', lang === 'it' ? &quot;traghetto&quot; : lang === 'pl' ? 'prom' : 'ferry').replace('2 kier.', lang === 'it' ? &quot;2 autisti&quot; : lang === 'pl' ? '2 kier.' : '2 drivers')">Czas: 12h 30m</span>
                 </div>
               </div>
 
               <div style="display:flex; justify-content:space-between; align-items:center; font:600 10px var(--mono); color:#5a5a5a;">
-                <span x-text="lang === 'pl' ? '◷ Dyspozytor 24/7 · 0 PLN API' : '◷ 24/7 Dispatcher · 0 EUR API'">◷ Dyspozytor 24/7 · 0 PLN API</span>
-                <a href="https://adremt2.pl/index2.html" target="_blank" rel="noopener noreferrer" class="icon-link" style="color:#d90429; text-decoration:underline;"><span x-text="lang === 'pl' ? 'Pełna mapa' : 'Full map'">Pełna mapa</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+                <span x-text="lang === 'it' ? &quot;◷ Centrale operativa 24/7 · API 0 EUR&quot; : lang === 'pl' ? '◷ Dyspozytor 24/7 · 0 PLN API' : '◷ 24/7 Dispatcher · 0 EUR API'">◷ Dyspozytor 24/7 · 0 PLN API</span>
+                <a href="https://adremt2.pl/index2.html" target="_blank" rel="noopener noreferrer" class="icon-link" style="color:#d90429; text-decoration:underline;"><span x-text="lang === 'it' ? &quot;Mappa completa&quot; : lang === 'pl' ? 'Pełna mapa' : 'Full map'">Pełna mapa</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
               </div>
             </div>
           </div>
@@ -422,14 +424,14 @@
               <div style="display:flex; justify-content:space-between; align-items:center; font:600 10px var(--mono); letter-spacing:0.04em; color:#4b525e; flex-shrink:0;">
                 <span style="display:inline-flex; align-items:center; gap:6px;">
                   <i style="width:7px; height:7px; border-radius:50%; background:#ea580c; display:inline-block;"></i>
-                  <span x-text="lang === 'pl' ? 'KLIKNIJ MODUŁY W KONTENERZE LUB UŻYJ KALKULATORA →' : 'CLICK CARGO SLOTS IN TRUCK OR USE SIMULATOR →'">KLIKNIJ MODUŁY W KONTENERZE LUB UŻYJ KALKULATORA →</span>
+                  <span x-text="lang === 'it' ? &quot;SELEZIONA IL CARICO O USA IL SIMULATORE →&quot; : lang === 'pl' ? 'KLIKNIJ MODUŁY W KONTENERZE LUB UŻYJ KALKULATORA →' : 'CLICK CARGO SLOTS IN TRUCK OR USE SIMULATOR →'">KLIKNIJ MODUŁY W KONTENERZE LUB UŻYJ KALKULATORA →</span>
                 </span>
                 <span style="color:#059669; font-weight:700;">● OCP 1M PLN</span>
               </div>
 
               <svg viewBox="0 0 680 310" preserveAspectRatio="xMidYMid meet"
                    style="flex:1; min-height:0; width:100%; height:100%; display:block;" role="img"
-                   :aria-label="lang === 'pl' ? 'Interaktywny przekrój ciężarówki kontenerowej 24 m³' : 'Interactive 24 m³ box truck cutaway'">
+                   :aria-label="lang === 'it' ? &quot;Vista interattiva del vano di carico da 24 m³&quot; : lang === 'pl' ? 'Interaktywny przekrój ciężarówki kontenerowej 24 m³' : 'Interactive 24 m³ box truck cutaway'">
 
                 <g stroke="rgba(24,26,31,0.05)" stroke-width="1">
                   <line x1="24" y1="64" x2="654" y2="64"/>
@@ -522,15 +524,15 @@
             <div class="kubatura-panel tabular" style="background:#ffffff; border-left:3px solid #ea580c; padding:12px 16px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-height:0;">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font:600 9px var(--mono); color:#ea580c; letter-spacing:0.05em;" x-text="lang === 'pl' ? '↳ SYMULATOR ŁADUNKU 24 m³' : '↳ 24 m³ CARGO SIMULATOR'">↳ SYMULATOR ŁADUNKU 24 m³</span>
-                  <button type="button" @click="applyKubaturaPreset('clear')" style="border:0; background:none; padding:0; font:600 9px var(--mono); color:#64748b; cursor:pointer; text-decoration:underline;" x-text="lang === 'pl' ? 'Wyzeruj ↺' : 'Reset ↺'">Wyzeruj ↺</button>
+                  <span style="font:600 9px var(--mono); color:#ea580c; letter-spacing:0.05em;" x-text="lang === 'it' ? &quot;↳ SIMULATORE DI CARICO DA 24 m³&quot; : lang === 'pl' ? '↳ SYMULATOR ŁADUNKU 24 m³' : '↳ 24 m³ CARGO SIMULATOR'">↳ SYMULATOR ŁADUNKU 24 m³</span>
+                  <button type="button" @click="applyKubaturaPreset('clear')" style="border:0; background:none; padding:0; font:600 9px var(--mono); color:#64748b; cursor:pointer; text-decoration:underline;" x-text="lang === 'it' ? &quot;Azzera ↺&quot; : lang === 'pl' ? 'Wyzeruj ↺' : 'Reset ↺'">Wyzeruj ↺</button>
                 </div>
 
                 <!-- 3 szybkie presety -->
                 <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
-                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'small' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('small')" x-text="lang === 'pl' ? 'Biuro 15 os.' : '15 Desks'">Biuro 15 os.</button>
-                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'corp' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('corp')" x-text="lang === 'pl' ? 'Piętro 50 os.' : '50 Desks'">Piętro 50 os.</button>
-                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'archive' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('archive')" x-text="lang === 'pl' ? 'Archiwum RODO' : 'GDPR Archive'">Archiwum RODO</button>
+                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'small' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('small')" x-text="lang === 'it' ? &quot;15 scrivanie&quot; : lang === 'pl' ? 'Biuro 15 os.' : '15 Desks'">Biuro 15 os.</button>
+                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'corp' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('corp')" x-text="lang === 'it' ? &quot;50 scrivanie&quot; : lang === 'pl' ? 'Piętro 50 os.' : '50 Desks'">Piętro 50 os.</button>
+                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'archive' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('archive')" x-text="lang === 'it' ? &quot;Archivio GDPR&quot; : lang === 'pl' ? 'Archiwum RODO' : 'GDPR Archive'">Archiwum RODO</button>
                 </div>
               </div>
 
@@ -557,7 +559,7 @@
               <div style="padding:8px 10px; background:#f4f5f7; border:1px solid rgba(24,26,31,0.12); border-radius:6px; display:grid; gap:7px; font:600 10px var(--mono);">
                 <div>
                   <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-                    <span style="color:#5a606e;" x-text="lang === 'pl' ? 'KUBATURA:' : 'VOLUME:'">KUBATURA:</span>
+                    <span style="color:#5a606e;" x-text="lang === 'it' ? 'VOLUME:' : lang === 'pl' ? 'KUBATURA:' : 'VOLUME:'">KUBATURA:</span>
                     <strong style="color:#ea580c;" x-text="kubaturaTotalM3.toFixed(1) + ' m³ (' + kubaturaVolPct + '%)'">19.7 m³ (82%)</strong>
                   </div>
                   <div style="height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden;">
@@ -567,7 +569,7 @@
 
                 <div>
                   <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-                    <span style="color:#5a606e;" x-text="lang === 'pl' ? 'MASA (3.5t DMC):' : 'PAYLOAD (3.5t):'">MASA (3.5t DMC):</span>
+                    <span style="color:#5a606e;" x-text="lang === 'it' ? &quot;CARICO UTILE (3,5 t):&quot; : lang === 'pl' ? 'MASA (3.5t DMC):' : 'PAYLOAD (3.5t):'">MASA (3.5t DMC):</span>
                     <strong :style="kubaturaOverload ? 'color:#dc2626;' : 'color:#059669;'" x-text="kubaturaTotalKg.toLocaleString('pl-PL') + ' kg (' + kubaturaKgPct + '%)'">1885 kg (54%)</strong>
                   </div>
                   <div style="height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden;">
@@ -591,25 +593,25 @@
 
                 <div style="margin:6px 0;">
                   <div style="font:700 clamp(1.9rem, 3.6vw, 3.1rem)/0.96 var(--display); letter-spacing:-0.05em; color:#161e21;">
-                    <span x-text="lang === 'pl' ? 'Opisz problem.' : 'Describe the problem.'">Opisz problem.</span><br/>
-                    <span style="color:#b8432e;" x-text="lang === 'pl' ? 'Otrzymaj metodę.' : 'Get the method.'">Otrzymaj metodę.</span>
+                    <span x-text="lang === 'it' ? &quot;Descrivi il problema.&quot; : lang === 'pl' ? 'Opisz problem.' : 'Describe the problem.'">Opisz problem.</span><br/>
+                    <span style="color:#b8432e;" x-text="lang === 'it' ? &quot;Trova il metodo.&quot; : lang === 'pl' ? 'Otrzymaj metodę.' : 'Get the method.'">Otrzymaj metodę.</span>
                   </div>
                   <p style="margin:10px 0 0; font:400 12px/1.5 var(--sans); color:#5b6568; max-width:410px;"
-                    x-text="lang === 'pl' ? 'Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.' : 'Write down what is going wrong at work. Gemba names the waste behind it, chooses the Lean or Six Sigma tool that fits, and walks you through the steps.'">Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.</p>
+                    x-text="lang === 'it' ? &quot;Descrivi cosa non funziona nel lavoro quotidiano. GEMBA individua lo spreco, suggerisce lo strumento Lean o Six Sigma più adatto e ti guida nei passaggi successivi.&quot; : lang === 'pl' ? 'Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.' : 'Write down what is going wrong at work. Gemba names the waste behind it, chooses the Lean or Six Sigma tool that fits, and walks you through the steps.'">Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.</p>
                 </div>
 
                 <div style="display:flex; gap:32px; padding-top:10px; border-top:1px solid #dfdcd2;" class="tabular">
                   <div>
                     <strong style="font:700 18px/1 var(--display); color:#161e21; display:block;">47</strong>
-                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'pl' ? 'METOD' : 'METHODS'">METOD</span>
+                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'it' ? &quot;METODI&quot; : lang === 'pl' ? 'METOD' : 'METHODS'">METOD</span>
                   </div>
                   <div>
                     <strong style="font:700 18px/1 var(--display); color:#161e21; display:block;">70+</strong>
-                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'pl' ? 'POJĘĆ' : 'TERMS'">POJĘĆ</span>
+                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'it' ? &quot;TERMINI&quot; : lang === 'pl' ? 'POJĘĆ' : 'TERMS'">POJĘĆ</span>
                   </div>
                   <div>
                     <strong style="font:700 18px/1 var(--display); color:#161e21; display:block;">5</strong>
-                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'pl' ? 'FAZ PLANU' : 'PHASES PER PLAN'">FAZ PLANU</span>
+                    <span style="font:500 9px var(--mono); color:#6e777a; letter-spacing:0.06em;" x-text="lang === 'it' ? &quot;FASI DEL PIANO&quot; : lang === 'pl' ? 'FAZ PLANU' : 'PHASES PER PLAN'">FAZ PLANU</span>
                   </div>
                 </div>
               </div>
@@ -617,7 +619,7 @@
               <!-- Prawa kolumna: Interaktywne białe okno diagnostyczne GEMBA -->
               <div style="background:#ffffff; border:1px solid #dfdcd2; padding:16px 18px; box-shadow:0 8px 24px rgba(22,30,33,0.05); display:flex; flex-direction:column; gap:9px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; font:600 9.5px var(--mono); letter-spacing:0.1em; color:#5b6568;">
-                  <span x-text="lang === 'pl' ? 'OPISZ PROBLEM / KLIKNIJ OBJAW' : 'DESCRIBE THE PROBLEM / TRY ONE'">OPISZ PROBLEM / KLIKNIJ OBJAW</span>
+                  <span x-text="lang === 'it' ? &quot;DESCRIVI IL PROBLEMA / PROVA UN ESEMPIO&quot; : lang === 'pl' ? 'OPISZ PROBLEM / KLIKNIJ OBJAW' : 'DESCRIBE THE PROBLEM / TRY ONE'">OPISZ PROBLEM / KLIKNIJ OBJAW</span>
                   <div style="display:flex; align-items:center; gap:10px;">
                     <span style="padding:3px 7px; border:1px solid #dfdcd2; color:#161e21;">VOICE INPUT</span>
                     <span style="color:#b8432e; font-weight:700;">01</span>
@@ -641,7 +643,7 @@
 
             <!-- Dolny pasek: Ciemny moduł Glossary (#151C1F) -->
             <div class="gemba-case-glossary" style="position:absolute; left:0; right:0; bottom:0; height:42px; background:#151c1f; color:#ffffff; padding:0 32px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #dfdcd2;">
-              <span style="font:500 9.5px var(--mono); letter-spacing:0.12em; color:#9ba3a7;" x-text="lang === 'pl' ? 'SŁOWNIK TPS / LEAN:' : 'GLOSSARY · SHOP FLOOR:'">SŁOWNIK TPS / LEAN:</span>
+              <span style="font:500 9.5px var(--mono); letter-spacing:0.12em; color:#9ba3a7;" x-text="lang === 'it' ? &quot;GLOSSARIO · REPARTO PRODUTTIVO:&quot; : lang === 'pl' ? 'SŁOWNIK TPS / LEAN:' : 'GLOSSARY · SHOP FLOOR:'">SŁOWNIK TPS / LEAN:</span>
               <div style="display:flex; gap:24px; font-size:11px;">
                 <span><b style="color:#b8432e; font-weight:500; margin-right:5px;">改善</b>Kaizen</span>
                 <span><b style="color:#b8432e; font-weight:500; margin-right:5px;">無駄</b>Muda</span>
@@ -668,7 +670,7 @@
 
         <!-- Sticky Table of Contents Aside -->
         <aside class="case-content-aside">
-          <p class="case-kicker" x-text="lang === 'pl' ? 'STRUKTURA CASE STUDY' : 'CASE STUDY STRUCTURE'">STRUKTURA CASE STUDY</p>
+          <p class="case-kicker" x-text="lang === 'it' ? &quot;IN QUESTO CASO STUDIO&quot; : lang === 'pl' ? 'STRUKTURA CASE STUDY' : 'CASE STUDY STRUCTURE'">STRUKTURA CASE STUDY</p>
           <ol>
             <template x-for="(sec, idx) in currentCase.sections[lang]" :key="sec.heading">
               <li>
@@ -706,12 +708,12 @@
                :target="currentCase.url.startsWith('http') ? '_blank' : '_self'"
                :rel="currentCase.url.startsWith('http') ? 'noopener noreferrer' : ''"
                class="btn-live tactile">
-              <span x-text="projectId === 'more-dough' ? currentCase.liveLabel[lang] : (lang === 'pl' ? 'Otwórz działający projekt' : 'Visit live project')">Otwórz działający projekt</span>
+              <span x-text="projectId === 'more-dough' ? currentCase.liveLabel[lang] : (lang === 'it' ? &quot;Apri il progetto&quot; : lang === 'pl' ? 'Otwórz działający projekt' : 'Visit live project')">Otwórz działający projekt</span>
               <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
             </a>
 
             <a href="../.././#estimator" :href="web4bizSeo.link('index.html#estimator', lang)" class="btn-case-secondary tactile">
-              <span x-text="lang === 'pl' ? 'Zamów podobne rozwiązanie' : 'Request a similar build'">Zamów podobne rozwiązanie</span>
+              <span x-text="lang === 'it' ? &quot;Richiedi una soluzione simile&quot; : lang === 'pl' ? 'Zamów podobne rozwiązanie' : 'Request a similar build'">Zamów podobne rozwiązanie</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -725,7 +727,7 @@
        @click.prevent="selectProject(nextProjectId); window.scrollTo({top: 0, behavior: 'smooth'})"
        class="case-next">
       <span>
-        <b x-text="lang === 'pl' ? 'KOLEJNY PROJEKT CASE STUDY' : 'NEXT PROJECT CASE STUDY'">KOLEJNY PROJEKT CASE STUDY</b>
+        <b x-text="lang === 'it' ? &quot;PROSSIMO CASO STUDIO&quot; : lang === 'pl' ? 'KOLEJNY PROJEKT CASE STUDY' : 'NEXT PROJECT CASE STUDY'">KOLEJNY PROJEKT CASE STUDY</b>
         <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
       </span>
       <strong x-text="cases[nextProjectId].title[lang]">玄 GEMBA - Diagnostyka Lean, TPS &amp; Six Sigma</strong>
@@ -739,12 +741,12 @@
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
         <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
         <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
-        <a href="../../polityka-prywatnosci.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Polityka prywatności</a>
-        <a href="#top" x-text="lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Na górę</a>
+        <a href="../../polityka-prywatnosci.html" :href="web4bizSeo.link('polityka-prywatnosci.html', lang)" x-text="lang === 'it' ? &quot;Informativa sulla privacy&quot; : lang === 'pl' ? 'Polityka prywatności' : 'Privacy policy'">Polityka prywatności</a>
+        <a href="#top" x-text="lang === 'it' ? &quot;↑ Torna in alto&quot; : lang === 'pl' ? '↑ Na górę' : '↑ Back to top'">↑ Na górę</a>
       </div>
     </div>
   </footer>
 
-  <script src="../../assets/case-study.js?v=24cb8d2cc128"></script>
+  <script src="../../assets/case-study.js?v=1a204202e3b6"></script>
 </body>
 </html>

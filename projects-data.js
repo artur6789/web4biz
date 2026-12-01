@@ -12,28 +12,32 @@ window.WEB4BIZ_DATA = {
       "id": "b2b",
       "label": {
         "pl": "Strony B2B & SEO",
-        "en": "B2B & SEO Websites"
+        "en": "B2B & SEO Websites",
+        "it": "Siti B2B e SEO"
       }
     },
     {
       "id": "tools",
       "label": {
         "pl": "Dodatkowe narzędzia",
-        "en": "Custom Web Tools"
+        "en": "Custom Web Tools",
+        "it": "Strumenti web su misura"
       }
     },
     {
       "id": "react",
       "label": {
         "pl": "Aplikacje webowe",
-        "en": "Web apps"
+        "en": "Web apps",
+        "it": "Applicazioni web"
       }
     },
     {
       "id": "brand",
       "label": {
         "pl": "Marki i usługi lokalne",
-        "en": "Consumer brands and local services"
+        "en": "Consumer brands and local services",
+        "it": "Marchi di consumo e servizi locali"
       }
     }
   ],
@@ -50,35 +54,43 @@ window.WEB4BIZ_DATA = {
       "external": true,
       "shortName": {
         "pl": "AD REM T2",
-        "en": "AD REM T2"
+        "en": "AD REM T2",
+        "it": "AD REM T2"
       },
       "cardTitle": {
         "pl": "AD REM T2 - Transport, logistyka i spedycja",
-        "en": "AD REM T2 - Transport, Logistics & Freight"
+        "en": "AD REM T2 - Transport, Logistics & Freight",
+        "it": "AD REM T2 – Trasporti, logistica e spedizioni"
       },
       "cardDesc": {
         "pl": "Klient wybiera kierunek na mapie, sprawdza trasę z Warszawy i przenosi ją do zapytania o przewóz.",
-        "en": "A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry."
+        "en": "A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry.",
+        "it": "Il cliente sceglie una destinazione, verifica la tratta da Varsavia e la allega alla richiesta di trasporto."
       },
       "liveLabel": {
         "pl": "Otwórz projekt",
-        "en": "Open live site"
+        "en": "Open live site",
+        "it": "Apri il sito"
       },
       "title": {
         "pl": "Transport, logistyka i spedycja (AD REM T2)",
-        "en": "Transport, Logistics & Freight Forwarding (AD REM T2)"
+        "en": "Transport, Logistics & Freight Forwarding (AD REM T2)",
+        "it": "Trasporti, logistica e trasporto merci (AD REM T2)"
       },
       "subtitle": {
         "pl": "Klient wybiera miasto docelowe i rodzaj pojazdu, sprawdza szacowany czas przejazdu z Warszawy i wysyła dyspozytorowi trasę do wyceny.",
-        "en": "A freight buyer picks a destination and vehicle type, checks the estimated journey from Warsaw, and sends the route to dispatch for a quote."
+        "en": "A freight buyer picks a destination and vehicle type, checks the estimated journey from Warsaw, and sends the route to dispatch for a quote.",
+        "it": "Chi deve organizzare un trasporto sceglie destinazione e mezzo, consulta i tempi indicativi da Varsavia e invia la tratta alla centrale operativa per un preventivo."
       },
       "tag": {
         "pl": "01 · Transport / TSL",
-        "en": "01 · Transport / Logistics"
+        "en": "01 · Transport / Logistics",
+        "it": "01 · Trasporti / Logistica"
       },
       "technology": {
         "pl": "JavaScript · SVG · GeoJSON",
-        "en": "JavaScript · SVG · GeoJSON"
+        "en": "JavaScript · SVG · GeoJSON",
+        "it": "JavaScript · SVG · GeoJSON"
       },
       "sections": {
         "pl": [
@@ -108,19 +120,36 @@ window.WEB4BIZ_DATA = {
             "heading": "From a destination to a quote request",
             "body": "The selected route carries into the enquiry. The buyer can add cargo details without typing the route again, and dispatch has a starting point for checking availability and preparing a price."
           }
+        ],
+        "it": [
+          {
+            "heading": "Di cosa ha bisogno per prima la centrale operativa?",
+            "body": "Per valutare una richiesta di prezzo serve innanzitutto la destinazione. Il sito parte dalla base di Varsavia e invita il cliente a scegliere la città di arrivo."
+          },
+          {
+            "heading": "Distanza e tempi per la città selezionata",
+            "body": "La scelta della città aggiorna la scheda della tratta. Il cliente può confrontare i tempi indicativi per un furgone express e un camion a carico completo. La mappa vettoriale gira nel browser senza un servizio di mappe a pagamento."
+          },
+          {
+            "heading": "Dalla destinazione alla richiesta di preventivo",
+            "body": "La tratta selezionata passa nella richiesta. Il cliente aggiunge i dati della merce senza riscrivere il percorso e la centrale può verificare la disponibilità e preparare un prezzo."
+          }
         ]
       },
       "industry": {
         "pl": "Transport i spedycja",
-        "en": "Freight and logistics"
+        "en": "Freight and logistics",
+        "it": "Trasporti e logistica"
       },
       "tool": {
         "pl": "Kalkulator trasy",
-        "en": "Route estimator"
+        "en": "Route estimator",
+        "it": "Stima della tratta"
       },
       "seoTopic": {
         "pl": "Wycena transportu",
-        "en": "Freight enquiries"
+        "en": "Freight enquiries",
+        "it": "Richiesta di trasporto"
       }
     },
     {
@@ -134,35 +163,43 @@ window.WEB4BIZ_DATA = {
       "external": true,
       "shortName": {
         "pl": "CK Ad Rem",
-        "en": "CK Ad Rem"
+        "en": "CK Ad Rem",
+        "it": "CK Ad Rem"
       },
       "cardTitle": {
         "pl": "Ad Rem Centrum Księgowe",
-        "en": "Ad Rem Accounting Centre"
+        "en": "Ad Rem Accounting Centre",
+        "it": "CK Ad Rem – Studio contabile"
       },
       "cardDesc": {
         "pl": "Osobne ścieżki dla firm i organizacji społecznych prowadzą od rodzaju działalności do właściwej usługi księgowej.",
-        "en": "Separate routes for businesses and non-profits lead visitors from their type of organisation to the accounting service they need."
+        "en": "Separate routes for businesses and non-profits lead visitors from their type of organisation to the accounting service they need.",
+        "it": "Percorsi distinti per aziende ed enti non profit aiutano a trovare rapidamente il servizio contabile pertinente."
       },
       "liveLabel": {
         "pl": "Otwórz projekt",
-        "en": "Open live site"
+        "en": "Open live site",
+        "it": "Apri il sito"
       },
       "title": {
         "pl": "Ad Rem Centrum Księgowe",
-        "en": "Ad Rem Accounting Centre"
+        "en": "Ad Rem Accounting Centre",
+        "it": "CK Ad Rem – Studio contabile"
       },
       "subtitle": {
         "pl": "Właściciel firmy lub członek zarządu fundacji wybiera typ organizacji, znajduje potrzebną usługę księgową i może skontaktować się z biurem bezpośrednio przy jej opisie.",
-        "en": "Business owners and non-profit teams choose their organisation type, find the accounting task they need help with, and contact the practice from that service description."
+        "en": "Business owners and non-profit teams choose their organisation type, find the accounting task they need help with, and contact the practice from that service description.",
+        "it": "Aziende ed enti non profit scelgono il tipo di organizzazione, trovano il servizio contabile adatto e contattano lo studio dalla scheda del servizio."
       },
       "tag": {
         "pl": "02 · Finanse / Usługi B2B",
-        "en": "02 · Finance / B2B Services"
+        "en": "02 · Finance / B2B Services",
+        "it": "02 · Finanza / Servizi B2B"
       },
       "technology": {
         "pl": "Bootstrap 5",
-        "en": "Bootstrap 5"
+        "en": "Bootstrap 5",
+        "it": "Bootstrap 5"
       },
       "sections": {
         "pl": [
@@ -192,19 +229,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Enquiries at the point of decision",
             "body": "Contact links sit beside service descriptions. Once a visitor finds an appropriate service, they can reach the practice and use the same terms to explain what they want to discuss."
           }
+        ],
+        "it": [
+          {
+            "heading": "Due pubblici con domande diverse",
+            "body": "Un imprenditore può cercare un servizio paghe o la tenuta del registro di entrate e uscite. Una fondazione può aver bisogno di sapere se lo studio si occupa di rendicontare i contributi. Un solo elenco indistinto rende entrambe le risposte difficili da trovare."
+          },
+          {
+            "heading": "Organizzare i servizi per tipo di cliente",
+            "body": "Aziende ed enti non profit hanno percorsi dedicati. Ogni percorso elenca gli incarichi pertinenti, dalle paghe e dagli adempimenti previdenziali alla rendicontazione delle fondazioni."
+          },
+          {
+            "heading": "Contattare lo studio quando si sceglie il servizio",
+            "body": "I link di contatto sono accanto alle descrizioni. Quando il visitatore trova il servizio pertinente, può scrivere allo studio usando gli stessi termini per spiegare di cosa ha bisogno."
+          }
         ]
       },
       "industry": {
         "pl": "Księgowość",
-        "en": "Accounting"
+        "en": "Accounting",
+        "it": "Contabilità"
       },
       "tool": {
         "pl": "Dobór usług księgowych",
-        "en": "Accounting service guide"
+        "en": "Accounting service guide",
+        "it": "Guida al servizio contabile"
       },
       "seoTopic": {
         "pl": "Oferta księgowa B2B i NGO",
-        "en": "Accounting for businesses and NGOs"
+        "en": "Accounting for businesses and NGOs",
+        "it": "Contabilità per aziende ed enti non profit"
       }
     },
     {
@@ -219,35 +273,43 @@ window.WEB4BIZ_DATA = {
       "external": false,
       "shortName": {
         "pl": "PM Classics",
-        "en": "PM Classics"
+        "en": "PM Classics",
+        "it": "PM Classics"
       },
       "cardTitle": {
         "pl": "PM Classics",
-        "en": "PM Classics"
+        "en": "PM Classics",
+        "it": "PM Classics"
       },
       "cardDesc": {
         "pl": "Kolekcjoner filtruje pojazdy, porównuje ceny w wybranej walucie i przenosi konkretny model do zapytania.",
-        "en": "Collectors filter vehicles, compare prices in their preferred currency and carry a specific model into an enquiry."
+        "en": "Collectors filter vehicles, compare prices in their preferred currency and carry a specific model into an enquiry.",
+        "it": "I collezionisti filtrano gli annunci, confrontano i prezzi nella loro valuta e includono un modello specifico nella richiesta."
       },
       "liveLabel": {
         "pl": "Otwórz projekt",
-        "en": "Open live site"
+        "en": "Open live site",
+        "it": "Apri il sito"
       },
       "title": {
         "pl": "PM Classics - Renowacja i Kolekcja Klasyków",
-        "en": "PM Classics - Classic Vehicle Restoration & Garage"
+        "en": "PM Classics - Classic Vehicle Restoration & Garage",
+        "it": "PM Classics – Restauro di veicoli d’epoca"
       },
       "subtitle": {
         "pl": "Kolekcjoner wybiera samochód lub usługę warsztatu, podaje budżet i przygotowuje zapytanie o zakup, sprowadzenie albo renowację pojazdu.",
-        "en": "A collector chooses a vehicle or workshop service, sets a budget, and prepares an enquiry about buying, sourcing or restoring a classic."
+        "en": "A collector chooses a vehicle or workshop service, sets a budget, and prepares an enquiry about buying, sourcing or restoring a classic.",
+        "it": "Un collezionista sceglie un veicolo o un servizio di officina, indica il budget e prepara una richiesta di acquisto, ricerca o restauro."
       },
       "tag": {
         "pl": "03 · Klasyki / Dodatkowe narzędzia",
-        "en": "03 · Classic Automotive / Custom Tools"
+        "en": "03 · Classic Automotive / Custom Tools",
+        "it": "03 · Veicoli d’epoca / Strumenti su misura"
       },
       "technology": {
         "pl": "Alpine.js · Tailwind CSS",
-        "en": "Alpine.js · Tailwind CSS"
+        "en": "Alpine.js · Tailwind CSS",
+        "it": "Alpine.js · Tailwind CSS"
       },
       "sections": {
         "pl": [
@@ -277,19 +339,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Carrying the listing into the brief",
             "body": "An enquiry from a listing includes the year, model and displayed price in its notes. For sourcing or restoration, the brief asks for the service, vehicle category and budget. The workshop can see which conversation the customer wants to have."
           }
+        ],
+        "it": [
+          {
+            "heading": "Tre motivi per rivolgersi alla stessa officina",
+            "body": "Un collezionista può voler acquistare un veicolo in catalogo, trovare un modello particolare o restaurare un mezzo che possiede già. Nel primo caso contano disponibilità e prezzo. Negli altri due l’officina deve capire quale intervento è richiesto."
+          },
+          {
+            "heading": "Confrontare il catalogo in più mercati",
+            "body": "I filtri restringono il catalogo per categoria e stato del veicolo. Lingua e valuta sono indipendenti. Si può leggere un annuncio in norvegese e confrontare i prezzi in euro, złoty o corone norvegesi."
+          },
+          {
+            "heading": "Dall’annuncio alla richiesta",
+            "body": "Una richiesta da un annuncio include anno, modello e prezzo visualizzato. Per ricerca o restauro, il modulo chiede il servizio, la categoria del veicolo e il budget. L’officina capisce subito come impostare la risposta."
+          }
         ]
       },
       "industry": {
         "pl": "Motoryzacja klasyczna",
-        "en": "Classic vehicles"
+        "en": "Classic vehicles",
+        "it": "Veicoli d’epoca"
       },
       "tool": {
         "pl": "Katalog z briefem",
-        "en": "Inventory and enquiry builder"
+        "en": "Inventory and enquiry builder",
+        "it": "Catalogo e modulo per le richieste"
       },
       "seoTopic": {
         "pl": "Katalog klasyków",
-        "en": "Classic vehicle catalogue"
+        "en": "Classic vehicle catalogue",
+        "it": "Catalogo dei veicoli classici"
       }
     },
     {
@@ -305,35 +384,43 @@ window.WEB4BIZ_DATA = {
       "external": false,
       "shortName": {
         "pl": "KUBATURA",
-        "en": "KUBATURA"
+        "en": "KUBATURA",
+        "it": "KUBATURA"
       },
       "cardTitle": {
         "pl": "KUBATURA - Relokacje Biur i Archiwów",
-        "en": "KUBATURA - Corporate Office Relocation"
+        "en": "KUBATURA - Corporate Office Relocation",
+        "it": "KUBATURA – Traslochi aziendali"
       },
       "cardDesc": {
         "pl": "Kalkulator sprawdza objętość i masę wyposażenia biura, szacuje liczbę kursów i przygotowuje listę do wyceny.",
-        "en": "A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief."
+        "en": "A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief.",
+        "it": "Il calcolatore verifica volume e peso dell’inventario, stima i viaggi e prepara una richiesta con l’elenco delle attrezzature."
       },
       "liveLabel": {
         "pl": "Otwórz projekt",
-        "en": "Open live site"
+        "en": "Open live site",
+        "it": "Apri il sito"
       },
       "title": {
         "pl": "KUBATURA - Relokacje Biur i Archiwów Bez Przestoju",
-        "en": "KUBATURA - Zero-Downtime Corporate Office Relocation"
+        "en": "KUBATURA - Zero-Downtime Corporate Office Relocation",
+        "it": "KUBATURA – Traslochi aziendali senza fermo operativo"
       },
       "subtitle": {
         "pl": "Osoba planująca przeprowadzkę biura wpisuje liczbę mebli i sprzętu, sprawdza objętość oraz masę ładunku i dołącza listę do zapytania o wycenę.",
-        "en": "An office manager enters the furniture and equipment quantities, checks load volume and weight, and includes the itemised list in a request for a quote."
+        "en": "An office manager enters the furniture and equipment quantities, checks load volume and weight, and includes the itemised list in a request for a quote.",
+        "it": "Chi organizza il trasloco inserisce le quantità di arredi e attrezzature, controlla il volume e il peso e allega l’elenco al preventivo."
       },
       "tag": {
         "pl": "04 · Logistyka B2B / Kalkulator Floty",
-        "en": "04 · B2B Logistics / Fleet Estimator"
+        "en": "04 · B2B Logistics / Fleet Estimator",
+        "it": "04 · Logistica B2B / Calcolo del numero di mezzi"
       },
       "technology": {
         "pl": "Alpine.js · SVG",
-        "en": "Alpine.js · SVG"
+        "en": "Alpine.js · SVG",
+        "it": "Alpine.js · SVG"
       },
       "sections": {
         "pl": [
@@ -363,19 +450,36 @@ window.WEB4BIZ_DATA = {
             "heading": "An inventory for the survey",
             "body": "The inventory carries into the enquiry with its weight and volume estimates. The client and moving team can review the same list, then use the survey to investigate building-specific issues such as lift access and loading space."
           }
+        ],
+        "it": [
+          {
+            "heading": "Un camion ha due limiti",
+            "body": "Le scrivanie occupano rapidamente spazio. Gli armadi pieni possono esaurire la portata anche quando nel mezzo c’è ancora spazio. Il solo numero di scrivanie dice poco a chi deve organizzare il trasloco o il sopralluogo."
+          },
+          {
+            "heading": "Ricalcolare peso e volume insieme",
+            "body": "Ogni modifica all’inventario aggiorna metri cubi, chilogrammi e viaggi stimati. L’illustrazione del vano mostra l’effetto dell’aggiunta di un armadio o di una cassaforte. Gli inventari preimpostati offrono un punto di partenza."
+          },
+          {
+            "heading": "Un inventario condiviso per il sopralluogo",
+            "body": "La richiesta include l’inventario e le stime di peso e volume. Il cliente e la squadra di trasloco leggono lo stesso elenco e al sopralluogo possono verificare accesso all’ascensore, area di carico e altri vincoli del sito."
+          }
         ]
       },
       "industry": {
         "pl": "Przeprowadzki biur",
-        "en": "Office relocations"
+        "en": "Office relocations",
+        "it": "Traslochi di uffici"
       },
       "tool": {
         "pl": "Kalkulator ładunku",
-        "en": "Load planner"
+        "en": "Load planner",
+        "it": "Pianificatore di carico"
       },
       "seoTopic": {
         "pl": "Planowanie przeprowadzki biura",
-        "en": "Office move planning"
+        "en": "Office move planning",
+        "it": "Pianificazione dei traslochi di uffici"
       }
     },
     {
@@ -390,35 +494,43 @@ window.WEB4BIZ_DATA = {
       "external": true,
       "shortName": {
         "pl": "玄 GEMBA",
-        "en": "玄 GEMBA"
+        "en": "玄 GEMBA",
+        "it": "玄 GEMBA"
       },
       "cardTitle": {
         "pl": "玄 GEMBA - Diagnostyka Lean & Six Sigma",
-        "en": "玄 GEMBA - Lean & Six Sigma Workspace"
+        "en": "玄 GEMBA - Lean & Six Sigma Workspace",
+        "it": "玄 GEMBA – Strumenti Lean e Six Sigma"
       },
       "cardDesc": {
         "pl": "Zespół opisuje problem własnymi słowami, poznaje sugerowaną metodę Lean i otwiera plan pracy nad usprawnieniem.",
-        "en": "A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it."
+        "en": "A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it.",
+        "it": "Il team descrive il problema con parole proprie, consulta il metodo Lean suggerito e apre un piano di lavoro."
       },
       "liveLabel": {
         "pl": "Otwórz aplikację",
-        "en": "Open live app"
+        "en": "Open live app",
+        "it": "Apri l’app"
       },
       "title": {
         "pl": "玄 GEMBA - Diagnostyka Lean, TPS & Six Sigma",
-        "en": "玄 GEMBA - Lean, TPS & Six Sigma Diagnostic Workspace"
+        "en": "玄 GEMBA - Lean, TPS & Six Sigma Diagnostic Workspace",
+        "it": "玄 GEMBA – Diagnosi Lean, TPS e Six Sigma"
       },
       "subtitle": {
         "pl": "Zespół opisuje problem i miejsce jego występowania, a aplikacja proponuje metodę Lean i pokazuje kolejne kroki pracy nad usprawnieniem.",
-        "en": "An operations team describes a problem and where it happens, then reviews a suggested Lean method and a step-by-step plan for tackling it."
+        "en": "An operations team describes a problem and where it happens, then reviews a suggested Lean method and a step-by-step plan for tackling it.",
+        "it": "Il team descrive un problema operativo e il luogo in cui si verifica, consulta il metodo Lean suggerito e apre un piano per affrontarlo passo dopo passo."
       },
       "tag": {
         "pl": "05 · Dodatkowe narzędzia / Lean & Six Sigma",
-        "en": "05 · Custom Web Tools / Lean & Six Sigma"
+        "en": "05 · Custom Web Tools / Lean & Six Sigma",
+        "it": "05 · Strumenti web personalizzati / Lean & Six Sigma"
       },
       "technology": {
         "pl": "React · Tailwind CSS",
-        "en": "React · Tailwind CSS"
+        "en": "React · Tailwind CSS",
+        "it": "React · Tailwind CSS"
       },
       "sections": {
         "pl": [
@@ -448,19 +560,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Give the recommendation a next step",
             "body": "The workspace breaks improvement into stages, from observation and data collection through checking the change. The team can test the suggestion in its own workplace and decide whether the new approach is worth keeping."
           }
+        ],
+        "it": [
+          {
+            "heading": "Partire da ciò che il team può osservare",
+            "body": "Chi vede un fermo prolungato durante un cambio di produzione può descrivere l’accaduto anche senza conoscere lo SMED. La prima schermata chiede di raccontare l’osservazione e offre un campo facoltativo per dire dove si verifica."
+          },
+          {
+            "heading": "Collegare il sintomo a un metodo",
+            "body": "Gli esempi mostrano il livello di dettaglio sufficiente per iniziare. L’app collega il sintomo a una possibile fonte di spreco e propone un metodo. Il team può seguire le istruzioni o cercare un termine nel glossario."
+          },
+          {
+            "heading": "Dalla raccomandazione alla prova sul campo",
+            "body": "Lo spazio di lavoro struttura il miglioramento per fasi, dall’osservazione e dalla raccolta dei dati alla verifica del cambiamento. Il team può provare il metodo nel proprio contesto e decidere se adottarlo."
+          }
         ]
       },
       "industry": {
         "pl": "Doskonalenie procesów",
-        "en": "Process improvement"
+        "en": "Process improvement",
+        "it": "Miglioramento dei processi"
       },
       "tool": {
         "pl": "Dobór metody Lean",
-        "en": "Lean method finder"
+        "en": "Lean method finder",
+        "it": "Selezione del metodo Lean"
       },
       "seoTopic": {
         "pl": "Dobór metody Lean",
-        "en": "Lean method selection"
+        "en": "Lean method selection",
+        "it": "Scelta del metodo Lean"
       }
     },
     {
@@ -475,35 +604,43 @@ window.WEB4BIZ_DATA = {
       "external": false,
       "shortName": {
         "pl": "BDC Academy",
-        "en": "BDC Academy"
+        "en": "BDC Academy",
+        "it": "BDC Academy"
       },
       "cardTitle": {
         "pl": "BDC Academy - szkolenia dla BDC w automotive",
-        "en": "BDC Academy - automotive BDC training"
+        "en": "BDC Academy - automotive BDC training",
+        "it": "BDC Academy – Formazione BDC per l’auto"
       },
       "cardDesc": {
         "pl": "Kierownik BDC dobiera moduły dla swojego zespołu i przygotowuje jedno zapytanie z wybranymi szkoleniami i formą zajęć.",
-        "en": "A dealership manager selects modules for the team and prepares one enquiry with the chosen programmes and training format."
+        "en": "A dealership manager selects modules for the team and prepares one enquiry with the chosen programmes and training format.",
+        "it": "Il responsabile di concessionaria seleziona i moduli per il team e prepara una sola richiesta con programmi e formato scelti."
       },
       "liveLabel": {
         "pl": "Otwórz stronę",
-        "en": "Open project"
+        "en": "Open project",
+        "it": "Apri il progetto"
       },
       "title": {
         "pl": "BDC Academy - szkolenia Automotive Contact Center",
-        "en": "BDC Academy - Automotive Contact Centre Training"
+        "en": "BDC Academy - Automotive Contact Centre Training",
+        "it": "BDC Academy – Formazione per i contact center automotive"
       },
       "subtitle": {
         "pl": "Kierownik zespołu BDC wybiera moduły i formę szkolenia, a strona przygotowuje wiadomość e-mail z programem do omówienia z trenerem.",
-        "en": "A dealership BDC manager selects modules and a training format, then opens an email draft with the programme they want to discuss."
+        "en": "A dealership BDC manager selects modules and a training format, then opens an email draft with the programme they want to discuss.",
+        "it": "Il responsabile BDC di una concessionaria seleziona moduli e formato della formazione e apre una bozza e-mail con il programma da discutere."
       },
       "tag": {
         "pl": "06 · Automotive / B2B",
-        "en": "06 · Automotive / B2B"
+        "en": "06 · Automotive / B2B",
+        "it": "06 · Automotive / B2B"
       },
       "technology": {
         "pl": "HTML · CSS · Alpine.js",
-        "en": "HTML · CSS · Alpine.js"
+        "en": "HTML · CSS · Alpine.js",
+        "it": "HTML · CSS · Alpine.js"
       },
       "sections": {
         "pl": [
@@ -533,19 +670,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Turning the selection into an email",
             "body": "The form combines the selected modules, dealership name and preferred format. It opens a draft in the manager’s email app so they can check the list and add context before sending it."
           }
+        ],
+        "it": [
+          {
+            "heading": "Formazione che segue il lavoro dei reparti",
+            "body": "Gestire una richiesta su un veicolo, fissare una visita in officina e coordinare un team richiedono competenze diverse. Un responsabile BDC può aver bisogno di più argomenti e deve capire quali programmi proporre alle diverse persone."
+          },
+          {
+            "heading": "Comporre un programma tra più categorie",
+            "body": "Il catalogo distingue la formazione per reparto, la gestione degli appuntamenti, la comunicazione e la direzione del team. Le schede si aggiungono o si rimuovono e la selezione resta disponibile mentre si esplorano le categorie."
+          },
+          {
+            "heading": "Dalla selezione alla bozza e-mail",
+            "body": "Il modulo riunisce i moduli selezionati, il nome della concessionaria e il formato preferito. Poi apre una bozza nel programma di posta del responsabile, che può rivedere la lista e aggiungere contesto prima di inviarla."
+          }
         ]
       },
       "industry": {
         "pl": "Szkolenia dla dealerów",
-        "en": "Dealership training"
+        "en": "Dealership training",
+        "it": "Formazione di concessionari"
       },
       "tool": {
         "pl": "Dobór szkoleń",
-        "en": "Training brief builder"
+        "en": "Training brief builder",
+        "it": "Composizione del programma formativo"
       },
       "seoTopic": {
         "pl": "Konfigurator szkoleń BDC",
-        "en": "BDC training selector"
+        "en": "BDC training selector",
+        "it": "Selezione dei corsi BDC"
       }
     },
     {
@@ -560,35 +714,43 @@ window.WEB4BIZ_DATA = {
       "external": false,
       "shortName": {
         "pl": "HAUHAUS",
-        "en": "HAUHAUS"
+        "en": "HAUHAUS",
+        "it": "HAUHAUS"
       },
       "cardTitle": {
         "pl": "HAUHAUS - kameralne psiedszkole",
-        "en": "HAUHAUS - neighbourhood dog daycare"
+        "en": "HAUHAUS - neighbourhood dog daycare",
+        "it": "HAUHAUS – Centro diurno di quartiere per cani"
       },
       "cardDesc": {
         "pl": "Opiekun poznaje rytm dnia, dobiera wariant pobytu i przenosi profil psa do formularza dnia adaptacyjnego.",
-        "en": "Owners explore a typical day, choose a care plan and transfer their dog’s profile into an introductory visit form."
+        "en": "Owners explore a typical day, choose a care plan and transfer their dog’s profile into an introductory visit form.",
+        "it": "I proprietari esplorano la giornata tipo, scelgono un piano e trasferiscono il profilo del cane nel modulo per la prima visita."
       },
       "liveLabel": {
         "pl": "Otwórz stronę",
-        "en": "Open project"
+        "en": "Open project",
+        "it": "Apri il progetto"
       },
       "title": {
         "pl": "HAUHAUS - psiedszkole, ogród i opieka nad psami",
-        "en": "HAUHAUS - dog daycare, garden and care"
+        "en": "HAUHAUS - dog daycare, garden and care",
+        "it": "HAUHAUS – Centro diurno per cani, giardino e assistenza"
       },
       "subtitle": {
         "pl": "Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.",
-        "en": "A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form."
+        "en": "A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.",
+        "it": "Chi ha un cane indica esigenze, dieta e frequenza delle visite, sceglie un piano e trasferisce il profilo nel modulo per la prima visita."
       },
       "tag": {
         "pl": "07 · Marka lokalna / Warszawa",
-        "en": "07 · Local service / Warsaw"
+        "en": "07 · Local service / Warsaw",
+        "it": "07 · Servizio locale / Varsavia"
       },
       "technology": {
         "pl": "HTML · CSS · Alpine.js",
-        "en": "HTML · CSS · Alpine.js"
+        "en": "HTML · CSS · Alpine.js",
+        "it": "HTML · CSS · Alpine.js"
       },
       "sections": {
         "pl": [
@@ -618,19 +780,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Reusing the profile for the first visit",
             "body": "One action transfers the group, weight, diet and attendance plan into the introductory visit form. In the demo, the owner can add a preferred day and go through the complete enquiry flow."
           }
+        ],
+        "it": [
+          {
+            "heading": "Cosa vuole sapere il proprietario prima della prima visita?",
+            "body": "Prima di prenotare, il proprietario vuole immaginare la giornata tipo, capire come si organizzano il riposo e l’attenzione alle esigenze individuali. Il sito presenta attività e spazi prima di chiedere i contatti."
+          },
+          {
+            "heading": "Un piano per le esigenze del singolo cane",
+            "body": "Il configuratore considera taglia, frequenza e alimentazione. Ogni cambio aggiorna il profilo, così il proprietario può confrontare i piani e capire quali informazioni saranno utili nella prima conversazione con lo staff."
+          },
+          {
+            "heading": "Riutilizzare il profilo per organizzare la visita",
+            "body": "Con un’azione si trasferiscono gruppo, peso, dieta e frequenza nel modulo. Nella demo si può aggiungere un giorno preferito e completare tutto il percorso di richiesta."
+          }
         ]
       },
       "industry": {
         "pl": "Opieka nad psami",
-        "en": "Dog daycare"
+        "en": "Dog daycare",
+        "it": "Centro diurno per cani"
       },
       "tool": {
         "pl": "Planer opieki",
-        "en": "Daycare planner"
+        "en": "Daycare planner",
+        "it": "Pianificatore diurno"
       },
       "seoTopic": {
         "pl": "Planer opieki nad psem",
-        "en": "Dog daycare planner"
+        "en": "Dog daycare planner",
+        "it": "Configuratore del centro diurno"
       }
     },
     {
@@ -645,35 +824,43 @@ window.WEB4BIZ_DATA = {
       "external": true,
       "shortName": {
         "pl": "PIEC®",
-        "en": "PIEC®"
+        "en": "PIEC®",
+        "it": "PIEC®"
       },
       "cardTitle": {
         "pl": "PIEC® - Niegrzeczny chleb",
-        "en": "PIEC® - No-Nonsense Sourdough"
+        "en": "PIEC® - No-Nonsense Sourdough",
+        "it": "PIEC® – Pane a lievitazione naturale"
       },
       "cardDesc": {
         "pl": "Wyraziste nazwy i typografia budują tożsamość PIEC®, a czytelne kategorie pokazują klientowi, jakie wypieki kryją się za marką.",
-        "en": "PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range."
+        "en": "PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range.",
+        "it": "PIEC® combina nomi e tipografia distintivi con categorie chiare, per aiutare il visitatore a riconoscere il marchio e scoprire l’offerta."
       },
       "liveLabel": {
         "pl": "Otwórz projekt",
-        "en": "Open live project"
+        "en": "Open live project",
+        "it": "Apri il progetto"
       },
       "title": {
         "pl": "PIEC® - Niegrzeczny chleb",
-        "en": "PIEC® - No-Nonsense Sourdough Bakery"
+        "en": "PIEC® - No-Nonsense Sourdough Bakery",
+        "it": "PIEC® – Forno artigianale a lievitazione naturale"
       },
       "subtitle": {
         "pl": "Klient piekarni przegląda cztery kategorie wypieków i sprawdza odpowiedzi o skład i zakwas, żeby wybrać coś dla siebie.",
-        "en": "A bakery customer explores four product categories and finds answers about ingredients and sourdough to help choose a bake."
+        "en": "A bakery customer explores four product categories and finds answers about ingredients and sourdough to help choose a bake.",
+        "it": "Il cliente esplora quattro categorie di prodotti e trova informazioni su ingredienti e lievito madre per scegliere cosa assaggiare."
       },
       "tag": {
         "pl": "08 · Marka / Żywność",
-        "en": "08 · Brand / Food"
+        "en": "08 · Brand / Food",
+        "it": "08 · Marca / Cibo"
       },
       "technology": {
         "pl": "Framer",
-        "en": "Framer"
+        "en": "Framer",
+        "it": "Framer"
       },
       "sections": {
         "pl": [
@@ -703,19 +890,36 @@ window.WEB4BIZ_DATA = {
             "heading": "Answering questions while customers browse",
             "body": "Once a visitor identifies a category, the product information and FAQ cover practical questions about ingredients and sourdough. Customers can move from recognising the brand to deciding which part of the range interests them."
           }
+        ],
+        "it": [
+          {
+            "heading": "Cosa comunica il nome a chi visita il sito per la prima volta?",
+            "body": "Nomi come Buntownik e Brioche Baby danno al forno una voce riconoscibile. Per chi ancora non conosce il prodotto, il nome dice poco. Il sito rende quindi riconoscibile la categoria e mantiene il linguaggio del forno."
+          },
+          {
+            "heading": "Un impianto comune per quattro linee",
+            "body": "Pane, croissant, brioche e baguette condividono la stessa struttura. Logo, titoli grandi e colori a contrasto tengono insieme l’offerta, mentre le categorie aiutano a orientarsi subito."
+          },
+          {
+            "heading": "Risposte alle domande durante la scelta",
+            "body": "Una volta individuata la categoria, le informazioni sui prodotti e le domande frequenti spiegano ingredienti e lievito madre. Il visitatore può così passare dal riconoscere il marchio a scegliere cosa gli interessa."
+          }
         ]
       },
       "industry": {
         "pl": "Gastronomia",
-        "en": "Food & drink"
+        "en": "Food & drink",
+        "it": "Ristorazione"
       },
       "tool": {
         "pl": "Katalog wypieków",
-        "en": "Bakery range guide"
+        "en": "Bakery range guide",
+        "it": "Guida ai prodotti del forno"
       },
       "seoTopic": {
         "pl": "Strona marki piekarniczej",
-        "en": "Bakery brand website"
+        "en": "Bakery brand website",
+        "it": "Sito web per un forno artigianale"
       }
     },
     {
@@ -731,35 +935,43 @@ window.WEB4BIZ_DATA = {
       "external": false,
       "shortName": {
         "pl": "More Dough",
-        "en": "More Dough"
+        "en": "More Dough",
+        "it": "More Dough"
       },
       "cardTitle": {
         "pl": "More Dough - pizzeria z kreatorem blachy",
-        "en": "More Dough - pizza shop and interactive tray"
+        "en": "More Dough - pizza shop and interactive tray",
+        "it": "More Dough – Pizzeria e teglia interattiva"
       },
       "cardDesc": {
         "pl": "Strona fikcyjnego okienka z pizzą. Wybierasz kawałki, widzisz cenę całej blachy i wysyłasz swój skład ekipie.",
-        "en": "A concept site for a street pizza counter. Pick your slices, see the tray total and send your combination to friends."
+        "en": "A concept site for a street pizza counter. Pick your slices, see the tray total and send your combination to friends.",
+        "it": "Un sito concettuale per una pizzeria al taglio. Scegli i tranci, controlla il totale e manda la tua combinazione agli amici."
       },
       "liveLabel": {
         "pl": "Wypróbuj blachę",
-        "en": "Try the tray (in Polish)"
+        "en": "Try the tray (in Polish)",
+        "it": "Prova la teglia"
       },
       "title": {
         "pl": "More Dough - strona pizzerii i kreator blachy",
-        "en": "More Dough - pizza website and tray builder"
+        "en": "More Dough - pizza website and tray builder",
+        "it": "More Dough – Sito per pizzeria con configuratore della teglia"
       },
       "subtitle": {
         "pl": "Dla fikcyjnej pizzerii zaprojektowałem menu i kreator, w którym ekipa układa cztery kawałki na jednej blasze i udostępnia swój wybór linkiem.",
-        "en": "For a fictional pizza counter, I designed a menu and a tray builder that lets friends arrange four slices and share their selection with a link."
+        "en": "For a fictional pizza counter, I designed a menu and a tray builder that lets friends arrange four slices and share their selection with a link.",
+        "it": "Per una pizzeria immaginaria ho progettato un menù e un configuratore con cui scegliere quattro tranci e condividere la teglia con un link."
       },
       "tag": {
         "pl": "09 · Gastronomia / Projekt koncepcyjny",
-        "en": "09 · Food & drink / Concept project"
+        "en": "09 · Food & drink / Concept project",
+        "it": "09 · Ristorazione / Progetto concettuale"
       },
       "technology": {
         "pl": "Astro · TypeScript · CSS",
-        "en": "Astro · TypeScript · CSS"
+        "en": "Astro · TypeScript · CSS",
+        "it": "Astro · TypeScript · CSS"
       },
       "sections": {
         "pl": [
@@ -789,19 +1001,36 @@ window.WEB4BIZ_DATA = {
             "heading": "One link carries the whole tray",
             "body": "Astro generates the static menu and flavour pages. A browser script updates the total and stores each slice position in the URL. Opening the link restores the same layout, including any empty spaces. The demo runs without an account or application server."
           }
+        ],
+        "it": [
+          {
+            "heading": "Dal menù alla scelta di gruppo",
+            "body": "Nel menù si vedono subito tutti e tre i gusti, gli ingredienti e i prezzi. Subito sotto, il configuratore permette di mettere fino a quattro tranci in teglia, ripetere un gusto e controllare il totale."
+          },
+          {
+            "heading": "La teglia vista da chi ordina",
+            "body": "Nella prima versione c’erano quattro sagome e le stesse foto del menù. I tranci sembravano tessere separate. Ho inquadrato la teglia dall’alto e creato immagini con la stessa prospettiva per ogni gusto. I tranci riempiono la teglia, la carta appare negli spazi vuoti e basta toccare un trancio per rimuoverlo."
+          },
+          {
+            "heading": "Un link conserva l’intera teglia",
+            "body": "Astro genera il menù e le pagine statiche dei gusti. Uno script aggiorna il totale e memorizza le posizioni dei tranci nell’URL. Riaprendo il link si ritrova la stessa disposizione, compresi gli spazi vuoti. La demo funziona senza account o server applicativo."
+          }
         ]
       },
       "industry": {
         "pl": "Gastronomia",
-        "en": "Food & drink"
+        "en": "Food & drink",
+        "it": "Ristorazione"
       },
       "tool": {
         "pl": "Kreator blachy pizzy",
-        "en": "Shareable pizza tray builder"
+        "en": "Shareable pizza tray builder",
+        "it": "Configuratore per comporre la teglia"
       },
       "seoTopic": {
         "pl": "Strona pizzerii i kreator blachy",
-        "en": "Pizza website and tray builder"
+        "en": "Pizza website and tray builder",
+        "it": "Sito per pizzeria e configuratore della teglia"
       }
     }
   ]

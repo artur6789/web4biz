@@ -9,14 +9,17 @@
   const duration = 2000;
   let state = '';
   let copying = false;
+  const copyText = {
+    pl: ['Kopiuj', 'Kopiuj adres e-mail', 'Adres skopiowany', 'Skopiuj adres ręcznie'],
+    en: ['Copy', 'Copy email address', 'Email address copied', 'Copy the address manually'],
+    it: ['Copia', 'Copia l’indirizzo e-mail', 'Indirizzo copiato', 'Copia l’indirizzo manualmente']
+  };
 
   function render() {
-    const pl = document.documentElement.lang !== 'en';
-    const label = state === 'success'
-      ? (pl ? 'Adres skopiowany' : 'Email address copied')
-      : (pl ? 'Skopiuj adres ręcznie' : 'Copy the address manually');
-    button.textContent = pl ? 'Kopiuj' : 'Copy';
-    button.setAttribute('aria-label', pl ? 'Kopiuj adres e-mail' : 'Copy email address');
+    const [buttonText, buttonLabel, success, failure] = copyText[document.documentElement.lang] ?? copyText.pl;
+    const label = state === 'success' ? success : failure;
+    button.textContent = buttonText;
+    button.setAttribute('aria-label', buttonLabel);
     button.setAttribute('aria-disabled', String(Boolean(state)));
     message.textContent = state ? (state === 'success' ? '✓  ' : '') + label : '';
     announcement.textContent = state ? label : '';
