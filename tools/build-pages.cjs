@@ -27,7 +27,34 @@ vm.runInNewContext(read('project-previews.js'), dataContext);
 const projects = dataContext.window.WEB4BIZ_DATA.projects;
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&gt;', '>').replaceAll('&lt;', '<');
-const fileName = (id, lang) => 'case-' + id + '-' + lang + '.html';
+const fileName = (id, lang) => seo.path('case-study', lang, id);
+
+function legacyCaseRedirect(project, lang) {
+  const file = 'case-' + project.id + '-' + lang + '.html';
+  if (process.env.WEB4BIZ_BASE_PATH === '/') {
+    fs.rmSync(path.join(root, file), { force: true });
+    return;
+  }
+  const destination = fileName(project.id, lang);
+  const label = lang === 'pl' ? 'Przejdź do opisu projektu' : 'Open the case study';
+  write(file, `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>${label} | web4biz.pl</title>
+  <link rel="canonical" href="${esc(seo.metadata('case-study', lang, project).url)}">
+  <script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0;url=${destination}"></noscript>
+</head>
+<body><a href="${destination}">${label}</a></body>
+</html>
+`);
+}
+
+function caseRelativePaths(html) {
+  return html.replace(/(\s(?:href|src)=")(?![a-z]+:|\/|#)([^"]+)"/gi, '$1../../$2"');
+}
 
 function head(html, page, lang, project) {
   const data = seo.metadata(page, lang, project);
@@ -122,7 +149,7 @@ function fill(html, page, lang, scope) {
   html = textBindings(html);
   return html.replace(/(\shref=")([^"]+)(")/g, (attr, a, raw, b) => {
     const url = decode(raw);
-    if (!/^(?:\.\/|index(?:-en)?\.html|projects(?:-en)?\.html|case-study\.html|case-[\w-]+-(?:pl|en)\.html|polityka-prywatnosci\.html|privacy-policy\.html|demos\/[\w-]+\/index\.html)(?:[?#]|$)/.test(url)) return attr;
+    if (!/^(?:\.\/|index(?:-en)?\.html|projects(?:-en)?\.html|case-study\.html|case-studies\/[\w-]+\/(?:pl|en)\.html|polityka-prywatnosci\.html|privacy-policy\.html|demos\/[\w-]+\/index\.html)(?:[?#]|$)/.test(url)) return attr;
     return a + esc(seo.link(url, lang)) + b;
   });
 }
@@ -153,10 +180,13 @@ for (const page of ['index', 'projects', 'case-study']) {
   const { template, controller } = layers(original, page);
   if (page === 'case-study') {
     for (const project of projects) {
+      fs.mkdirSync(path.join(root, 'case-studies', project.id), { recursive: true });
       for (const lang of ['pl', 'en']) {
         const scope = contextFor(controller, page, lang, project);
         const html = fill(head(template, page, lang, project), page, lang, scope);
-        write(fileName(project.id, lang), withSiteNavigation(caseFallback(html, project, lang), page, lang, { count: projects.length }));
+        const content = withSiteNavigation(caseFallback(html, project, lang), page, lang, { count: projects.length });
+        write(fileName(project.id, lang), caseRelativePaths(content));
+        legacyCaseRedirect(project, lang);
       }
     }
     // The historical query route remains a functioning entry point.
@@ -189,7 +219,7 @@ function aboutFooter(html, lang) {
 }
 
 function aboutProjectLabels(html, lang) {
-  return html.replace(/(<h3><a href="case-([\w-]+)-(?:pl|en)\.html">[^<]+<\/a>)(?:<span class="about-project-type">[^<]+<\/span>)?(<\/h3>)/g,
+  return html.replace(/(<h3><a href="case-studies\/([\w-]+)\/(?:pl|en)\.html">[^<]+<\/a>)(?:<span class="about-project-type">[^<]+<\/span>)?(<\/h3>)/g,
     (_, heading, id, end) => {
       const label = projects.find(project => project.id === id)?.concept
         ? '<span class="about-project-type">' + (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') + '</span>'
