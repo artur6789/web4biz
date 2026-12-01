@@ -39,8 +39,7 @@ function projectsPageApp() {
           ];
         },
 
-        projectLinkLabel(projectId, language) {
-          if (projectId === 'gemba') return language === 'pl' ? 'Otwórz aplikację' : 'Open app';
+        projectLinkLabel(language) {
           return language === 'pl' ? 'Otwórz stronę' : 'Open website';
         },
 
