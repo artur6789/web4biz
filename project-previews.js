@@ -1,6 +1,7 @@
 /* One set of editable illustrations for the home, archive and case study pages.
    Only the trusted strings defined here are interpolated into the markup. */
 (() => {
+  const assetRoot = typeof document === 'undefined' ? '' : new URL('./', document.currentScript.src).href;
   const row = (left, right) => `<div class="pv-top"><span>${left}</span><span>${right}</span></div>`;
   const pairs = (items) => items.map(([label, value]) =>
     `<div><b>${label}</b><small>${value}</small></div>`
@@ -105,7 +106,7 @@
       ['Brioche Baby', t('Słodka', 'Sweet')],
       [t('Bagietki Rebel', 'Rebel Baguettes'), t('Chrupiące', 'Crusty')]
     ];
-    return `<div class="pv-top pv-piec-head"><b><img src="assets/piec-logo.png" alt="">PIEC®</b>
+    return `<div class="pv-top pv-piec-head"><b><img src="${assetRoot}assets/piec-logo.png" alt="">PIEC®</b>
       <small>${t('Piekarnia dla niepokornych', 'Bakery for the unruly')}</small></div>
       <div class="pv-piec-copy"><small>${t('Rzemieślnicza piekarnia na zakwasie', 'Artisan sourdough bakery')}</small>
         <strong>${t('Niegrzeczny', 'No-nonsense')}<br>${t('chleb.', 'sourdough.')}</strong>
@@ -143,7 +144,7 @@
   }
 
   function moreDough(t) {
-    const asset = 'demos/more-dough/assets/img/blacha/';
+    const asset = assetRoot + 'demos/more-dough/assets/img/blacha/';
     const pieces = ['pomidor', 'pepperoni', 'ziemniak', 'pomidor'];
     const options = [t('Pomidor, mordo', 'Tomato & basil'), 'Pepperoni', t('Ziemniak w mundurku', 'Potato & rosemary')];
     return `<div class="pv-dough-copy">

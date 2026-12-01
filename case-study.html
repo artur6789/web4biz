@@ -20,16 +20,16 @@
   </script>
 
   <title>AD REM T2 - Wycena transportu | web4biz.pl</title>
-  <link rel="canonical" href="https://www.web4biz.pl/case-adremt2-pl.html">
-  <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/case-adremt2-pl.html">
-  <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/case-adremt2-en.html">
-  <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/case-adremt2-pl.html">
+  <link rel="canonical" href="https://www.web4biz.pl/case-studies/adremt2/pl.html">
+  <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/case-studies/adremt2/pl.html">
+  <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/case-studies/adremt2/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/case-studies/adremt2/pl.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="article">
   <meta name="description" content="Klient wybiera miasto docelowe i rodzaj pojazdu, sprawdza szacowany czas przejazdu z Warszawy i wysyła dyspozytorowi trasę do wyceny.">
   <meta property="og:title" content="AD REM T2 - Wycena transportu | web4biz.pl">
   <meta property="og:description" content="Klient wybiera miasto docelowe i rodzaj pojazdu, sprawdza szacowany czas przejazdu z Warszawy i wysyła dyspozytorowi trasę do wyceny.">
-  <meta property="og:url" content="https://www.web4biz.pl/case-adremt2-pl.html">
+  <meta property="og:url" content="https://www.web4biz.pl/case-studies/adremt2/pl.html">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a">
   <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
       "headline": "Transport, logistyka i spedycja (AD REM T2)",
       "description": "Klient wybiera miasto docelowe i rodzaj pojazdu, sprawdza szacowany czas przejazdu z Warszawy i wysyła dyspozytorowi trasę do wyceny.",
       "inLanguage": "pl",
-      "mainEntityOfPage": "https://www.web4biz.pl/case-adremt2-pl.html",
+      "mainEntityOfPage": "https://www.web4biz.pl/case-studies/adremt2/pl.html",
       "author": {
         "@type": "Person",
         "name": "Artur Załuska"
@@ -89,7 +89,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "AD REM T2",
-          "item": "https://www.web4biz.pl/case-adremt2-pl.html"
+          "item": "https://www.web4biz.pl/case-studies/adremt2/pl.html"
         }
       ]
     }
@@ -1051,8 +1051,8 @@
   </style>
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
-  <script src="project-previews.js?v=751e1e8f993c"></script>
-  <script src="seo.js?v=ea999cfc6eea"></script>
+  <script src="project-previews.js?v=3d84ad528975"></script>
+  <script src="seo.js?v=06c6356400bc"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=f6a781a32a69">
   <script src="assets/site-navigation.js?v=9391ba60c78a"></script>
@@ -1185,7 +1185,7 @@
         <div class="case-preview" role="img" :aria-label="currentCase.cardTitle[lang]" x-html="projectPreview(projectId, lang)"></div>
       </div>
       <a class="case-tool-link" x-show="projectId === 'more-dough'" x-cloak
-         :href="currentCase.url" hreflang="pl">
+         :href="web4bizSeo.siteHref(currentCase.url)" hreflang="pl">
         <span aria-hidden="true">▸</span>
         <span x-text="lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</span>
       </a>
@@ -1626,7 +1626,7 @@
     </section>
 
     <!-- ═══ NEXT PROJECT BANNER ═══ -->
-    <a :href="'case-study.html?project=' + nextProjectId"
+    <a :href="web4bizSeo.link('case-study.html?project=' + nextProjectId, lang)"
        @click.prevent="selectProject(nextProjectId); window.scrollTo({top: 0, behavior: 'smooth'})"
        class="case-next">
       <span>

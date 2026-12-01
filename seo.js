@@ -38,8 +38,13 @@ const web4bizSeo = (() => {
     }
   };
   const languages = page => page === 'pmclassics' ? ['pl', 'en', 'no'] : ['pl', 'en'];
-  const caseFile = (project, lang) => 'case-' + project + '-' + lang + '.html';
+  const caseFile = (project, lang) => 'case-studies/' + project + '/' + lang + '.html';
   const casePattern = /^case-([a-z0-9-]+)-(pl|en)\.html$/;
+  const nestedCasePattern = /(?:^|\/)case-studies\/([a-z0-9-]+)\/(pl|en)\.html$/;
+  function siteHref(href) {
+    if (typeof location === 'undefined' || /^(?:[a-z]+:|\/|#)/i.test(href)) return href;
+    return nestedCasePattern.test(location.pathname) ? '../../' + href : href;
+  }
   const demoPages = new Set(['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']);
   function demoPage(pathname) {
     const slug = pathname.match(/(?:^|\/)demos\/([\w-]+)\/(?:index\.html)?$/)?.[1];
@@ -49,7 +54,7 @@ const web4bizSeo = (() => {
 
   function route() {
     const file = basename();
-    const match = file.match(casePattern);
+    const match = location.pathname.match(nestedCasePattern) || file.match(casePattern);
     if (file === 'o-firmie.html' || file === 'about.html') {
       return { page: 'about', lang: file === 'about.html' ? 'en' : 'pl', project: null };
     }
@@ -95,9 +100,9 @@ const web4bizSeo = (() => {
     if (!url.pathname.startsWith(rootPath)) return href;
     const relativePath = url.pathname.slice(rootPath.length);
     const demo = demoPage(relativePath);
-    if (!demo && relativePath.includes('/')) return href;
+    const match = relativePath.match(nestedCasePattern) || relativePath.match(casePattern);
+    if (!demo && !match && relativePath.includes('/')) return siteHref(href);
     const file = relativePath || 'index.html';
-    const match = file.match(casePattern);
     const page = match || file === 'case-study.html' ? 'case-study'
       : file === 'o-firmie.html' ? 'about'
       : file === 'privacy-policy.html' ? 'polityka-prywatnosci' : demo || file.replace(/(-en)?\.html$/, '');
@@ -109,7 +114,7 @@ const web4bizSeo = (() => {
     const destination = path(page, lang, id);
     const result = new URL(destination, base);
     for (const [key, value] of url.searchParams) result.searchParams.append(key, value);
-    return destination.split('?')[0] + result.search + url.hash;
+    return siteHref(destination.split('?')[0] + result.search + url.hash);
   }
   function metadata(page, lang, project) {
     const entry = project
@@ -159,7 +164,7 @@ const web4bizSeo = (() => {
   function updateUrl(page, lang, project, push = false) {
     const previous = new URL(location.href);
     const destination = path(page, lang, project);
-    const url = new URL(demoPages.has(page) ? destination.split('/').pop() : destination, location.href);
+    const url = new URL(demoPages.has(page) ? destination.split('/').pop() : siteHref(destination), location.href);
     previous.searchParams.delete('project');
     previous.searchParams.delete('lang');
     previous.searchParams.forEach((value, key) => url.searchParams.append(key, value));
@@ -176,7 +181,7 @@ const web4bizSeo = (() => {
       }
     }
   }
-  return { route, language, path, link, metadata, caseSchema, apply, updateUrl };
+  return { route, language, path, link, siteHref, metadata, caseSchema, apply, updateUrl };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = web4bizSeo;
 if (typeof window !== 'undefined') window.web4bizSeo = web4bizSeo;
