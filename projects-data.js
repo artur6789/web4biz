@@ -510,7 +510,7 @@ window.WEB4BIZ_DATA = {
       "liveLabel": {
         "pl": "Otwórz aplikację",
         "en": "Open live app",
-        "it": "Apri l’app"
+        "it": "Apri il progetto"
       },
       "title": {
         "pl": "玄 GEMBA - Diagnostyka Lean, TPS & Six Sigma",
