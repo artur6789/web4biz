@@ -25,14 +25,14 @@ function caseStudyApp() {
         selectedCityIdx: 0,
         fleetType: 'bus',
         heroCities: [
-          { id: 'rtm', x: 295, y: 235, km: '1 180', busTime: '12h 30m', ftlTime: '16h 00m', highway: 'A2 · A1',     country: 'NL · HOLANDIA', name: { pl: 'Rotterdam', en: 'Rotterdam' } },
-          { id: 'ber', x: 418, y: 222, km: '570',   busTime: '6h 15m',  ftlTime: '8h 00m',  highway: 'A2 · A12',    country: 'DE · NIEMCY',   name: { pl: 'Berlin',    en: 'Berlin' } },
-          { id: 'mil', x: 375, y: 365, km: '1 340', busTime: '14h 00m', ftlTime: '18h 30m', highway: 'A1 · A2 · A4',country: 'IT · WŁOCHY',   name: { pl: 'Mediolan',  en: 'Milan' } },
-          { id: 'par', x: 245, y: 285, km: '1 590', busTime: '16h 30m', ftlTime: '21h 00m', highway: 'A2 · A4',     country: 'FR · FRANCJA',  name: { pl: 'Paryż',     en: 'Paris' } },
-          { id: 'vie', x: 468, y: 318, km: '670',   busTime: '7h 15m',  ftlTime: '9h 30m',  highway: 'S8 · A1 · D1',country: 'AT · AUSTRIA',  name: { pl: 'Wiedeń',    en: 'Vienna' } },
-          { id: 'prg', x: 438, y: 270, km: '680',   busTime: '7h 30m',  ftlTime: '9h 45m',  highway: 'S8 · D11',    country: 'CZ · CZECHY',   name: { pl: 'Praga',     en: 'Prague' } },
-          { id: 'sto', x: 485, y: 120, km: '1 290', busTime: '15h (prom)', ftlTime: '18h (prom)', highway: 'S7 · E4', country: 'SE · SZWECJA',  name: { pl: 'Sztokholm', en: 'Stockholm' } },
-          { id: 'mad', x: 155, y: 395, km: '2 860', busTime: '28h (2 kier.)', ftlTime: '42h 00m', highway: 'A2 · A10 · AP-1', country: 'ES · HISZPANIA', name: { pl: 'Madryt', en: 'Madrid' } }
+          { id: 'rtm', x: 295, y: 235, km: '1 180', busTime: '12h 30m', ftlTime: '16h 00m', highway: 'A2 · A1',     country: 'NL · HOLANDIA', name: { pl: 'Rotterdam', en: 'Rotterdam', it: 'Rotterdam' } },
+          { id: 'ber', x: 418, y: 222, km: '570',   busTime: '6h 15m',  ftlTime: '8h 00m',  highway: 'A2 · A12',    country: 'DE · NIEMCY',   name: { pl: 'Berlin',    en: 'Berlin', it: "Berlino" } },
+          { id: 'mil', x: 375, y: 365, km: '1 340', busTime: '14h 00m', ftlTime: '18h 30m', highway: 'A1 · A2 · A4',country: 'IT · WŁOCHY',   name: { pl: 'Mediolan',  en: 'Milan', it: "Milano" } },
+          { id: 'par', x: 245, y: 285, km: '1 590', busTime: '16h 30m', ftlTime: '21h 00m', highway: 'A2 · A4',     country: 'FR · FRANCJA',  name: { pl: 'Paryż',     en: 'Paris', it: "Parigi" } },
+          { id: 'vie', x: 468, y: 318, km: '670',   busTime: '7h 15m',  ftlTime: '9h 30m',  highway: 'S8 · A1 · D1',country: 'AT · AUSTRIA',  name: { pl: 'Wiedeń',    en: 'Vienna', it: 'Vienna' } },
+          { id: 'prg', x: 438, y: 270, km: '680',   busTime: '7h 30m',  ftlTime: '9h 45m',  highway: 'S8 · D11',    country: 'CZ · CZECHY',   name: { pl: 'Praga',     en: 'Prague', it: "Praga" } },
+          { id: 'sto', x: 485, y: 120, km: '1 290', busTime: '15h (prom)', ftlTime: '18h (prom)', highway: 'S7 · E4', country: 'SE · SZWECJA',  name: { pl: 'Sztokholm', en: 'Stockholm', it: "Stoccolma" } },
+          { id: 'mad', x: 155, y: 395, km: '2 860', busTime: '28h (2 kier.)', ftlTime: '42h 00m', highway: 'A2 · A10 · AP-1', country: 'ES · HISZPANIA', name: { pl: 'Madryt', en: 'Madrid', it: 'Madrid' } }
         ],
 
         // Interaktywne demo diagnostyki dla 玄 GEMBA
@@ -42,28 +42,30 @@ function caseStudyApp() {
             id: 'changeover',
             symptom: {
               pl: '„Przezbrojenie maszyny zjada całe popołudnie”',
-              en: '“Changeovers eat a whole afternoon of capacity”'
+              en: '“Changeovers eat a whole afternoon of capacity”',
+              it: "“I cambi di produzione occupano un intero pomeriggio”"
             },
-            waste: { pl: 'Strata: Oczekiwanie (Muda)', en: 'Waste: Waiting (Muda)' },
-            method: {pl:'SMED (Shingo)', en:'SMED (Shingo)'}
+            waste: { pl: 'Strata: Oczekiwanie (Muda)', en: 'Waste: Waiting (Muda)', it: "Spreco: attesa (muda)" },
+            method: {pl:'SMED (Shingo)', en:'SMED (Shingo)', it: "SMED (Shingo)"}
           },
           {
             id: 'defect',
             symptom: {
               pl: '„Ten sam defekt wraca na kontroli końcowej”',
-              en: '“The same defect keeps coming back at inspection”'
+              en: '“The same defect keeps coming back at inspection”',
+              it: "“Lo stesso difetto continua a tornare all’ispezione”"
             },
-            waste: { pl: 'Strata: Defekty (Muda)', en: 'Waste: Defects (Muda)' },
-            method: {pl:'5 × dlaczego + poka-yoke', en:'5 Whys + poka-yoke'}
+            waste: { pl: 'Strata: Defekty (Muda)', en: 'Waste: Defects (Muda)', it: "Spreco: difetti (muda)" },
+            method: {pl:'5 × dlaczego + poka-yoke', en:'5 Whys + poka-yoke', it: "5 Perché + poka-yoke"}
           }
         ],
 
         // Interaktywny symulator ładunku KUBATURA B2B
         kubaturaPreset: 'corp',
         kubaturaItems: [
-          { id: 'desk', name: { pl: 'Stanowisko IT (Biurko + 2 Monitory)', en: 'IT Workstation (Desk + Dual Monitors)' }, m3: 1.4, kg: 65, qty: 8 },
-          { id: 'cab',  name: { pl: 'Szafa aktowa RODO (pełna)', en: 'Loaded GDPR Filing Cabinet' }, m3: 1.1, kg: 145, qty: 5 },
-          { id: 'safe', name: { pl: 'Szafa RACK / Sejf ognioodporny', en: 'Server RACK / Fireproof Safe' }, m3: 1.5, kg: 320, qty: 2 }
+          { id: 'desk', name: { pl: 'Stanowisko IT (Biurko + 2 Monitory)', en: 'IT Workstation (Desk + Dual Monitors)', it: "Postazione informatica (scrivania e due monitor)" }, m3: 1.4, kg: 65, qty: 8 },
+          { id: 'cab',  name: { pl: 'Szafa aktowa RODO (pełna)', en: 'Loaded GDPR Filing Cabinet', it: "Armadio pieno per documenti riservati (GDPR)" }, m3: 1.1, kg: 145, qty: 5 },
+          { id: 'safe', name: { pl: 'Szafa RACK / Sejf ognioodporny', en: 'Server RACK / Fireproof Safe', it: "Armadio rack / Cassaforte ignifuga" }, m3: 1.5, kg: 320, qty: 2 }
         ],
 
         get projectsCount() {
@@ -71,7 +73,7 @@ function caseStudyApp() {
         },
 
         get backProjectsLabel() {
-          return this.lang === 'pl' ? `Wszystkie projekty (${this.projectsCount})` : `All projects (${this.projectsCount})`;
+          return this.lang === 'it' ? `Tutti i progetti (${this.projectsCount})` : this.lang === 'pl' ? `Wszystkie projekty (${this.projectsCount})` : `All projects (${this.projectsCount})`;
         },
 
         get kubaturaTotalM3() {
@@ -150,12 +152,6 @@ function caseStudyApp() {
           return this.projectOrder[(idx + 1) % this.projectOrder.length];
         },
 
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
-          localStorage.setItem('lang', this.lang);
-          web4bizSeo.updateUrl('case-study', this.lang, this.projectId);
-          this.updateDocumentTitle();
-        },
 
         updateDocumentTitle() {
           web4bizSeo.apply('case-study', this.lang, this.currentCase);

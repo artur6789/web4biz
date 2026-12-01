@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://www.web4biz.pl/demos/kubatura/index.html">
   <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/demos/kubatura/index.html">
   <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/demos/kubatura/index.html?lang=en">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/demos/kubatura/index.html?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/demos/kubatura/index.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="website">
@@ -639,7 +640,7 @@
       }
     }
   </style>
-  <script src="../../seo.js?v=06c6356400bc"></script>
+  <script src="../../seo.js?v=6f236ea2aec9"></script>
 </head>
 
 <body>
@@ -652,20 +653,22 @@
         <span>KUBATURA<span style="color:var(--signal);">.</span></span>
       </a>
 
-      <nav class="nav-links" :aria-label="lang === 'pl' ? 'Nawigacja główna' : 'Main navigation'">
-        <a href="#calculator" x-text="lang === 'pl' ? 'Kalkulator m³ / kg' : 'Volume & Payload Calc'"></a>
-        <a href="#scopes" x-text="lang === 'pl' ? 'Zakres Relokacji' : 'Relocation Scopes'"></a>
-        <a href="#weekend" x-text="lang === 'pl' ? 'Plan Weekendowy' : 'Weekend Protocol'"></a>
-        <a href="../../index.html" style="color:var(--ink-muted);" x-text="lang === 'pl' ? '← web4biz.pl' : '← web4biz.pl'"></a>
+      <nav class="nav-links" :aria-label="lang === 'it' ? &quot;Navigazione principale&quot; : lang === 'pl' ? 'Nawigacja główna' : 'Main navigation'">
+        <a href="#calculator" x-text="lang === 'it' ? &quot;Volume &amp;amp; Payload Calc&quot; : lang === 'pl' ? 'Kalkulator m³ / kg' : 'Volume &amp; Payload Calc'"></a>
+        <a href="#scopes" x-text="lang === 'it' ? &quot;Scopi di riassegnazione&quot; : lang === 'pl' ? 'Zakres Relokacji' : 'Relocation Scopes'"></a>
+        <a href="#weekend" x-text="lang === 'it' ? &quot;Protocollo di fine settimana&quot; : lang === 'pl' ? 'Plan Weekendowy' : 'Weekend Protocol'"></a>
+        <a href="../../index.html" style="color:var(--ink-muted);" x-text="lang === 'it' ? '← web4biz.pl' : lang === 'pl' ? '← web4biz.pl' : '← web4biz.pl'"></a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-ghost tactile" @click="toggleLang()"
-          :aria-label="lang === 'pl' ? 'Switch to English' : 'Zmień język na polski'"
-          x-text="lang === 'pl' ? 'EN' : 'PL'"></button>
+        <select class="btn-ghost tactile" aria-label="PL / EN / IT" :value="lang" @change="setLang($event.target.value)">
+          <option value="pl">PL</option>
+          <option value="en">EN</option>
+          <option value="it">IT</option>
+        </select>
 
         <a href="#survey" class="btn-signal tactile">
-          <span x-text="lang === 'pl' ? 'Zamów wizję lokalną' : 'Book Site Survey'"></span>
+          <span x-text="lang === 'it' ? &quot;Richiedi un sopralluogo&quot; : lang === 'pl' ? 'Zamów wizję lokalną' : 'Book Site Survey'"></span>
         </a>
       </div>
     </div>
@@ -678,38 +681,38 @@
         <div class="reveal-hero">
           <div class="sla-pill tabular">
             <span class="led-ok" aria-hidden="true"></span>
-            <span x-text="lang === 'pl' ? 'RELOKACJE B2B 24/7 · OCP 1 000 000 PLN · PLOMBOWANE POJEMNIKI RODO' : 'B2B RELOCATIONS 24/7 · 1M PLN INSURANCE · SEALED GDPR CRATES'"></span>
+            <span x-text="lang === 'it' ? &quot;TRASLOCHI B2B 24/7 · COPERTURA DA 1 MILIONE DI PLN · CONTENITORI SIGILLATI PER GLI ARCHIVI&quot; : lang === 'pl' ? 'RELOKACJE B2B 24/7 · OCP 1 000 000 PLN · PLOMBOWANE POJEMNIKI RODO' : 'B2B RELOCATIONS 24/7 · 1M PLN INSURANCE · SEALED GDPR CRATES'"></span>
           </div>
 
           <h1 class="hero-h1">
-            <span style="color: var(--signal);" x-text="lang === 'pl' ? 'Przeprowadzka biura w weekend. ' : 'Office relocation over one weekend. '"></span><br/>
-            <span style="color: var(--ink-secondary);" x-text="lang === 'pl' ? 'Zero przestoju w pracy.' : 'Zero operational downtime.'"></span>
+            <span style="color: var(--signal);" x-text="lang === 'it' ? &quot;Rilocazione dell'ufficio durante un fine settimana. &quot; : lang === 'pl' ? 'Przeprowadzka biura w weekend. ' : 'Office relocation over one weekend. '"></span><br/>
+            <span style="color: var(--ink-secondary);" x-text="lang === 'it' ? &quot;Riparti lunedì, senza fermi.&quot; : lang === 'pl' ? 'Zero przestoju w pracy.' : 'Zero operational downtime.'"></span>
           </h1>
 
-          <p class="hero-lead" x-text="lang === 'pl'
+          <p class="hero-lead" x-text="lang === 'it' ? &quot;Iniziamo venerdì alle 17:00, quindi il tuo team si siede alle postazioni IT collegate lunedì alle 08:00. Calcolare il volume di carico (m3), carico utile (kg) e viaggi su camion in 30 secondi.&quot; : lang === 'pl'
             ? 'Startujemy w piątek o 17:00, a w poniedziałek o 8:00 Twój zespół siada do podłączonych stanowisk IT. Oblicz kubaturę (m³), ładowność (kg) i liczbę kursów floty przed pierwszym telefonem.'
             : 'We start Friday at 17:00 so your team sits down at connected IT workstations Monday at 08:00. Calculate cargo volume (m³), payload (kg), and truck trips in 30 seconds.'"></p>
 
           <div class="hero-cta-row">
             <a href="#calculator" class="btn-signal tactile" style="min-height:52px; padding:0 26px; font-size:14.5px;">
-              <span x-text="lang === 'pl' ? 'Uruchom kalkulator m³ i kg ↓' : 'Launch Volume & Payload Calculator ↓'"></span>
+              <span x-text="lang === 'it' ? &quot;Apri il calcolatore di volume e peso ↓&quot; : lang === 'pl' ? 'Uruchom kalkulator m³ i kg ↓' : 'Launch Volume &amp; Payload Calculator ↓'"></span>
             </a>
             <a href="#survey" class="btn-ghost tactile" style="min-height:52px; padding:0 22px; font-size:14px;"
-              x-text="lang === 'pl' ? 'Umów bezpłatną wizję lokalną' : 'Schedule Free Site Survey'"></a>
+              x-text="lang === 'it' ? &quot;Prenota un sopralluogo gratuito&quot; : lang === 'pl' ? 'Umów bezpłatną wizję lokalną' : 'Schedule Free Site Survey'"></a>
           </div>
 
           <div class="hero-kpi-strip tabular">
             <div class="hero-kpi">
               <strong>1 000 000 PLN</strong>
-              <span x-text="lang === 'pl' ? 'Polisa OCP i mienia w transporcie' : 'All-risk carrier & IT liability cover'"></span>
+              <span x-text="lang === 'it' ? &quot;Copertura della responsabilità IT e del vettore a rischio&quot; : lang === 'pl' ? 'Polisa OCP i mienia w transporcie' : 'All-risk carrier &amp; IT liability cover'"></span>
             </div>
             <div class="hero-kpi">
               <strong>24 m³ / 3.5t</strong>
-              <span x-text="lang === 'pl' ? 'Kontenery z windą hydrauliczną 1.5t' : 'Hydraulic liftgate box trucks'"></span>
+              <span x-text="lang === 'it' ? &quot;Carrelli elevatori idraulici&quot; : lang === 'pl' ? 'Kontenery z windą hydrauliczną 1.5t' : 'Hydraulic liftgate box trucks'"></span>
             </div>
             <div class="hero-kpi">
               <strong>100% RODO</strong>
-              <span x-text="lang === 'pl' ? 'Numerowane plomby na archiwach' : 'Numbered security seals on archives'"></span>
+              <span x-text="lang === 'it' ? &quot;Sigilli di sicurezza numerati sugli archivi&quot; : lang === 'pl' ? 'Numerowane plomby na archiwach' : 'Numbered security seals on archives'"></span>
             </div>
           </div>
         </div>
@@ -721,10 +724,10 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '01 / NARZĘDZIE PLANOWANIA FLOTY' : '01 / FLEET & CAPACITY ESTIMATOR'"></span>
-            <h2 class="sec-h2" x-text="lang === 'pl' ? 'Kalkulator Kubatury (m³) i Ładowności (kg).' : 'Cargo Volume (m³) & Payload (kg) Calculator.'"></h2>
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;01 / CALCOLO DEL CARICO E DEI MEZZI&quot; : lang === 'pl' ? '01 / NARZĘDZIE PLANOWANIA FLOTY' : '01 / FLEET &amp; CAPACITY ESTIMATOR'"></span>
+            <h2 class="sec-h2" x-text="lang === 'it' ? &quot;Calcolatore di volume (m³) e peso (kg).&quot; : lang === 'pl' ? 'Kalkulator Kubatury (m³) i Ładowności (kg).' : 'Cargo Volume (m³) &amp; Payload (kg) Calculator.'"></h2>
           </div>
-          <p class="sec-desc" x-text="lang === 'pl'
+          <p class="sec-desc" x-text="lang === 'it' ? &quot;Nei traslochi aziendali, armadi pieni e casseforti possono esaurire la portata del camion prima che il vano da 24 m³ sia pieno.&quot; : lang === 'pl'
             ? 'W przeprowadzkach biur ciężkie szafy z dokumentami i sejfy wyczerpują limit wagowy auta wcześniej niż jego objętość. Sprawdź oba parametry na żywo.'
             : 'In corporate moves, heavy archive cabinets and safes hit the truck weight limit before filling the 24 m³ bay. Track both limits live.'"></p>
         </div>
@@ -732,23 +735,23 @@
         <!-- Quick Office Presets -->
         <div class="preset-row tabular">
           <span style="font:600 11px var(--mono); color:var(--ink-muted); margin-right:4px;"
-            x-text="lang === 'pl' ? 'SZYBKIE PRESETY:' : 'QUICK PRESETS:'"></span>
+            x-text="lang === 'it' ? &quot;INVENTARI PREIMPOSTATI:&quot; : lang === 'pl' ? 'SZYBKIE PRESETY:' : 'QUICK PRESETS:'"></span>
           <button type="button" class="preset-btn tactile" @click="applyPreset('small')"
-            x-text="lang === 'pl' ? 'Biuro 15 stanowisk' : '15-Desk Office'"></button>
+            x-text="lang === 'it' ? &quot;Ufficio con 15 postazioni&quot; : lang === 'pl' ? 'Biuro 15 stanowisk' : '15-Desk Office'"></button>
           <button type="button" class="preset-btn tactile" @click="applyPreset('corporate')"
-            x-text="lang === 'pl' ? 'Piętro korporacyjne (50 stanowisk)' : '50-Desk Corporate Floor'"></button>
+            x-text="lang === 'it' ? &quot;Ufficio con 50 postazioni&quot; : lang === 'pl' ? 'Piętro korporacyjne (50 stanowisk)' : '50-Desk Corporate Floor'"></button>
           <button type="button" class="preset-btn tactile" @click="applyPreset('archive')"
-            x-text="lang === 'pl' ? 'Archiwum RODO + Serwerownia' : 'GDPR Archive + Server Room'"></button>
+            x-text="lang === 'it' ? &quot;Archivio GDPR e sala server&quot; : lang === 'pl' ? 'Archiwum RODO + Serwerownia' : 'GDPR Archive + Server Room'"></button>
           <button type="button" class="preset-btn tactile" @click="applyPreset('clear')"
-            x-text="lang === 'pl' ? 'Wyzeruj ↺' : 'Reset ↺'"></button>
+            x-text="lang === 'it' ? &quot;Azzera ↺&quot; : lang === 'pl' ? 'Wyzeruj ↺' : 'Reset ↺'"></button>
         </div>
 
         <div class="calc-layout">
           <!-- Left: Equipment Steppers & Building Logistics -->
           <div class="calc-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <strong style="font:700 16px var(--display);" x-text="lang === 'pl' ? 'Wyposażenie biura i stref technicznych' : 'Office & Technical Equipment'"></strong>
-              <span style="font:500 11px var(--mono); color:var(--ink-muted);" x-text="lang === 'pl' ? 'Jednostka: m³ + kg' : 'Unit: m³ + kg'"></span>
+              <strong style="font:700 16px var(--display);" x-text="lang === 'it' ? &quot;Ufficio e attrezzature tecniche&quot; : lang === 'pl' ? 'Wyposażenie biura i stref technicznych' : 'Office &amp; Technical Equipment'"></strong>
+              <span style="font:500 11px var(--mono); color:var(--ink-muted);" x-text="lang === 'it' ? &quot;Unità: m3 + kg&quot; : lang === 'pl' ? 'Jednostka: m³ + kg' : 'Unit: m³ + kg'"></span>
             </div>
 
             <div class="inventory-list tabular">
@@ -757,7 +760,7 @@
                   <div>
                     <strong style="font-size:14px; display:block;" x-text="item.name[lang]"></strong>
                     <span style="font:500 11px var(--mono); color:var(--ink-muted);"
-                      x-text="item.m3.toFixed(2) + ' m³ · ' + item.kg + ' kg / szt.'"></span>
+                      x-text="item.m3.toFixed(2) + ' m³ · ' + item.kg + (lang === 'it' ? ' kg per pezzo' : ' kg / szt.')"></span>
                   </div>
 
                   <div class="stepper">
@@ -774,25 +777,25 @@
             <!-- Building & Route Parameters -->
             <div class="params-grid">
               <div>
-                <label class="param-lbl" for="p-floor" x-text="lang === 'pl' ? 'Piętro (załadunek / rozładunek)' : 'Floor Level'"></label>
+                <label class="param-lbl" for="p-floor" x-text="lang === 'it' ? &quot;Piano dell’edificio&quot; : lang === 'pl' ? 'Piętro (załadunek / rozładunek)' : 'Floor Level'"></label>
                 <select id="p-floor" class="param-sel" x-model="params.floor">
-                  <option value="ground" x-text="lang === 'pl' ? 'Parter / Rampa' : 'Ground / Dock'"></option>
-                  <option value="mid" x-text="lang === 'pl' ? '1–3 piętro' : 'Floors 1–3'"></option>
-                  <option value="high" x-text="lang === 'pl' ? '4+ piętro' : 'Floor 4+'"></option>
+                  <option value="ground" x-text="lang === 'it' ? &quot;Piano terra / Baia di carico&quot; : lang === 'pl' ? 'Parter / Rampa' : 'Ground / Dock'"></option>
+                  <option value="mid" x-text="lang === 'it' ? &quot;Piani 1–3&quot; : lang === 'pl' ? '1–3 piętro' : 'Floors 1–3'"></option>
+                  <option value="high" x-text="lang === 'it' ? &quot;Piano 4+&quot; : lang === 'pl' ? '4+ piętro' : 'Floor 4+'"></option>
                 </select>
               </div>
               <div>
-                <label class="param-lbl" for="p-lift" x-text="lang === 'pl' ? 'Winda towarowa' : 'Freight Elevator'"></label>
+                <label class="param-lbl" for="p-lift" x-text="lang === 'it' ? &quot;Ascensore di trasporto&quot; : lang === 'pl' ? 'Winda towarowa' : 'Freight Elevator'"></label>
                 <select id="p-lift" class="param-sel" x-model="params.elevator">
-                  <option value="yes" x-text="lang === 'pl' ? 'Dostępna w obu budynkach' : 'Available both ends'"></option>
-                  <option value="no" x-text="lang === 'pl' ? 'Brak windy (znoszenie)' : 'No lift (stairs)'"></option>
+                  <option value="yes" x-text="lang === 'it' ? &quot;Disponibile in entrambe le sedi&quot; : lang === 'pl' ? 'Dostępna w obu budynkach' : 'Available both ends'"></option>
+                  <option value="no" x-text="lang === 'it' ? &quot;Nessun ascensore, solo scale&quot; : lang === 'pl' ? 'Brak windy (znoszenie)' : 'No lift (stairs)'"></option>
                 </select>
               </div>
               <div>
-                <label class="param-lbl" for="p-dist" x-text="lang === 'pl' ? 'Dystans relokacji' : 'Route Distance'"></label>
+                <label class="param-lbl" for="p-dist" x-text="lang === 'it' ? &quot;Distanza del percorso&quot; : lang === 'pl' ? 'Dystans relokacji' : 'Route Distance'"></label>
                 <select id="p-dist" class="param-sel" x-model="params.distance">
-                  <option value="local" x-text="lang === 'pl' ? 'W mieście (do 30 km)' : 'Local metro (< 30 km)'"></option>
-                  <option value="national" x-text="lang === 'pl' ? 'Międzymiastowa (~300 km)' : 'Intercity (~300 km)'"></option>
+                  <option value="local" x-text="lang === 'it' ? &quot;Area urbana (circa 30 km)&quot; : lang === 'pl' ? 'W mieście (do 30 km)' : 'Local metro (&lt; 30 km)'"></option>
+                  <option value="national" x-text="lang === 'it' ? &quot;Tra città (circa 300 km)&quot; : lang === 'pl' ? 'Międzymiastowa (~300 km)' : 'Intercity (~300 km)'"></option>
                 </select>
               </div>
             </div>
@@ -802,12 +805,12 @@
           <div class="cargo-panel tabular">
             <div class="cargo-head">
               <span>CONTAINER CUTAWAY · 24 m³ / 3 500 KG MAX</span>
-              <span style="color:#fb923c;" x-text="tripsNeeded + (lang === 'pl' ? ' KURS(Y) FLOTY' : ' TRUCK TRIP(S)')"></span>
+              <span style="color:#fb923c;" x-text="tripsNeeded + (lang === 'it' ? &quot; VIAGGI&quot; : lang === 'pl' ? ' KURS(Y) FLOTY' : ' TRUCK TRIP(S)')"></span>
             </div>
 
             <div class="svg-bay">
               <svg viewBox="0 0 540 215" style="width:100%; height:auto; display:block;" role="img"
-                :aria-label="lang === 'pl' ? 'Przekrój kontenera ładunkowego z wizualizacją zapełnienia' : 'Cargo container cutaway visualization'">
+                :aria-label="lang === 'it' ? &quot;Personalizzazione del contenitore di carico&quot; : lang === 'pl' ? 'Przekrój kontenera ładunkowego z wizualizacją zapełnienia' : 'Cargo container cutaway visualization'">
                 <!-- Ground Line -->
                 <line x1="20" y1="186" x2="520" y2="186" stroke="#cbd5e1" stroke-width="2" />
 
@@ -888,9 +891,9 @@
                 <circle cx="442" cy="176" r="7" fill="#94a3b8" />
 
                 <!-- Dimension Callout -->
-                <text x="226" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#5a606e">
+                <text x="226" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#5a606e"><span x-text="lang === 'it' ? 'VANO 4,8 m × 2,2 m × 2,3 m (24 m³)' : 'KONTENER MEBLOWY 4.8m × 2.2m × 2.3m (24.0 m³)'">
                   KONTENER MEBLOWY 4.8m × 2.2m × 2.3m (24.0 m³)
-                </text>
+                </span></text>
               </svg>
             </div>
 
@@ -898,10 +901,10 @@
             <div class="gauge-grid">
               <div>
                 <div style="display:flex; justify-content:space-between; font:600 12px var(--mono);">
-                  <span x-text="lang === 'pl' ? 'KUBATURA ŁADUNKU (m³):' : 'CARGO VOLUME (m³):'"></span>
+                  <span x-text="lang === 'it' ? &quot;VOLUME DEL CARICO (m³):&quot; : lang === 'pl' ? 'KUBATURA ŁADUNKU (m³):' : 'CARGO VOLUME (m³):'"></span>
                   <span>
                     <strong style="color:var(--signal);" x-text="totalM3.toFixed(1) + ' m³'"></strong>
-                    <span style="color:var(--ink-muted);" x-text="' (' + currentTruckVolPct + '% paki)'"></span>
+                    <span style="color:var(--ink-muted);" x-text="' (' + currentTruckVolPct + (lang === 'it' ? '% del vano)' : '% paki)')"></span>
                   </span>
                 </div>
                 <div class="meter-track">
@@ -912,10 +915,10 @@
 
               <div>
                 <div style="display:flex; justify-content:space-between; font:600 12px var(--mono);">
-                  <span x-text="lang === 'pl' ? 'MASA CAŁKOWITA (kg):' : 'TOTAL PAYLOAD (kg):'"></span>
+                  <span x-text="lang === 'it' ? &quot;PESO DEL CARICO (kg):&quot; : lang === 'pl' ? 'MASA CAŁKOWITA (kg):' : 'TOTAL PAYLOAD (kg):'"></span>
                   <span>
                     <strong :style="payloadFillPct > 88 ? 'color:var(--crit);' : 'color:var(--ink);'" x-text="totalKg.toLocaleString('pl-PL') + ' kg'"></strong>
-                    <span style="color:var(--ink-muted);" x-text="' (' + payloadFillPct + '% DMC)'"></span>
+                    <span style="color:var(--ink-muted);" x-text="' (' + payloadFillPct + (lang === 'it' ? '% della portata)' : '% DMC)')"></span>
                   </span>
                 </div>
                 <div class="meter-track">
@@ -927,21 +930,21 @@
               <!-- 3-Column Operational Output -->
               <div class="summary-boxes">
                 <div class="sum-cell">
-                  <small x-text="lang === 'pl' ? 'FLOTA / KURSY' : 'TRUCKS / TRIPS'"></small>
+                  <small x-text="lang === 'it' ? &quot;MEZZI / VIAGGI&quot; : lang === 'pl' ? 'FLOTA / KURSY' : 'TRUCKS / TRIPS'"></small>
                   <strong x-text="tripsNeeded + '× 24 m³'"></strong>
                 </div>
                 <div class="sum-cell">
-                  <small x-text="lang === 'pl' ? 'EKIPA TECHNIKÓW' : 'RELOCATION CREW'"></small>
-                  <strong x-text="recommendedCrew + (lang === 'pl' ? ' os. + lider' : ' techs + lead')"></strong>
+                  <small x-text="lang === 'it' ? &quot;SQUADRA DI TRASLOCO&quot; : lang === 'pl' ? 'EKIPA TECHNIKÓW' : 'RELOCATION CREW'"></small>
+                  <strong x-text="recommendedCrew + (lang === 'it' ? &quot; techs + piombo&quot; : lang === 'pl' ? ' os. + lider' : ' techs + lead')"></strong>
                 </div>
                 <div class="sum-cell">
-                  <small x-text="lang === 'pl' ? 'SZACOWANY KOSZT' : 'ESTIMATED FEE'"></small>
+                  <small x-text="lang === 'it' ? &quot;COSTO STIMATO&quot; : lang === 'pl' ? 'SZACOWANY KOSZT' : 'ESTIMATED FEE'"></small>
                   <strong style="color:var(--signal);" x-text="estimatedPrice.toLocaleString('pl-PL') + ' PLN'"></strong>
                 </div>
               </div>
 
               <a href="#survey" class="btn-signal tactile" style="width:100%; justify-content:center;" @click="syncCalcToForm()">
-                <span x-text="lang === 'pl' ? 'Przenieś wyliczenie do wizji lokalnej →' : 'Send Estimate to Site Survey →'"></span>
+                <span x-text="lang === 'it' ? &quot;Usa la stima per il sopralluogo →&quot; : lang === 'pl' ? 'Przenieś wyliczenie do wizji lokalnej →' : 'Send Estimate to Site Survey →'"></span>
               </a>
             </div>
           </div>
@@ -954,10 +957,10 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '02 / SPECJALIZACJA B2B' : '02 / COMMERCIAL CAPABILITIES'"></span>
-            <h2 class="sec-h2" x-text="lang === 'pl' ? 'Trzy obszary relokacji korporacyjnych.' : 'Three corporate relocation pillars.'"></h2>
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;02 / AMBITI DI INTERVENTO&quot; : lang === 'pl' ? '02 / SPECJALIZACJA B2B' : '02 / COMMERCIAL CAPABILITIES'"></span>
+            <h2 class="sec-h2" x-text="lang === 'it' ? &quot;Tre servizi per il trasloco aziendale.&quot; : lang === 'pl' ? 'Trzy obszary relokacji korporacyjnych.' : 'Three corporate relocation pillars.'"></h2>
           </div>
-          <p class="sec-desc" x-text="lang === 'pl'
+          <p class="sec-desc" x-text="lang === 'it' ? &quot;Esclusivamente B2B. La nostra flotta, le scale-scale e le casse antistatiche sono progettate per uffici, archivi e sale server.&quot; : lang === 'pl'
             ? 'Nie obsługujemy mieszkań prywatnych. Cały sprzęt - wózki schodowe, pojemniki RODO i pokrowce antystatyczne - jest skonfigurowany pod biura i obiekty komercyjne.'
             : 'Exclusively B2B. Our fleet, stair-climbing dollies, and anti-static crates are engineered for offices, archives, and server rooms.'"></p>
         </div>
@@ -966,40 +969,40 @@
           <article class="sc-card reveal">
             <div>
               <span class="sec-kicker">01 · WORKPLACE RELOCATION</span>
-              <h3 x-text="lang === 'pl' ? 'Biura i Piętra Open-Space (10–250 stanowisk)' : 'Offices & Open-Space Floors (10–250 Desks)'"></h3>
-              <p x-text="lang === 'pl'
+              <h3 x-text="lang === 'it' ? &quot;Uffici e Pavimenti aperti (10–250 Scrivanie)&quot; : lang === 'pl' ? 'Biura i Piętra Open-Space (10–250 stanowisk)' : 'Offices &amp; Open-Space Floors (10–250 Desks)'"></h3>
+              <p x-text="lang === 'it' ? &quot;Smontaggio e rimontaggio di scrivanie in piedi, etichettatura di casse codificate a zona e trasporto imbottito per configurazioni a doppio monitor.&quot; : lang === 'pl'
                 ? 'Demontaż i ponowny montaż biurek elektrycznych, kodowanie stanowisk etykietami strefowymi oraz bezpieczny transport monitorów i stacji dokujących.'
                 : 'Disassembly and reassembly of standing desks, zone-coded crate labeling, and padded transport for dual-monitor setups.'"></p>
             </div>
-            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);">
+            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);"><span x-text="lang === 'it' ? 'ETICHETTATURA PER ZONA E MONTAGGIO MOBILI' : 'ETYKIETOWANIE STREFOWE + MONTAŻ MEBLI'">
               ETYKIETOWANIE STREFOWE + MONTAŻ MEBLI
-            </div>
+            </span></div>
           </article>
 
           <article class="sc-card reveal">
             <div>
-              <span class="sec-kicker">02 / GDPR ARCHIVES</span>
-              <h3 x-text="lang === 'pl' ? 'Archiwa Zakładowe i Dokumentacja Niejawna' : 'Corporate Archives & Confidential Records'"></h3>
-              <p x-text="lang === 'pl'
+              <span class="sec-kicker"><span x-text="lang === 'it' ? '02 / ARCHIVI E GDPR' : '02 / GDPR ARCHIVES'">02 / GDPR ARCHIVES</span></span>
+              <h3 x-text="lang === 'it' ? &quot;Archivi societari e documenti riservati&quot; : lang === 'pl' ? 'Archiwa Zakładowe i Dokumentacja Niejawna' : 'Corporate Archives &amp; Confidential Records'"></h3>
+              <p x-text="lang === 'it' ? &quot;Trasferimento di record finanziari e HR in casse di HDPE numerate sigillate per la sicurezza, preservando l'indicizzazione esatta degli scaffali.&quot; : lang === 'pl'
                 ? 'Transport akt w sztywnych pojemnikach zamykanych numerowanymi plombami bezpieczeństwa z zachowaniem kolejności regałowej oraz protokołem utylizacji starych mebli.'
                 : 'Transfer of financial and HR records in numbered security-sealed HDPE crates preserving exact shelf indexing.'"></p>
             </div>
-            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);">
+            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);"><span x-text="lang === 'it' ? 'SIGILLI NUMERATI E DOCUMENTAZIONE PER I RIFIUTI' : 'NUMEROWANE PLOMBY + KARTA PRZEKAZANIA ODPADÓW'">
               NUMEROWANE PLOMBY + KARTA PRZEKAZANIA ODPADÓW
-            </div>
+            </span></div>
           </article>
 
           <article class="sc-card reveal">
             <div>
-              <span class="sec-kicker">03 / IT INFRASTRUCTURE</span>
-              <h3 x-text="lang === 'pl' ? 'Serwerownie, Szafy RACK i Magazyny' : 'Server Rooms, RACK Cabinets & Warehouses'"></h3>
-              <p x-text="lang === 'pl'
+              <span class="sec-kicker"><span x-text="lang === 'it' ? '03 / INFRASTRUTTURE INFORMATICHE' : '03 / IT INFRASTRUCTURE'">03 / IT INFRASTRUCTURE</span></span>
+              <h3 x-text="lang === 'it' ? &quot;Camere server, Armadi RACK e Magazzini&quot; : lang === 'pl' ? 'Serwerownie, Szafy RACK i Magazyny' : 'Server Rooms, RACK Cabinets &amp; Warehouses'"></h3>
+              <p x-text="lang === 'it' ? &quot;Spostamento di armadi RACK, unità UPS, casseforti e scaffalature di magazzino utilizzando portelli idraulici da 1.500 kg e protezione ESD.&quot; : lang === 'pl'
                 ? 'Relokacja szaf serwerowych, zasilaczy UPS, kas pancernych oraz regałów magazynowych z użyciem wind hydraulicznych 1 500 kg i pasów antystatycznych.'
                 : 'Moving RACK cabinets, UPS units, safes, and warehouse shelving using 1,500 kg hydraulic liftgates and ESD protection.'"></p>
             </div>
-            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);">
+            <div style="font:600 11.5px var(--mono); color:var(--signal); padding-top:14px; border-top:1px solid var(--border);"><span x-text="lang === 'it' ? 'SPONDA IDRAULICA DA 1,5 T E PROTEZIONE ESD' : 'WINDA HYDRAULICZNA 1.5T + OCHRONA ESD'">
               WINDA HYDRAULICZNA 1.5T + OCHRONA ESD
-            </div>
+            </span></div>
           </article>
         </div>
       </div>
@@ -1010,43 +1013,43 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <span class="sec-kicker" style="color:#fb923c;" x-text="lang === 'pl' ? '03 / HARMONOGRAM OPERACYJNY ZERO-DOWNTIME' : '03 / ZERO-DOWNTIME WEEKEND PROTOCOL'"></span>
-            <h2 class="sec-h2" style="color:#ffffff;" x-text="lang === 'pl' ? 'Piątek 17:00 → Poniedziałek 08:00.' : 'Friday 17:00 → Monday 08:00.'"></h2>
+            <span class="sec-kicker" style="color:#fb923c;" x-text="lang === 'it' ? &quot;03 / TRASLOCO NEL FINE SETTIMANA SENZA FERMI&quot; : lang === 'pl' ? '03 / HARMONOGRAM OPERACYJNY ZERO-DOWNTIME' : '03 / ZERO-DOWNTIME WEEKEND PROTOCOL'"></span>
+            <h2 class="sec-h2" style="color:#ffffff;" x-text="lang === 'it' ? &quot;Venerdì 17:00 → Lunedì 08:00.&quot; : lang === 'pl' ? 'Piątek 17:00 → Poniedziałek 08:00.' : 'Friday 17:00 → Monday 08:00.'"></h2>
           </div>
-          <p class="sec-desc" style="color:#9ca3af;" x-text="lang === 'pl'
+          <p class="sec-desc" style="color:#9ca3af;" x-text="lang === 'it' ? &quot;Ogni trasferimento segue un programma minuto per minuto supervisionato da un Lead dedicato delle operazioni sul sito.&quot; : lang === 'pl'
             ? 'Każda relokacja przebiega według harmonogramu minutowego nadzorowanego przez dedykowanego Koordynatora Operacyjnego.'
             : 'Every relocation follows a minute-by-minute schedule overseen by a dedicated On-Site Operations Lead.'"></p>
         </div>
 
         <div class="timeline-grid tabular">
           <div class="t-step reveal">
-            <span class="t-time">PT · 17:00 – 21:00</span>
-            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'pl' ? 'Zabezpieczenie i Plombowanie' : 'Protection & Sealing'"></h3>
-            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'pl'
+            <span class="t-time"><span x-text="lang === 'it' ? 'VEN · 17:00–21:00' : 'PT · 17:00 – 21:00'">PT · 17:00 – 21:00</span></span>
+            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'it' ? &quot;Protezione e sigillatura&quot; : lang === 'pl' ? 'Zabezpieczenie i Plombowanie' : 'Protection &amp; Sealing'"></h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'it' ? &quot;Proteggere corridoi e ascensori in entrambi gli edifici, imballare postazioni di lavoro IT e sigillare casse GDPR.&quot; : lang === 'pl'
               ? 'Ochrona ciągów komunikacyjnych i wind w obu budynkach, pakowanie sprzętu IT oraz plombowanie pojemników RODO.'
               : 'Protecting hallways and lifts in both buildings, packing IT workstations, and sealing GDPR crates.'"></p>
           </div>
 
           <div class="t-step reveal">
-            <span class="t-time">SOB · 08:00 – 18:00</span>
-            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'pl' ? 'Transport i Rozładunek Strefowy' : 'Fleet Transport & Zone Drop'"></h3>
-            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'pl'
+            <span class="t-time"><span x-text="lang === 'it' ? 'SAB · 08:00–18:00' : 'SOB · 08:00 – 18:00'">SOB · 08:00 – 18:00</span></span>
+            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'it' ? &quot;Trasporto e sistemazione per zona&quot; : lang === 'pl' ? 'Transport i Rozładunek Strefowy' : 'Fleet Transport &amp; Zone Drop'"></h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'it' ? &quot;Carico di 24 m3 per piano di volume, transito assicurato e posizionamento con codice di zona nel nuovo ufficio.&quot; : lang === 'pl'
               ? 'Załadunek kontenerów 24 m³ według planu kubatury, przewóz ubezpieczonym transportem i rozstawienie w nowej lokalizacji.'
               : 'Loading 24 m³ box trucks per volume plan, insured transit, and zone-coded placement in the new office.'"></p>
           </div>
 
           <div class="t-step reveal">
-            <span class="t-time">NDZ · 09:00 – 16:00</span>
-            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'pl' ? 'Montaż i Podłączenie IT' : 'Reassembly & IT Hookup'"></h3>
-            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'pl'
+            <span class="t-time"><span x-text="lang === 'it' ? 'DOM · 09:00–16:00' : 'NDZ · 09:00 – 16:00'">NDZ · 09:00 – 16:00</span></span>
+            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'it' ? &quot;Rimontaggio e collegamento informatico&quot; : lang === 'pl' ? 'Montaż i Podłączenie IT' : 'Reassembly &amp; IT Hookup'"></h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'it' ? &quot;Rimontare scrivanie, posizionare monitor e cablaggi in ogni postazione di lavoro e raccogliere casse vuote.&quot; : lang === 'pl'
               ? 'Skręcenie biurek, ustawienie foteli, rozstawienie monitorów i okablowania na stanowiskach oraz odbiór pustych pojemników.'
               : 'Reassembling desks, placing monitors and cabling at every workstation, and collecting empty crates.'"></p>
           </div>
 
           <div class="t-step reveal" style="border-color:rgba(234, 88, 12, 0.45);">
-            <span class="t-time" style="background:var(--signal); color:#ffffff;">PON · 07:30 – 09:00</span>
-            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'pl' ? 'Asysta Startowa (Day-1 Support)' : 'Day-1 Morning Support'"></h3>
-            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'pl'
+            <span class="t-time" style="background:var(--signal); color:#ffffff;"><span x-text="lang === 'it' ? 'LUN · 07:30–09:00' : 'PON · 07:30 – 09:00'">PON · 07:30 – 09:00</span></span>
+            <h3 style="margin:0 0 8px; font:700 18px var(--display);" x-text="lang === 'it' ? &quot;Assistenza il lunedì mattina&quot; : lang === 'pl' ? 'Asysta Startowa (Day-1 Support)' : 'Day-1 Morning Support'"></h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.6; color:#9ca3af;" x-text="lang === 'it' ? &quot;Due tecnici del trasferimento rimangono sul posto lunedì mattina per eventuali regolazioni immediate della scrivania o supporto.&quot; : lang === 'pl'
               ? 'Dyżur dwóch techników relokacji na miejscu w poniedziałek rano na wypadek korekt ustawienia biurek lub regulacji.'
               : 'Two relocation technicians stay on-site Monday morning for any immediate desk adjustments or support.'"></p>
           </div>
@@ -1059,21 +1062,21 @@
       <div class="wrap">
         <div class="brief-panel">
           <div>
-            <span class="sec-kicker" x-text="lang === 'pl' ? '04 / WIZJA LOKALNA I GWARANCJA CENY' : '04 / SITE SURVEY & FIXED QUOTE'"></span>
-            <h2 class="sec-h2" style="margin-bottom:14px;" x-text="lang === 'pl' ? 'Zamów bezpłatną wizję lokalną i kosztorys.' : 'Book a free site survey & fixed quote.'"></h2>
-            <p class="sec-desc" style="margin-bottom:24px;" x-text="lang === 'pl'
+            <span class="sec-kicker" x-text="lang === 'it' ? &quot;04 / SOPRALLUOGO E PREVENTIVO A PREZZO FISSO&quot; : lang === 'pl' ? '04 / WIZJA LOKALNA I GWARANCJA CENY' : '04 / SITE SURVEY &amp; FIXED QUOTE'"></span>
+            <h2 class="sec-h2" style="margin-bottom:14px;" x-text="lang === 'it' ? &quot;Richiedi un sopralluogo gratuito e un preventivo a prezzo fisso.&quot; : lang === 'pl' ? 'Zamów bezpłatną wizję lokalną i kosztorys.' : 'Book a free site survey &amp; fixed quote.'"></h2>
+            <p class="sec-desc" style="margin-bottom:24px;" x-text="lang === 'it' ? &quot;Le nostre operazioni sono in grado di ispezionare entrambe le sedi, verificare le rotte di accesso e fornire un preventivo a prezzo fisso vincolante entro 24 ore.&quot; : lang === 'pl'
               ? 'Koordynator odwiedza obecne i docelowe biuro, weryfikuje drogi transportowe i w 24h dostarcza wiążącą wycenę z harmonogramem.'
               : 'Our operations lead inspects both locations, verifies access routes, and delivers a binding fixed-price quote within 24 hours.'"></p>
 
             <!-- Live Calculator Telemetry Summary Box -->
             <div class="tabular" style="padding:18px; border-radius:var(--r-md); background:var(--bg-canvas); border:1px solid var(--border-strong); margin-bottom:20px;">
               <div style="font:600 10.5px var(--mono); color:var(--signal); text-transform:uppercase; margin-bottom:8px;"
-                x-text="lang === 'pl' ? 'AKTUALNA SPECYFIKACJA Z KALKULATORA:' : 'CURRENT CALCULATOR SPECIFICATION:'"></div>
+                x-text="lang === 'it' ? &quot;DATI DEL CALCOLATORE:&quot; : lang === 'pl' ? 'AKTUALNA SPECYFIKACJA Z KALKULATORA:' : 'CURRENT CALCULATOR SPECIFICATION:'"></div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font:600 13px var(--mono);">
-                <div>Kubatura: <strong x-text="totalM3.toFixed(1) + ' m³'"></strong></div>
-                <div>Masa: <strong x-text="totalKg.toLocaleString('pl-PL') + ' kg'"></strong></div>
-                <div>Flota: <strong x-text="tripsNeeded + '× Kontener 24 m³'"></strong></div>
-                <div>Szacunek: <strong style="color:var(--signal);" x-text="estimatedPrice.toLocaleString('pl-PL') + ' PLN'"></strong></div>
+                <div><span x-text="lang === 'it' ? 'Volume:' : 'Kubatura:'">Kubatura:</span> <strong x-text="totalM3.toFixed(1) + ' m³'"></strong></div>
+                <div><span x-text="lang === 'it' ? 'Peso:' : 'Masa:'">Masa:</span> <strong x-text="totalKg.toLocaleString('pl-PL') + ' kg'"></strong></div>
+                <div><span x-text="lang === 'it' ? 'Mezzi:' : 'Flota:'">Flota:</span> <strong x-text="tripsNeeded + (lang === 'it' ? ' × vano da 24 m³' : '× Kontener 24 m³')"></strong></div>
+                <div><span x-text="lang === 'it' ? 'Stima:' : 'Szacunek:'">Szacunek:</span> <strong style="color:var(--signal);" x-text="estimatedPrice.toLocaleString('pl-PL') + ' PLN'"></strong></div>
               </div>
             </div>
 
@@ -1084,29 +1087,29 @@
 
           <form @submit.prevent="submitSurvey()" style="display:grid; gap:16px;">
             <div>
-              <label class="param-lbl" for="s-company" x-text="lang === 'pl' ? 'Nazwa firmy i osoba kontaktowa' : 'Company & Contact Name'"></label>
+              <label class="param-lbl" for="s-company" x-text="lang === 'it' ? &quot;Nome della Società e del Contatto&quot; : lang === 'pl' ? 'Nazwa firmy i osoba kontaktowa' : 'Company &amp; Contact Name'"></label>
               <input id="s-company" type="text" class="f-inp" x-model="surveyForm.company" required placeholder="np. NovaTech Sp. z o.o. · Anna Nowak" />
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
-                <label class="param-lbl" for="s-email" x-text="lang === 'pl' ? 'Służbowy e-mail' : 'Work Email'"></label>
+                <label class="param-lbl" for="s-email" x-text="lang === 'it' ? &quot;E-mail di lavoro&quot; : lang === 'pl' ? 'Służbowy e-mail' : 'Work Email'"></label>
                 <input id="s-email" type="email" class="f-inp" x-model="surveyForm.email" required placeholder="anna@novatech.pl" />
               </div>
               <div>
-                <label class="param-lbl" for="s-date" x-text="lang === 'pl' ? 'Planowany termin relokacji' : 'Target Relocation Window'"></label>
+                <label class="param-lbl" for="s-date" x-text="lang === 'it' ? &quot;Finestra di destinazione&quot; : lang === 'pl' ? 'Planowany termin relokacji' : 'Target Relocation Window'"></label>
                 <input id="s-date" type="text" class="f-inp" x-model="surveyForm.date" placeholder="np. Ostatni weekend miesiąca" />
               </div>
             </div>
 
             <div>
-              <label class="param-lbl" for="s-details" x-text="lang === 'pl' ? 'Szczegóły z kalkulatora / adresy relokacji' : 'Calculator Specification & Locations'"></label>
+              <label class="param-lbl" for="s-details" x-text="lang === 'it' ? &quot;Specificazione e posizioni del calcolatore&quot; : lang === 'pl' ? 'Szczegóły z kalkulatora / adresy relokacji' : 'Calculator Specification &amp; Locations'"></label>
               <textarea id="s-details" class="f-inp" x-model="surveyForm.details"
-                :placeholder="lang === 'pl' ? 'np. Mokotów → Wola, 35 stanowisk pracy + archiwum RODO...' : 'e.g. Downtown → Tech Park, 35 workstations + GDPR archive...'"></textarea>
+                :placeholder="lang === 'it' ? &quot;ad esempio Downtown → Tech Park, 35 postazioni di lavoro + archivio GDPR...&quot; : lang === 'pl' ? 'np. Mokotów → Wola, 35 stanowisk pracy + archiwum RODO...' : 'e.g. Downtown → Tech Park, 35 workstations + GDPR archive...'"></textarea>
             </div>
 
             <button type="submit" class="btn-signal tactile" style="width:100%; justify-content:center; min-height:50px; font-size:14px;">
-              <span x-text="lang === 'pl' ? 'Wyślij zapytanie o wizję lokalną ↗' : 'Request Site Survey & Quote ↗'"></span>
+              <span x-text="lang === 'it' ? &quot;Richiedi sopralluogo e preventivo ↗&quot; : lang === 'pl' ? 'Wyślij zapytanie o wizję lokalną ↗' : 'Request Site Survey &amp; Quote ↗'"></span>
             </button>
           </form>
         </div>
@@ -1131,12 +1134,12 @@
         lastScrollY: 0,
 
         items: [
-          { id: 'desk', name: { pl: 'Stanowisko pracy (Biurko + Fotel + 2 Monitory)', en: 'Workstation (Desk + Chair + Dual Monitors)' }, m3: 1.40, kg: 65, qty: 12 },
-          { id: 'cabinet', name: { pl: 'Szafa aktowa metalowa (z dokumentami)', en: 'Metal Filing Cabinet (Loaded w/ Files)' }, m3: 1.10, kg: 145, qty: 4 },
-          { id: 'crate', name: { pl: 'Plombowany pojemnik RODO (60L)', en: 'Security-Sealed GDPR Crate (60L)' }, m3: 0.12, kg: 18, qty: 15 },
-          { id: 'rack', name: { pl: 'Szafa serwerowa RACK / UPS', en: 'IT Server RACK Cabinet / UPS' }, m3: 1.80, kg: 260, qty: 1 },
-          { id: 'conf', name: { pl: 'Strefa konferencyjna / Recepcja', en: 'Conference Table / Reception Module' }, m3: 3.20, kg: 120, qty: 1 },
-          { id: 'safe', name: { pl: 'Kasa pancerna / Sejf ognioodporny', en: 'Fireproof Office Safe' }, m3: 0.90, kg: 420, qty: 0 }
+          { id: 'desk', name: { pl: 'Stanowisko pracy (Biurko + Fotel + 2 Monitory)', en: 'Workstation (Desk + Chair + Dual Monitors)', it: "Postazione di lavoro (scrivania, sedia e due monitor)" }, m3: 1.40, kg: 65, qty: 12 },
+          { id: 'cabinet', name: { pl: 'Szafa aktowa metalowa (z dokumentami)', en: 'Metal Filing Cabinet (Loaded w/ Files)', it: "Armadio metallico pieno di raccoglitori" }, m3: 1.10, kg: 145, qty: 4 },
+          { id: 'crate', name: { pl: 'Plombowany pojemnik RODO (60L)', en: 'Security-Sealed GDPR Crate (60L)', it: "Contenitore sigillabile per documenti riservati (60 l)" }, m3: 0.12, kg: 18, qty: 15 },
+          { id: 'rack', name: { pl: 'Szafa serwerowa RACK / UPS', en: 'IT Server RACK Cabinet / UPS', it: "Armadio rack per server / UPS" }, m3: 1.80, kg: 260, qty: 1 },
+          { id: 'conf', name: { pl: 'Strefa konferencyjna / Recepcja', en: 'Conference Table / Reception Module', it: "Tavolo riunioni / Banco reception" }, m3: 3.20, kg: 120, qty: 1 },
+          { id: 'safe', name: { pl: 'Kasa pancerna / Sejf ognioodporny', en: 'Fireproof Office Safe', it: "Cassetta di sicurezza" }, m3: 0.90, kg: 420, qty: 0 }
         ],
 
         params: {
@@ -1217,20 +1220,24 @@
             .filter(i => i.qty > 0)
             .map(i => `${i.qty}x ${i.name[this.lang]}`)
             .join(', ');
-          this.surveyForm.details = `Kubatura: ${this.totalM3.toFixed(1)} m³ | Masa: ${this.totalKg} kg | Flota: ${this.tripsNeeded}x 24 m³ | Szacunek: ${this.estimatedPrice} PLN\nPozycje: ${summary}`;
+          this.surveyForm.details = this.lang === 'it'
+            ? `Volume: ${this.totalM3.toFixed(1)} m³ | Peso: ${this.totalKg} kg | Mezzi: ${this.tripsNeeded} × 24 m³ | Stima: ${this.estimatedPrice} PLN\nInventario: ${summary}`
+            : `Kubatura: ${this.totalM3.toFixed(1)} m³ | Masa: ${this.totalKg} kg | Flota: ${this.tripsNeeded}x 24 m³ | Szacunek: ${this.estimatedPrice} PLN\nPozycje: ${summary}`;
         },
 
-        toggleLang() {
-          this.lang = this.lang === 'pl' ? 'en' : 'pl';
+        setLang(lang) {
+          this.lang = lang;
           localStorage.setItem('lang', this.lang);
           web4bizSeo.updateUrl('kubatura', this.lang);
         },
 
         submitSurvey() {
-          const subject = this.lang === 'pl'
+          const subject = this.lang === 'it' ? `Sopralluogo per trasloco aziendale - ${this.surveyForm.company} (${this.totalM3.toFixed(1)} m3)` : this.lang === 'pl'
             ? `Wizja lokalna relokacji B2B - ${this.surveyForm.company} (${this.totalM3.toFixed(1)} m³)`
             : `B2B Relocation Site Survey - ${this.surveyForm.company} (${this.totalM3.toFixed(1)} m³)`;
-          const body = `Firma: ${this.surveyForm.company}\nEmail: ${this.surveyForm.email}\nTermin: ${this.surveyForm.date}\n\n${this.surveyForm.details}`;
+          const body = this.lang === 'it'
+            ? `Azienda: ${this.surveyForm.company}\nE-mail: ${this.surveyForm.email}\nData: ${this.surveyForm.date}\n\n${this.surveyForm.details}`
+            : `Firma: ${this.surveyForm.company}\nEmail: ${this.surveyForm.email}\nTermin: ${this.surveyForm.date}\n\n${this.surveyForm.details}`;
           window.location.href = `mailto:kontakt@web4biz.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         },
 

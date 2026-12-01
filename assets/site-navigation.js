@@ -2,20 +2,17 @@ const web4bizNavBase = new URL('../', document.currentScript.src);
 
 window.web4bizNavHref = (page, lang, hash = '') => {
   const paths = {
-    index: [web4bizNavBase.protocol === 'file:' ? 'index.html' : './', 'index-en.html'],
-    projects: ['projects.html', 'projects-en.html'],
-    about: ['o-firmie.html', 'about.html']
+    index: { pl: web4bizNavBase.protocol === 'file:' ? 'index.html' : './', en: 'index-en.html', it: 'index-it.html' },
+    projects: { pl: 'projects.html', en: 'projects-en.html', it: 'projects-it.html' },
+    about: { pl: 'o-firmie.html', en: 'about.html', it: 'chi-sono.html' }
   };
-  return new URL(paths[page][lang === 'en' ? 1 : 0] + hash, web4bizNavBase).href;
+  return new URL(paths[page][lang] + hash, web4bizNavBase).href;
 };
 
-window.web4bizUtilityNav = (lang, alternatePage) => ({
+window.web4bizUtilityNav = (lang) => ({
   lang,
   direction: document.documentElement.dataset.theme || 'editorial',
   mobileMenuOpen: false,
-  toggleLang() {
-    location.assign(new URL(alternatePage + location.hash, web4bizNavBase));
-  },
   setDirection(direction) {
     document.documentElement.dataset.theme = direction;
     this.direction = direction;
@@ -32,6 +29,17 @@ window.web4bizUtilityNav = (lang, alternatePage) => ({
     } catch { /* Use the default theme. */ }
   }
   document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.locale-options a').forEach(link => {
+      link.addEventListener('click', () => {
+        const destination = new URL(link.href);
+        const source = new URL(location.href);
+        source.searchParams.delete('lang');
+        source.searchParams.delete('project');
+        destination.search = source.search;
+        destination.hash = source.hash;
+        link.href = destination.href;
+      });
+    });
     document.querySelectorAll('.fluid-tabs').forEach(tabs => {
       const links = [...tabs.querySelectorAll('a')];
       const contact = links[2];

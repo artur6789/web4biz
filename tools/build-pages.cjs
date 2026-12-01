@@ -11,12 +11,17 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content);
 const seo = require('../seo.js');
 const withSiteNavigation = require('./site-navigation.cjs');
-const shareImagePath = 'assets/share-web4biz.png';
+const italianStatic = require('./italian-static.json');
+const locales = ['pl', 'en', 'it'];
 const shareImageBase = (process.env.WEB4BIZ_BASE_PATH || '/web4biz/') === '/web4biz/'
   ? 'https://artur6789.github.io/web4biz/'
   : seo.metadata('index', 'pl').url;
-const shareImageVersion = createHash('sha256').update(fs.readFileSync(path.join(root, shareImagePath))).digest('hex').slice(0, 12);
-const shareImage = new URL(shareImagePath + '?v=' + shareImageVersion, shareImageBase).href;
+function versionedShareImage(file) {
+  const version = createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
+  return new URL(file + '?v=' + version, shareImageBase).href;
+}
+const shareImage = versionedShareImage('assets/share-web4biz.png');
+const italianShareImage = versionedShareImage('assets/share-web4biz-it.png');
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
@@ -58,14 +63,15 @@ function caseRelativePaths(html) {
 
 function head(html, page, lang, project) {
   const data = seo.metadata(page, lang, project);
+  const image = lang === 'it' ? italianShareImage : shareImage;
   const tags = [
     ['property', 'og:site_name', 'web4biz.pl'], ['property', 'og:type', project ? 'article' : 'website'],
     ['name', 'description', data.description], ['property', 'og:title', data.title],
     ['property', 'og:description', data.description], ['property', 'og:url', data.url],
-    ['property', 'og:locale', data.locale], ['property', 'og:image', shareImage],
+    ['property', 'og:locale', data.locale], ['property', 'og:image', image],
     ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', lang === 'pl' ? 'web4biz.pl – strony i narzędzia dla firm B2B' : 'web4biz.pl – websites and tools for B2B companies'],
-    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', shareImage],
+    ['property', 'og:image:alt', { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]],
+    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', image],
     ['name', 'twitter:title', data.title], ['name', 'twitter:description', data.description]
   ];
   const alternates = { ...data.alternates, 'x-default': data.alternates.pl };
@@ -149,7 +155,7 @@ function fill(html, page, lang, scope) {
   html = textBindings(html);
   return html.replace(/(\shref=")([^"]+)(")/g, (attr, a, raw, b) => {
     const url = decode(raw);
-    if (!/^(?:\.\/|index(?:-en)?\.html|projects(?:-en)?\.html|case-study\.html|case-studies\/[\w-]+\/(?:pl|en)\.html|polityka-prywatnosci\.html|privacy-policy\.html|demos\/[\w-]+\/index\.html)(?:[?#]|$)/.test(url)) return attr;
+    if (!/^(?:\.\/|index(?:-(?:en|it))?\.html|projects(?:-(?:en|it))?\.html|case-study\.html|case-studies\/[\w-]+\/(?:pl|en|it)\.html|polityka-prywatnosci\.html|privacy-policy\.html|informativa-privacy\.html|demos\/[\w-]+\/(?:index|it)\.html)(?:[?#]|$)/.test(url)) return attr;
     return a + esc(seo.link(url, lang)) + b;
   });
 }
@@ -160,7 +166,7 @@ function caseFallback(html, project, lang) {
   const base = dataContext.window.projectPreview(project.id, lang);
   if (project.id === 'more-dough') {
     html = html.replace('class="case-tool-link" x-show="projectId === \'more-dough\'" x-cloak',
-      'class="case-tool-link" x-show="projectId === \'more-dough\'" href="' + esc(project.url) + '"');
+      'class="case-tool-link" x-show="projectId === \'more-dough\'" href="' + esc(seo.link(project.url, lang)) + '"');
   }
   return html.replace(/(x-html="projectPreview\(projectId, lang\)">)<\/div>/, (_, tag) => tag + base + '</div>')
     .replace('<div class="case-prose">', '<div class="case-prose"><noscript>' + sections + '</noscript>')
@@ -181,28 +187,37 @@ for (const page of ['index', 'projects', 'case-study']) {
   if (page === 'case-study') {
     for (const project of projects) {
       fs.mkdirSync(path.join(root, 'case-studies', project.id), { recursive: true });
-      for (const lang of ['pl', 'en']) {
+      for (const lang of locales) {
         const scope = contextFor(controller, page, lang, project);
         const html = fill(head(template, page, lang, project), page, lang, scope);
-        const content = withSiteNavigation(caseFallback(html, project, lang), page, lang, { count: projects.length });
+        const content = withSiteNavigation(caseFallback(html, project, lang), page, lang, { count: projects.length, project: project.id });
         write(fileName(project.id, lang), caseRelativePaths(content));
-        legacyCaseRedirect(project, lang);
+        if (lang !== 'it') legacyCaseRedirect(project, lang);
       }
     }
     // The historical query route remains a functioning entry point.
     write(page + '.html', withSiteNavigation(head(original, page, 'pl', projects[0]), page, 'pl', { count: projects.length }));
   } else {
-    for (const lang of ['pl', 'en']) {
+    for (const lang of locales) {
       const html = lang === 'pl' ? original : template;
       const scope = contextFor(controller, page, lang);
       let result = fill(head(html, page, lang), page, lang, scope);
-      write(page + (lang === 'en' ? '-en' : '') + '.html', withSiteNavigation(result, page, lang, { count: projects.length }));
+      write(page + (lang === 'pl' ? '' : '-' + lang) + '.html', withSiteNavigation(result, page, lang, { count: projects.length }));
     }
   }
 }
 
-for (const [lang, file] of [['pl', 'polityka-prywatnosci.html'], ['en', 'privacy-policy.html']]) {
-  write(file, withSiteNavigation(head(read(file), 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang, { count: projects.length }));
+function localizeStatic(file) {
+  const dict = italianStatic[file];
+  return read(file).replace(/>([^<>]+)</g, (_, text) =>
+    '>' + text.replace(text.trim(), word => dict[word] ?? word) + '<')
+    .replace(/\b(?:aria-label|alt|placeholder)="[^"]*"/g, attr => dict[attr] ?? attr);
+}
+
+for (const lang of locales) {
+  const file = seo.path('polityka-prywatnosci', lang);
+  const html = lang === 'it' ? localizeStatic('privacy-policy.html') : read(file);
+  write(file, withSiteNavigation(head(html, 'polityka-prywatnosci', lang), 'polityka-prywatnosci', lang, { count: projects.length }));
 }
 
 const homepageFooter = read('index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -212,8 +227,8 @@ function aboutFooter(html, lang) {
     .replace(/\s+x-text="[^"]*"/g, '')
     .replace(/\s+:href="[^"]*"/g, '')
     .replace('href="polityka-prywatnosci.html"', 'href="' + seo.path('polityka-prywatnosci', lang) + '"')
-    .replace('>Polityka prywatności<', lang === 'pl' ? '>Polityka prywatności<' : '>Privacy policy<')
-    .replace('>↑ Na górę<', lang === 'pl' ? '>↑ Na górę<' : '>↑ Back to top<');
+    .replace('>Polityka prywatności<', { pl: '>Polityka prywatności<', en: '>Privacy policy<', it: '>Informativa sulla privacy<' }[lang])
+    .replace('>↑ Na górę<', { pl: '>↑ Na górę<', en: '>↑ Back to top<', it: '>↑ Torna in alto<' }[lang]);
   return html.replace(/<!-- w4 about footer:start -->[\s\S]*?<!-- w4 about footer:end -->/,
     '<!-- w4 about footer:start -->\n  ' + footer + '\n  <!-- w4 about footer:end -->');
 }
@@ -222,29 +237,85 @@ function aboutProjectLabels(html, lang) {
   return html.replace(/(<h3><a href="case-studies\/([\w-]+)\/(?:pl|en)\.html">[^<]+<\/a>)(?:<span class="about-project-type">[^<]+<\/span>)?(<\/h3>)/g,
     (_, heading, id, end) => {
       const label = projects.find(project => project.id === id)?.concept
-        ? '<span class="about-project-type">' + (lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') + '</span>'
+        ? '<span class="about-project-type">' + { pl: 'Projekt koncepcyjny', en: 'Concept project', it: 'Progetto concettuale' }[lang] + '</span>'
         : '';
       return heading + label + end;
     });
 }
 
-for (const lang of ['pl', 'en']) {
+for (const lang of locales) {
   const file = seo.path('about', lang);
-  write(file, withSiteNavigation(aboutFooter(head(aboutProjectLabels(read(file), lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
+  const html = lang === 'it' ? localizeStatic('about.html').replace(/(case-studies\/[\w-]+\/)en\.html/g, '$1it.html')
+    .replace(/index-en\.html/g, 'index-it.html').replace(/projects-en\.html/g, 'projects-it.html') : read(file);
+  write(file, withSiteNavigation(aboutFooter(head(aboutProjectLabels(html, lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
 }
-write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
+const errorPage = read('404.html');
+write('404.html', withSiteNavigation(errorPage, '404', 'pl', { count: projects.length }));
+for (const [lang, text] of [
+  ['en', ['Page not found', 'The address may have changed or contain a typo.', 'Navigation', 'Home', 'See projects', 'Contact', 'Privacy policy']],
+  ['it', ['Pagina non trovata', 'L’indirizzo potrebbe essere cambiato o contenere un errore.', 'Navigazione', 'Pagina iniziale', 'Vedi i progetti', 'Contatti', 'Informativa sulla privacy']]
+]) {
+  const [title, detail, nav, home, projectsLabel, contact, privacy] = text;
+  const prefix = process.env.WEB4BIZ_BASE_PATH || '/web4biz/';
+  const html = withSiteNavigation(errorPage.replace('lang="pl"', 'lang="' + lang + '"'), '404', lang, { count: projects.length })
+    .replaceAll('Nie znaleziono strony', title)
+    .replace('Adres mógł się zmienić lub zawierać literówkę.', detail)
+    .replace('aria-label="Nawigacja"', 'aria-label="' + nav + '"')
+    .replace('href="' + prefix + '">Strona główna', 'href="' + prefix + seo.path('index', lang) + '">' + home)
+    .replace('href="' + prefix + 'projects.html">Zobacz projekty', 'href="' + prefix + seo.path('projects', lang) + '">' + projectsLabel)
+    .replace('href="' + prefix + '#contact">Kontakt', 'href="' + prefix + seo.path('index', lang) + '#contact">' + contact)
+    .replace('href="' + prefix + 'polityka-prywatnosci.html">Polityka prywatności', 'href="' + prefix + seo.path('polityka-prywatnosci', lang) + '">' + privacy);
+  write(seo.path('404', lang), html);
+}
 
 for (const demo of ['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']) {
   const file = seo.path(demo, 'pl');
   write(file, read(file)
+    .replace(/\s*<link rel="alternate" hreflang="it"[^>]*>/, '')
+    .replace('<link rel="alternate" hreflang="x-default"', '<link rel="alternate" hreflang="it" href="' + seo.metadata(demo, 'it').url + '">\n  <link rel="alternate" hreflang="x-default"')
     .replace(/(src="\.\.\/\.\.\/seo\.js)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + sharedAssetVersions['seo.js'] + '"')
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(shareImage) + '$2'));
 }
 
+const pizzaTitles = {
+  'index.html': 'More Dough | Pizza alta al taglio',
+  'menu/pepperoni-po-uszy/index.html': 'Pepperoni a volontà | More Dough',
+  'menu/pomidor-mordo/index.html': 'Pomodoro, amico | More Dough',
+  'menu/ziemniak-w-mundurku/index.html': 'Patate in buccia | More Dough'
+};
+function pizzaSource(html) {
+  return html.replace(/<!-- w4 more-dough locales:start -->[\s\S]*?<!-- w4 more-dough locales:end -->\n?/g, '')
+    .replace(/<a class="pizza-locale"[^>]*>IT<\/a>/, '');
+}
+for (const [page, title] of Object.entries(pizzaTitles)) {
+  const file = 'demos/more-dough/' + page;
+  const italian = file.replace(/index\.html$/, 'it.html');
+  const base = new URL(seo.metadata('index', 'pl').url);
+  const alternate = [
+    '<link rel="alternate" hreflang="pl" href="' + new URL(file, base).href + '">',
+    '<link rel="alternate" hreflang="it" href="' + new URL(italian, base).href + '">'
+  ].join('\n');
+  const content = pizzaSource(localizeStatic(file))
+    .replace('lang="pl"', 'lang="it"')
+    .replace('content="pl_PL"', 'content="it_IT"')
+    .replace(/<title>[^<]+<\/title>/, '<title>' + title + '</title>')
+    .replace(/(<meta property="og:title" content=")[^"]+"/, '$1' + title + '"')
+    .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]+"/g,
+      '$1Pizza alta al taglio More Dough. Scopri i tre gusti, componi la teglia e condividila con gli amici."')
+    .replace(/(href="(?:[^"#?]*\/)?)(index\.html)(?=["#?])/g, '$1it.html')
+    .replace('Włącz JavaScript, żeby złożyć własną blachę.', 'Attiva JavaScript per comporre la tua teglia.')
+    .replace('</nav>', '<a class="pizza-locale" href="index.html" hreflang="pl" lang="pl">PL</a></nav>')
+    .replace('</head>', '<link rel="canonical" href="' + new URL(italian, base).href + '">\n' + alternate + '\n</head>');
+  write(italian, content);
+  write(file, pizzaSource(read(file))
+    .replace('</nav>', '<a class="pizza-locale" href="it.html" hreflang="it" lang="it">IT</a></nav>')
+    .replace('</head>', '<!-- w4 more-dough locales:start -->' + alternate + '<!-- w4 more-dough locales:end -->\n</head>'));
+}
+
 const sitemap = [
   ...['index', 'projects', 'about', 'polityka-prywatnosci'].flatMap(page =>
-    ['pl', 'en'].map(lang => seo.metadata(page, lang).url)),
-  ...projects.flatMap(project => ['pl', 'en'].map(lang => seo.metadata('case-study', lang, project).url))
+    locales.map(lang => seo.metadata(page, lang).url)),
+  ...projects.flatMap(project => locales.map(lang => seo.metadata('case-study', lang, project).url))
 ];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi sono | web4biz.pl</title>
+  <link rel="canonical" href="https://www.web4biz.pl/chi-sono.html">
+  <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/o-firmie.html">
+  <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/about.html">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/chi-sono.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/o-firmie.html">
+  <meta property="og:site_name" content="web4biz.pl">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Scopri come web4biz progetta siti B2B, strumenti online e applicazioni web.">
+  <meta property="og:title" content="Chi sono | web4biz.pl">
+  <meta property="og:description" content="Scopri come web4biz progetta siti B2B, strumenti online e applicazioni web.">
+  <meta property="og:url" content="https://www.web4biz.pl/chi-sono.html">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz-it.png?v=3814e44aaebd">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="web4biz.pl – siti e strumenti per aziende B2B">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz-it.png?v=3814e44aaebd">
+  <meta name="twitter:title" content="Chi sono | web4biz.pl">
+  <meta name="twitter:description" content="Scopri come web4biz progetta siti B2B, strumenti online e applicazioni web.">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/about.css?v=dd30d2efce8c">
+  <!-- w4 nav assets:start -->
+  <link rel="stylesheet" href="assets/site-navigation.css?v=9240ec87a3f6">
+  <script src="assets/site-navigation.js?v=2ec3a1638a7c"></script>
+  <script defer src="vendor/alpine-3.17.5.min.js"></script>
+  <!-- w4 nav assets:end -->
+  <script defer src="assets/about-effects.js?v=bf292daacb4c"></script>
+</head>
+<body class="w4-about">
+  <!-- w4 nav:start -->
+  <div class="portfolio-nav w4-nav" x-data="web4bizUtilityNav('it')" @keydown.escape.window="mobileMenuOpen = false">
+    <div class="page-wrap">
+      <header class="nav-wrap">
+        <a href="index-it.html" :href="web4bizNavHref('index', lang)" class="wordmark">
+          web<span class="wordmark-accent">4</span>biz<span>.pl</span>
+          <span class="wordmark-sub">by archie.</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigazione principale">
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-it.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Progetti (9)</span></a><a href="chi-sono.html" :href="web4bizNavHref('about', lang, '')" aria-current="page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>Chi sono</span></a><a href="index-it.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contatti</span></a></div>
+        </nav>
+        <div class="nav-actions">
+          <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
+            <summary class="lang-btn tactile" aria-label="Cambia lingua">IT</summary>
+            <div class="locale-options"><a href="o-firmie.html" hreflang="pl" lang="pl">Polski</a><a href="about.html" hreflang="en" lang="en">English</a><a href="chi-sono.html" hreflang="it" lang="it" aria-current="page">Italiano</a></div>
+          </details>
+
+          <div class="theme-dock" role="group" aria-label="Scegli il tema">
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'editorial' ? 'is-active' : ''"
+              :aria-pressed="direction === 'editorial'"
+              @click="setDirection('editorial')"
+              title="Tema 01: Chiaro (Lime & Paper)"
+              aria-label="Tema 01">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="10" cy="10" r="3.6"/>
+                <path d="M10 2v2.2M10 15.8V18M18 10h-2.2M4.2 10H2M15.66 4.34l-1.56 1.56M5.9 14.1l-1.56 1.56M15.66 15.66l-1.56-1.56M5.9 5.9 4.34 4.34"/>
+              </svg>
+            </button>
+
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'forest' ? 'is-active' : ''"
+              :aria-pressed="direction === 'forest'"
+              @click="setDirection('forest')"
+              title="Tema 03: Verde scuro (Forest & Brass)"
+              aria-label="Tema 03">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="6.5"/>
+                <path d="M10 3.5a6.5 6.5 0 0 1 0 13V3.5Z" fill="currentColor"/>
+              </svg>
+            </button>
+
+            <button type="button" class="theme-icon-btn tactile"
+              :class="direction === 'bento' ? 'is-active' : ''"
+              :aria-pressed="direction === 'bento'"
+              @click="setDirection('bento')"
+              title="Tema 02: Notte (Obsidian & Cyan)"
+              aria-label="Tema 02">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16.8 12.4A6.8 6.8 0 0 1 7.6 3.2a6.9 6.9 0 1 0 9.2 9.2Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <a href="index-it.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
+            <span>Parliamo del progetto</span>
+            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+          </a>
+
+          <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            :aria-expanded="mobileMenuOpen"
+            aria-label="Apri o chiudi il menu">
+            <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+            </svg>
+            <svg x-show="mobileMenuOpen" x-cloak viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
+        @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
+        aria-label="Menu mobile">
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-it.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Progetti (9)</span></a><a href="chi-sono.html" :href="web4bizNavHref('about', lang, '')" aria-current="page" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>Chi sono</span></a><a href="index-it.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contatti</span></a></div>
+        <a href="index-it.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+          <span>Parliamo del progetto</span>
+          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <!-- w4 nav:end -->
+  <main id="top">
+    <div class="w4-about-intro">
+      <div class="w4-about-wrap">
+        <p class="about-kicker">Chi c’è dietro web4biz</p>
+        <div class="about-intro-grid">
+          <h1>Da un’offerta chiara a una richiesta concreta.</h1>
+          <div class="about-lead">
+            <p>web4biz è uno studio indipendente di design e sviluppo per le aziende. Realizzo siti che spiegano la tua offerta e strumenti che aiutano i clienti a scegliere un servizio, calcolare un’opzione o completare un’operazione.</p>
+            <p>Inizio chiedendo che cosa cercano le persone e dove si bloccano. Da lì capiamo se serve un nuovo sito, un calcolatore semplice o un’app che guidi gli utenti in più passaggi.</p>
+          </div>
+        </div>
+        <nav class="about-jump" aria-label="In questa pagina">
+          <a href="#what-i-do">I vantaggi di un sito</a>
+          <a href="#branze">Settori e progetti</a>
+          <a href="#how-i-work">Lavorare insieme</a>
+          <a href="#technologie">Tecnologia</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="w4-about-section" id="what-i-do" aria-labelledby="benefits-title">
+      <div class="w4-about-wrap">
+        <h2 id="benefits-title">Cosa può ottenere un’azienda dal proprio sito?</h2>
+        <p class="about-section-lead">Un buon sito risponde alle domande che altrimenti arriverebbero nella prima e-mail o telefonata. Ti dà anche un indirizzo da condividere in preventivi, annunci e profili social.</p>
+        <ul class="about-benefits">
+          <li><h3>I clienti possono scegliere il servizio giusto prima</h3><p>Con contenuti, esempi e condizioni nello stesso posto, i clienti capiscono se l’offerta fa per loro. Il tuo team può iniziare la conversazione dai dettagli che contano.</p></li>
+          <li><h3>La tua azienda ha uno spazio tutto suo online</h3><p>Pagine dedicate ai servizi e contenuti ben organizzati aiutano a trovare le risposte nei motori di ricerca. Puoi condividere l’offerta aggiornata e gli esempi con un solo link.</p></li>
+          <li><h3>Le richieste arrivano con i dettagli di cui hai bisogno</h3><p>Un modulo può raccogliere in anticipo il servizio richiesto, le tempistiche e le specifiche. Per i preventivi ricorrenti, un calcolatore può stimare un’opzione e includere il risultato nella richiesta.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="w4-about-section about-industries" id="branze" aria-labelledby="industries-title">
+      <div class="w4-about-wrap">
+        <h2 id="industries-title">Settori e progetti</h2>
+        <p class="about-section-lead">Chi si rivolge a uno studio contabile deve scegliere un servizio. Chi chiede un trasporto deve specificare la spedizione. Chi cerca un ristorante vuole consultare il menù. Ogni decisione richiede una struttura diversa.</p>
+        <div class="industry-labels" aria-hidden="true"><span>Settore</span><span>Progetto</span><span>Cosa può fare l'utente</span></div>
+        <ul class="industry-list">
+          <li class="industry-row">
+            <span class="industry-field">Contabilità</span>
+            <h3><a href="case-studies/ckadrem/it.html">CK Ad Rem</a></h3>
+            <p>Un’azienda o un ente non profit segue un percorso dedicato fino al servizio contabile adatto e contatta lo studio dalla relativa scheda.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Trasporti e spedizioni</span>
+            <h3><a href="case-studies/adremt2/it.html">AD REM T2</a></h3>
+            <p>Un spedizioniere sceglie una destinazione su una mappa, controlla il percorso e lo aggiunge a una richiesta di trasporto.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Veicoli d’epoca</span>
+            <h3><a href="case-studies/pmclassics/it.html">PM Classics</a><span class="about-project-type">Progetto concettuale</span></h3>
+            <p>Un collezionista filtra i veicoli, confronta i prezzi nella propria valuta e chiede informazioni su un modello preciso.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Ristorazione e ospitalità</span>
+            <h3><a href="case-studies/piec/it.html">PIEC®</a><span class="about-project-type">Progetto concettuale</span></h3>
+            <p>Il cliente esplora i prodotti da forno per categoria e conosce l’offerta prima di visitare il negozio.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Miglioramento dei processi</span>
+            <h3><a href="case-studies/gemba/it.html">GEMBA</a></h3>
+            <p>Un team descrive un problema al lavoro, valuta un metodo Lean suggerito e apre un piano per affrontarlo.</p>
+          </li>
+          <li class="industry-row">
+            <span class="industry-field">Traslochi di uffici</span>
+            <h3><a href="case-studies/kubatura/it.html">KUBATURA</a><span class="about-project-type">Progetto concettuale</span></h3>
+            <p>Il calcolatore controlla il volume di carico e il peso, valuta i viaggi e prepara un inventario per un preventivo.</p>
+          </li>
+        </ul>
+        <a class="about-index-link" href="projects-it.html">Vedi tutti i progetti <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="how-i-work" aria-labelledby="process-title">
+      <div class="w4-about-wrap">
+        <h2 id="process-title">Come lavoriamo insieme</h2>
+        <p class="about-section-lead">Ho più di dieci anni di esperienza tra B2B, vendite e operazioni. Per questo chiedo cosa succede dopo l’invio di una richiesta. Il sito deve integrarsi con il modo in cui il team la gestisce.</p>
+        <ol class="about-process" role="list">
+          <li><h3>Definire obiettivo e perimetro</h3><p>Cosa deve poter fare il visitatore? Dove si blocca oggi? Esaminiamo richieste reali, materiali esistenti e attività del team. Poi decidiamo cosa deve fare la prima versione.</p></li>
+          <li><h3>Organizzare contenuti e flusso di lavoro</h3><p>Definisco le pagine del sito, le domande del modulo o le regole del calcolatore. Verifichiamo se i clienti troveranno le risposte e se il team riceverà i dati necessari.</p></li>
+          <li><h3>Sviluppare e testare</h3><p>Provo il percorso su smartphone e computer. Per gli strumenti verifichiamo sia i casi tipici sia le eccezioni, ad esempio una misura mancante o un valore fuori dai limiti.</p></li>
+          <li><h3>Avvio e consegna</h3><p>Decidiamo chi aggiorna i contenuti, dove arrivano le richieste e cosa monitorare dopo la pubblicazione. Sai cosa puoi aggiornare direttamente e a chi rivolgerti per la prossima modifica.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="w4-about-section" id="technologie" aria-labelledby="technologies-title">
+      <div class="w4-about-wrap">
+        <h2 id="technologies-title">Tecnologie e quando usarle</h2>
+        <p class="about-section-lead">Scelgo la tecnologia in base a cosa deve fare il sito e a chi lo gestirà. Ecco alcuni esempi dal portfolio.</p>
+        <dl class="technology-list">
+          <div class="technology-row"><dt>HTML, CSS, JavaScript e Bootstrap</dt><dd><strong>Siti di servizio e gestione dei contenuti</strong><p>Per pagine di servizio e moduli che richiedono una struttura chiara e una manutenzione semplice. CK Ad Rem usa Bootstrap.</p></dd></div>
+          <div class="technology-row"><dt>Alpine.js, SVG e GeoJSON</dt><dd><strong>Calcolatori, configuratori e mappe</strong><p>Alpine.js gestisce le interazioni del calcolatore KUBATURA. AD REM T2 utilizza SVG e GeoJSON per visualizzare le rotte e permettere agli utenti di sceglierne una.</p></dd></div>
+          <div class="technology-row"><dt>React e Tailwind CSS</dt><dd><strong>Applicazioni con più schermate</strong><p>In GEMBA, React gestisce il percorso dalla descrizione del problema al metodo suggerito e al piano di lavoro. Tailwind mantiene coerenti le schermate.</p></dd></div>
+          <div class="technology-row"><dt>Framer</dt><dd><strong>Siti web di marca</strong><p>PIEC® usa Framer per riunire tipografia, menù e dettagli visivi nello stesso sito.</p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="w4-about-section about-close" aria-labelledby="contact-title">
+      <div class="w4-about-wrap">
+        <h2 id="contact-title">Cosa vorresti rendere più facile?</h2>
+        <p class="about-section-lead">Mandami il link del tuo sito, una domanda frequente dei clienti o una breve descrizione di un’attività che il tuo team svolge ancora a mano.</p>
+        <a class="about-contact-link" href="index-it.html#contact">Parlami del tuo progetto <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <!-- w4 about footer:start -->
+  <footer style="background:var(--bg-alt); color:var(--ink); border-top:1px solid var(--line); padding:32px 0; font:500 11px var(--mono);">
+    <div class="page-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+      <span class="footer-contact"><strong>web4biz.pl</strong> <a href="mailto:kontakt@web4biz.pl">kontakt@web4biz.pl</a></span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+        <a href="https://www.linkedin.com/in/artur-zaluska/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>LinkedIn</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="https://www.instagram.com/agilearchie/" target="_blank" rel="noopener noreferrer" class="icon-link" style="opacity:0.85;"><span>Instagram</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a href="informativa-privacy.html">Informativa sulla privacy</a>
+        <a href="#top">↑ Torna in alto</a>
+      </div>
+    </div>
+  </footer>
+  <!-- w4 about footer:end -->
+</body>
+</html>

@@ -287,3 +287,31 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
 @media (prefers-reduced-motion: reduce) {
   .w4-nav .fluid-tabs[data-fluid-ready] .fluid-pill, .w4-nav .fluid-tabs a svg { transition: none; }
 }
+
+.w4-nav .locale-picker { position: relative; }
+.w4-nav .locale-picker summary {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.w4-nav .locale-picker summary::-webkit-details-marker { display: none; }
+.w4-nav .locale-options {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 108px;
+  padding: 5px;
+  border: 1px solid var(--w4-line);
+  border-radius: var(--btn-radius);
+  background: var(--w4-surface);
+  color: var(--w4-ink);
+  box-shadow: 0 8px 20px #0002;
+}
+.w4-nav .locale-options a { padding: 8px 10px; font-size: .82rem; border-radius: 4px; white-space: nowrap; }
+.w4-nav .locale-options a:is(:hover, [aria-current]) {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}

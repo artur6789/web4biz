@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="pl" href="https://www.web4biz.pl/demos/pmclassics/index.html">
   <link rel="alternate" hreflang="en" href="https://www.web4biz.pl/demos/pmclassics/index.html?lang=en">
   <link rel="alternate" hreflang="no" href="https://www.web4biz.pl/demos/pmclassics/index.html?lang=no">
+  <link rel="alternate" hreflang="it" href="https://www.web4biz.pl/demos/pmclassics/index.html?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/demos/pmclassics/index.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="website">
@@ -62,7 +63,7 @@
     ::-webkit-scrollbar-thumb { background: #C5A059; }
     .gold-gradient { background: linear-gradient(135deg, #C5A059 0%, #DFBD78 50%, #9E7B3B 100%); }
   </style>
-  <script src="../../seo.js?v=06c6356400bc"></script>
+  <script src="../../seo.js?v=6f236ea2aec9"></script>
 </head>
 <body class="antialiased selection:bg-brass selection:text-obsidian">
 
@@ -114,7 +115,7 @@
 
         <!-- Language Switcher (PL / EN / NO) -->
         <div class="flex items-center bg-charcoal border border-zinc-800 rounded-full p-0.5 text-xs">
-          <template x-for="l in ['pl', 'en', 'no']" :key="l">
+          <template x-for="l in ['pl', 'en', 'it', 'no']" :key="l">
             <button @click="setLang(l)"
               :class="lang === l ? 'bg-brass text-obsidian font-bold' : 'text-zinc-400 hover:text-white'"
               class="px-2.5 py-1 rounded-full uppercase transition-all" x-text="l"></button>
@@ -249,8 +250,8 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
-                  <span x-text="item.spec"></span>
-                  <span x-text="item.origin"></span>
+                  <span x-text="lang === 'it' ? item.specIt ?? item.spec : item.spec"></span>
+                  <span x-text="lang === 'it' ? item.originIt ?? item.origin : item.origin"></span>
                 </div>
                 <h3 class="font-display text-2xl font-bold text-white mb-2" x-text="item.name"></h3>
                 <p class="text-xs text-zinc-400 leading-relaxed mb-6" x-text="item.desc[lang]"></p>
@@ -407,12 +408,13 @@
             year: '1966',
             name: 'Volvo 122S Amazon',
             spec: '1.8L B18 · Twin SU',
-            origin: 'Szwecja / SE',
+            origin: 'Szwecja / SE', originIt: 'Svezia / SE',
             priceEUR: 16500,
             image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Kultowy skandynawski klasyk z niezniszczalnym silnikiem B18. Po pełnej konserwacji podwozia, odświeżeniu lakieru i przeglądzie dwóch gaźników SU.',
               en: 'Iconic Swedish classic featuring the bulletproof B18 engine with twin SU carburetors. Freshly restored undercarriage, chrome, and period-correct interior.',
+              it: "Iconico classico svedese con il motore B18 antiproiettile con due carburatori SU. Carrozzeria appena restaurata, cromo e interni corretti per il periodo.",
               no: 'Ikonisk skandinavisk klassiker med den slitesterke B18-motoren og doble SU-forgassere. Nylig restaurert understell, krom og klassisk interiør.'
             }
           },
@@ -423,13 +425,14 @@
             status: 'available',
             year: '1972',
             name: 'Opel Manta A 1.9 SR',
-            spec: '1.9L CIH · 90 KM',
-            origin: 'Niemcy / DE',
+            spec: '1.9L CIH · 90 KM', specIt: '1,9 l CIH · 90 CV',
+            origin: 'Niemcy / DE', originIt: 'Germania / DE',
             priceEUR: 18900,
             image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Pierwsza generacja Manty w poszukiwanej specyfikacji SR. Winylowy dach, klasyczne sportowe zegary i sylwetka coupé, jakiej już dziś nie robią.',
               en: 'First-generation Manta A in desirable SR trim. Vinyl roof, rally-style instrumentation, and pure 1970s European fastback styling.',
+              it: "Manta A di prima generazione in SR desiderabile. Tetto in vinile, strumentazione in stile rally e puro stile fastback europeo degli anni '70.",
               no: 'Første generasjon Manta A i ettertraktet SR-utgave. Vinyltak, originale ekstramålere og ekte 70-talls coupe-linjer.'
             }
           },
@@ -440,13 +443,14 @@
             status: 'restoration',
             year: '1968',
             name: 'Simca 1000 GLS',
-            spec: '944cc · Silnik z tyłu',
-            origin: 'Francja / FR',
+            spec: '944cc · Silnik z tyłu', specIt: '944 cm³ · Motore posteriore',
+            origin: 'Francja / FR', originIt: 'Francia / FR',
             priceEUR: 9800,
             image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Małe, urocze francuskie pudełko z silnikiem z tyłu i ogromnym charakterem. Egzemplarz w trakcie renowacji blacharsko-lakierniczej – możliwość wyboru koloru.',
               en: 'Charming rear-engined French micro-sedan with unmistakable boxy character. Currently in restoration-reserve now to choose your period paint code.',
+              it: "Affascinante micro-sedan francese con un carattere boxy inconfondibile. Attualmente in restauro-riserva ora per scegliere il codice di vernice d'epoca.",
               no: 'Sjarmerende fransk klassiker med hekkmotor og herlig 60-tallskarakter. Under restaurering nå – reserver for å velge original lakkfarge.'
             }
           },
@@ -458,12 +462,13 @@
             year: '1974',
             name: 'DAF 66 Marathon 1300',
             spec: '1.3L · Variomatic',
-            origin: 'Holandia / NL',
+            origin: 'Holandia / NL', originIt: 'Paesi Bassi / NL',
             priceEUR: 8900,
             image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Holenderski unikat zaprojektowany przez Michelottiego z legendarną przekładnią pasową Variomatic – potrafi jechać tak samo szybko do tyłu, jak do przodu!',
               en: 'Quirky Dutch classic styled by Michelotti with the legendary belt-driven Variomatic transmission. Completely serviced with new drive belts.',
+              it: "Quirky classico olandese disegnato da Michelotti con la leggendaria trasmissione Variomatic a cinghia. Completamente servito con nuove cinghie di trasmissione.",
               no: 'Unik nederlandsk klassiker designet av Michelotti med det legendariske Variomatic-systemet. Nylig gjennomgått med nye drivremmer.'
             }
           },
@@ -474,13 +479,14 @@
             status: 'available',
             year: '1971',
             name: 'Moto Guzzi V7 Special 750',
-            spec: '757cc V-Twin · Wał Kardana',
-            origin: 'Włochy / IT',
+            spec: '757cc V-Twin · Wał Kardana', specIt: '757 cm³ V-twin · Trasmissione a cardano',
+            origin: 'Włochy / IT', originIt: 'Italia / IT',
             priceEUR: 11400,
             image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Włoska szkoła motocyklowa z poprzecznym silnikiem V2 z Mandello del Lario. Po pełnej rewizji mechanicznej, nowym chromowaniu i lakierowaniu.',
               en: 'Iconic transverse V-Twin from Mandello del Lario. Complete mechanical overhaul, fresh triple chrome, and authentic Italian patina.',
+              it: "Iconico V-Twin trasversale di Mandello del Lario. Revisioni meccaniche complete, cromo triplo fresco e autentica patina italiana.",
               no: 'Klassisk italiensk V-Twin fra Mandello del Lario. Totaloverhalt mekanisk med ny krom og autentiske detaljer.'
             }
           },
@@ -491,13 +497,14 @@
             status: 'restoration',
             year: '1967',
             name: 'Lambretta Innocenti SX 150',
-            spec: '150cc 2-Stroke · 4-biegowa',
-            origin: 'Mediolan / IT',
+            spec: '150cc 2-Stroke · 4-biegowa', specIt: '150 cm³, 2 tempi · 4 marce',
+            origin: 'Mediolan / IT', originIt: 'Milano / IT',
             priceEUR: 6400,
             image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80',
             desc: {
               pl: 'Kultowy włoski skuter z Mediolanu. Rozebrany do ostatniej śrubki, wypiaskowany i składany na oryginalnych włoskich podzespołach Innocenti.',
               en: 'Legendary Milanese scooter undergoing a nut-and-bolt restoration. Media-blasted frame and rebuilt two-stroke engine using genuine Innocenti parts.',
+              it: "Leggendario scooter milanese sottoposto ad un restauro di nocciola. Telaio media-sabbiato e motore a due tempi ricostruito utilizzando parti originali Innocenti.",
               no: 'Legendarisk italiensk scooter fra Milano under totalrestaurering. Sandblåst ramme og overhalt totaktsmotor med originale Innocenti-deler.'
             }
           }
@@ -670,6 +677,89 @@
             formSubmit: 'Send Inquiry →',
             formSuccess: 'Thank you! Piotr has received your message and will reply within 24 hours.'
           },
+          it: {
+            topBarBadge: 'PM Classics · Piotr Mantorski',
+            topBarLangs: "Parliamo inglese, polacco e norvegese (Vi snakker norsk)",
+            navStock: "Attualità",
+            navServices: "Servizi",
+            navRestoration: "Restauro",
+            navProcess: "Processo",
+            navContact: "Contatti",
+            navCta: "Avviare un progetto",
+            heroTag: "Carattere Classic Cars & Motorcycles · Europa & Scandinavia",
+            heroTitle: "Riportiamo su strada i classici di una volta.",
+            heroSub: "Dalle Volvo Amazon, Opel Manta, Simca e DAF alle Moto Guzzi e alle Lambretta. Cerchiamo in tutta Europa, importiamo e restauriamo auto e moto d’epoca con cura.",
+            heroBtnStock: "Sfoglia il nostro stock",
+            heroBtnSource: "Richiedi ricerca o restauro",
+            stat1: "Classici europei degli anni Sessanta e Settanta",
+            stat2: "Contatto diretto con Piotr Mantorski",
+            stat3: "Consegna porta a porta in Europa & Norvegia",
+            stat4: "Dal ritrovamento al veicolo pronto da guidare",
+            servicesEyebrow: "Che cosa facciamo",
+            servicesTitle: "Tre pilastri di PM Classics",
+            servicesDesc: "Ci concentriamo su classici autentici e ricchi di personaggi che portano pura gioia meccanica.",
+            servicesList: [
+              {
+                tag: "Classici chiavi in mano",
+                title: "Una selezione fatta con passione",
+                desc: "Amiamo le macchine bizzarre e indimenticabili, dalla svedese Volvo Amazons e la tedesca Opel Mantas a Simcas, DAF olandesi, Moto Guzzi e Lambrette.",
+                bullets: ["Auto e moto d'epoca/scooter in magazzino", "Meccanicamente ordinati e ispezionati a ruggine", "Riserva in-progresso costruisce e scegli il tuo colore"]
+              },
+              {
+                tag: "Sourcing di Bespoke",
+                title: "Ricerca e importazione in Europa",
+                desc: "Alla ricerca di un favorito per l'infanzia o di un raro scooter italiano? Cacciamo solide basi in tutta Europa, le ispezionamo di persona e gestiamo trasporti e costumi.",
+                bullets: ["Verifica di corrosione e meccanica sul posto", "Assistenza per esportazione e dogana in UE e Norvegia", "Trasporto custodito sicuro al vostro garage"]
+              },
+              {
+                tag: "Artigianato di laboratorio",
+                title: "Restauro completo",
+                desc: "Restauri completi in metallo nudo per auto d'epoca, moto e scooter. Metallo, ricostruzioni di motori, carburatori, cromatura e tappezzeria d'epoca.",
+                bullets: ["Aggiornamenti regolari di foto e video su WhatsApp/Email", "Vero a specifiche di fabbrica originali e fascino di periodo", "Artigianato polacco esperto a prezzi di officina eque"]
+              }
+            ],
+            stockEyebrow: "Garage virtuale PM Classics",
+            stockTitle: "Veicoli disponibili (auto e moto)",
+            filterAll: "Tutti i veicoli (6)",
+            filterCars: "Auto classiche (4)",
+            filterMotos: "Moto e scooter (2)",
+            filterInRest: "In Restauro",
+            priceLabel: "Prezzo stimato",
+            inquireBtn: "Chiedere a questo Classico",
+            restEyebrow: "Autentica officina Artigianato",
+            restTitle: "Da Barn Trova su Strada Pronta",
+            restDesc: "Che si tratti di un telaio per scooter Lambretta degli anni '60 o di una scocca Volvo Amazon, documentiamo ogni passo in modo che i clienti in tutta Europa e Norvegia possano seguire la loro costruzione da remoto.",
+            restSteps: [
+              { title: "1. Smontaggio, Blasting & Metalwork", text: "Spogliare i corpi delle auto e i telai delle biciclette in metallo nudo, riparazione della ruggine e innesco epossidico." },
+              { title: "2. Motori d'epoca, Carbi & Meccanica", text: "Ricostruzione di motori a 2 e 4 tempi, messa a punto di carboidrati gemelli, azionamenti variomatici e cablaggio 6V/12V." },
+              { title: "3. vernice di periodo, Chrome & Trim", text: "Spruzzare autentici codici colore anni '60/70, ri-cromare i paraurti e cucire i classici sedili in vinile / pelle." }
+            ],
+            beforeTag: "Barn-Find Base (Prima)",
+            afterTag: "PM Classics Restaurato (Dopo)",
+            sliderHint: "Trascinare cursore a sinistra o a destra per confrontare",
+            procEyebrow: "Come lavoriamo",
+            procTitle: "Quattro passaggi, dall’idea alla consegna",
+            procSteps: [
+              { title: "Parla con Piotr", desc: "Chiamaci o inviaci un messaggio in inglese, norvegese o polacco per discutere dell'auto o della bicicletta classica che desideri." },
+              { title: "Ricerca o ritiro", desc: "Troviamo il veicolo base giusto in Europa o prendiamo il tuo classico attuale con il nostro rimorchio." },
+              { title: "Restauro passo dopo passo", desc: "Ripristiniamo il veicolo passo dopo passo, inviando regolari aggiornamenti fotografici e video dall'officina." },
+              { title: "Consegna a domicilio", desc: "Una volta testati e sintonizzati, consegniamo il tuo classico finito direttamente a casa tua ovunque in Europa." }
+            ],
+            formEyebrow: "Entra in contatto",
+            formTitle: "Invia una richiesta",
+            formSub: "Scegli la tua area di interesse qui sotto e Piotr Mantorski ti risponderà personalmente.",
+            formStep1: "1. Come possiamo aiutare?",
+            formServiceOpts: ["Acquistare un Classico da Stock", "Trova e Importa un Modello Specifico", "Restaurare la mia auto o moto"],
+            formStep2: "2. Tipo di veicolo",
+            formCatOpts: ["Auto Classic (Volvo, Opel, Simca, DAF, ecc.)", "Motocicletta / Scooter (Moto Guzzi, Lambretta)"],
+            formBudget: "3. Bilancio stimato",
+            phName: "Il tuo nome",
+            phContact: "Telefono o email",
+            phNotes: "Descrivi il modello che cerchi o che vuoi restaurare…",
+            formLangNote: "Contatto diretto: +48 600 03 07 08.",
+            formSubmit: "Invia richiesta →",
+            formSuccess: "Grazie! Piotr ha ricevuto il tuo messaggio e ti risponderà entro 24 ore."
+          },
           no: {
             topBarBadge: 'PM Classics · Piotr Mantorski',
             topBarLangs: 'Vi snakker norsk, engelsk og polsk - Direkte kontakt uten mellomledd',
@@ -782,15 +872,16 @@
           const labels = {
             pl: { available: 'Dostępny od ręki', restoration: 'W renowacji · Rezerwacja', sold: 'Sprzedany' },
             en: { available: 'Available Now', restoration: 'In Build · Reservable', sold: 'Sold' },
+            it: { available: "Disponibile", restoration: "In restauro · Prenotabile", sold: "Venduto" },
             no: { available: 'Tilgjengelig nå', restoration: 'Under bygging · Reserverbar', sold: 'Solgt' }
           };
           return labels[this.lang][st];
         },
 
         formatPrice(eur, status) {
-          if (status === 'sold') return this.lang === 'pl' ? 'Sprzedany' : (this.lang === 'no' ? 'Solgt' : 'Sold');
+          if (status === 'sold') return this.statusLabel(status);
           const val = Math.round(eur * this.rates[this.currency]);
-          return val.toLocaleString('pl-PL') + ' ' + this.currency;
+          return val.toLocaleString(this.lang === 'it' ? 'it-IT' : 'pl-PL') + ' ' + this.currency;
         },
 
         selectVehicleForInquiry(item) {
