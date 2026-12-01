@@ -2,6 +2,8 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+RewriteRule ^(bdc-academy|hauhaus|kubatura|pmclassics)\.html$ https://www.web4biz.pl/demos/$1/index.html [R=301,END]
+
 # Legacy language URLs. THE_REQUEST prevents a loop after DirectoryIndex.
 RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
 RewriteCond %{QUERY_STRING} ^lang=en$

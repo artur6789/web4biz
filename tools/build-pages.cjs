@@ -122,7 +122,7 @@ function fill(html, page, lang, scope) {
   html = textBindings(html);
   return html.replace(/(\shref=")([^"]+)(")/g, (attr, a, raw, b) => {
     const url = decode(raw);
-    if (!/^(?:\.\/|index(?:-en)?\.html|projects(?:-en)?\.html|case-study\.html|case-[\w-]+-(?:pl|en)\.html|polityka-prywatnosci\.html|privacy-policy\.html|kubatura\.html|hauhaus\.html|pmclassics\.html|bdc-academy\.html)(?:[?#]|$)/.test(url)) return attr;
+    if (!/^(?:\.\/|index(?:-en)?\.html|projects(?:-en)?\.html|case-study\.html|case-[\w-]+-(?:pl|en)\.html|polityka-prywatnosci\.html|privacy-policy\.html|demos\/[\w-]+\/index\.html)(?:[?#]|$)/.test(url)) return attr;
     return a + esc(seo.link(url, lang)) + b;
   });
 }
@@ -204,9 +204,10 @@ for (const lang of ['pl', 'en']) {
 }
 write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 
-for (const file of ['bdc-academy.html', 'hauhaus.html', 'kubatura.html', 'pmclassics.html']) {
+for (const demo of ['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']) {
+  const file = seo.path(demo, 'pl');
   write(file, read(file)
-    .replace(/src="seo\.js(?:\?v=[a-f0-9]+)?"/, 'src="seo.js?v=' + sharedAssetVersions['seo.js'] + '"')
+    .replace(/(src="\.\.\/\.\.\/seo\.js)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + sharedAssetVersions['seo.js'] + '"')
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(shareImage) + '$2'));
 }
 

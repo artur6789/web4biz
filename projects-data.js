@@ -215,7 +215,7 @@ window.WEB4BIZ_DATA = {
       "categories": [
         "tools"
       ],
-      "url": "pmclassics.html",
+      "url": "demos/pmclassics/index.html",
       "external": false,
       "shortName": {
         "pl": "PM Classics",
@@ -301,7 +301,7 @@ window.WEB4BIZ_DATA = {
         "b2b",
         "tools"
       ],
-      "url": "kubatura.html",
+      "url": "demos/kubatura/index.html",
       "external": false,
       "shortName": {
         "pl": "KUBATURA",
@@ -471,7 +471,7 @@ window.WEB4BIZ_DATA = {
       "categories": [
         "b2b"
       ],
-      "url": "bdc-academy.html",
+      "url": "demos/bdc-academy/index.html",
       "external": false,
       "shortName": {
         "pl": "BDC Academy",
@@ -556,7 +556,7 @@ window.WEB4BIZ_DATA = {
       "categories": [
         "brand"
       ],
-      "url": "hauhaus.html",
+      "url": "demos/hauhaus/index.html",
       "external": false,
       "shortName": {
         "pl": "HAUHAUS",
