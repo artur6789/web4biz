@@ -1,12 +1,11 @@
 /* Shared by the portfolio, local project demos and the static page generator. */
 const web4bizSeo = (() => {
   const base = 'https://www.web4biz.pl/';
-  const shareImage = base + 'assets/share-web4biz.png';
   const brand = 'web4biz.pl';
   const pages = {
     index: {
       pl: ['Strony internetowe, narzędzia i aplikacje dla firm', 'Projektuję strony B2B, narzędzia online i aplikacje webowe. Zobacz realizacje, poznaj sposób współpracy i sprawdź, jaki zakres pasuje do Twojej firmy.'],
-      en: ['Websites, tools and web apps for businesses', 'Explore B2B websites, online tools and web apps by Artur Załuska. See selected work, compare project options and discuss what your business needs.']
+      en: ['Websites, tools and web apps for businesses', 'Explore B2B websites, online tools and web apps by web4biz. See selected work, compare project options and discuss what your business needs.']
     },
     projects: {
       pl: ['Portfolio stron internetowych i aplikacji webowych', 'Zobacz realizacje i projekty koncepcyjne, od planera tras po interaktywne menu pizzerii.'],
@@ -168,7 +167,7 @@ const web4bizSeo = (() => {
       }
     }
   }
-  return { route, language, path, link, metadata, caseSchema, apply, updateUrl, shareImage };
+  return { route, language, path, link, metadata, caseSchema, apply, updateUrl };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = web4bizSeo;
 if (typeof window !== 'undefined') window.web4bizSeo = web4bizSeo;

@@ -11,6 +11,12 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content);
 const seo = require('../seo.js');
 const withSiteNavigation = require('./site-navigation.cjs');
+const shareImagePath = 'assets/share-web4biz.png';
+const shareImageBase = (process.env.WEB4BIZ_BASE_PATH || '/web4biz/') === '/web4biz/'
+  ? 'https://artur6789.github.io/web4biz/'
+  : seo.metadata('index', 'pl').url;
+const shareImageVersion = createHash('sha256').update(fs.readFileSync(path.join(root, shareImagePath))).digest('hex').slice(0, 12);
+const shareImage = new URL(shareImagePath + '?v=' + shareImageVersion, shareImageBase).href;
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
@@ -29,10 +35,10 @@ function head(html, page, lang, project) {
     ['property', 'og:site_name', 'web4biz.pl'], ['property', 'og:type', project ? 'article' : 'website'],
     ['name', 'description', data.description], ['property', 'og:title', data.title],
     ['property', 'og:description', data.description], ['property', 'og:url', data.url],
-    ['property', 'og:locale', data.locale], ['property', 'og:image', seo.shareImage],
+    ['property', 'og:locale', data.locale], ['property', 'og:image', shareImage],
     ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
     ['property', 'og:image:alt', lang === 'pl' ? 'web4biz.pl – strony i narzędzia dla firm B2B' : 'web4biz.pl – websites and tools for B2B companies'],
-    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', seo.shareImage],
+    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', shareImage],
     ['name', 'twitter:title', data.title], ['name', 'twitter:description', data.description]
   ];
   const alternates = { ...data.alternates, 'x-default': data.alternates.pl };
@@ -199,8 +205,9 @@ for (const lang of ['pl', 'en']) {
 write('404.html', withSiteNavigation(read('404.html'), '404', 'pl', { count: projects.length }));
 
 for (const file of ['bdc-academy.html', 'hauhaus.html', 'kubatura.html', 'pmclassics.html']) {
-  write(file, read(file).replace(/src="seo\.js(?:\?v=[a-f0-9]+)?"/,
-    'src="seo.js?v=' + sharedAssetVersions['seo.js'] + '"'));
+  write(file, read(file)
+    .replace(/src="seo\.js(?:\?v=[a-f0-9]+)?"/, 'src="seo.js?v=' + sharedAssetVersions['seo.js'] + '"')
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(shareImage) + '$2'));
 }
 
 const sitemap = [
