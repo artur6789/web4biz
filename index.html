@@ -1219,8 +1219,8 @@
   <script src="project-previews.js?v=f9c46e5459cf"></script>
   <script src="seo.js?v=6f236ea2aec9"></script>
   <!-- w4 nav assets:start -->
-  <link rel="stylesheet" href="assets/site-navigation.css?v=9240ec87a3f6">
-  <script src="assets/site-navigation.js?v=2ec3a1638a7c"></script>
+  <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
+  <script src="assets/site-navigation.js?v=e68d76a7cac4"></script>
   <link rel="stylesheet" href="assets/contact-email.css?v=a6bbcacf722d">
   <script defer src="assets/contact-email.js?v=0d65b8419c23"></script>
   <!-- w4 nav assets:end -->
@@ -1236,7 +1236,7 @@
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Główna nawigacja">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Pakiety</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
           <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
@@ -1302,7 +1302,7 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="Menu mobilne">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (9)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Pakiety</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         <a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span>Wyceń projekt</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
@@ -1611,7 +1611,7 @@
             <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
             <p class="tier-price">
               <span x-text="t.tierFrom">od</span>
-              <strong class="tabular" x-text="formatTierPrice(tier.price) + ' ' + t.tierCurrency"></strong>
+              <strong class="tabular" x-text="formatTierPrice(tier.price[lang]) + ' ' + t.tierCurrency"></strong>
               <span x-text="t.tierTax">netto</span>
             </p>
             <p class="tier-description" x-text="tier.desc[lang]"></p>
@@ -1781,105 +1781,57 @@
         tiers: [
           {
             id: 'seo-landing',
-            price: 499,
-            badge: { pl: 'PAKIET SZYBKI START', en: 'FAST START TIER', it: "PACCHETTO START" },
-            timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: "Tempi: circa 2 settimane" },
-            title: {
-              pl: 'Nowoczesna Strona B2B z SEO',
-              en: 'High-Performance B2B Website & SEO',
-              it: "Sito B2B veloce con SEO"
-            },
+            price: { pl: 2190, en: 499, it: 499 },
+            badge: { pl: 'SZYBKI START', en: 'QUICK START', it: 'PARTENZA RAPIDA' },
+            timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: 'Tempi: circa 2 settimane' },
+            title: { pl: 'Strona wizytówka', en: 'Small Business Website', it: 'Sito vetrina' },
             desc: {
-              pl: 'Szybka, profesjonalna strona ofertowa, która jasno i bez żargonu tłumaczy Twoje usługi, buduje wiarygodność i sprawia, że klienci mogą znaleźć Twoją ofertę i szybko ją zrozumieć.',
-              en: 'A fast, high-trust service website that clearly explains your offer, builds instant credibility, and makes sure clients can find your offer and understand it quickly.',
-              it: "Un sito professionale, veloce e affidabile. Presenta la tua offerta con chiarezza e aiuta i clienti a trovarti e a capire cosa fai."
+              pl: 'Prosta strona, która pokazuje, czym zajmuje się Twoja firma i jak się z Tobą skontaktować. Wybierz landing page albo witrynę z maksymalnie trzema podstronami w jednym języku.',
+              en: 'A straightforward website that shows what your business does and how to get in touch. Choose a landing page or a site with up to three pages in one language.',
+              it: 'Un sito semplice che presenta la tua attività e spiega come contattarti. Puoi scegliere una landing page oppure un sito fino a tre pagine in una lingua.'
             },
             bullets: {
-              pl: [
-                'Przejrzysta struktura oferty dopasowana do tego, jak kupuje Twój klient',
-                'Techniczne podstawy SEO, uporządkowana treść i metadane',
-                'Szybki, wygodny kontakt i analityka zapytań ułatwiająca domykanie sprzedaży'
-              ],
-              en: [
-                'Clear service structure designed around how your buyers make decisions',
-                'Technical SEO foundations, structured content and metadata',
-                'Frictionless contact flows and inquiry tracking to help close deals faster'
-              ],
-              it: [
-                "Una struttura dei servizi pensata per come decidono i tuoi clienti",
-                "SEO tecnica, contenuti strutturati e metadati",
-                "Contatti semplici e analisi delle richieste per facilitare le vendite"
-              ]
+              pl: ['Projekt i wdrożenie strony dopasowanej do telefonu i komputera', 'Formularz kontaktowy i podstawy technicznego SEO', 'Publikacja na Twojej domenie'],
+              en: ['Design and build for mobile and desktop', 'Contact form and technical SEO basics', 'Launch on your domain'],
+              it: ['Progettazione e sviluppo per smartphone e desktop', 'Modulo di contatto e basi di SEO tecnica', 'Pubblicazione sul tuo dominio']
             },
-            example: { pl: 'Wzór: ck-adrem.pl', en: 'Ref: ck-adrem.pl', it: "Esempio: ck-adrem.pl" }
+            example: { pl: 'Przykład: ck-adrem.pl', en: 'Example: ck-adrem.pl', it: 'Esempio: ck-adrem.pl' }
           },
           {
             id: 'tools',
-            price: 999,
-            badge: { pl: 'NAJCZĘŚCIEJ WYBIERANY', en: 'MOST POPULAR', it: "IL PIÙ SCELTO" },
-            timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: "Tempi: 2–3 settimane" },
-            title: {
-              pl: 'Strona B2B + Dedykowane Narzędzie Online',
-              en: 'B2B Website + Custom Interactive Tool',
-              it: "Sito B2B con strumento interattivo su misura"
-            },
+            price: { pl: 4290, en: 999, it: 999 },
+            badge: { pl: 'NAJCZĘŚCIEJ WYBIERANY', en: 'MOST POPULAR', it: 'IL PIÙ SCELTO' },
+            timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: 'Tempi: 2–3 settimane' },
+            title: { pl: 'Strona z narzędziem', en: 'Website with an Interactive Tool', it: 'Sito con uno strumento interattivo' },
             desc: {
-              pl: 'Strona, która nie tylko prezentuje ofertę, ale realnie wyręcza Twój zespół w codziennej pracy. Projektuję moduł szyty pod Twoją branżę - od estymatora kosztów i mapy tras po konfigurator usługi - dzięki czemu klient sam dobiera parametry, a Ty dostajesz gotowe do domknięcia zapytanie.',
-              en: 'A website that goes beyond a static brochure to actively save your team hours every week. I build an interactive module tailored to your business-from a cost estimator or route map to a service configurator-so buyers define their needs upfront and you receive ready-to-close enquiries.',
-              it: "Un sito che presenta l’offerta e fa risparmiare tempo al tuo team. Progetto uno strumento su misura per la tua attività, come un calcolatore di costi, una mappa delle tratte o un configuratore. I clienti possono definire ciò che serve e inviarti una richiesta completa."
+              pl: 'Strona ofertowa z jednym narzędziem. Klient sam dobiera usługę albo sprawdza orientacyjny koszt, a w zapytaniu przesyła Ci od razu potrzebne dane.',
+              en: 'A website with one interactive tool. Customers can choose a service or get a cost estimate and send you the details with their enquiry.',
+              it: 'Un sito che presenta la tua offerta e include uno strumento interattivo. I clienti possono scegliere un servizio o stimare il costo e inviarti subito i dati nella richiesta.'
             },
             bullets: {
-              pl: [
-                'Pełny zakres pakietu Start (szybka strona ofertowa, SEO i widoczność w AI)',
-                'Narzędzie dopasowane do Twojego procesu (np. wycena, dobór wariantu, mapa, przelicznik)',
-                'Koniec z ogólnikowymi mailami - klient wysyła zapytanie z kompletem konkretnych danych'
-              ],
-              en: [
-                'Everything in the Fast Start tier (high-speed B2B site, SEO foundations and clear content)',
-                'A bespoke tool built around your workflow (estimator, route map, matcher, or switcher)',
-                'No more vague enquiries - buyers submit requests pre-filled with exact specifications'
-              ],
-              it: [
-                "Tutto il pacchetto Start: sito B2B veloce, basi SEO e contenuti chiari",
-                "Uno strumento pensato per il tuo processo: calcolatore, mappa, guida alla scelta o configuratore",
-                "Richieste complete, con i dati necessari per preparare il preventivo"
-              ]
+              pl: ['Strona ofertowa z formularzem i podstawami SEO', 'Jedno narzędzie, np. kalkulator, konfigurator albo formularz doboru usługi', 'Wynik lub wybrane parametry dołączane do zapytania'],
+              en: ['A website with a contact form and SEO basics', 'One tool, such as a calculator, configurator or service selector', 'The result or selected options included in the enquiry'],
+              it: ['Sito con modulo di contatto e basi di SEO', 'Uno strumento, ad esempio un calcolatore, un configuratore o una guida alla scelta del servizio', 'Risultato o opzioni scelte allegati alla richiesta']
             },
-            example: { pl: 'Wzór: KUBATURA / adremt2.pl', en: 'Ref: KUBATURA / adremt2.pl', it: "Esempi: KUBATURA / adremt2.pl" }
+            example: { pl: 'Przykłady: KUBATURA / adremt2.pl', en: 'Examples: KUBATURA / adremt2.pl', it: 'Esempi: KUBATURA / adremt2.pl' }
           },
           {
             id: 'react-app',
-            price: 1499,
-            badge: { pl: 'SYSTEM PREMIUM', en: 'CUSTOM SYSTEM', it: "SISTEMA SU MISURA" },
-            timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: "Tempi: 3–4 settimane" },
-            title: {
-              pl: 'Platforma Wielojęzyczna lub Aplikacja Webowa',
-              en: 'Multilingual Platform or Custom Web App',
-              it: "Piattaforma multilingue o applicazione web su misura"
-            },
+            price: { pl: 6490, en: 1490, it: 1490 },
+            badge: { pl: 'APLIKACJA NA ZAMÓWIENIE', en: 'CUSTOM APP', it: 'APP SU MISURA' },
+            timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: 'Tempi: 3–4 settimane' },
+            title: { pl: 'Aplikacja do konkretnego zadania', en: 'Web App for a Specific Task', it: 'App web per un’attività specifica' },
             desc: {
-              pl: 'Rozwiązanie dla firm, którym zwykła strona ofertowa już nie wystarcza. Buduję rozbudowane platformy na rynki zagraniczne oraz dedykowane aplikacje doradcze, które prowadzą klienta krok po kroku do decyzji - bez angażowania handlowca na starcie.',
-              en: 'Built for businesses that have outgrown a standard service website. I engineer scalable multi-market platforms and interactive advisory web apps that guide buyers step-by-step to a decision-before a sales rep ever picks up the phone.',
-              it: "Per le aziende che hanno bisogno di più di un sito di presentazione. Creo piattaforme per più mercati e applicazioni web che aiutano il cliente a orientarsi e a scegliere prima di contattare il commerciale."
+              pl: 'Przenieś do przeglądarki jedno zadanie, które dziś zajmuje zespołowi czas. Na przykład pracownik opisuje problem, odpowiada na kilka pytań i dostaje gotową listę działań do wykonania.',
+              en: 'Move one time-consuming task into a web app. For example, a team member describes a problem, answers a few questions and gets a checklist of what to do next.',
+              it: 'Porta nel browser un’attività che oggi richiede tempo al tuo team. Per esempio, un collaboratore descrive un problema, risponde a qualche domanda e ottiene una lista di azioni da fare.'
             },
             bullets: {
-              pl: [
-                'Obsługa wielu języków i walut na jednej platformie (gotowość na eksport)',
-                'Interaktywne katalogi, bazy wiedzy lub narzędzia diagnostyczne dla klientów',
-                'Płynne działanie na każdym urządzeniu i architektura gotowa na dalszy rozwój'
-              ],
-              en: [
-                'Multi-language and multi-currency support in one platform (export-ready)',
-                'Interactive catalogs, knowledge bases, or self-serve diagnostic workspaces',
-                'Instant, app-like responsiveness on every device with room to scale'
-              ],
-              it: [
-                "Più lingue e valute in un’unica piattaforma, pronta per i mercati esteri",
-                "Cataloghi interattivi, basi di conoscenza o strumenti di diagnosi guidata",
-                "Un’esperienza fluida su ogni dispositivo, con una struttura che può crescere"
-              ]
+              pl: ['Projekt i wdrożenie jednej ścieżki, od wpisania informacji do wyniku', 'Pytania, reguły i ekran wyniku dopasowane do Twojego zadania', 'Uruchomienie działającej aplikacji w przeglądarce', 'Konta użytkowników, historia i integracje wyceniane osobno'],
+              en: ['Design and build one flow from input to result', 'Questions, rules and a result screen tailored to the task', 'Launch a working app that runs in the browser', 'User accounts, saved history and integrations are quoted separately'],
+              it: ['Progettazione e sviluppo di un percorso, dall’inserimento dei dati al risultato', 'Domande, regole e schermata del risultato adatte all’attività', 'Pubblicazione di un’app utilizzabile nel browser', 'Account, storico e integrazioni con preventivo separato']
             },
-            example: { pl: 'Wzór: 玄 GEMBA / PIEC®', en: 'Ref: 玄 GEMBA / PIEC®', it: "Esempi: 玄 GEMBA / PIEC®" }
+            example: { pl: 'Przykład: 玄 GEMBA', en: 'Example: 玄 GEMBA', it: 'Esempio: 玄 GEMBA' }
           }
         ],
 
@@ -1911,7 +1863,7 @@
           },
           en: {
             tierFrom: 'from',
-            tierCurrency: 'PLN',
+            tierCurrency: 'EUR',
             tierTax: 'excl. VAT',
             tierOpenScope: 'View scope',
             tierCloseScope: 'Hide scope',
@@ -1936,7 +1888,7 @@
           },
           it: {
             tierFrom: 'da',
-            tierCurrency: 'PLN',
+            tierCurrency: 'EUR',
             tierTax: 'IVA esclusa',
             tierOpenScope: 'Vedi i dettagli',
             tierCloseScope: 'Nascondi i dettagli',

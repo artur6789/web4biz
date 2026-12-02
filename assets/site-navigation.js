@@ -42,16 +42,18 @@ window.web4bizUtilityNav = (lang) => ({
     });
     document.querySelectorAll('.fluid-tabs').forEach(tabs => {
       const links = [...tabs.querySelectorAll('a')];
-      const contact = links[2];
+      const sectionLinks = links.filter(link => link.hash);
+      const pagePath = path => path.replace(/\/index\.html$/, '/');
       let hovered = null;
       let focused = null;
       let previous = null;
 
       function update() {
-        const destination = new URL(contact.href);
-        const isContact = destination.pathname === location.pathname && location.hash === '#contact';
-        if (isContact) contact.setAttribute('aria-current', 'location');
-        else contact.removeAttribute('aria-current');
+        for (const link of sectionLinks) {
+          const currentSection = pagePath(link.pathname) === pagePath(location.pathname) && link.hash === location.hash;
+          if (currentSection) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
 
         const active = focused || hovered || links.find(link => link.hasAttribute('aria-current'));
         tabs.toggleAttribute('data-fluid-active', Boolean(active));

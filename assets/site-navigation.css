@@ -281,7 +281,10 @@ body:has(> .w4-nav) { padding-top: var(--w4-nav-height); }
 }
 .w4-nav .fluid-tabs[data-fluid-active] .fluid-pill { opacity: 1; }
 .w4-nav .mobile-drawer .fluid-tabs a { flex: 1; }
-@media (max-width: 480px) {
+@media (961px <= width <= 1050px) {
+  .w4-nav .nav-links .fluid-tabs a { padding-inline: 9px; }
+}
+@media (max-width: 560px) {
   .w4-nav .mobile-drawer .fluid-tabs a { flex-direction: column; gap: 3px; padding-inline: 4px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -22,12 +22,14 @@ function navHtml(page, lang, count, prefix, project) {
   ).join('');
   const links = [
     { page: 'projects', url: prefix + seo.path('projects', lang), copy: `${localize('Projekty', 'Projects', 'Progetti')} (${count})` },
+    { page: 'index', hash: '#estimator', url: home + '#estimator', icon: 'packages', copy: localize('Pakiety', 'Packages', 'Pacchetti') },
     { page: 'about', url: prefix + seo.path('about', lang), copy: localize('O firmie', 'About', 'Chi sono') },
     { page: 'index', hash: '#contact', url: home + '#contact', copy: localize('Kontakt', 'Contact', 'Contatti') }
   ];
   const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>';
   const icons = {
     projects: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/>',
+    packages: '<rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/>',
     about: '<path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/>',
     index: '<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/>'
   };
@@ -36,7 +38,7 @@ function navHtml(page, lang, count, prefix, project) {
       const current = !link.hash && page === link.page ? ' aria-current="page"'
         : link.page === 'projects' && page === 'case-study' ? ' aria-current="true"' : '';
       const onClick = mobile ? ' @click="mobileMenuOpen = false"' : '';
-      return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[link.page]}</svg><span>${link.copy}</span></a>`;
+      return `<a href="${link.url}" :href="web4bizNavHref('${link.page}', lang, '${link.hash || ''}')"${current}${onClick}><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[link.icon || link.page]}</svg><span>${link.copy}</span></a>`;
     });
     return `<div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span>${items.join('')}</div>`;
   }
