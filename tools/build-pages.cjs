@@ -126,7 +126,7 @@ function contextFor(controller, page, lang, project) {
     web4bizSeo: { ...seo, language: () => lang, route: () => ({ project: project?.id }) }
   };
   vm.runInNewContext(controller, globals);
-  return vm.createContext(Object.assign({}, globals[rootApp](), { lang, currentCase: project }));
+  return vm.createContext(Object.assign({}, globals[rootApp](), { window: globals.window, lang, currentCase: project }));
 }
 
 const startTag = String.raw`<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>`;

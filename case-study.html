@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="projects-data.js?v=606db417685b"></script>
+  <script src="projects-data.js?v=fdf6dff3685f"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <style>
@@ -1189,7 +1189,7 @@
       <a class="case-tool-link" x-show="projectId === 'more-dough'" x-cloak
          :href="web4bizSeo.link(currentCase.url, lang)" :hreflang="lang === 'it' ? 'it' : 'pl'">
         <span aria-hidden="true">▸</span>
-        <span x-text="lang === 'it' ? &quot;Prova lo strumento&quot; : lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</span>
+        <span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span>
       </a>
       <details class="case-demo" x-ref="demo" x-show="['adremt2','kubatura','gemba'].includes(projectId)" x-cloak>
         <summary x-text="lang === 'it' ? &quot;Prova lo strumento&quot; : lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</summary>
@@ -1613,7 +1613,7 @@
                :target="currentCase.url.startsWith('http') ? '_blank' : '_self'"
                :rel="currentCase.url.startsWith('http') ? 'noopener noreferrer' : ''"
                class="btn-live tactile">
-              <span x-text="projectId === 'more-dough' ? currentCase.liveLabel[lang] : (lang === 'it' ? &quot;Apri il progetto&quot; : lang === 'pl' ? 'Otwórz działający projekt' : 'Visit live project')">Otwórz działający projekt</span>
+              <span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span>
               <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
             </a>
 
