@@ -88,20 +88,20 @@
   const policy = banner.querySelector('a');
   const [decline, accept] = banner.querySelectorAll('button');
 
-  const preferences = document.createElement('button');
-  preferences.type = 'button';
-  preferences.className = 'w4-analytics-settings';
-  preferences.setAttribute('aria-controls', 'w4-analytics-consent');
-  preferences.setAttribute('aria-expanded', 'false');
+  const footerSettings = document.createElement('button');
+  footerSettings.type = 'button';
+  footerSettings.className = 'w4-analytics-settings';
   banner.id = 'w4-analytics-consent';
   document.body.append(banner);
 
   const footer = document.querySelector('footer');
   if (footer) {
     const topLink = footer.querySelector('a[href="#top"]');
-    if (topLink) topLink.before(preferences);
-    else footer.append(preferences);
+    if (topLink) topLink.before(footerSettings);
+    else footer.append(footerSettings);
   }
+  const settingsButtons = document.querySelectorAll('.w4-analytics-settings');
+  let settingsOpener;
 
   function renderLanguage() {
     const words = settings[document.documentElement.lang] || settings.pl;
@@ -111,12 +111,12 @@
     accept.textContent = words.accept;
     policy.textContent = words.policy;
     policy.href = new URL('../' + words.policyPath, scriptUrl).href;
-    preferences.textContent = words.settings;
+    for (const button of settingsButtons) button.textContent = words.settings;
   }
 
   function toggle(open) {
     banner.hidden = !open;
-    preferences.setAttribute('aria-expanded', String(open));
+    for (const button of settingsButtons) button.setAttribute('aria-expanded', String(open));
   }
 
   function choose(value) {
@@ -125,6 +125,8 @@
       localStorage.setItem(storageKey, JSON.stringify({ value, expires: Date.now() + choiceAge }));
     } catch { /* Keep this choice for the current page. */ }
     toggle(false);
+    settingsOpener?.focus({ preventScroll: true });
+    settingsOpener = null;
     if (value === 'granted') startAnalytics();
     else {
       window['ga-disable-' + analyticsId] = true;
@@ -133,10 +135,15 @@
     }
   }
 
-  preferences.addEventListener('click', () => {
-    toggle(banner.hidden);
-    if (!banner.hidden) decline.focus();
-  });
+  for (const button of settingsButtons) {
+    button.setAttribute('aria-controls', banner.id);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      settingsOpener = button;
+      toggle(true);
+      decline.focus();
+    });
+  }
   decline.addEventListener('click', () => choose('denied'));
   accept.addEventListener('click', () => choose('granted'));
   window.addEventListener('storage', event => {
