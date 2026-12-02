@@ -40,10 +40,6 @@ function projectsPageApp() {
           ];
         },
 
-        projectLinkLabel(language) {
-          return language === 'it' ? "Apri il sito" : language === 'pl' ? 'Otwórz stronę' : 'Open website';
-        },
-
         matchesFilter(projectId) {
           if (this.activeFilter === 'all') return true;
           const item = this.projectsList.find(p => p.id === projectId);

@@ -1,4 +1,4 @@
-// Bilingual project content for the homepage, portfolio and case studies.
+// Localized project content for the homepage, portfolio and case studies.
 window.WEB4BIZ_DATA = {
   "brand": {
     "name": "web4biz.pl",
@@ -6,6 +6,11 @@ window.WEB4BIZ_DATA = {
     "email": "kontakt@web4biz.pl",
     "linkedin": "https://www.linkedin.com/in/artur-zaluska/",
     "instagram": "https://www.instagram.com/agilearchie/"
+  },
+  "websiteLinkLabel": {
+    "pl": "Otwórz stronę",
+    "en": "Open website",
+    "it": "Apri il sito"
   },
   "filters": [
     {
@@ -66,11 +71,6 @@ window.WEB4BIZ_DATA = {
         "pl": "Klient wybiera kierunek na mapie, sprawdza trasę z Warszawy i przenosi ją do zapytania o przewóz.",
         "en": "A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry.",
         "it": "Il cliente sceglie una destinazione, verifica la tratta da Varsavia e la allega alla richiesta di trasporto."
-      },
-      "liveLabel": {
-        "pl": "Otwórz projekt",
-        "en": "Open live site",
-        "it": "Apri il sito"
       },
       "title": {
         "pl": "Transport, logistyka i spedycja (AD REM T2)",
@@ -176,11 +176,6 @@ window.WEB4BIZ_DATA = {
         "en": "Separate routes for businesses and non-profits lead visitors from their type of organisation to the accounting service they need.",
         "it": "Percorsi distinti per aziende ed enti non profit aiutano a trovare rapidamente il servizio contabile pertinente."
       },
-      "liveLabel": {
-        "pl": "Otwórz projekt",
-        "en": "Open live site",
-        "it": "Apri il sito"
-      },
       "title": {
         "pl": "Ad Rem Centrum Księgowe",
         "en": "Ad Rem Accounting Centre",
@@ -285,11 +280,6 @@ window.WEB4BIZ_DATA = {
         "pl": "Kolekcjoner filtruje pojazdy, porównuje ceny w wybranej walucie i przenosi konkretny model do zapytania.",
         "en": "Collectors filter vehicles, compare prices in their preferred currency and carry a specific model into an enquiry.",
         "it": "I collezionisti filtrano gli annunci, confrontano i prezzi nella loro valuta e includono un modello specifico nella richiesta."
-      },
-      "liveLabel": {
-        "pl": "Otwórz projekt",
-        "en": "Open live site",
-        "it": "Apri il sito"
       },
       "title": {
         "pl": "PM Classics - Renowacja i Kolekcja Klasyków",
@@ -397,11 +387,6 @@ window.WEB4BIZ_DATA = {
         "en": "A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief.",
         "it": "Il calcolatore verifica volume e peso dell’inventario, stima i viaggi e prepara una richiesta con l’elenco delle attrezzature."
       },
-      "liveLabel": {
-        "pl": "Otwórz projekt",
-        "en": "Open live site",
-        "it": "Apri il sito"
-      },
       "title": {
         "pl": "KUBATURA - Relokacje Biur i Archiwów Bez Przestoju",
         "en": "KUBATURA - Zero-Downtime Corporate Office Relocation",
@@ -506,11 +491,6 @@ window.WEB4BIZ_DATA = {
         "pl": "Zespół opisuje problem własnymi słowami, poznaje sugerowaną metodę Lean i otwiera plan pracy nad usprawnieniem.",
         "en": "A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it.",
         "it": "Il team descrive il problema con parole proprie, consulta il metodo Lean suggerito e apre un piano di lavoro."
-      },
-      "liveLabel": {
-        "pl": "Otwórz aplikację",
-        "en": "Open live app",
-        "it": "Apri il progetto"
       },
       "title": {
         "pl": "玄 GEMBA - Diagnostyka Lean, TPS & Six Sigma",
@@ -617,11 +597,6 @@ window.WEB4BIZ_DATA = {
         "en": "A dealership manager selects modules for the team and prepares one enquiry with the chosen programmes and training format.",
         "it": "Il responsabile di concessionaria seleziona i moduli per il team e prepara una sola richiesta con programmi e formato scelti."
       },
-      "liveLabel": {
-        "pl": "Otwórz stronę",
-        "en": "Open project",
-        "it": "Apri il progetto"
-      },
       "title": {
         "pl": "BDC Academy - szkolenia Automotive Contact Center",
         "en": "BDC Academy - Automotive Contact Centre Training",
@@ -726,11 +701,6 @@ window.WEB4BIZ_DATA = {
         "pl": "Opiekun poznaje rytm dnia, dobiera wariant pobytu i przenosi profil psa do formularza dnia adaptacyjnego.",
         "en": "Owners explore a typical day, choose a care plan and transfer their dog’s profile into an introductory visit form.",
         "it": "I proprietari esplorano la giornata tipo, scelgono un piano e trasferiscono il profilo del cane nel modulo per la prima visita."
-      },
-      "liveLabel": {
-        "pl": "Otwórz stronę",
-        "en": "Open project",
-        "it": "Apri il progetto"
       },
       "title": {
         "pl": "HAUHAUS - psiedszkole, ogród i opieka nad psami",
@@ -837,11 +807,6 @@ window.WEB4BIZ_DATA = {
         "en": "PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range.",
         "it": "PIEC® combina nomi e tipografia distintivi con categorie chiare, per aiutare il visitatore a riconoscere il marchio e scoprire l’offerta."
       },
-      "liveLabel": {
-        "pl": "Otwórz projekt",
-        "en": "Open live project",
-        "it": "Apri il progetto"
-      },
       "title": {
         "pl": "PIEC® - Niegrzeczny chleb",
         "en": "PIEC® - No-Nonsense Sourdough Bakery",
@@ -947,11 +912,6 @@ window.WEB4BIZ_DATA = {
         "pl": "Strona fikcyjnego okienka z pizzą. Wybierasz kawałki, widzisz cenę całej blachy i wysyłasz swój skład ekipie.",
         "en": "A concept site for a street pizza counter. Pick your slices, see the tray total and send your combination to friends.",
         "it": "Un sito concettuale per una pizzeria al taglio. Scegli i tranci, controlla il totale e manda la tua combinazione agli amici."
-      },
-      "liveLabel": {
-        "pl": "Wypróbuj blachę",
-        "en": "Try the tray (in Polish)",
-        "it": "Prova la teglia"
       },
       "title": {
         "pl": "More Dough - strona pizzerii i kreator blachy",
