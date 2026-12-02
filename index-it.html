@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=fdf6dff3685f"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=06171f2db2a5">
+  <link rel="stylesheet" href="assets/index.css?v=3bde488307ad">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=f9c46e5459cf"></script>
@@ -483,9 +483,9 @@
 
       <div class="tier-grid">
         <template x-for="tier in tiers" :key="tier.id">
-          <article class="tier-card" x-data="{ scopeOpen: false }" :class="{ 'is-selected': selectedTier === tier.id }">
+          <article class="tier-card" :class="{ 'is-selected': selectedTier === tier.id, 'is-open': openTier === tier.id }">
             <button type="button" class="tier-select" :aria-pressed="selectedTier === tier.id"
-              :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = tier.id"></button>
+              :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = selectedTier === tier.id ? '' : tier.id"></button>
             <div class="tier-meta">
               <span class="tier-badge" x-text="tier.badge[lang]"></span>
               <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
@@ -498,9 +498,9 @@
             </p>
             <p class="tier-description" x-text="tier.desc[lang]"></p>
             <div class="tier-actions">
-              <button type="button" class="tier-trigger" :aria-expanded="scopeOpen"
-                :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="scopeOpen = !scopeOpen">
-                <span x-text="scopeOpen ? t.tierCloseScope : t.tierOpenScope"></span>
+              <button type="button" class="tier-trigger" :aria-expanded="openTier === tier.id"
+                :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="openTier = openTier === tier.id ? '' : tier.id">
+                <span x-text="openTier === tier.id ? t.tierCloseScope : t.tierOpenScope"></span>
                 <span class="tier-chevron" aria-hidden="true"></span>
               </button>
               <button type="button" class="tier-quote btn-primary tactile"
@@ -508,7 +508,7 @@
                 <span x-text="t.tierQuote">Chiedi</span><span aria-hidden="true">→</span>
               </button>
             </div>
-            <div class="tier-panel" :id="'tier-scope-' + tier.id" x-show="scopeOpen" x-cloak>
+            <div class="tier-panel" :id="'tier-scope-' + tier.id" :hidden="openTier !== tier.id" hidden>
               <ul class="tier-bullets">
                 <template x-for="bullet in tier.bullets[lang]" :key="bullet">
                   <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
@@ -629,6 +629,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=d99e18de72dd"></script>
+  <script src="assets/index.js?v=4f0ad769e23f"></script>
 </body>
 </html>
