@@ -642,7 +642,8 @@
     }
     .tier-card {
       --tier-glow: var(--signal);
-      --tier-streak: color-mix(in srgb, var(--signal) 76%, var(--accent));
+      --tier-streak: #315510;
+      --tier-trail: #93ba36;
       position: relative;
       isolation: isolate;
       grid-row: span 6;
@@ -657,7 +658,8 @@
     }
     :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
       --tier-glow: var(--accent);
-      --tier-streak: color-mix(in srgb, var(--accent) 56%, white);
+      --tier-streak: color-mix(in srgb, var(--accent) 32%, white);
+      --tier-trail: var(--accent);
     }
     .tier-card::before, .tier-card::after {
       position: absolute;
@@ -674,20 +676,23 @@
     }
     .tier-card:is(.is-selected, :has(:focus-visible))::before { opacity: 1; }
     .tier-card.is-selected {
+      --tier-ring-opacity: 1;
+      --tier-ring-motion: running;
       border-color: var(--tier-glow);
       background: color-mix(in srgb, var(--accent) 10%, var(--surface));
     }
     @supports (mask-composite: exclude) {
-      .tier-card.is-selected::after {
+      .tier-card::after {
         content: '';
-        inset: -2px;
+        inset: -3px;
         z-index: 3;
-        padding: 2px;
-        border-radius: calc(var(--card-radius) + 1px);
-        background: conic-gradient(from var(--tier-angle), transparent 0deg 270deg, color-mix(in srgb, var(--tier-glow) 50%, transparent) 326deg, var(--tier-streak) 350deg, transparent 360deg);
+        padding: 3px;
+        border-radius: calc(var(--card-radius) + 2px);
+        background: conic-gradient(from var(--tier-angle), transparent 0deg 258deg, color-mix(in srgb, var(--tier-trail) 50%, transparent) 290deg, var(--tier-trail) 322deg, var(--tier-streak) 341deg, var(--tier-streak) 350deg, transparent 360deg);
         mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
         mask-composite: exclude;
-        animation: tier-ring 5.6s linear infinite;
+        opacity: var(--tier-ring-opacity, 0);
+        animation: tier-ring 7s linear infinite var(--tier-ring-motion, paused);
       }
     }
     @keyframes tier-ring { to { --tier-angle: 1turn; } }
@@ -796,6 +801,14 @@
     }
     .tier-trigger[aria-expanded="true"] .tier-chevron { transform: translateY(2px) rotate(225deg); }
     @media (hover: hover) and (pointer: fine) {
+      .tier-card:hover {
+        --tier-ring-opacity: 1;
+        --tier-ring-motion: running;
+      }
+      .tier-grid:has(.tier-card:hover) .tier-card.is-selected:not(:hover) {
+        --tier-ring-opacity: 0;
+        --tier-ring-motion: paused;
+      }
       .tier-card:hover::before { opacity: 1; }
       .tier-trigger:hover { color: var(--ink); }
       .tier-card:not(.is-selected) .tier-quote:hover { border-color: var(--signal); }
@@ -824,7 +837,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .tier-panel { animation: none; }
-      .tier-card.is-selected::after { display: none; }
+      .tier-card::after { display: none; animation: none; }
       .tier-card, .tier-card::before, .tier-chevron { transition: none; }
     }
 
