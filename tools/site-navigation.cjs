@@ -9,7 +9,9 @@ function versionedAsset(file) {
   return asset + '?v=' + hash;
 }
 
-const [style, script, contactStyle, contactScript] = ['site-navigation.css', 'site-navigation.js', 'contact-email.css', 'contact-email.js'].map(versionedAsset);
+const [style, script, contactStyle, contactScript, analyticsStyle, analyticsScript] = [
+  'site-navigation.css', 'site-navigation.js', 'contact-email.css', 'contact-email.js', 'analytics-consent.css', 'analytics-consent.js'
+].map(versionedAsset);
 
 function navHtml(page, lang, count, prefix, project) {
   const localize = (pl, en, it) => ({ pl, en, it })[lang];
@@ -145,7 +147,7 @@ module.exports = function withSiteNavigation(html, page, lang, { count, project 
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
       '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix, project) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
-      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <!-- w4 nav assets:end -->`)
+      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <link rel="stylesheet" href="${analyticsStyle}">\n  <script defer src="${analyticsScript}"></script>\n  <!-- w4 nav assets:end -->`)
     .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)
     .replace(/(href|src)="\/?((?:assets\/[^"]+)|favicon\.ico|apple-touch-icon\.png|(?:polityka-prywatnosci|privacy-policy)\.html)"/g,
       (_, attr, url) => `${attr}="${prefix}${url}"`);
