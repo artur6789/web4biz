@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tiers: [
           {
             id: 'seo-landing',
-            price: { pl: 2190, en: 499, it: 499 },
+            price: { pl: 429, en: 99, it: 99 },
             badge: { pl: 'SZYBKI START', en: 'QUICK START', it: 'PARTENZA RAPIDA' },
             timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: 'Tempi: circa 2 settimane' },
             title: { pl: 'Strona wizytówka', en: 'Small Business Website', it: 'Sito vetrina' },
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           {
             id: 'tools',
-            price: { pl: 4290, en: 999, it: 999 },
+            price: { pl: 2149, en: 499, it: 499 },
             badge: { pl: 'NAJCZĘŚCIEJ WYBIERANY', en: 'MOST POPULAR', it: 'IL PIÙ SCELTO' },
             timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: 'Tempi: 2–3 settimane' },
             title: { pl: 'Strona z narzędziem', en: 'Website with an Interactive Tool', it: 'Sito con uno strumento interattivo' },
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           {
             id: 'react-app',
-            price: { pl: 6490, en: 1490, it: 1490 },
+            price: { pl: 4299, en: 999, it: 999 },
             badge: { pl: 'APLIKACJA NA ZAMÓWIENIE', en: 'CUSTOM APP', it: 'APP SU MISURA' },
             timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: 'Tempi: 3–4 settimane' },
             title: { pl: 'Aplikacja do konkretnego zadania', en: 'Web App for a Specific Task', it: 'App web per un’attività specifica' },
