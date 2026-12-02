@@ -635,10 +635,17 @@
       column-gap: clamp(12px, 2vw, 24px);
       margin-top: 32px;
     }
+    @property --tier-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0turn;
+    }
     .tier-card {
-      --tier-glow: color-mix(in srgb, var(--accent) 68%, var(--signal));
+      --tier-glow: var(--signal);
+      --tier-streak: color-mix(in srgb, var(--signal) 76%, var(--accent));
       position: relative;
-      grid-row: span 3;
+      isolation: isolate;
+      grid-row: span 6;
       display: grid;
       grid-template-rows: subgrid;
       min-width: 0;
@@ -648,98 +655,152 @@
       background: var(--surface);
       transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
-    .tier-grid:not(:has(.is-highlighted)) .tier-card.is-featured {
-      border-color: var(--btn-bg);
-      background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
+      --tier-glow: var(--accent);
+      --tier-streak: color-mix(in srgb, var(--accent) 56%, white);
     }
-    :is([data-theme="forest"], [data-theme="bento"]) .tier-card { --tier-glow: var(--accent); }
-    /* The selected pricing ring follows Watermelon Changeable Pricing Section. */
+    .tier-card::before, .tier-card::after {
+      position: absolute;
+      pointer-events: none;
+    }
     .tier-card::before {
       content: '';
-      position: absolute;
       inset: -1px;
       border: 1px solid var(--tier-glow);
       border-radius: inherit;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--tier-glow) 36%, transparent),
-                  0 0 18px color-mix(in srgb, var(--tier-glow) 44%, transparent);
+      box-shadow: 0 0 15px color-mix(in srgb, var(--tier-glow) 28%, transparent);
       opacity: 0;
-      pointer-events: none;
       transition: opacity 180ms var(--ease-out-quart);
     }
-    .tier-card:is(.is-highlighted, :has(:focus-visible))::before { opacity: 1; }
-    .tier-card.is-highlighted {
+    .tier-card:is(.is-selected, :has(:focus-visible))::before { opacity: 1; }
+    .tier-card.is-selected {
       border-color: var(--tier-glow);
-      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
     }
+    @supports (mask-composite: exclude) {
+      .tier-card.is-selected::after {
+        content: '';
+        inset: -2px;
+        z-index: 3;
+        padding: 2px;
+        border-radius: calc(var(--card-radius) + 1px);
+        background: conic-gradient(from var(--tier-angle), transparent 0deg 270deg, color-mix(in srgb, var(--tier-glow) 50%, transparent) 326deg, var(--tier-streak) 350deg, transparent 360deg);
+        mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+        mask-composite: exclude;
+        animation: tier-ring 5.6s linear infinite;
+      }
+    }
+    @keyframes tier-ring { to { --tier-angle: 1turn; } }
+    .tier-select {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tier-select:active { background: color-mix(in srgb, var(--tier-glow) 5%, transparent); }
     .tier-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
+      align-self: start;
       justify-content: space-between;
-      gap: 8px 12px;
+      gap: 5px 12px;
+      color: var(--muted);
       font: 600 0.72rem/1.45 var(--mono);
     }
-    .tier-badge { color: var(--muted); padding: 3px 7px; border-radius: var(--btn-radius); }
-    .tier-grid:not(:has(.is-highlighted)) .tier-card.is-featured .tier-badge,
-    .tier-card.is-highlighted .tier-badge { color: var(--btn-ink); background: var(--btn-bg); }
+    .tier-badge { border-radius: var(--btn-radius); }
     .tier-timeline { color: var(--signal); }
     .tier-title {
-      margin: 17px 0 10px;
+      margin: 16px 0 8px;
       font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
       letter-spacing: -0.035em;
     }
-    .tier-intro p {
+    .tier-price {
+      align-self: start;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font: 500 .81rem/1.35 var(--sans);
+    }
+    .tier-price strong {
+      margin-inline: .12em;
+      font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.15 var(--display);
+      white-space: nowrap;
+    }
+    .tier-description {
       margin: 0 0 20px;
       color: var(--muted);
-      font: 400 0.9375rem/1.55 var(--sans);
+      font: 400 .9375rem/1.55 var(--sans);
     }
-    .tier-card .tier-quote { width: 100%; min-height: 44px; justify-content: center; }
-    .tier-card:not(.is-highlighted) .tier-quote { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-    .tier-grid:not(:has(.is-highlighted)) .tier-card.is-featured .tier-quote { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
-    .tier-disclosure { margin-top: 12px; }
-    .tier-trigger {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 24px;
+    .tier-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .tier-actions > button {
+      position: relative;
+      z-index: 2;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    .tier-card .tier-quote {
+      display: inline-flex;
+      flex: 0 0 auto;
+      width: auto;
       align-items: center;
       gap: 8px;
       min-height: 44px;
-      padding: 6px 0;
-      border-top: 1px solid var(--line);
-      list-style: none;
-      cursor: pointer;
-      color: var(--muted);
-      font: 600 0.875rem var(--sans);
-    }
-    .tier-trigger::-webkit-details-marker { display: none; }
-    .tier-trigger:focus-visible, .tier-quote:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-    .tier-chevron {
-      width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      background: transparent;
       color: var(--ink);
+      font: 700 .875rem/1.25 var(--sans);
+      white-space: nowrap;
     }
-    .tier-chevron::before {
-      content: "";
+    .tier-card.is-selected .tier-quote {
+      border-color: var(--btn-bg);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+    }
+    .tier-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      font: 600 .875rem/1.25 var(--sans);
+      cursor: pointer;
+    }
+    .tier-select:focus-visible, .tier-trigger:focus-visible, .tier-quote:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
+    }
+    .tier-chevron {
       width: 7px;
       height: 7px;
+      flex: 0 0 auto;
       border: solid currentColor;
       border-width: 0 1.5px 1.5px 0;
       transform: translateY(-2px) rotate(45deg);
       transition: transform 170ms var(--ease-out-quart);
     }
-    .tier-disclosure[open] .tier-chevron { background: var(--btn-bg); color: var(--btn-ink); }
-    .tier-disclosure[open] .tier-chevron::before { transform: translateY(2px) rotate(225deg); }
-    .tier-disclosure:not([open]) .tier-when-open,
-    .tier-disclosure[open] .tier-when-closed { display: none; }
+    .tier-trigger[aria-expanded="true"] .tier-chevron { transform: translateY(2px) rotate(225deg); }
     @media (hover: hover) and (pointer: fine) {
+      .tier-card:hover::before { opacity: 1; }
       .tier-trigger:hover { color: var(--ink); }
-      .tier-card:not(.is-featured, .is-highlighted) .tier-quote:hover { border-color: var(--signal); }
+      .tier-card:not(.is-selected) .tier-quote:hover { border-color: var(--signal); }
     }
-    .tier-panel { padding-top: 4px; }
-    .tier-disclosure[open] .tier-panel { animation: tier-reveal 180ms var(--ease-out-quart) both; }
+    .tier-panel { padding-top: 14px; animation: tier-reveal 180ms var(--ease-out-quart) both; }
     @keyframes tier-reveal {
       from { opacity: 0; transform: translateY(-3px); }
       to { opacity: 1; transform: translateY(0); }
@@ -751,18 +812,20 @@
       display: grid;
       gap: 8px;
       color: var(--ink);
-      font: 400 0.875rem/1.5 var(--sans);
+      font: 400 .875rem/1.5 var(--sans);
     }
     .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
     .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
-    .tier-example { margin: 0; color: var(--muted); font: 500 0.72rem/1.45 var(--mono); }
+    .tier-example { margin: 0; color: var(--muted); font: 500 .72rem/1.45 var(--mono); }
+    .tier-price-note { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
     @media (max-width: 860px) {
       .tier-grid { grid-template-columns: 1fr; gap: 12px; }
-      .tier-card { grid-row: auto; grid-template-rows: auto; }
+      .tier-card { grid-row: auto; grid-template-rows: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .tier-disclosure[open] .tier-panel { animation: none; }
-      .tier-card, .tier-card::before, .tier-chevron::before { transition: none; }
+      .tier-panel { animation: none; }
+      .tier-card.is-selected::after { display: none; }
+      .tier-card, .tier-card::before, .tier-chevron { transition: none; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
