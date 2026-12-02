@@ -646,7 +646,7 @@
       --tier-trail: #93ba36;
       position: relative;
       isolation: isolate;
-      grid-row: span 6;
+      grid-row: 1 / span var(--tier-rows, 5);
       display: grid;
       grid-template-rows: subgrid;
       min-width: 0;
@@ -656,6 +656,7 @@
       background: var(--surface);
       transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
+    .tier-card.is-open { --tier-rows: 6; }
     :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
       --tier-glow: var(--accent);
       --tier-streak: color-mix(in srgb, var(--accent) 32%, white);

@@ -741,7 +741,7 @@
       --tier-trail: #93ba36;
       position: relative;
       isolation: isolate;
-      grid-row: span 6;
+      grid-row: 1 / span var(--tier-rows, 5);
       display: grid;
       grid-template-rows: subgrid;
       min-width: 0;
@@ -751,6 +751,7 @@
       background: var(--surface);
       transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
+    .tier-card.is-open { --tier-rows: 6; }
     :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
       --tier-glow: var(--accent);
       --tier-streak: color-mix(in srgb, var(--accent) 32%, white);
@@ -1609,9 +1610,9 @@
 
       <div class="tier-grid">
         <template x-for="tier in tiers" :key="tier.id">
-          <article class="tier-card" x-data="{ scopeOpen: false }" :class="{ 'is-selected': selectedTier === tier.id }">
+          <article class="tier-card" :class="{ 'is-selected': selectedTier === tier.id, 'is-open': openTier === tier.id }">
             <button type="button" class="tier-select" :aria-pressed="selectedTier === tier.id"
-              :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = tier.id"></button>
+              :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = selectedTier === tier.id ? '' : tier.id"></button>
             <div class="tier-meta">
               <span class="tier-badge" x-text="tier.badge[lang]"></span>
               <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
@@ -1624,9 +1625,9 @@
             </p>
             <p class="tier-description" x-text="tier.desc[lang]"></p>
             <div class="tier-actions">
-              <button type="button" class="tier-trigger" :aria-expanded="scopeOpen"
-                :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="scopeOpen = !scopeOpen">
-                <span x-text="scopeOpen ? t.tierCloseScope : t.tierOpenScope"></span>
+              <button type="button" class="tier-trigger" :aria-expanded="openTier === tier.id"
+                :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="openTier = openTier === tier.id ? '' : tier.id">
+                <span x-text="openTier === tier.id ? t.tierCloseScope : t.tierOpenScope"></span>
                 <span class="tier-chevron" aria-hidden="true"></span>
               </button>
               <button type="button" class="tier-quote btn-primary tactile"
@@ -1634,7 +1635,7 @@
                 <span x-text="t.tierQuote">Zapytaj</span><span aria-hidden="true">→</span>
               </button>
             </div>
-            <div class="tier-panel" :id="'tier-scope-' + tier.id" x-show="scopeOpen" x-cloak>
+            <div class="tier-panel" :id="'tier-scope-' + tier.id" :hidden="openTier !== tier.id" hidden>
               <ul class="tier-bullets">
                 <template x-for="bullet in tier.bullets[lang]" :key="bullet">
                   <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
@@ -1783,6 +1784,7 @@
         projectsCount: projectsCount,
 
         selectedTier: '',
+        openTier: '',
         form: { name: '', email: '', message: '', honey: '' },
         formStatus: 'idle',
         formFeedback: '',

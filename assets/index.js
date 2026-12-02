@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsCount: projectsCount,
 
         selectedTier: '',
+        openTier: '',
         form: { name: '', email: '', message: '', honey: '' },
         formStatus: 'idle',
         formFeedback: '',
