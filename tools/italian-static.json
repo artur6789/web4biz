@@ -91,7 +91,8 @@
     "Website analytics": "Statistiche del sito",
     "With your permission, I use Google Analytics to measure visits and see which pages and projects people visit most. Google may use cookies and process visit data for this purpose. Learn more about": "Con il tuo consenso, uso Google Analytics per misurare le visite e capire quali pagine e progetti vengono visitati di più. A questo scopo Google può utilizzare cookie e trattare i dati sulle visite. Scopri di più su",
     "how Google processes data on sites that use its services": "come Google tratta i dati sui siti che usano i suoi servizi",
-    "I store your choice in your browser for 180 days. You can change it at any time using “Privacy settings” in the footer.": "Conservo la tua scelta nel browser per 180 giorni. Puoi cambiarla in qualsiasi momento da «Impostazioni sulla privacy» a piè di pagina."
+    "I store your choice in your browser for 180 days. You can change it at any time.": "Conservo la tua scelta nel browser per 180 giorni. Puoi cambiarla in qualsiasi momento.",
+    "Privacy settings": "Impostazioni sulla privacy"
   },
   "demos/more-dough/index.html": {
     "Przejdź do treści": "Vai al contenuto",
