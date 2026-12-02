@@ -23,9 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lang: web4bizSeo.language(),
         projectsCount: projectsCount,
 
-        selectedTier: 'tools',
-        hoveredTier: '',
-        highlightedTier: '',
+        selectedTier: '',
         form: { name: '', email: '', message: '', honey: '' },
         formStatus: 'idle',
         formFeedback: '',
@@ -33,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tiers: [
           {
             id: 'seo-landing',
+            price: 499,
             badge: { pl: 'PAKIET SZYBKI START', en: 'FAST START TIER', it: "PACCHETTO START" },
             timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: "Tempi: circa 2 settimane" },
             title: {
@@ -66,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           {
             id: 'tools',
+            price: 999,
             badge: { pl: 'NAJCZĘŚCIEJ WYBIERANY', en: 'MOST POPULAR', it: "IL PIÙ SCELTO" },
             timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: "Tempi: 2–3 settimane" },
             title: {
@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           {
             id: 'react-app',
+            price: 1499,
             badge: { pl: 'SYSTEM PREMIUM', en: 'CUSTOM SYSTEM', it: "SISTEMA SU MISURA" },
             timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: "Tempi: 3–4 settimane" },
             title: {
@@ -134,6 +135,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         copy: {
           pl: {
+            tierFrom: 'od',
+            tierCurrency: 'zł',
+            tierTax: 'netto',
+            tierOpenScope: 'Zobacz zakres',
+            tierCloseScope: 'Zwiń zakres',
+            tierQuote: 'Zapytaj',
+            tierSelect: 'Wybierz pakiet',
+            tierPriceNote: 'Ostateczna wycena zależy od zakresu projektu.',
             navEstimator: 'Co robię',
             navAbout: 'Jak pracuję',
             navContact: 'Kontakt',
@@ -151,6 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Cztery projekty. Różne branże i wyzwania. Każdy z nich łączy czytelny projekt z konkretnym celem biznesowym.'
           },
           en: {
+            tierFrom: 'from',
+            tierCurrency: 'PLN',
+            tierTax: 'excl. VAT',
+            tierOpenScope: 'View scope',
+            tierCloseScope: 'Hide scope',
+            tierQuote: 'Enquire',
+            tierSelect: 'Select package',
+            tierPriceNote: 'The final quote depends on the scope of the project.',
             navEstimator: 'What I do',
             navAbout: 'How I work',
             navContact: 'Contact',
@@ -168,6 +185,14 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Four projects across different industries and challenges. Each pairs a clear experience with a specific business goal.'
           },
           it: {
+            tierFrom: 'da',
+            tierCurrency: 'PLN',
+            tierTax: 'IVA esclusa',
+            tierOpenScope: 'Vedi i dettagli',
+            tierCloseScope: 'Nascondi i dettagli',
+            tierQuote: 'Chiedi',
+            tierSelect: 'Seleziona il pacchetto',
+            tierPriceNote: 'Il preventivo finale dipende dalla portata del progetto.',
             navEstimator: "Cosa faccio",
             navAbout: "Come lavoro",
             navContact: "Contatti",
@@ -188,6 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         get t() {
           return this.copy[this.lang];
+        },
+
+        formatTierPrice(price) {
+          const locale = { pl: 'pl-PL', en: 'en-GB', it: 'it-IT' }[this.lang];
+          return new Intl.NumberFormat(locale, { useGrouping: 'always' }).format(price);
         },
 
         get activeTierObj() {

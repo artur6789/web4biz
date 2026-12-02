@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=fdf6dff3685f"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=ba47b237e77b">
+  <link rel="stylesheet" href="assets/index.css?v=a79d31ba223f">
   <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
   <script src="project-previews.js?v=f9c46e5459cf"></script>
@@ -480,42 +480,43 @@
 
       <div class="tier-grid">
         <template x-for="tier in tiers" :key="tier.id">
-          <article class="tier-card"
-            :class="{ 'is-featured': tier.id === 'tools', 'is-highlighted': (hoveredTier || highlightedTier) === tier.id }"
-            @pointerenter="if ($event.pointerType === 'mouse' && matchMedia('(any-hover: hover)').matches) hoveredTier = tier.id"
-            @pointerdown="if ($event.pointerType !== 'mouse') hoveredTier = ''"
-            @pointerleave="if (hoveredTier === tier.id) hoveredTier = ''"
-            @click="highlightedTier = tier.id">
-            <div class="tier-intro">
-              <div class="tier-meta">
-                <span class="tier-badge" x-text="tier.badge[lang]"></span>
-                <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
-              </div>
-              <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
-              <p x-text="tier.desc[lang]"></p>
+          <article class="tier-card" x-data="{ scopeOpen: false }" :class="{ 'is-selected': selectedTier === tier.id }">
+            <button type="button" class="tier-select" :aria-pressed="selectedTier === tier.id"
+              :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = tier.id"></button>
+            <div class="tier-meta">
+              <span class="tier-badge" x-text="tier.badge[lang]"></span>
+              <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
             </div>
-            <button type="button" class="tier-quote btn-primary tactile"
-              :aria-describedby="'tier-title-' + tier.id" @click="selectedTier = tier.id; prefillContact()">
-              <span x-text="lang === 'it' ? &quot;Richiedi un preventivo&quot; : lang === 'pl' ? 'Zapytaj o wycenę' : 'Request a quote'">Richiedi un preventivo</span>
-            </button>
-            <details class="tier-disclosure">
-              <summary class="tier-trigger" :aria-describedby="'tier-title-' + tier.id">
-                <span class="tier-when-closed" x-text="lang === 'it' ? &quot;Vedi i dettagli&quot; : lang === 'pl' ? 'Zobacz zakres' : 'View details'">Vedi i dettagli</span>
-                <span class="tier-when-open" x-text="lang === 'it' ? &quot;Nascondi i dettagli&quot; : lang === 'pl' ? 'Zwiń zakres' : 'Hide details'">Nascondi i dettagli</span>
+            <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
+            <p class="tier-price">
+              <span x-text="t.tierFrom">da</span>
+              <strong class="tabular" x-text="formatTierPrice(tier.price) + ' ' + t.tierCurrency"></strong>
+              <span x-text="t.tierTax">IVA esclusa</span>
+            </p>
+            <p class="tier-description" x-text="tier.desc[lang]"></p>
+            <div class="tier-actions">
+              <button type="button" class="tier-trigger" :aria-expanded="scopeOpen"
+                :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="scopeOpen = !scopeOpen">
+                <span x-text="scopeOpen ? t.tierCloseScope : t.tierOpenScope"></span>
                 <span class="tier-chevron" aria-hidden="true"></span>
-              </summary>
-              <div class="tier-panel">
-                <ul class="tier-bullets">
-                  <template x-for="bullet in tier.bullets[lang]" :key="bullet">
-                    <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
-                  </template>
-                </ul>
-                <p class="tier-example" x-text="tier.example[lang]"></p>
-              </div>
-            </details>
+              </button>
+              <button type="button" class="tier-quote btn-primary tactile"
+                :aria-describedby="'tier-title-' + tier.id" @click="selectedTier = tier.id; prefillContact()">
+                <span x-text="t.tierQuote">Chiedi</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="tier-panel" :id="'tier-scope-' + tier.id" x-show="scopeOpen" x-cloak>
+              <ul class="tier-bullets">
+                <template x-for="bullet in tier.bullets[lang]" :key="bullet">
+                  <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
+                </template>
+              </ul>
+              <p class="tier-example" x-text="tier.example[lang]"></p>
+            </div>
           </article>
         </template>
       </div>
+      <p class="tier-price-note" x-text="t.tierPriceNote">Il preventivo finale dipende dalla portata del progetto.</p>
 
     </div>
   </section>
@@ -624,6 +625,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=23d9ce502923"></script>
+  <script src="assets/index.js?v=b81f49833dbd"></script>
 </body>
 </html>
