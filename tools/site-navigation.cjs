@@ -139,6 +139,7 @@ module.exports = function withSiteNavigation(html, page, lang, { count, project 
   const contact = page === 'index'
     ? `\n  <link rel="stylesheet" href="${contactStyle}">\n  <script defer src="${contactScript}"></script>`
     : '';
+  const analyticsFooter = page === 'index' ? ' data-hide-footer-settings' : '';
   return html
     .replace(/href="\/?assets\/(about|utility-pages)\.css(?:\?v=[a-f0-9]+)?"/,
       (_, name) => 'href="' + versionedAsset(name + '.css') + '"')
@@ -147,7 +148,7 @@ module.exports = function withSiteNavigation(html, page, lang, { count, project 
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
       '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix, project) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
-      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <link rel="stylesheet" href="${analyticsStyle}">\n  <script defer src="${analyticsScript}"></script>\n  <!-- w4 nav assets:end -->`)
+      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <link rel="stylesheet" href="${analyticsStyle}">\n  <script defer src="${analyticsScript}"${analyticsFooter}></script>\n  <!-- w4 nav assets:end -->`)
     .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)
     .replace(/(href|src)="\/?((?:assets\/[^"]+)|favicon\.ico|apple-touch-icon\.png|(?:polityka-prywatnosci|privacy-policy)\.html)"/g,
       (_, attr, url) => `${attr}="${prefix}${url}"`);

@@ -1,5 +1,6 @@
 (() => {
   const scriptUrl = document.currentScript.src;
+  const hideFooterSettings = document.currentScript.hasAttribute('data-hide-footer-settings');
   const containerId = 'GTM-56S9Q3HK';
   const analyticsId = 'G-PPEEPWZS3P';
   const storageKey = 'web4biz.analytics-consent.v1';
@@ -92,15 +93,15 @@
   footerSettings.type = 'button';
   footerSettings.className = 'w4-analytics-settings';
   banner.id = 'w4-analytics-consent';
+  footerSettings.setAttribute('aria-controls', banner.id);
   document.body.append(banner);
 
-  const footer = document.querySelector('footer');
+  const footer = hideFooterSettings ? null : document.querySelector('footer');
   if (footer) {
     const topLink = footer.querySelector('a[href="#top"]');
     if (topLink) topLink.before(footerSettings);
     else footer.append(footerSettings);
   }
-  const settingsButtons = document.querySelectorAll('.w4-analytics-settings');
   let settingsOpener;
 
   function renderLanguage() {
@@ -111,12 +112,12 @@
     accept.textContent = words.accept;
     policy.textContent = words.policy;
     policy.href = new URL('../' + words.policyPath, scriptUrl).href;
-    for (const button of settingsButtons) button.textContent = words.settings;
+    footerSettings.textContent = words.settings;
   }
 
   function toggle(open) {
     banner.hidden = !open;
-    for (const button of settingsButtons) button.setAttribute('aria-expanded', String(open));
+    footerSettings.setAttribute('aria-expanded', String(open));
   }
 
   function choose(value) {
@@ -135,15 +136,11 @@
     }
   }
 
-  for (const button of settingsButtons) {
-    button.setAttribute('aria-controls', banner.id);
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      settingsOpener = button;
-      toggle(true);
-      decline.focus();
-    });
-  }
+  footerSettings.addEventListener('click', () => {
+    settingsOpener = footerSettings;
+    toggle(true);
+    decline.focus();
+  });
   decline.addEventListener('click', () => choose('denied'));
   accept.addEventListener('click', () => choose('granted'));
   window.addEventListener('storage', event => {
