@@ -85,18 +85,6 @@ window.web4bizUtilityNav = (lang) => ({
     });
 
     const pagePath = location.pathname.slice(web4bizNavBase.pathname.length);
-    if (pagePath === 'case-study.html' && typeof web4bizSeo !== 'undefined') {
-      const { project } = web4bizSeo.route();
-      if (window.WEB4BIZ_DATA?.projects?.some(entry => entry.id === project)) {
-        const lang = web4bizSeo.language();
-        const destination = new URL(web4bizSeo.path('case-study', lang, project), web4bizNavBase);
-        destination.search = location.search;
-        destination.searchParams.delete('project');
-        destination.searchParams.delete('lang');
-        location.replace(destination.href + location.hash);
-      }
-    }
-
     if (!pagePath || /^index(?:-en)?\.html$/.test(pagePath)) {
       const moveOldLink = () => {
         if (location.hash === '#what-i-do' || location.hash === '#how-i-work') {
