@@ -88,10 +88,15 @@ function renderScenario() {
   });
 }
 
-trainingLink.addEventListener("click", () => {
+trainingLink.addEventListener("click", (event) => {
+  event.preventDefault();
   const card = document.querySelector(trainingLink.hash);
   card.open = true;
+  if (location.protocol !== "file:" && location.hash !== trainingLink.hash) {
+    history.pushState(null, "", trainingLink.hash);
+  }
   card.querySelector("summary").focus({preventScroll: true});
+  card.scrollIntoView({block: "start"});
 });
 
 function switchTopic(tab) {
