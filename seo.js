@@ -46,8 +46,7 @@ const web4bizSeo = (() => {
     }
   };
   const languages = page => page === 'pmclassics' ? ['pl', 'en', 'it', 'no'] : ['pl', 'en', 'it'];
-  const canonicalProjectId = id => id === 'bdcacademy' ? 'superagents' : id;
-  const caseFile = (project, lang) => 'case-studies/' + canonicalProjectId(project) + '/' + lang + '.html';
+  const caseFile = (project, lang) => 'case-studies/' + project + '/' + lang + '.html';
   const casePattern = /^case-([a-z0-9-]+)-(pl|en)\.html$/;
   const nestedCasePattern = /(?:^|\/)case-studies\/([a-z0-9-]+)\/(pl|en|it)\.html$/;
   function siteHref(href) {
@@ -72,7 +71,7 @@ const web4bizSeo = (() => {
       : demoPage(location.pathname) || file.replace(/(-(en|it))?\.html$/, '');
     return {
       page,
-      project: canonicalProjectId(new URLSearchParams(location.search).get('project') || (match && match[1])),
+      project: new URLSearchParams(location.search).get('project') || (match && match[1]),
       lang: match ? match[2] : file.match(/-(en|it)\.html$/)?.[1] || null
     };
   }

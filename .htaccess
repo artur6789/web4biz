@@ -4,7 +4,7 @@ RewriteEngine On
 
 RewriteRule ^case-([a-z0-9-]+)-(pl|en)\.html$ https://www.web4biz.pl/case-studies/$1/$2.html [R=301,END]
 
-RewriteRule ^(bdc-academy|hauhaus|kubatura|pmclassics)\.html$ https://www.web4biz.pl/demos/$1/index.html [R=301,END]
+RewriteRule ^(hauhaus|kubatura|pmclassics)\.html$ https://www.web4biz.pl/demos/$1/index.html [R=301,END]
 
 # Legacy language URLs. THE_REQUEST prevents a loop after DirectoryIndex.
 RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]

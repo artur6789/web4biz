@@ -117,7 +117,7 @@
   function accounting(t) {
     return `${row('Ad Rem · ' + t('Centrum księgowe', 'Accounting centre', "Centro di contabilità"), t('Warszawa', 'Warsaw', "Varsavia"))}
       <div class="pv-ck-copy"><small>B2B &amp; NGO</small>
-      <strong>${t('Księgowość, która pozwala Ci', 'Accounting that lets you', "Contabilità che ti permette")} <em>${t('spać spokojnie.', 'sleep soundly.', "Dormire in modo sano.")}</em></strong>
+      <strong>${t('Księgowość, która pozwala Ci', 'Accounting that lets you', "Contabilità che ti permette di")} <em>${t('spać spokojnie.', 'sleep soundly.', "dormire sonni tranquilli.")}</em></strong>
       <p>${t('Obsługa przedsiębiorców, spółek, fundacji i stowarzyszeń.', 'Bookkeeping for sole traders, companies, foundations and associations.', "Contabilità per commercianti, aziende, fondazioni e associazioni.")}</p></div>
       <div class="pv-ck-actions"><b>${t('Umów konsultację', 'Book a consultation', "Prenota una consultazione")}</b><span>${t('Oferta dla NGO', 'For non-profits', "Per no-profit")}</span></div>`;
   }

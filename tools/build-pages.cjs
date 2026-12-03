@@ -54,8 +54,8 @@ function redirectHtml(lang, label, destination, canonical) {
 `;
 }
 
-function legacyCaseRedirect(project, lang, oldId = project.id) {
-  const file = 'case-' + oldId + '-' + lang + '.html';
+function legacyCaseRedirect(project, lang) {
+  const file = 'case-' + project.id + '-' + lang + '.html';
   if (process.env.WEB4BIZ_BASE_PATH === '/') {
     fs.rmSync(path.join(root, file), { force: true });
     return;
@@ -117,8 +117,7 @@ function historicalCaseEntry() {
   <script>
     const url = new URL(location.href);
     const ids = ${JSON.stringify(ids)};
-    const legacy = url.searchParams.get("project");
-    const id = legacy === "bdcacademy" ? "superagents" : legacy;
+    const id = url.searchParams.get("project");
     const requested = url.searchParams.get("lang");
     let stored;
     try { stored = localStorage.getItem("lang"); } catch {}
@@ -334,18 +333,6 @@ for (const [page, title] of Object.entries(pizzaTitles)) {
   write(file, pizzaSource(read(file))
     .replace('</nav>', '<a class="pizza-locale" href="it.html" hreflang="it" lang="it">IT</a></nav>')
     .replace('</head>', '<!-- w4 more-dough locales:start -->' + alternate + '<!-- w4 more-dough locales:end -->\n</head>'));
-}
-
-const superagents = projects.find(project => project.id === 'superagents');
-for (const lang of locales) {
-  const label = { pl: 'Otwórz opis Superagents', en: 'Open the Superagents case study', it: 'Apri il caso studio Superagents' }[lang];
-  write('case-studies/bdcacademy/' + lang + '.html',
-    redirectHtml(lang, label, '../superagents/' + lang + '.html', seo.metadata('case-study', lang, superagents).url));
-  if (lang !== 'it') legacyCaseRedirect(superagents, lang, 'bdcacademy');
-}
-for (const previousPage of ['index.html', 'superagents.html']) {
-  write('demos/bdc-academy/' + previousPage, redirectHtml('pl', 'Otwórz Superagents',
-    '../superagents/index.html', seo.metadata('superagents', 'pl').url));
 }
 
 const sitemap = [

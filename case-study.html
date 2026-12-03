@@ -8,8 +8,7 @@
   <script>
     const url = new URL(location.href);
     const ids = ["adremt2","ckadrem","pmclassics","kubatura","gemba","superagents","hauhaus","piec","more-dough"];
-    const legacy = url.searchParams.get("project");
-    const id = legacy === "bdcacademy" ? "superagents" : legacy;
+    const id = url.searchParams.get("project");
     const requested = url.searchParams.get("lang");
     let stored;
     try { stored = localStorage.getItem("lang"); } catch {}
