@@ -86,13 +86,13 @@
       t('Ten sam defekt wraca', 'The same defect keeps returning', "Lo stesso difetto continua a tornare")
     ];
     return `<div class="pv-gemba-story">
-      <small><i></i>${t('Myślenie Lean', 'Lean thinking', "Pensiero magro")} · TPS · Six Sigma</small>
+      <small><i></i>${t('Myślenie Lean', 'Lean thinking', "Pensiero Lean")} · TPS · Six Sigma</small>
       <div><strong>${t('Opisz problem.', 'Describe the problem.', "Descrivi il problema.")}<em>${t('Znajdź metodę.', 'Get the method.', "Trova il metodo.")}</em></strong>
         <p>${t('Opisz, co nie działa w pracy. GEMBA dobierze metodę i przeprowadzi Cię przez kolejne kroki.', 'Describe what goes wrong at work. GEMBA suggests a method and walks you through the next steps.', "Descrivi cosa va storto al lavoro. GEMBA ti suggerisce un metodo e ti guida attraverso i passaggi successivi.")}</p></div>
       <div class="pv-gemba-stats">${pairs([['47',t('Metod','Methods', "Metodi")],['70+',t('Pojęć','Terms', "Termini")],['5',t('Etapów','Steps', "Passi")]])}</div>
     </div>
     <div class="pv-gemba-form">
-      ${row(t('Opisz problem', 'Describe the problem', "Descrivi il problema"), t('Dyktuj', 'Dictate', "Discussione"))}
+      ${row(t('Opisz problem', 'Describe the problem', "Descrivi il problema"), t('Dyktuj', 'Dictate', "Detta"))}
       <div class="pv-gemba-input"><span>${t('Co nie działa w pracy?', 'What is going wrong at work?', "Cosa sta succedendo al lavoro?")}</span><span>${t('Gdzie to się dzieje? (opcjonalnie)', 'Where does it happen? (optional)', "Dove succede? (opzionale)")}</span></div>
       <div class="pv-gemba-options"><small>${t('Wybierz przykład', 'Try one', "Prova uno.")}</small><div>${situations.map(s => `<span>${s}</span>`).join('')}</div></div>
       <div class="pv-gemba-submit"><span>${t('Pisz własnymi słowami.', 'Use your own words.', "Usa le tue parole.")}</span><b>${t('Dobierz metodę', 'Find my method', "Trova il mio metodo")}</b></div>
@@ -101,15 +101,15 @@
 
   function piec(t) {
     const range = [
-      [t('Buntownik', 'The Rebel', "La ribellione"), t('Na zakwasie', 'Sourdough', "Tossico")],
-      ['Croissant Chaos', t('Maślany', 'Buttery', "Materio")],
-      ['Brioche Baby', t('Słodka', 'Sweet', "Dolcezza")],
-      [t('Bagietki Rebel', 'Rebel Baguettes', "Baguette ribelli"), t('Chrupiące', 'Crusty', "Crusty")]
+      [t('Buntownik', 'The Rebel', "Il ribelle"), t('Na zakwasie', 'Sourdough', "Con lievito madre")],
+      ['Croissant Chaos', t('Maślany', 'Buttery', "Al burro")],
+      ['Brioche Baby', t('Słodka', 'Sweet', "Dolce")],
+      [t('Bagietki Rebel', 'Rebel Baguettes', "Baguette ribelli"), t('Chrupiące', 'Crusty', "Croccanti")]
     ];
     return `<div class="pv-top pv-piec-head"><b><img src="${assetRoot}assets/piec-logo.png" alt="">PIEC®</b>
-      <small>${t('Piekarnia dla niepokornych', 'Bakery for the unruly', "Fornaio per l'inutile")}</small></div>
-      <div class="pv-piec-copy"><small>${t('Rzemieślnicza piekarnia na zakwasie', 'Artisan sourdough bakery', "Panificio di agrodolce Artigianato")}</small>
-        <strong>${t('Niegrzeczny', 'No-nonsense', "No-nonsense")}<br>${t('chleb.', 'sourdough.', "Agrodolce.")}</strong>
+      <small>${t('Piekarnia dla niepokornych', 'Bakery for the unruly', "Forno per spiriti ribelli")}</small></div>
+      <div class="pv-piec-copy"><small>${t('Rzemieślnicza piekarnia na zakwasie', 'Artisan sourdough bakery', "Forno artigianale a lievitazione naturale")}</small>
+        <strong>${t('Niegrzeczny', 'No-nonsense', "Pane")}<br>${t('chleb.', 'sourdough.', "ribelle.")}</strong>
         <p>${t('Bez skrótów. Po prostu dobry chleb.', 'No shortcuts. Just seriously good bread.', "Niente scorciatoie, solo pane davvero buono.")}</p></div>
       <div class="pv-piec-range">${pairs(range)}</div>`;
   }
