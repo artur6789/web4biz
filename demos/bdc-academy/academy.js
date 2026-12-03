@@ -133,6 +133,7 @@ const translations = {
   }
 };
 
+const academyBrand = document.body.dataset.brand || "BDC Academy";
 const languagePicker = document.querySelector("#language");
 const messages = {add: "Dodaj do zapytania", remove: "Usuń z zapytania", subject: "Zapytanie o szkolenie BDC Academy", greeting: "Dzień dobry,"};
 const translatable = Array.from(document.querySelectorAll("[data-copy], [data-alt], [data-label]"), (element) => {
@@ -184,9 +185,9 @@ function setLanguage(nextLanguage) {
     if (attribute) element.setAttribute(attribute, translate(key));
     else element.textContent = translate(key);
   }
-  document.title = translations[language]?.title ?? messages.title;
+  document.title = translations[language]?.title.replace("BDC Academy", academyBrand) ?? messages.title;
   for (const {key, element, original} of metadata) {
-    element.content = translations[language]?.[key] ?? original;
+    element.content = translations[language]?.[key].replace("BDC Academy", academyBrand) ?? original;
   }
   const localeUrl = document.querySelector(`link[hreflang="${language}"]`).href;
   document.querySelector('link[rel="canonical"]').href = localeUrl;
@@ -235,5 +236,5 @@ booking.addEventListener("submit", (event) => {
     "",
     data.get("notes").trim()
   ].join("\r\n").trimEnd();
-  location.href = `mailto:kontakt@web4biz.pl?subject=${encodeURIComponent(translate("subject"))}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:kontakt@web4biz.pl?subject=${encodeURIComponent(translate("subject").replace("BDC Academy", academyBrand))}&body=${encodeURIComponent(body)}`;
 });
