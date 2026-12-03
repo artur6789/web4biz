@@ -268,7 +268,7 @@ for (const [lang, text] of [
   write(seo.path('404', lang), html);
 }
 
-for (const demo of ['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']) {
+for (const demo of ['hauhaus', 'kubatura', 'pmclassics']) {
   const file = seo.path(demo, 'pl');
   write(file, read(file)
     .replace(/\s*<link rel="alternate" hreflang="it"[^>]*>/, '')
