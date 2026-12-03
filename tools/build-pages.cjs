@@ -25,8 +25,12 @@ const italianShareImage = versionedShareImage('assets/share-web4biz-it.png');
 const dataContext = { window: {} };
 const projectData = read('projects-data.js');
 const projectDataVersion = createHash('sha256').update(projectData).digest('hex').slice(0, 12);
-const sharedAssetVersions = Object.fromEntries(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js']
-  .map(file => [file, createHash('sha256').update(read(file)).digest('hex').slice(0, 12)]));
+const sharedAssetVersions = assetVersions(['project-previews.js', 'project-previews.css', 'portfolio-layout.css', 'seo.js']);
+const pageAssetVersions = assetVersions(['index', 'projects', 'case-study']
+  .flatMap(page => ['css', 'js'].map(extension => 'assets/' + page + '.' + extension)));
+function assetVersions(files) {
+  return Object.fromEntries(files.map(file => [file, createHash('sha256').update(read(file)).digest('hex').slice(0, 12)]));
+}
 vm.runInNewContext(projectData, dataContext);
 vm.runInNewContext(read('project-previews.js'), dataContext);
 const projects = dataContext.window.WEB4BIZ_DATA.projects;
@@ -101,24 +105,36 @@ function head(html, page, lang, project) {
   return html.replace(/<head>[\s\S]*?<\/head>/, fragment => fragment.replace(/\n{3,}/g, '\n\n'));
 }
 
-function layers(template, page) {
-  // Share the original layout and page controller among the generated pages.
-  const asset = 'assets/' + page;
-  let controller;
-  fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
-  template = template.replace(/<style>([\s\S]*?)<\/style>/, (_, css) => {
-    write(asset + '.css', css.trim() + '\n');
-    const version = page !== 'case-study' ? '?v=' + createHash('sha256').update(css).digest('hex').slice(0, 12) : '';
-    return '<link rel="stylesheet" href="' + asset + '.css' + version + '">';
-  });
-  template = template.replace(/<script>([\s\S]*?)<\/script>/g, (tag, js) => {
-    if (!/function (web4bizApp|projectsPageApp|caseStudyApp)\(\)/.test(js)) return tag;
-    controller = js;
-    write(asset + '.js', js.trim() + '\n');
-    const version = '?v=' + createHash('sha256').update(js).digest('hex').slice(0, 12);
-    return '<script src="' + asset + '.js' + version + '"></script>';
-  });
-  return { template, controller };
+function historicalCaseEntry() {
+  const ids = projects.map(project => project.id);
+  return `<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Case study | web4biz.pl</title>
+  <script>
+    const url = new URL(location.href);
+    const ids = ${JSON.stringify(ids)};
+    const legacy = url.searchParams.get("project");
+    const id = legacy === "bdcacademy" ? "superagents" : legacy;
+    const requested = url.searchParams.get("lang");
+    let stored;
+    try { stored = localStorage.getItem("lang"); } catch {}
+    const supported = ["pl", "en", "it"];
+    const lang = supported.includes(requested) ? requested : supported.includes(stored) ? stored : "pl";
+    const destination = new URL("case-studies/" + (ids.includes(id) ? id : ids[0]) + "/" + lang + ".html", url);
+    url.searchParams.delete("project");
+    url.searchParams.delete("lang");
+    destination.search = url.search;
+    destination.hash = url.hash;
+    location.replace(destination);
+  </script>
+</head>
+<body><a href="projects.html">Projekty / Projects / Progetti</a></body>
+</html>
+`;
 }
 
 function contextFor(controller, page, lang, project) {
@@ -182,11 +198,12 @@ function caseFallback(html, project, lang) {
 }
 
 for (const page of ['index', 'projects', 'case-study']) {
-  const original = read(page + '.html').replace(/src="projects-data\.js(?:\?v=[a-f0-9]+)?"/g,
+  const source = page === 'case-study' ? 'tools/templates/case-study.html' : page + '.html';
+  const template = read(source).replace(/src="projects-data\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="projects-data.js?v=' + projectDataVersion + '"')
-    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js)(?:\?v=[a-f0-9]+)?"/g,
-      (_, attr, file) => attr + '="' + file + '?v=' + sharedAssetVersions[file] + '"');
-  const { template, controller } = layers(original, page);
+    .replace(/\b(src|href)="(project-previews\.(?:css|js)|portfolio-layout\.css|seo\.js|assets\/(?:index|projects|case-study)\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g,
+      (_, attr, file) => attr + '="' + file + '?v=' + (sharedAssetVersions[file] ?? pageAssetVersions[file]) + '"');
+  const controller = read('assets/' + page + '.js');
   if (page === 'case-study') {
     for (const project of projects) {
       fs.mkdirSync(path.join(root, 'case-studies', project.id), { recursive: true });
@@ -198,14 +215,12 @@ for (const page of ['index', 'projects', 'case-study']) {
         if (lang !== 'it') legacyCaseRedirect(project, lang);
       }
     }
-    // The historical query route remains a functioning entry point.
-    write(page + '.html', withSiteNavigation(head(original, page, 'pl', projects[0]), page, 'pl', { count: projects.length }));
+    write('case-study.html', historicalCaseEntry());
   } else {
     for (const lang of locales) {
-      const html = lang === 'pl' ? original : template;
       const scope = contextFor(controller, page, lang);
-      let result = fill(head(html, page, lang), page, lang, scope);
-      write(page + (lang === 'pl' ? '' : '-' + lang) + '.html', withSiteNavigation(result, page, lang, { count: projects.length }));
+      const html = fill(head(template, page, lang), page, lang, scope);
+      write(page + (lang === 'pl' ? '' : '-' + lang) + '.html', withSiteNavigation(html, page, lang, { count: projects.length }));
     }
   }
 }
@@ -273,7 +288,13 @@ for (const [lang, text] of [
 
 for (const demo of ['hauhaus', 'kubatura', 'pmclassics']) {
   const file = seo.path(demo, 'pl');
-  write(file, read(file)
+  let html = read(file);
+  if (demo === 'pmclassics') {
+    const css = 'demos/pmclassics/assets/pmclassics.css';
+    const version = assetVersions([css])[css];
+    html = html.replace(/(href="assets\/pmclassics\.css)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + version + '"');
+  }
+  write(file, html
     .replace(/\s*<link rel="alternate" hreflang="it"[^>]*>/, '')
     .replace('<link rel="alternate" hreflang="x-default"', '<link rel="alternate" hreflang="it" href="' + seo.metadata(demo, 'it').url + '">\n  <link rel="alternate" hreflang="x-default"')
     .replace(/(src="\.\.\/\.\.\/seo\.js)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + sharedAssetVersions['seo.js'] + '"')

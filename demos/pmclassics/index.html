@@ -29,40 +29,12 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
   <meta name="twitter:title" content="PM Classics - renowacja i import klasyków | web4biz.pl">
   <meta name="twitter:description" content="Przeglądaj klasyczne samochody i motocykle PM Classics, porównaj ceny w dostępnych walutach i przygotuj zapytanie o import lub renowację.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/playfair-display-latin-wght-normal.woff2">
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Playfair Display', 'serif'],
-            body: ['DM Sans', 'sans-serif']
-          },
-          colors: {
-            brass: '#C5A059',
-            'brass-light': '#DFBD78',
-            obsidian: '#0B0B0C',
-            charcoal: '#141416'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    [x-cloak] { display: none !important; }
-    body { background-color: #0B0B0C; color: #F4F4F5; font-family: 'DM Sans', sans-serif; }
-    h1, h2, h3, .font-serif-title { font-family: 'Playfair Display', serif; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #0B0B0C; }
-    ::-webkit-scrollbar-thumb { background: #C5A059; }
-    .gold-gradient { background: linear-gradient(135deg, #C5A059 0%, #DFBD78 50%, #9E7B3B 100%); }
-  </style>
+  <link rel="stylesheet" href="assets/pmclassics.css?v=6e576bdbbdad">
   <script src="../../seo.js?v=89367484f4a0"></script>
 </head>
 <body class="antialiased selection:bg-brass selection:text-obsidian">
@@ -384,9 +356,9 @@
         stockFilter: 'all',
         sliderPos: 50,
         formSubmitted: false,
-        heroImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1800&q=80',
-        sliderBeforeImg: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=80',
-        sliderAfterImg: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=80',
+        heroImage: 'assets/volvo-amazon.webp',
+        sliderBeforeImg: 'assets/volvo-amazon.webp',
+        sliderAfterImg: 'assets/volvo-amazon.webp',
 
         brief: {
           service: '',
@@ -410,7 +382,7 @@
             spec: '1.8L B18 · Twin SU',
             origin: 'Szwecja / SE', originIt: 'Svezia / SE',
             priceEUR: 16500,
-            image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/volvo-amazon.webp',
             desc: {
               pl: 'Kultowy skandynawski klasyk z niezniszczalnym silnikiem B18. Po pełnej konserwacji podwozia, odświeżeniu lakieru i przeglądzie dwóch gaźników SU.',
               en: 'Iconic Swedish classic featuring the bulletproof B18 engine with twin SU carburetors. Freshly restored undercarriage, chrome, and period-correct interior.',
@@ -428,7 +400,7 @@
             spec: '1.9L CIH · 90 KM', specIt: '1,9 l CIH · 90 CV',
             origin: 'Niemcy / DE', originIt: 'Germania / DE',
             priceEUR: 18900,
-            image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/opel-manta.webp',
             desc: {
               pl: 'Pierwsza generacja Manty w poszukiwanej specyfikacji SR. Winylowy dach, klasyczne sportowe zegary i sylwetka coupé, jakiej już dziś nie robią.',
               en: 'First-generation Manta A in desirable SR trim. Vinyl roof, rally-style instrumentation, and pure 1970s European fastback styling.',
@@ -446,7 +418,7 @@
             spec: '944cc · Silnik z tyłu', specIt: '944 cm³ · Motore posteriore',
             origin: 'Francja / FR', originIt: 'Francia / FR',
             priceEUR: 9800,
-            image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/simca-1000.webp',
             desc: {
               pl: 'Małe, urocze francuskie pudełko z silnikiem z tyłu i ogromnym charakterem. Egzemplarz w trakcie renowacji blacharsko-lakierniczej – możliwość wyboru koloru.',
               en: 'Charming rear-engined French micro-sedan with unmistakable boxy character. Currently in restoration-reserve now to choose your period paint code.',
@@ -464,7 +436,7 @@
             spec: '1.3L · Variomatic',
             origin: 'Holandia / NL', originIt: 'Paesi Bassi / NL',
             priceEUR: 8900,
-            image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/daf-66.webp',
             desc: {
               pl: 'Holenderski unikat zaprojektowany przez Michelottiego z legendarną przekładnią pasową Variomatic – potrafi jechać tak samo szybko do tyłu, jak do przodu!',
               en: 'Quirky Dutch classic styled by Michelotti with the legendary belt-driven Variomatic transmission. Completely serviced with new drive belts.',
@@ -482,7 +454,7 @@
             spec: '757cc V-Twin · Wał Kardana', specIt: '757 cm³ V-twin · Trasmissione a cardano',
             origin: 'Włochy / IT', originIt: 'Italia / IT',
             priceEUR: 11400,
-            image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/moto-guzzi-v7.webp',
             desc: {
               pl: 'Włoska szkoła motocyklowa z poprzecznym silnikiem V2 z Mandello del Lario. Po pełnej rewizji mechanicznej, nowym chromowaniu i lakierowaniu.',
               en: 'Iconic transverse V-Twin from Mandello del Lario. Complete mechanical overhaul, fresh triple chrome, and authentic Italian patina.',
@@ -500,7 +472,7 @@
             spec: '150cc 2-Stroke · 4-biegowa', specIt: '150 cm³, 2 tempi · 4 marce',
             origin: 'Mediolan / IT', originIt: 'Milano / IT',
             priceEUR: 6400,
-            image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80',
+            image: 'assets/lambretta.webp',
             desc: {
               pl: 'Kultowy włoski skuter z Mediolanu. Rozebrany do ostatniej śrubki, wypiaskowany i składany na oryginalnych włoskich podzespołach Innocenti.',
               en: 'Legendary Milanese scooter undergoing a nut-and-bolt restoration. Media-blasted frame and rebuilt two-stroke engine using genuine Innocenti parts.',
@@ -910,7 +882,7 @@
                 }
               }
             } catch (e) {
-              // Keeps clean fallback URL if offline
+              // Keep the bundled fallback photo if the request fails.
             }
           }
         },
