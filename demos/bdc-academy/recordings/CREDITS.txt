@@ -1,4 +1,0 @@
-Synthetic demonstrations using Piper voices Gosia (Polish), Joe (American English), and Paola (Italian). The voice datasets are available under CC0.
-https://huggingface.co/rhasspy/piper-voices/tree/main/pl/pl_PL/gosia/medium
-https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium
-https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT/paola/medium

@@ -112,8 +112,8 @@
       {
         "@type": "ListItem",
         "position": 6,
-        "name": "BDC Academy - szkolenia dla BDC w automotive",
-        "url": "https://www.web4biz.pl/case-studies/bdcacademy/pl.html"
+        "name": "Superagents – szkolenia dla call center",
+        "url": "https://www.web4biz.pl/case-studies/superagents/pl.html"
       },
       {
         "@type": "ListItem",
@@ -142,7 +142,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=fdf6dff3685f"></script>
+  <script src="projects-data.js?v=63a5af192e34"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <style>
@@ -852,14 +852,13 @@
     .portfolio-preview .preview-kicker { margin:0 0 10px; font:600 9px var(--mono); letter-spacing:.1em; }
     .portfolio-preview strong { display:block; font:700 clamp(28px,4vw,42px)/.95 var(--display); letter-spacing:-.06em; }
     .portfolio-preview em { font-style:normal; }
-    .preview-bdc { background:#d8fa52; color:#172019; } .preview-bdc em { color:#477331; }
     .preview-hauhaus { background:#102c26; color:#f5f1e6; } .preview-hauhaus em { color:#f6a55c; }
     .preview-piec { background:#f0e8dc; color:#201815; } .preview-piec em { color:#c4432e; }
   </style>
-  <link rel="stylesheet" href="project-previews.css?v=12f4e8fc15cf"/>
+  <link rel="stylesheet" href="project-previews.css?v=3f07eff1209c"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
-  <script src="project-previews.js?v=f9c46e5459cf"></script>
-  <script src="seo.js?v=6f236ea2aec9"></script>
+  <script src="project-previews.js?v=8c1b7f64e28d"></script>
+  <script src="seo.js?v=89367484f4a0"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
   <script src="assets/site-navigation.js?v=e68d76a7cac4"></script>
@@ -1244,24 +1243,26 @@
           </div>
         </article>
 
-        <article class="project-row-card" x-show="matchesFilter('bdcacademy')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'bdcacademy')}">
-          <a class="row-art-box preview-link" href="case-studies/bdcacademy/pl.html" :href="web4bizSeo.link('case-study.html?project=bdcacademy', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
-             x-html="projectPreview(project.id, lang)"><div class="pv pv-bdcacademy" lang="pl" aria-hidden="true">
-      <div class="pv-canvas"><div class="pv-top"><span>BDC Academy</span><span>Motoryzacja</span></div>
-      <div class="pv-bdc-copy"><small>Szkolenia dla dealerów</small>
-        <strong>Zbuduj<br>lepsze <em>BDC.</em></strong></div>
-      <div class="pv-top"><span>Sprzedaż · Serwis · Finanse</span><span>BDC Academy</span></div></div>
+        <article class="project-row-card" x-show="matchesFilter('superagents')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'superagents')}">
+          <a class="row-art-box preview-link" href="case-studies/superagents/pl.html" :href="web4bizSeo.link('case-study.html?project=superagents', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-superagents" lang="pl" aria-hidden="true">
+      <div class="pv-canvas"><div class="pv-superagents-copy">
+      <small>Superagents</small>
+      <strong>Trudne rozmowy.<br>Mocny zespół.</strong>
+      <p>Szkolenia dla call center</p>
+    </div>
+    <img class="pv-superagents-art" src="assets/superagents-preview.webp" alt="" width="1200" height="630" loading="lazy"></div>
     </div></a>
           <div class="row-body">
             <div>
               <dl class="project-facts">
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Branża</dt>
-                  <dd x-text="project.industry[lang]">Szkolenia dla dealerów</dd>
+                  <dd x-text="project.industry[lang]">Szkolenia dla call center</dd>
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technologia</dt>
-                  <dd x-text="project.technology[lang]">HTML · CSS · Alpine.js</dd>
+                  <dd x-text="project.technology[lang]">HTML · CSS · JavaScript</dd>
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Narzędzie</dt>
@@ -1269,12 +1270,12 @@
                 </div>
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
-              <h2 x-text="project.cardTitle[lang]">BDC Academy - szkolenia dla BDC w automotive</h2>
-              <p x-text="project.cardDesc[lang]">Kierownik BDC dobiera moduły dla swojego zespołu i przygotowuje jedno zapytanie z wybranymi szkoleniami i formą zajęć.</p>
+              <h2 x-text="project.cardTitle[lang]">Superagents – szkolenia dla call center</h2>
+              <p x-text="project.cardDesc[lang]">Trzy komiksowe scenariusze pokazują, jak przejąć reklamację, odpowiedzieć na pytanie o cenę i omówić trudną rozmowę z konsultantem.</p>
             </div>
             <div class="row-actions">
-              <a class="btn-card-primary tactile" href="case-studies/bdcacademy/pl.html" :href="web4bizSeo.link('case-study.html?project=bdcacademy', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Zobacz case study</span> →</a>
-              <a class="btn-card-secondary tactile" href="demos/bdc-academy/index.html" :href="web4bizSeo.link('demos/bdc-academy/index.html', lang)" ><span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span> ↗</a>
+              <a class="btn-card-primary tactile" href="case-studies/superagents/pl.html" :href="web4bizSeo.link('case-study.html?project=superagents', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Zobacz case study</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/superagents/index.html" :href="web4bizSeo.link('demos/superagents/index.html', lang)" ><span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span> ↗</a>
             </div>
           </div>
         </article>

@@ -34,27 +34,30 @@ const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&gt;', '>').replaceAll('&lt;', '<');
 const fileName = (id, lang) => seo.path('case-study', lang, id);
 
-function legacyCaseRedirect(project, lang) {
-  const file = 'case-' + project.id + '-' + lang + '.html';
-  if (process.env.WEB4BIZ_BASE_PATH === '/') {
-    fs.rmSync(path.join(root, file), { force: true });
-    return;
-  }
-  const destination = fileName(project.id, lang);
-  const label = lang === 'pl' ? 'Przejdź do opisu projektu' : 'Open the case study';
-  write(file, `<!doctype html>
+function redirectHtml(lang, label, destination, canonical) {
+  return `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <title>${label} | web4biz.pl</title>
-  <link rel="canonical" href="${esc(seo.metadata('case-study', lang, project).url)}">
+  <link rel="canonical" href="${esc(canonical)}">
   <script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script>
   <noscript><meta http-equiv="refresh" content="0;url=${destination}"></noscript>
 </head>
 <body><a href="${destination}">${label}</a></body>
 </html>
-`);
+`;
+}
+
+function legacyCaseRedirect(project, lang, oldId = project.id) {
+  const file = 'case-' + oldId + '-' + lang + '.html';
+  if (process.env.WEB4BIZ_BASE_PATH === '/') {
+    fs.rmSync(path.join(root, file), { force: true });
+    return;
+  }
+  const label = lang === 'pl' ? 'Przejdź do opisu projektu' : 'Open the case study';
+  write(file, redirectHtml(lang, label, fileName(project.id, lang), seo.metadata('case-study', lang, project).url));
 }
 
 function caseRelativePaths(html) {
@@ -63,14 +66,14 @@ function caseRelativePaths(html) {
 
 function head(html, page, lang, project) {
   const data = seo.metadata(page, lang, project);
-  const image = lang === 'it' ? italianShareImage : shareImage;
+  const image = project?.shareImage ? versionedShareImage(project.shareImage) : lang === 'it' ? italianShareImage : shareImage;
   const tags = [
     ['property', 'og:site_name', 'web4biz.pl'], ['property', 'og:type', project ? 'article' : 'website'],
     ['name', 'description', data.description], ['property', 'og:title', data.title],
     ['property', 'og:description', data.description], ['property', 'og:url', data.url],
     ['property', 'og:locale', data.locale], ['property', 'og:image', image],
     ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]],
+    ['property', 'og:image:alt', project?.shareImage ? project.shortName[lang] : { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]],
     ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', image],
     ['name', 'twitter:title', data.title], ['name', 'twitter:description', data.description]
   ];
@@ -310,6 +313,18 @@ for (const [page, title] of Object.entries(pizzaTitles)) {
   write(file, pizzaSource(read(file))
     .replace('</nav>', '<a class="pizza-locale" href="it.html" hreflang="it" lang="it">IT</a></nav>')
     .replace('</head>', '<!-- w4 more-dough locales:start -->' + alternate + '<!-- w4 more-dough locales:end -->\n</head>'));
+}
+
+const superagents = projects.find(project => project.id === 'superagents');
+for (const lang of locales) {
+  const label = { pl: 'Otwórz opis Superagents', en: 'Open the Superagents case study', it: 'Apri il caso studio Superagents' }[lang];
+  write('case-studies/bdcacademy/' + lang + '.html',
+    redirectHtml(lang, label, '../superagents/' + lang + '.html', seo.metadata('case-study', lang, superagents).url));
+  if (lang !== 'it') legacyCaseRedirect(superagents, lang, 'bdcacademy');
+}
+for (const previousPage of ['index.html', 'superagents.html']) {
+  write('demos/bdc-academy/' + previousPage, redirectHtml('pl', 'Otwórz Superagents',
+    '../superagents/index.html', seo.metadata('superagents', 'pl').url));
 }
 
 const sitemap = [
