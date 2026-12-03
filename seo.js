@@ -23,10 +23,10 @@ const web4bizSeo = (() => {
       en: ['Privacy policy', 'Learn how web4biz.pl processes data from the contact form and email correspondence.'],
       it: ["Informativa sulla privacy", "Scopri come web4biz.pl tratta i dati del modulo di contatto e della corrispondenza e-mail."]
     },
-    'bdc-academy': {
-      pl: ['BDC Academy - szkolenia dla salonów dealerskich', 'Porównaj programy BDC dla sprzedaży, serwisu i kierowników. Wybierz szkolenia dla swojego zespołu dealerskiego i przygotuj zapytanie.'],
-      en: ['BDC Academy - automotive dealership training', 'Compare training for dealership sales, service and BDC leaders. Choose the programmes your team needs and prepare a training enquiry.'],
-      it: ["BDC Academy – Formazione per concessionarie auto", "Confronta i corsi per i team vendite, assistenza e responsabili BDC. Scegli i moduli per la tua concessionaria e prepara una richiesta."]
+    superagents: {
+      pl: ['Superagents – szkolenia dla call center', 'Zobacz, jak zespoły call center mogą ćwiczyć obsługę reklamacji, sprzedaż i rozmowy coachingowe.'],
+      en: ['Superagents – call centre training', 'Practise handling complaints, answering sales enquiries and coaching contact centre teams.'],
+      it: ['Superagents – formazione per call center', 'Scopri come esercitarti nella gestione dei reclami, nella vendita e nel coaching del team.']
     },
     hauhaus: {
       pl: ['HAUHAUS - psie przedszkole w Warszawie', 'Poznaj plan dnia, ogród i opiekę w warszawskim psim przedszkolu HAUHAUS. Sprawdź warunki pobytu i przygotuj wizytę adaptacyjną.'],
@@ -46,14 +46,15 @@ const web4bizSeo = (() => {
     }
   };
   const languages = page => page === 'pmclassics' ? ['pl', 'en', 'it', 'no'] : ['pl', 'en', 'it'];
-  const caseFile = (project, lang) => 'case-studies/' + project + '/' + lang + '.html';
+  const canonicalProjectId = id => id === 'bdcacademy' ? 'superagents' : id;
+  const caseFile = (project, lang) => 'case-studies/' + canonicalProjectId(project) + '/' + lang + '.html';
   const casePattern = /^case-([a-z0-9-]+)-(pl|en)\.html$/;
   const nestedCasePattern = /(?:^|\/)case-studies\/([a-z0-9-]+)\/(pl|en|it)\.html$/;
   function siteHref(href) {
     if (typeof location === 'undefined' || /^(?:[a-z]+:|\/|#)/i.test(href)) return href;
     return nestedCasePattern.test(location.pathname) ? '../../' + href : href;
   }
-  const demoPages = new Set(['bdc-academy', 'hauhaus', 'kubatura', 'pmclassics']);
+  const demoPages = new Set(['superagents', 'hauhaus', 'kubatura', 'pmclassics']);
   function demoPage(pathname) {
     const slug = pathname.match(/(?:^|\/)demos\/([\w-]+)\/(?:index\.html)?$/)?.[1];
     return demoPages.has(slug) ? slug : null;
@@ -71,7 +72,7 @@ const web4bizSeo = (() => {
       : demoPage(location.pathname) || file.replace(/(-(en|it))?\.html$/, '');
     return {
       page,
-      project: new URLSearchParams(location.search).get('project') || (match && match[1]),
+      project: canonicalProjectId(new URLSearchParams(location.search).get('project') || (match && match[1])),
       lang: match ? match[2] : file.match(/-(en|it)\.html$/)?.[1] || null
     };
   }

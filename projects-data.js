@@ -573,98 +573,98 @@ window.WEB4BIZ_DATA = {
       }
     },
     {
-      "id": "bdcacademy",
+      "id": "superagents",
       "concept": true,
       "num": "06",
       "year": "2026",
       "categories": [
         "b2b"
       ],
-      "url": "demos/bdc-academy/index.html",
+      "url": "demos/superagents/index.html",
       "external": false,
       "shortName": {
-        "pl": "BDC Academy",
-        "en": "BDC Academy",
-        "it": "BDC Academy"
+        "pl": "Superagents",
+        "en": "Superagents",
+        "it": "Superagents"
       },
       "cardTitle": {
-        "pl": "BDC Academy - szkolenia dla BDC w automotive",
-        "en": "BDC Academy - automotive BDC training",
-        "it": "BDC Academy – Formazione BDC per l’auto"
+        "pl": "Superagents – szkolenia dla call center",
+        "en": "Superagents – call centre training",
+        "it": "Superagents – formazione per call center"
       },
       "cardDesc": {
-        "pl": "Kierownik BDC dobiera moduły dla swojego zespołu i przygotowuje jedno zapytanie z wybranymi szkoleniami i formą zajęć.",
-        "en": "A dealership manager selects modules for the team and prepares one enquiry with the chosen programmes and training format.",
-        "it": "Il responsabile di concessionaria seleziona i moduli per il team e prepara una sola richiesta con programmi e formato scelti."
+        "pl": "Trzy komiksowe scenariusze pokazują, jak przejąć reklamację, odpowiedzieć na pytanie o cenę i omówić trudną rozmowę z konsultantem.",
+        "en": "Three comic-strip scenarios show how to take ownership of a complaint, answer a pricing question and coach an adviser after a difficult call.",
+        "it": "Tre scenari a fumetti mostrano come gestire un reclamo, rispondere a una domanda sul prezzo e fare coaching dopo una chiamata difficile."
       },
       "title": {
-        "pl": "BDC Academy - szkolenia Automotive Contact Center",
-        "en": "BDC Academy - Automotive Contact Centre Training",
-        "it": "BDC Academy – Formazione per i contact center automotive"
+        "pl": "Superagents – szkolenia dla call center",
+        "en": "Superagents – call centre training",
+        "it": "Superagents – formazione per call center"
       },
       "subtitle": {
-        "pl": "Kierownik zespołu BDC wybiera moduły i formę szkolenia, a strona przygotowuje wiadomość e-mail z programem do omówienia z trenerem.",
-        "en": "A dealership BDC manager selects modules and a training format, then opens an email draft with the programme they want to discuss.",
-        "it": "Il responsabile BDC di una concessionaria seleziona moduli e formato della formazione e apre una bozza e-mail con il programma da discutere."
+        "pl": "Koncepcja strony szkoleniowej dla call center. Zespół może przejść przez trzy przykładowe sytuacje, wybrać programy i przygotować zapytanie o warsztat.",
+        "en": "A call centre training site concept. Teams can explore three example situations, choose programmes and draft a workshop enquiry.",
+        "it": "Un sito dimostrativo per la formazione dei call center. I team possono esplorare tre situazioni di esempio, scegliere i corsi e preparare una richiesta."
       },
       "tag": {
-        "pl": "06 · Automotive / B2B",
-        "en": "06 · Automotive / B2B",
-        "it": "06 · Automotive / B2B"
+        "pl": "06 · Contact center / B2B",
+        "en": "06 · Contact center / B2B",
+        "it": "06 · Contact center / B2B"
       },
       "technology": {
-        "pl": "HTML · CSS · Alpine.js",
-        "en": "HTML · CSS · Alpine.js",
-        "it": "HTML · CSS · Alpine.js"
+        "pl": "HTML · CSS · JavaScript",
+        "en": "HTML · CSS · JavaScript",
+        "it": "HTML · CSS · JavaScript"
       },
       "sections": {
         "pl": [
           {
-            "heading": "Dobór szkolenia do pracy działu",
-            "body": "Obsługa zapytań o samochód, umawianie wizyt w serwisie i prowadzenie zespołu wymagają innych umiejętności. Kierownik BDC może potrzebować kilku tematów naraz i musi ustalić, które dotyczą konkretnych osób."
+            "heading": "Rozmowy z codziennej pracy",
+            "body": "Kierownik zespołu może zacząć od sytuacji, którą zna z pracy. Klient dzwoni trzeci raz w sprawie zwrotu, pyta o cenę przed prezentacją albo konsultant omawia z liderem trudną rozmowę. Każdy temat ma trzy osobne kadry i wskazówkę do przećwiczenia."
           },
           {
-            "heading": "Wybór kilku modułów bez utraty listy",
-            "body": "Katalog rozdziela programy dla specjalistów, szkolenia z domykania wizyt i komunikacji oraz program dla kierowników. Przy każdej karcie można dodać lub usunąć moduł. Wspólna lista zachowuje wybór podczas przeglądania kolejnych kategorii."
+            "heading": "Wybór tematów dla zespołu",
+            "body": "Oferta obejmuje obsługę klienta, sprzedaż i pracę liderów. Zakres poszczególnych szkoleń otwiera się osobno. Wybrane tematy trafiają na jedną listę i można je z niej usunąć podczas przeglądania kolejnych zakresów."
           },
           {
-            "heading": "Od zaznaczonych tematów do wiadomości",
-            "body": "Formularz łączy wybrane moduły z nazwą stacji i preferowaną formą szkolenia. Otwiera gotową wiadomość w programie pocztowym, gdzie kierownik może jeszcze dopisać kontekst i sprawdzić listę przed wysłaniem."
+            "heading": "Zapytanie z wybranym programem",
+            "body": "Formularz zbiera nazwę zespołu, wybrane szkolenia i preferowaną formę pracy. Otwiera szkic wiadomości, który można uzupełnić i wysłać z własnego programu pocztowego."
           }
         ],
         "en": [
           {
-            "heading": "Matching training to a department’s work",
-            "body": "Handling a vehicle enquiry, booking a service visit and managing a team call for different skills. A BDC manager may need several topics at once and has to work out which programmes apply to which people."
+            "heading": "Start with a call your team recognises",
+            "body": "A customer calls for the third time about a refund, asks about the price before a demo, or an adviser discusses a difficult call with their team leader. Each training scenario has three illustrations and a technique to practise."
           },
           {
-            "heading": "Building a programme across categories",
-            "body": "The catalogue separates department-specific training, appointment and communication skills, and management. Each card can be added or removed. A shared selection keeps the choices together while the manager browses the other categories."
+            "heading": "Build a training brief",
+            "body": "The offer covers customer service, sales and team coaching. Each programme opens separately. Managers can add or remove programmes from one shared selection while browsing."
           },
           {
-            "heading": "Turning the selection into an email",
-            "body": "The form combines the selected modules, dealership name and preferred format. It opens a draft in the manager’s email app so they can check the list and add context before sending it."
+            "heading": "Turn the selection into an enquiry",
+            "body": "The form collects the team name, selected programmes and preferred training format. It opens a draft that the manager can review and send from their own email app."
           }
         ],
         "it": [
           {
-            "heading": "Formazione che segue il lavoro dei reparti",
-            "body": "Gestire una richiesta su un veicolo, fissare una visita in officina e coordinare un team richiedono competenze diverse. Un responsabile BDC può aver bisogno di più argomenti e deve capire quali programmi proporre alle diverse persone."
+            "heading": "Tre situazioni che il team riconosce",
+            "body": "Un cliente chiama per la terza volta per un rimborso, chiede il prezzo prima di una demo oppure un operatore rivede una chiamata difficile con il responsabile. Ogni scenario ha tre illustrazioni e una tecnica su cui fare pratica."
           },
           {
-            "heading": "Comporre un programma tra più categorie",
-            "body": "Il catalogo distingue la formazione per reparto, la gestione degli appuntamenti, la comunicazione e la direzione del team. Le schede si aggiungono o si rimuovono e la selezione resta disponibile mentre si esplorano le categorie."
+            "heading": "Scegliere i temi per il team",
+            "body": "L’offerta copre assistenza clienti, vendita e coaching. Ogni scheda si apre separatamente. Chi organizza il corso può aggiungere o rimuovere i programmi da un’unica selezione durante la consultazione."
           },
           {
-            "heading": "Dalla selezione alla bozza e-mail",
-            "body": "Il modulo riunisce i moduli selezionati, il nome della concessionaria e il formato preferito. Poi apre una bozza nel programma di posta del responsabile, che può rivedere la lista e aggiungere contesto prima di inviarla."
+            "heading": "Preparare la richiesta",
+            "body": "Il modulo raccoglie il nome del team, i corsi e il formato preferito. Poi apre una bozza da rivedere e inviare dal proprio programma di posta."
           }
         ]
       },
       "industry": {
-        "pl": "Szkolenia dla dealerów",
-        "en": "Dealership training",
-        "it": "Formazione di concessionari"
+        "pl": "Szkolenia dla call center",
+        "en": "Call centre training",
+        "it": "Formazione per call center"
       },
       "tool": {
         "pl": "Dobór szkoleń",
@@ -672,10 +672,11 @@ window.WEB4BIZ_DATA = {
         "it": "Composizione del programma formativo"
       },
       "seoTopic": {
-        "pl": "Konfigurator szkoleń BDC",
-        "en": "BDC training selector",
-        "it": "Selezione dei corsi BDC"
-      }
+        "pl": "Szkolenia dla call center",
+        "en": "Call centre training",
+        "it": "Formazione per call center"
+      },
+      "shareImage": "assets/superagents-preview.webp"
     },
     {
       "id": "hauhaus",

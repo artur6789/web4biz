@@ -120,11 +120,15 @@
 .pv-pm-copy { border-left: .23em solid var(--accent); padding-left: 2.5em; }
 .pv-pm-copy strong { font-size: 7.2em; line-height: 1.01; margin-top: .12em; }
 .pv-pm-copy em { font: italic 500 1.1em/.99 Georgia,serif; }
-.pv-bdcacademy { --paper: #d8fa52; --type: #172019; --accent: #3d6430; }
-.pv-bdc-copy strong { margin-top: .1em; font-size: 9em; line-height: .96; text-transform: uppercase; }
+.pv-superagents { --paper: #fff0d9; --type: #211815; --accent: #aa2219; }
+.pv-superagents .pv-canvas { display: grid; align-items: center; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 2.8em; padding: 3.8em; }
+.pv-superagents-copy small { color: var(--accent); font-weight: 750; font-size: 1.65em; }
+.pv-superagents-copy strong { margin-block: .2em .25em; font-size: 4.8em; line-height: .96; font-style: italic; }
+.pv-superagents-copy p { font-size: 1.7em; }
+.pv-superagents-art { display: block; width: 100%; height: auto; aspect-ratio: 1.21; object-fit: cover; object-position: 51% 42%; transform: rotate(-2deg); border: .3em solid var(--type); box-shadow: .6em .6em var(--type); }
 .pv-hauhaus { --paper: #102c26; --type: #f5f1e6; --accent: #f6a55c; }
 .pv-hau-copy strong { margin-top: .15em; font-size: 6.9em; line-height: 1.03; }
-.pv-bdcacademy .pv-top:last-child, .pv-hauhaus .pv-top:last-child, .pv-pmclassics .pv-top:last-child { border-top: 1px solid currentColor; padding-top: 1em; }
+.pv-hauhaus .pv-top:last-child, .pv-pmclassics .pv-top:last-child { border-top: 1px solid currentColor; padding-top: 1em; }
 
 .pv-more-dough { --paper: #1825ae; --type: #fffaf0; }
 .pv-more-dough .pv-canvas { display: grid; grid-template-columns: minmax(0, 1fr) 46em; gap: 4.1em; align-items: center; }

@@ -129,11 +129,13 @@
       ${row(t('Wirtualny garaż', 'Virtual garage', "Garage virtuale"), 'EUR · PLN · NOK')}`;
   }
 
-  function academy(t) {
-    return `${row('BDC Academy', t('Motoryzacja', 'Automotive', "Automobilismo"))}
-      <div class="pv-bdc-copy"><small>${t('Szkolenia dla dealerów', 'Dealership training', "Formazione di concessionari")}</small>
-        <strong>${t('Zbuduj', 'Build', "Costruzioni")}<br>${t('lepsze', 'better', "meglio.")} <em>BDC.</em></strong></div>
-      ${row(t('Sprzedaż · Serwis · Finanse', 'Sales · Service · Finance', "Vendite · Servizio · Finanza"), 'BDC Academy')}`;
+  function superagents(t) {
+    return `<div class="pv-superagents-copy">
+      <small>Superagents</small>
+      <strong>${t('Trudne rozmowy.', 'Tough calls.', 'Chiamate difficili.')}<br>${t('Mocny zespół.', 'Strong teams.', 'Squadre forti.')}</strong>
+      <p>${t('Szkolenia dla call center', 'Call centre training', 'Formazione per call center')}</p>
+    </div>
+    <img class="pv-superagents-art" src="${assetRoot}assets/superagents-preview.webp" alt="" width="1200" height="630" loading="lazy">`;
   }
 
   function daycare(t) {
@@ -161,7 +163,7 @@
 
   const render = new Map([
     ['adremt2', route], ['ckadrem', accounting], ['pmclassics', classics],
-    ['kubatura', kubatura], ['gemba', gemba], ['bdcacademy', academy],
+    ['kubatura', kubatura], ['gemba', gemba], ['superagents', superagents],
     ['hauhaus', daycare], ['piec', piec], ['more-dough', moreDough]
   ]);
 

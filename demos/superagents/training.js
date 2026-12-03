@@ -1,6 +1,6 @@
 const translations = {
   en: {
-    title: "BDC Academy | Call centre training",
+    title: "Superagents | Call centre training",
     description: "Practical call centre training across industries, from customer service and sales to coaching teams.",
     skip: "Skip to content",
     nav: "Main navigation",
@@ -19,8 +19,8 @@ const translations = {
     sector2: "Telecoms",
     sector3: "Services",
     programLabel: "Training programmes",
-    programTitle: "What does your team need?",
-    programIntro: "Choose the skills your team wants to practise. You can include several topics in one enquiry.",
+    programTitle: "Training by team role",
+    programIntro: "Choose what your team needs to practise. You can add several programmes to one enquiry.",
     serviceAudience: "Customer service advisers",
     serviceTitle: "Customer service",
     serviceIntro: "Practise guiding a call from working out what happened to summarising the next steps, even when the customer is upset.",
@@ -39,8 +39,8 @@ const translations = {
     leaders1: "Review calls using shared criteria for quality.",
     leaders2: "Run short coaching sessions and check progress.",
     leaders3: "Onboard new hires and pick metrics that support team goals.",
-    formatLabel: "Training formats",
-    formatTitle: "From call review to change.",
+    formatLabel: "Audit, workshop and follow-up",
+    formatTitle: "How we work with your team",
     formatIntro: "Start with an audit, book a standalone workshop or pair training with support putting it into practice.",
     audit: "Call audit",
     auditBody: "We review a sample of customer calls and agree on which skills to practise first.",
@@ -49,8 +49,8 @@ const translations = {
     rollout: "Putting it into practice",
     rolloutBody: "We agree on call standards, how often to review calls and how to see which changes are taking hold.",
     bookingLabel: "Date enquiry",
-    bookingTitle: "Let’s talk about your team.",
-    bookingIntro: "Tell us what kinds of calls your team handles and what you want to improve. We’ll discuss the scope and timing of your training.",
+    bookingTitle: "Plan your team’s training",
+    bookingIntro: "Describe one type of call your team struggles with. That gives us a starting point for the workshop scope and timing.",
     company: "Company or team",
     email: "Work email",
     formatField: "Preferred format",
@@ -62,11 +62,11 @@ const translations = {
     footerCredit: "A web4biz concept project",
     add: "Add to enquiry",
     remove: "Remove from enquiry",
-    subject: "BDC Academy training enquiry",
+    subject: "Superagents training enquiry",
     greeting: "Hello,"
   },
   it: {
-    title: "BDC Academy | Formazione per call center",
+    title: "Superagents | Formazione per call center",
     description: "Formazione pratica per call center di diversi settori, dall’assistenza clienti alla vendita e al coaching dei team.",
     skip: "Vai al contenuto",
     nav: "Navigazione principale",
@@ -85,8 +85,8 @@ const translations = {
     sector2: "Telecomunicazioni",
     sector3: "Servizi",
     programLabel: "Programmi formativi",
-    programTitle: "Di cosa ha bisogno il tuo team?",
-    programIntro: "Scegli le competenze su cui fare pratica. Puoi includere più argomenti nella stessa richiesta.",
+    programTitle: "Formazione per ruolo",
+    programIntro: "Scegli su quali temi fare pratica. Puoi includere più corsi nella stessa richiesta.",
     serviceAudience: "Operatori dell’assistenza",
     serviceTitle: "Assistenza clienti",
     serviceIntro: "Impariamo a guidare la chiamata, dalla comprensione del problema al riepilogo dei prossimi passi, anche quando il cliente è irritato.",
@@ -105,8 +105,8 @@ const translations = {
     leaders1: "Ascoltare le chiamate con criteri di qualità condivisi.",
     leaders2: "Condurre brevi sessioni di coaching e verificare i progressi.",
     leaders3: "Inserire i nuovi operatori e scegliere indicatori coerenti con gli obiettivi.",
-    formatLabel: "Modalità di formazione",
-    formatTitle: "Dall’ascolto al cambiamento.",
+    formatLabel: "Audit, workshop e affiancamento",
+    formatTitle: "Come lavoriamo con il tuo team",
     formatIntro: "Puoi iniziare con un audit, scegliere un workshop oppure affiancare alla formazione un percorso di applicazione sul lavoro.",
     audit: "Audit delle chiamate",
     auditBody: "Analizziamo un campione di chiamate e decidiamo da quali competenze partire.",
@@ -115,8 +115,8 @@ const translations = {
     rollout: "Affiancamento ai responsabili",
     rolloutBody: "Definiamo gli standard delle chiamate, la frequenza degli ascolti e come verificare i progressi del team.",
     bookingLabel: "Richiesta di disponibilità",
-    bookingTitle: "Parliamo del tuo team.",
-    bookingIntro: "Raccontaci che tipo di chiamate gestisce il tuo team e cosa vuoi migliorare. Parleremo di contenuti e date.",
+    bookingTitle: "Definiamo il percorso per il team",
+    bookingIntro: "Descrivi un tipo di chiamata difficile per il tuo team. Ci servirà per definire contenuti e date del workshop.",
     company: "Azienda o team",
     email: "E-mail di lavoro",
     formatField: "Modalità preferita",
@@ -128,14 +128,13 @@ const translations = {
     footerCredit: "Un progetto concettuale di web4biz",
     add: "Aggiungi alla richiesta",
     remove: "Rimuovi dalla richiesta",
-    subject: "Richiesta formazione BDC Academy",
+    subject: "Richiesta formazione Superagents",
     greeting: "Buongiorno,"
   }
 };
 
-const academyBrand = document.body.dataset.brand || "BDC Academy";
 const languagePicker = document.querySelector("#language");
-const messages = {add: "Dodaj do zapytania", remove: "Usuń z zapytania", subject: "Zapytanie o szkolenie BDC Academy", greeting: "Dzień dobry,"};
+const messages = {add: "Dodaj do zapytania", remove: "Usuń z zapytania", subject: "Zapytanie o szkolenie Superagents", greeting: "Dzień dobry,"};
 const translatable = Array.from(document.querySelectorAll("[data-copy], [data-alt], [data-label]"), (element) => {
   const {copy, alt, label} = element.dataset;
   const attribute = alt ? "alt" : "aria-label";
@@ -185,9 +184,9 @@ function setLanguage(nextLanguage) {
     if (attribute) element.setAttribute(attribute, translate(key));
     else element.textContent = translate(key);
   }
-  document.title = translations[language]?.title.replace("BDC Academy", academyBrand) ?? messages.title;
+  document.title = translations[language]?.title ?? messages.title;
   for (const {key, element, original} of metadata) {
-    element.content = translations[language]?.[key].replace("BDC Academy", academyBrand) ?? original;
+    element.content = translations[language]?.[key] ?? original;
   }
   const localeUrl = document.querySelector(`link[hreflang="${language}"]`).href;
   document.querySelector('link[rel="canonical"]').href = localeUrl;
@@ -236,5 +235,5 @@ booking.addEventListener("submit", (event) => {
     "",
     data.get("notes").trim()
   ].join("\r\n").trimEnd();
-  location.href = `mailto:kontakt@web4biz.pl?subject=${encodeURIComponent(translate("subject").replace("BDC Academy", academyBrand))}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:kontakt@web4biz.pl?subject=${encodeURIComponent(translate("subject"))}&body=${encodeURIComponent(body)}`;
 });
