@@ -99,19 +99,8 @@
     </div>`;
   }
 
-  function piec(t) {
-    const range = [
-      [t('Buntownik', 'The Rebel', "Il ribelle"), t('Na zakwasie', 'Sourdough', "Con lievito madre")],
-      ['Croissant Chaos', t('Maślany', 'Buttery', "Al burro")],
-      ['Brioche Baby', t('Słodka', 'Sweet', "Dolce")],
-      [t('Bagietki Rebel', 'Rebel Baguettes', "Baguette ribelli"), t('Chrupiące', 'Crusty', "Croccanti")]
-    ];
-    return `<div class="pv-top pv-piec-head"><b><img src="${assetRoot}assets/piec-logo.png" alt="">PIEC®</b>
-      <small>${t('Piekarnia dla niepokornych', 'Bakery for the unruly', "Forno per spiriti ribelli")}</small></div>
-      <div class="pv-piec-copy"><small>${t('Rzemieślnicza piekarnia na zakwasie', 'Artisan sourdough bakery', "Forno artigianale a lievitazione naturale")}</small>
-        <strong>${t('Niegrzeczny', 'No-nonsense', "Pane")}<br>${t('chleb.', 'sourdough.', "ribelle.")}</strong>
-        <p>${t('Bez skrótów. Po prostu dobry chleb.', 'No shortcuts. Just seriously good bread.', "Niente scorciatoie, solo pane davvero buono.")}</p></div>
-      <div class="pv-piec-range">${pairs(range)}</div>`;
+  function piec() {
+    return `<img class="pv-piec-image" src="${assetRoot}assets/piec-homepage.webp" alt="" width="1440" height="814" loading="lazy" decoding="async">`;
   }
 
   function accounting(t) {

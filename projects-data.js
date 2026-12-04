@@ -791,8 +791,8 @@ window.WEB4BIZ_DATA = {
       "categories": [
         "brand"
       ],
-      "url": "https://rotating-baguette-637711.framer.app/",
-      "external": true,
+      "url": "demos/piec/index.html",
+      "external": false,
       "shortName": {
         "pl": "PIEC®",
         "en": "PIEC®",
@@ -804,19 +804,19 @@ window.WEB4BIZ_DATA = {
         "it": "PIEC® – Pane a lievitazione naturale"
       },
       "cardDesc": {
-        "pl": "Wyraziste nazwy i typografia budują tożsamość PIEC®, a czytelne kategorie pokazują klientowi, jakie wypieki kryją się za marką.",
-        "en": "PIEC® pairs distinctive names and typography with clear product categories so visitors can recognise the bakery and explore its range.",
-        "it": "PIEC® combina nomi e tipografia distintivi con categorie chiare, per aiutare il visitatore a riconoscere il marchio e scoprire l’offerta."
+        "pl": "Strona koncepcyjnej piekarni na zakwasie. Cztery wypieki mają własne karty, a katalog i FAQ ułatwiają wybór.",
+        "en": "A concept site for an artisan sourdough bakery. Four bakes have their own pages, with a catalogue and FAQ to help visitors choose.",
+        "it": "Sito per un forno artigianale di finzione. Quattro prodotti hanno una scheda dedicata, con un catalogo e risposte alle domande più comuni."
       },
       "title": {
-        "pl": "PIEC® - Niegrzeczny chleb",
-        "en": "PIEC® - No-Nonsense Sourdough Bakery",
-        "it": "PIEC® – Forno artigianale a lievitazione naturale"
+        "pl": "PIEC® – strona piekarni i katalog wypieków",
+        "en": "PIEC® – bakery website and product catalogue",
+        "it": "PIEC® – sito del forno e catalogo dei prodotti"
       },
       "subtitle": {
-        "pl": "Klient piekarni przegląda cztery kategorie wypieków i sprawdza odpowiedzi o skład i zakwas, żeby wybrać coś dla siebie.",
-        "en": "A bakery customer explores four product categories and finds answers about ingredients and sourdough to help choose a bake.",
-        "it": "Il cliente esplora quattro categorie di prodotti e trova informazioni su ingredienti e lievito madre per scegliere cosa assaggiare."
+        "pl": "Projekt koncepcyjnej piekarni na zakwasie. Osiem stron łączy wyrazistą identyfikację marki z prostą ścieżką od pierwszego wrażenia do wyboru wypieku.",
+        "en": "A concept for an artisan sourdough bakery. Eight pages combine a distinct brand identity with a clear path from the first impression to choosing a bake.",
+        "it": "Una proposta per un forno artigianale a lievitazione naturale. Otto pagine uniscono un’identità visiva riconoscibile a un percorso semplice per scegliere cosa assaggiare."
       },
       "tag": {
         "pl": "08 · Marka / Żywność",
@@ -824,51 +824,63 @@ window.WEB4BIZ_DATA = {
         "it": "08 · Marca / Cibo"
       },
       "technology": {
-        "pl": "Framer",
-        "en": "Framer",
-        "it": "Framer"
+        "pl": "HTML · CSS · JavaScript",
+        "en": "HTML · CSS · JavaScript",
+        "it": "HTML · CSS · JavaScript"
       },
       "sections": {
         "pl": [
           {
-            "heading": "Co kryje się za nazwą wypieku?",
-            "body": "Nazwy takie jak Buntownik czy Brioche Baby mają wyróżniać piekarnię. Dla osoby, która widzi je po raz pierwszy, sama nazwa nie zawsze wyjaśnia, co znajdzie w ofercie. Strona musi pomóc jej rozpoznać kategorię, zachowując sposób, w jaki mówi marka."
+            "heading": "Ciemne tło, czerwony sygnet i gorący bochenek",
+            "body": "Hasło „Niegrzeczny chleb” otwiera stronę. Czerwony sygnet pieca i mocna typografia nadają marce charakter, a zbliżenie bochenka pokazuje jego skórkę. Delikatna para sugeruje świeży wypiek. Odwiedzający może ją wstrzymać."
           },
           {
-            "heading": "Cztery linie w jednym układzie",
-            "body": "Chleb, croissanty, brioszki i bagietki mają wspólną strukturę prezentacji. Logo, duże nagłówki i kontrastowe kolory pozostają rozpoznawalne, a podział na linie daje odwiedzającemu prosty sposób przejścia przez ofertę."
+            "heading": "Od nazwy do konkretnego wypieku",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby i Bagietki Rebel mają po jednej karcie z nazwą, kategorią i opisem. Całą kartę można kliknąć, a przycisk pokazuje, dokąd prowadzi. Każdy wypiek ma osobną podstronę. Katalog i FAQ domykają ścieżkę od pierwszego wrażenia do wyboru."
           },
           {
-            "heading": "Odpowiedzi dostępne podczas wyboru",
-            "body": "Po rozpoznaniu interesującej kategorii klient może sprawdzić informacje o wypiekach oraz odpowiedzi na pytania o skład i zakwas. Marka zachowuje charakter, a osoba odwiedzająca stronę ma konkretne podstawy do wyboru produktu."
+            "heading": "Animacje pokazują etapy i liczby",
+            "body": "Na szerszym ekranie zdjęcie zmienia się przy przewijaniu etapów od wyrabiania do przełamania wypieku. Sekcja fermentacji odlicza wartości po wejściu w pole widzenia. Przy ograniczonym ruchu liczby pojawiają się od razu, a etapy występują ze zdjęciami w zwykłym układzie."
+          },
+          {
+            "heading": "Osiem stron gotowych na hosting statyczny",
+            "body": "HTML opisuje katalog, karty, historię piekarni i FAQ. CSS odpowiada za układ i parę, a natywny JavaScript za sterowanie animacją, przewijany proces i liczniki. Fonty i obrazy są w paczce, a hero korzysta z WebP w dwóch rozmiarach. Do wdrożenia wystarcza hosting plików statycznych."
           }
         ],
         "en": [
           {
-            "heading": "What does a product name tell a new customer?",
-            "body": "Names such as Buntownik and Brioche Baby give the bakery a distinct voice. On a first visit, a name alone may tell a customer little about the product. The site has to make the category recognisable while keeping the bakery’s own language."
+            "heading": "A dark palette, a red oven emblem and a hot loaf",
+            "body": "The Polish headline “Niegrzeczny chleb” opens the site. A red oven emblem and bold type give the bakery its character, while a close-up shows the loaf’s crust. A light plume of steam suggests a fresh bake. Visitors can pause it."
           },
           {
-            "heading": "One layout for four product lines",
-            "body": "Bread, croissants, brioche and baguettes follow a common layout. The logo, large headings and contrasting colours tie the lines together, while the categories give visitors an immediate way to navigate the range."
+            "heading": "From a product name to a clear choice",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby and Bagietki Rebel each have a card with a name, category and description. The whole card links to its product page, and the visible button makes that action clear. The catalogue and FAQ help visitors decide what to try."
           },
           {
-            "heading": "Answering questions while customers browse",
-            "body": "Once a visitor identifies a category, the product information and FAQ cover practical questions about ingredients and sourdough. Customers can move from recognising the brand to deciding which part of the range interests them."
+            "heading": "Motion follows the baking process",
+            "body": "On wider screens, the process photo changes as visitors scroll from kneading to breaking open the bake. The fermentation figures count up as they come into view. With reduced motion enabled, the figures appear immediately and each step has its own photo in the page flow."
+          },
+          {
+            "heading": "Eight pages for static hosting",
+            "body": "HTML structures the catalogue, product pages, bakery story and FAQ. CSS handles the layout and steam, while vanilla JavaScript controls animation, the scrolling process and the counters. The site bundles its fonts and images, including two WebP sizes for the hero, for deployment on static hosting."
           }
         ],
         "it": [
           {
-            "heading": "Cosa comunica il nome a chi visita il sito per la prima volta?",
-            "body": "Nomi come Buntownik e Brioche Baby danno al forno una voce riconoscibile. Per chi ancora non conosce il prodotto, il nome dice poco. Il sito rende quindi riconoscibile la categoria e mantiene il linguaggio del forno."
+            "heading": "Fondo scuro, simbolo rosso e pane appena sfornato",
+            "body": "Il titolo polacco «Niegrzeczny chleb» apre il sito. Il simbolo rosso del forno e la tipografia marcata danno carattere al marchio, mentre un primo piano mostra la crosta della pagnotta. Un filo di vapore evoca il pane appena sfornato e si può mettere in pausa."
           },
           {
-            "heading": "Un impianto comune per quattro linee",
-            "body": "Pane, croissant, brioche e baguette condividono la stessa struttura. Logo, titoli grandi e colori a contrasto tengono insieme l’offerta, mentre le categorie aiutano a orientarsi subito."
+            "heading": "Dal nome alla scelta del prodotto",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby e Bagietki Rebel hanno ciascuno una scheda con nome, categoria e descrizione. L’intera scheda porta alla pagina del prodotto e il pulsante rende esplicita l’azione. Il catalogo e le domande frequenti aiutano a scegliere."
           },
           {
-            "heading": "Risposte alle domande durante la scelta",
-            "body": "Una volta individuata la categoria, le informazioni sui prodotti e le domande frequenti spiegano ingredienti e lievito madre. Il visitatore può così passare dal riconoscere il marchio a scegliere cosa gli interessa."
+            "heading": "Il movimento segue le fasi della lavorazione",
+            "body": "Sugli schermi più ampi la foto cambia durante lo scorrimento, dall’impasto all’apertura del pane. I numeri della fermentazione crescono quando entrano nell’area visibile. Con la riduzione del movimento attiva, i valori appaiono subito e ogni fase ha la propria foto accanto al testo."
+          },
+          {
+            "heading": "Otto pagine pronte per un hosting statico",
+            "body": "L’HTML struttura il catalogo, le pagine prodotto, la storia del forno e le FAQ. Il CSS gestisce layout e vapore; JavaScript nativo controlla l’animazione, le immagini delle fasi e i contatori. I file da pubblicare includono font e immagini, con due risoluzioni WebP per la foto di apertura."
           }
         ]
       },

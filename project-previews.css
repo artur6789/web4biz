@@ -94,17 +94,9 @@
 .pv-gemba-submit span { font-size: 1.12em; }
 .pv-gemba-submit b { font: 600 1.05em var(--mono,monospace); text-transform: uppercase; padding: .75em 1em; background: #ebe8e0; }
 
-.pv-piec { --paper: #150e0a; --type: #fff0dd; --accent: #f04433; background: radial-gradient(ellipse at 84% 48%, #2a1610, var(--paper) 75%); }
-.pv-piec .pv-piec-head { font-size: 1em; border-bottom: 1px solid #49372c; padding-bottom: 1.5em; }
-.pv-piec-head b { display: flex; align-items: center; gap: .32em; font: 800 3.6em/1 var(--display, Arial),sans-serif; letter-spacing: -.065em; }
-.pv-piec-head img { display: block; width: 1.2em; height: 1.2em; object-fit: contain; }
-.pv-piec .pv-piec-copy small, .pv-piec .pv-piec-head small { color: #c7b7a5; }
-.pv-piec-copy strong { color: var(--accent); margin-block: .1em; font-size: 7.75em; line-height: .91; text-transform: uppercase; letter-spacing: -.075em; }
-.pv-piec-copy p { color: #d6c7b5; font-size: 1.55em; }
-.pv-piec-range { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85em; }
-.pv-piec-range > div { padding: 1.1em .9em; border: 1px solid #49372c; background: rgb(255 238 216 / 3%); }
-.pv-piec-range b { display:block; font-size: 1.38em; text-transform: uppercase; }
-.pv-piec-range small { display: block; margin-top: .5em; font-size: .96em; color: #ff7a64; }
+.pv-piec { --paper: #171211; }
+.pv-piec .pv-canvas { padding: 0; }
+.pv-piec-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .pv-ckadrem { --paper: #fff; --accent: #c51936; }
 .pv-ckadrem .pv-top { padding-bottom: 1em; border-bottom: 1px solid #d7d6d3; }
