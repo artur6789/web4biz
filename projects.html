@@ -142,13 +142,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=63a5af192e34"></script>
+  <script src="projects-data.js?v=3e30f29fe10a"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/projects.css?v=163d0c9ba7d1">
-  <link rel="stylesheet" href="project-previews.css?v=3f07eff1209c"/>
+  <link rel="stylesheet" href="project-previews.css?v=03c3dbf5cced"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
-  <script src="project-previews.js?v=fdb5498eaa27"></script>
+  <script src="project-previews.js?v=07dc7832f637"></script>
   <script src="seo.js?v=5e2b3077444e"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
@@ -609,12 +609,7 @@
         <article class="project-row-card" x-show="matchesFilter('piec')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'piec')}">
           <a class="row-art-box preview-link" href="case-studies/piec/pl.html" :href="web4bizSeo.link('case-study.html?project=piec', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
              x-html="projectPreview(project.id, lang)"><div class="pv pv-piec" lang="pl" aria-hidden="true">
-      <div class="pv-canvas"><div class="pv-top pv-piec-head"><b><img src="assets/piec-logo.png" alt="">PIEC®</b>
-      <small>Piekarnia dla niepokornych</small></div>
-      <div class="pv-piec-copy"><small>Rzemieślnicza piekarnia na zakwasie</small>
-        <strong>Niegrzeczny<br>chleb.</strong>
-        <p>Bez skrótów. Po prostu dobry chleb.</p></div>
-      <div class="pv-piec-range"><div><b>Buntownik</b><small>Na zakwasie</small></div><div><b>Croissant Chaos</b><small>Maślany</small></div><div><b>Brioche Baby</b><small>Słodka</small></div><div><b>Bagietki Rebel</b><small>Chrupiące</small></div></div></div>
+      <div class="pv-canvas"><img class="pv-piec-image" src="assets/piec-homepage.webp" alt="" width="1440" height="814" loading="lazy" decoding="async"></div>
     </div></a>
           <div class="row-body">
             <div>
@@ -625,7 +620,7 @@
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technologia</dt>
-                  <dd x-text="project.technology[lang]">Framer</dd>
+                  <dd x-text="project.technology[lang]">HTML · CSS · JavaScript</dd>
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Narzędzie</dt>
@@ -634,11 +629,11 @@
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Projekt koncepcyjny</span>
               <h2 x-text="project.cardTitle[lang]">PIEC® - Niegrzeczny chleb</h2>
-              <p x-text="project.cardDesc[lang]">Wyraziste nazwy i typografia budują tożsamość PIEC®, a czytelne kategorie pokazują klientowi, jakie wypieki kryją się za marką.</p>
+              <p x-text="project.cardDesc[lang]">Strona koncepcyjnej piekarni na zakwasie. Cztery wypieki mają własne karty, a katalog i FAQ ułatwiają wybór.</p>
             </div>
             <div class="row-actions">
               <a class="btn-card-primary tactile" href="case-studies/piec/pl.html" :href="web4bizSeo.link('case-study.html?project=piec', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Zobacz case study</span> →</a>
-              <a class="btn-card-secondary tactile" href="https://rotating-baguette-637711.framer.app/" :href="web4bizSeo.link('https://rotating-baguette-637711.framer.app/', lang)" target="_blank" rel="noopener noreferrer"><span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span> ↗</a>
+              <a class="btn-card-secondary tactile" href="demos/piec/index.html" :href="web4bizSeo.link('demos/piec/index.html', lang)"><span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span> ↗</a>
             </div>
           </div>
         </article>
