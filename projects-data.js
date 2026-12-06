@@ -257,114 +257,9 @@ window.WEB4BIZ_DATA = {
       }
     },
     {
-      "id": "pmclassics",
-      "concept": true,
-      "num": "03",
-      "year": "2026",
-      "categories": [
-        "tools"
-      ],
-      "url": "demos/pmclassics/index.html",
-      "external": false,
-      "shortName": {
-        "pl": "PM Classics",
-        "en": "PM Classics",
-        "it": "PM Classics"
-      },
-      "cardTitle": {
-        "pl": "PM Classics",
-        "en": "PM Classics",
-        "it": "PM Classics"
-      },
-      "cardDesc": {
-        "pl": "Kolekcjoner filtruje pojazdy, porównuje ceny w wybranej walucie i przenosi konkretny model do zapytania.",
-        "en": "Collectors filter vehicles, compare prices in their preferred currency and carry a specific model into an enquiry.",
-        "it": "I collezionisti filtrano gli annunci, confrontano i prezzi nella loro valuta e includono un modello specifico nella richiesta."
-      },
-      "title": {
-        "pl": "PM Classics - Renowacja i Kolekcja Klasyków",
-        "en": "PM Classics - Classic Vehicle Restoration & Garage",
-        "it": "PM Classics – Restauro di veicoli d’epoca"
-      },
-      "subtitle": {
-        "pl": "Kolekcjoner wybiera samochód lub usługę warsztatu, podaje budżet i przygotowuje zapytanie o zakup, sprowadzenie albo renowację pojazdu.",
-        "en": "A collector chooses a vehicle or workshop service, sets a budget, and prepares an enquiry about buying, sourcing or restoring a classic.",
-        "it": "Un collezionista sceglie un veicolo o un servizio di officina, indica il budget e prepara una richiesta di acquisto, ricerca o restauro."
-      },
-      "tag": {
-        "pl": "03 · Klasyki / Dodatkowe narzędzia",
-        "en": "03 · Classic Automotive / Custom Tools",
-        "it": "03 · Veicoli d’epoca / Strumenti su misura"
-      },
-      "technology": {
-        "pl": "Alpine.js · Tailwind CSS",
-        "en": "Alpine.js · Tailwind CSS",
-        "it": "Alpine.js · Tailwind CSS"
-      },
-      "sections": {
-        "pl": [
-          {
-            "heading": "Trzy powody wizyty w jednym warsztacie",
-            "body": "Kupujący może przyjść po samochód z oferty, szukać innego modelu albo mieć już pojazd do renowacji. W pierwszym przypadku liczą się dostępność i cena. W pozostałych warsztat musi poznać założenia zlecenia."
-          },
-          {
-            "heading": "Katalog dla kolekcjonera z zagranicy",
-            "body": "Filtry pozwalają zawęzić katalog według kategorii i statusu pojazdu. Język i walutę wybiera się osobno. Dzięki temu kolekcjoner może przeczytać ofertę po norwesku i nadal porównywać ceny w euro, złotych lub koronach norweskich."
-          },
-          {
-            "heading": "Model trafia prosto do zapytania",
-            "body": "Wybranie pojazdu do zapytania przenosi jego rocznik, nazwę i wyświetlaną cenę do notatki. Przy sprowadzeniu lub renowacji formularz zbiera rodzaj usługi, kategorię pojazdu i budżet. Każdy wariant daje warsztatowi inny, przydatny zestaw informacji."
-          }
-        ],
-        "en": [
-          {
-            "heading": "Three reasons to visit the same workshop",
-            "body": "A collector may want a listed vehicle, help finding a particular model or restoration work on a vehicle they own. Stock and price matter for the first enquiry. For the other two, the workshop needs a description of the work."
-          },
-          {
-            "heading": "Making stock comparable across markets",
-            "body": "Filters narrow the catalogue by vehicle category and status. Language and currency are independent, so a collector can read the listing in Norwegian and still compare displayed prices in euros, złoty or Norwegian kroner."
-          },
-          {
-            "heading": "Carrying the listing into the brief",
-            "body": "An enquiry from a listing includes the year, model and displayed price in its notes. For sourcing or restoration, the brief asks for the service, vehicle category and budget. The workshop can see which conversation the customer wants to have."
-          }
-        ],
-        "it": [
-          {
-            "heading": "Tre motivi per rivolgersi alla stessa officina",
-            "body": "Un collezionista può voler acquistare un veicolo in catalogo, trovare un modello particolare o restaurare un mezzo che possiede già. Nel primo caso contano disponibilità e prezzo. Negli altri due l’officina deve capire quale intervento è richiesto."
-          },
-          {
-            "heading": "Confrontare il catalogo in più mercati",
-            "body": "I filtri restringono il catalogo per categoria e stato del veicolo. Lingua e valuta sono indipendenti. Si può leggere un annuncio in norvegese e confrontare i prezzi in euro, złoty o corone norvegesi."
-          },
-          {
-            "heading": "Dall’annuncio alla richiesta",
-            "body": "Una richiesta da un annuncio include anno, modello e prezzo visualizzato. Per ricerca o restauro, il modulo chiede il servizio, la categoria del veicolo e il budget. L’officina capisce subito come impostare la risposta."
-          }
-        ]
-      },
-      "industry": {
-        "pl": "Motoryzacja klasyczna",
-        "en": "Classic vehicles",
-        "it": "Veicoli d’epoca"
-      },
-      "tool": {
-        "pl": "Katalog z briefem",
-        "en": "Inventory and enquiry builder",
-        "it": "Catalogo e modulo per le richieste"
-      },
-      "seoTopic": {
-        "pl": "Katalog klasyków",
-        "en": "Classic vehicle catalogue",
-        "it": "Catalogo dei veicoli classici"
-      }
-    },
-    {
       "id": "kubatura",
       "concept": true,
-      "num": "04",
+      "num": "03",
       "year": "2026",
       "categories": [
         "b2b",
@@ -398,9 +293,9 @@ window.WEB4BIZ_DATA = {
         "it": "Chi organizza il trasloco inserisce le quantità di arredi e attrezzature, controlla il volume e il peso e allega l’elenco al preventivo."
       },
       "tag": {
-        "pl": "04 · Logistyka B2B / Kalkulator Floty",
-        "en": "04 · B2B Logistics / Fleet Estimator",
-        "it": "04 · Logistica B2B / Calcolo del numero di mezzi"
+        "pl": "03 · Logistyka B2B / Kalkulator Floty",
+        "en": "03 · B2B Logistics / Fleet Estimator",
+        "it": "03 · Logistica B2B / Calcolo del numero di mezzi"
       },
       "technology": {
         "pl": "Alpine.js · SVG",
@@ -469,7 +364,7 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "gemba",
-      "num": "05",
+      "num": "04",
       "year": "2026",
       "categories": [
         "tools",
@@ -503,9 +398,9 @@ window.WEB4BIZ_DATA = {
         "it": "Il team descrive un problema operativo e il luogo in cui si verifica, consulta il metodo Lean suggerito e apre un piano per affrontarlo passo dopo passo."
       },
       "tag": {
-        "pl": "05 · Dodatkowe narzędzia / Lean & Six Sigma",
-        "en": "05 · Custom Web Tools / Lean & Six Sigma",
-        "it": "05 · Strumenti web personalizzati / Lean & Six Sigma"
+        "pl": "04 · Dodatkowe narzędzia / Lean & Six Sigma",
+        "en": "04 · Custom Web Tools / Lean & Six Sigma",
+        "it": "04 · Strumenti web personalizzati / Lean & Six Sigma"
       },
       "technology": {
         "pl": "React · Tailwind CSS",
@@ -575,7 +470,7 @@ window.WEB4BIZ_DATA = {
     {
       "id": "superagents",
       "concept": true,
-      "num": "06",
+      "num": "05",
       "year": "2026",
       "categories": [
         "b2b"
@@ -608,9 +503,9 @@ window.WEB4BIZ_DATA = {
         "it": "Un sito dimostrativo per la formazione dei call center. I team possono esplorare tre situazioni di esempio, scegliere i corsi e preparare una richiesta."
       },
       "tag": {
-        "pl": "06 · Contact center / B2B",
-        "en": "06 · Contact center / B2B",
-        "it": "06 · Contact center / B2B"
+        "pl": "05 · Contact center / B2B",
+        "en": "05 · Contact center / B2B",
+        "it": "05 · Contact center / B2B"
       },
       "technology": {
         "pl": "HTML · CSS · JavaScript",
@@ -681,7 +576,7 @@ window.WEB4BIZ_DATA = {
     {
       "id": "hauhaus",
       "concept": true,
-      "num": "07",
+      "num": "06",
       "year": "2026",
       "categories": [
         "brand"
@@ -714,9 +609,9 @@ window.WEB4BIZ_DATA = {
         "it": "Chi ha un cane indica esigenze, dieta e frequenza delle visite, sceglie un piano e trasferisce il profilo nel modulo per la prima visita."
       },
       "tag": {
-        "pl": "07 · Marka lokalna / Warszawa",
-        "en": "07 · Local service / Warsaw",
-        "it": "07 · Servizio locale / Varsavia"
+        "pl": "06 · Marka lokalna / Warszawa",
+        "en": "06 · Local service / Warsaw",
+        "it": "06 · Servizio locale / Varsavia"
       },
       "technology": {
         "pl": "HTML · CSS · Alpine.js",
@@ -786,7 +681,7 @@ window.WEB4BIZ_DATA = {
     {
       "id": "piec",
       "concept": true,
-      "num": "08",
+      "num": "07",
       "year": "2026",
       "categories": [
         "brand"
@@ -819,9 +714,9 @@ window.WEB4BIZ_DATA = {
         "it": "Una proposta per un forno artigianale a lievitazione naturale. Otto pagine uniscono un’identità visiva riconoscibile a un percorso semplice per scegliere cosa assaggiare."
       },
       "tag": {
-        "pl": "08 · Marka / Żywność",
-        "en": "08 · Brand / Food",
-        "it": "08 · Marca / Cibo"
+        "pl": "07 · Marka / Żywność",
+        "en": "07 · Brand / Food",
+        "it": "07 · Marca / Cibo"
       },
       "technology": {
         "pl": "HTML · CSS · JavaScript",
@@ -903,7 +798,7 @@ window.WEB4BIZ_DATA = {
     {
       "id": "more-dough",
       "concept": true,
-      "num": "09",
+      "num": "08",
       "year": "2026",
       "categories": [
         "brand",
@@ -937,9 +832,9 @@ window.WEB4BIZ_DATA = {
         "it": "Per una pizzeria immaginaria ho progettato un menù e un configuratore con cui scegliere quattro tranci e condividere la teglia con un link."
       },
       "tag": {
-        "pl": "09 · Gastronomia / Projekt koncepcyjny",
-        "en": "09 · Food & drink / Concept project",
-        "it": "09 · Ristorazione / Progetto concettuale"
+        "pl": "08 · Gastronomia / Projekt koncepcyjny",
+        "en": "08 · Food & drink / Concept project",
+        "it": "08 · Ristorazione / Progetto concettuale"
       },
       "technology": {
         "pl": "Astro · TypeScript · CSS",

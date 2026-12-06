@@ -285,14 +285,9 @@ for (const [lang, text] of [
   write(seo.path('404', lang), html);
 }
 
-for (const demo of ['hauhaus', 'kubatura', 'pmclassics']) {
+for (const demo of ['hauhaus', 'kubatura']) {
   const file = seo.path(demo, 'pl');
-  let html = read(file);
-  if (demo === 'pmclassics') {
-    const css = 'demos/pmclassics/assets/pmclassics.css';
-    const version = assetVersions([css])[css];
-    html = html.replace(/(href="assets\/pmclassics\.css)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + version + '"');
-  }
+  const html = read(file);
   write(file, html
     .replace(/\s*<link rel="alternate" hreflang="it"[^>]*>/, '')
     .replace('<link rel="alternate" hreflang="x-default"', '<link rel="alternate" hreflang="it" href="' + seo.metadata(demo, 'it').url + '">\n  <link rel="alternate" hreflang="x-default"')

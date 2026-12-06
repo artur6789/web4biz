@@ -102,14 +102,14 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=3e30f29fe10a"></script>
+  <script src="../../projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="../../assets/case-study.css?v=ecf0cd5a5d11">
-  <link rel="stylesheet" href="../../project-previews.css?v=03c3dbf5cced"/>
+  <link rel="stylesheet" href="../../project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="../../portfolio-layout.css?v=6a64b5a5349a"/>
-  <script src="../../project-previews.js?v=07dc7832f637"></script>
-  <script src="../../seo.js?v=5e2b3077444e"></script>
+  <script src="../../project-previews.js?v=73cc8e17b676"></script>
+  <script src="../../seo.js?v=7ca10601a6bd"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="../../assets/site-navigation.css?v=3cad60e0c836">
   <script src="../../assets/site-navigation.js?v=d584cb38bb49"></script>
@@ -128,7 +128,7 @@
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (9)</span></a><a href="../../index-en.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Packages</span></a><a href="../../about.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="../../index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (8)</span></a><a href="../../index-en.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Packages</span></a><a href="../../about.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="../../index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
         </nav>
         <div class="nav-actions">
           <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
@@ -194,7 +194,7 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="Mobile navigation">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (9)</span></a><a href="../../index-en.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Packages</span></a><a href="../../about.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="../../index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="../../projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="true" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (8)</span></a><a href="../../index-en.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Packages</span></a><a href="../../about.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="../../index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
         <a href="../../index-en.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span>Start a project</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
@@ -215,7 +215,7 @@
       <div class="masthead-top-bar">
         <a href="../../projects-en.html" :href="web4bizSeo.link('projects.html', lang)" class="back-link tactile">
           <span aria-hidden="true">←</span>
-          <span x-text="backProjectsLabel">All projects (9)</span>
+          <span x-text="backProjectsLabel">All projects (8)</span>
         </a>
 
         <div class="project-switcher" role="tablist" x-ref="switcherList" :aria-label="lang === 'it' ? &quot;Scegli il caso studio&quot; : lang === 'pl' ? 'Przełącz Case Study' : 'Switch Case Study'">
@@ -693,14 +693,14 @@
     </section>
 
     <!-- ═══ NEXT PROJECT BANNER ═══ -->
-    <a href="../../case-studies/pmclassics/en.html" :href="web4bizSeo.link('case-study.html?project=' + nextProjectId, lang)"
+    <a href="../../case-studies/kubatura/en.html" :href="web4bizSeo.link('case-study.html?project=' + nextProjectId, lang)"
        @click.prevent="selectProject(nextProjectId); window.scrollTo({top: 0, behavior: 'smooth'})"
        class="case-next">
       <span>
         <b x-text="lang === 'it' ? &quot;PROSSIMO CASO STUDIO&quot; : lang === 'pl' ? 'KOLEJNY PROJEKT CASE STUDY' : 'NEXT PROJECT CASE STUDY'">NEXT PROJECT CASE STUDY</b>
         <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
       </span>
-      <strong x-text="cases[nextProjectId].title[lang]">PM Classics - Classic Vehicle Restoration &amp; Garage</strong>
+      <strong x-text="cases[nextProjectId].title[lang]">KUBATURA - Zero-Downtime Corporate Office Relocation</strong>
     </a>
 
   </main>

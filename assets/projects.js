@@ -3,7 +3,6 @@ function projectsPageApp() {
       const sharedProjects = shared.projects || [
         { id: 'adremt2', categories: ['b2b', 'tools'] },
         { id: 'ckadrem', categories: ['b2b'] },
-        { id: 'pmclassics', categories: ['tools'] },
         { id: 'kubatura', categories: ['b2b', 'tools'] },
         { id: 'gemba', categories: ['tools', 'react'] }
       ];
