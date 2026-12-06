@@ -111,13 +111,6 @@
       <div class="pv-ck-actions"><b>${t('Umów konsultację', 'Book a consultation', "Prenota una consultazione")}</b><span>${t('Oferta dla NGO', 'For non-profits', "Per no-profit")}</span></div>`;
   }
 
-  function classics(t) {
-    return `${row('PM Classics', 'PL · EN · NO')}
-      <div class="pv-pm-copy"><small>${t('Sztuka renowacji', 'The art of restoration', "L'arte del restauro")}</small>
-        <strong>${t('Drugie życie', 'A new life for', "Una nuova vita per")}<br><em>${t('klasyków.', 'the classics.', "i classici.")}</em></strong></div>
-      ${row(t('Wirtualny garaż', 'Virtual garage', "Garage virtuale"), 'EUR · PLN · NOK')}`;
-  }
-
   function superagents(t) {
     return `<div class="pv-superagents-copy">
       <small>Superagents</small>
@@ -151,7 +144,7 @@
   }
 
   const render = new Map([
-    ['adremt2', route], ['ckadrem', accounting], ['pmclassics', classics],
+    ['adremt2', route], ['ckadrem', accounting],
     ['kubatura', kubatura], ['gemba', gemba], ['superagents', superagents],
     ['hauhaus', daycare], ['piec', piec], ['more-dough', moreDough]
   ]);

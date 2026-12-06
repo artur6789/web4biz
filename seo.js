@@ -38,14 +38,8 @@ const web4bizSeo = (() => {
       en: ['KUBATURA - office moves and load calculator', 'Plan an office or archive move. Add items, estimate load volume and weight, and prepare a request for an on-site survey.'],
       it: ["KUBATURA – Traslochi per uffici e calcolo del carico", "Organizza il trasloco di un ufficio o archivio. Aggiungi le attrezzature, stima volume e peso del carico e prepara una richiesta di sopralluogo."]
     },
-    pmclassics: {
-      pl: ['PM Classics - renowacja i import klasyków', 'Przeglądaj klasyczne samochody i motocykle PM Classics, porównaj ceny w dostępnych walutach i przygotuj zapytanie o import lub renowację.'],
-      en: ['PM Classics - classic vehicle restoration and import', 'Browse classic cars and motorcycles, compare prices in your currency and prepare a restoration or import brief for PM Classics.'],
-      it: ["PM Classics – Restauro e importazione di veicoli d’epoca", "Sfoglia le auto e le moto d’epoca, confronta i prezzi nella tua valuta e prepara una richiesta di restauro o importazione."],
-      no: ['PM Classics - restaurering og import av klassikere', 'Se klassiske biler og motorsykler, sjekk priser i ønsket valuta og send en forespørsel om restaurering eller import til PM Classics.']
-    }
   };
-  const languages = page => page === 'pmclassics' ? ['pl', 'en', 'it', 'no'] : ['pl', 'en', 'it'];
+  const languages = ['pl', 'en', 'it'];
   const caseFile = (project, lang) => 'case-studies/' + project + '/' + lang + '.html';
   const casePattern = /^case-([a-z0-9-]+)-(pl|en)\.html$/;
   const nestedCasePattern = /(?:^|\/)case-studies\/([a-z0-9-]+)\/(pl|en|it)\.html$/;
@@ -53,7 +47,7 @@ const web4bizSeo = (() => {
     if (typeof location === 'undefined' || /^(?:[a-z]+:|\/|#)/i.test(href)) return href;
     return nestedCasePattern.test(location.pathname) ? '../../' + href : href;
   }
-  const demoPages = new Set(['superagents', 'hauhaus', 'kubatura', 'pmclassics']);
+  const demoPages = new Set(['superagents', 'hauhaus', 'kubatura']);
   function demoPage(pathname) {
     const slug = pathname.match(/(?:^|\/)demos\/([\w-]+)\/(?:index\.html)?$/)?.[1];
     return demoPages.has(slug) ? slug : null;
@@ -77,14 +71,13 @@ const web4bizSeo = (() => {
   }
   function language() {
     const current = route();
-    const supported = languages(current.page);
     const requested = new URLSearchParams(location.search).get('lang');
-    if (supported.includes(requested)) return requested;
+    if (languages.includes(requested)) return requested;
     if (current.lang) return current.lang;
     if (current.page === 'index' || current.page === 'projects') return 'pl';
     try {
-      const saved = localStorage.getItem(current.page === 'pmclassics' ? 'pmc_lang' : 'lang');
-      return supported.includes(saved) ? saved : 'pl';
+      const saved = localStorage.getItem('lang');
+      return languages.includes(saved) ? saved : 'pl';
     } catch { return 'pl'; }
   }
   function path(page, lang, project) {
@@ -136,8 +129,8 @@ const web4bizSeo = (() => {
     return {
       title: entry[0] + ' | ' + brand,
       description: (project?.concept ? (lang === 'it' ? 'Progetto concettuale. ' : lang === 'pl' ? 'Projekt koncepcyjny. ' : 'Concept project. ') : '') + entry[1],
-      url: canonical(page, lang, project?.id), locale: { pl: 'pl_PL', en: 'en_GB', it: 'it_IT', no: 'nb_NO' }[lang],
-      alternates: Object.fromEntries(languages(page).map(code => [code, canonical(page, code, project?.id)]))
+      url: canonical(page, lang, project?.id), locale: { pl: 'pl_PL', en: 'en_GB', it: 'it_IT' }[lang],
+      alternates: Object.fromEntries(languages.map(code => [code, canonical(page, code, project?.id)]))
     };
   }
   function caseSchema(project, lang) {
