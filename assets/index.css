@@ -914,6 +914,13 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+    @media (760px <= width <= 1060px) {
+      .work-process-steps > .wp-card--01 {
+        grid-column: span 4;
+        justify-content: flex-start;
+      }
+      .wp-card--02 { grid-column: span 8; }
+    }
     @media (max-width: 600px) {
       .work-process-steps {
         grid-template-columns: minmax(0, 1fr);
