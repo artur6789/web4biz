@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=9910e7aabade">
+  <link rel="stylesheet" href="assets/index.css?v=1b95af5a6c0a">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
@@ -470,10 +470,10 @@
       <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px;">
         <div>
           <p class="section-kicker" x-text="lang === 'it' ? &quot;02 / SCEGLI LA SOLUZIONE PER LA TUA AZIENDA&quot; : lang === 'pl' ? '02 / WYBIERZ WARIANT DLA SWOJEJ FIRMY' : '02 / CHOOSE YOUR PROJECT TIER'">02 / CHOOSE YOUR PROJECT TIER</p>
-          <h2 class="section-title" x-text="lang === 'it' ? &quot;Tre modi per realizzare il tuo progetto.&quot; : lang === 'pl' ? 'Trzy proste pakiety projektowe.' : 'Three clear ways to build.'">Three clear ways to build.</h2>
+          <h2 class="section-title" x-text="lang === 'it' ? &quot;Tre soluzioni per il tuo progetto.&quot; : lang === 'pl' ? 'Trzy pakiety projektowe.' : 'Three ways to build.'">Three ways to build.</h2>
         </div>
         <p style="max-width:400px; margin:0; color:var(--muted); font-size:14px; line-height:1.6;"
-          x-text="lang === 'it' ? &quot;Apri un pacchetto per scoprire cosa include e vedere un progetto di esempio.&quot; : lang === 'pl' ? 'Rozwiń pakiet, by zobaczyć zakres i przykład realizacji.' : 'Open a package to see the scope and an example project.'">Open a package to see the scope and an example project.</p>
+          x-text="lang === 'it' ? &quot;Confronta cosa include ogni soluzione. Apri i dettagli per vedere un esempio.&quot; : lang === 'pl' ? 'Porównaj, co dostajesz na start. Rozwiń zakres, by zobaczyć szczegóły i przykład.' : 'Compare what each package includes. Open the scope for details and an example.'">Compare what each package includes. Open the scope for details and an example.</p>
       </div>
 
       <div class="tier-grid">
@@ -481,12 +481,13 @@
           <article class="tier-card" :class="{ 'is-selected': selectedTier === tier.id, 'is-open': openTier === tier.id }">
             <button type="button" class="tier-select" :aria-pressed="selectedTier === tier.id"
               :aria-label="t.tierSelect + ' ' + tier.title[lang]" @click="selectedTier = selectedTier === tier.id ? '' : tier.id"></button>
-            <div class="tier-meta">
-              <span class="tier-badge" x-text="tier.badge[lang]"></span>
-              <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
-            </div>
+            <p class="tier-timeline tabular" x-text="tier.timeline[lang]"></p>
             <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
             <p class="tier-description" x-text="tier.desc[lang]"></p>
+            <p class="tier-deliverable">
+              <strong x-text="t.tierDeliverable">What you get</strong>
+              <span x-text="tier.deliverable[lang]"></span>
+            </p>
             <div class="tier-actions">
               <button type="button" class="tier-trigger" :aria-expanded="openTier === tier.id"
                 :aria-controls="'tier-scope-' + tier.id" :aria-describedby="'tier-title-' + tier.id" @click="openTier = openTier === tier.id ? '' : tier.id">
@@ -504,7 +505,10 @@
                   <li><i aria-hidden="true">✓</i><span x-text="bullet"></span></li>
                 </template>
               </ul>
-              <p class="tier-example" x-text="tier.example[lang]"></p>
+              <p class="tier-example">
+                <a :href="web4bizSeo.link('case-study.html?project=' + tier.example.id, lang)"
+                  x-text="t.tierExample + ' – ' + tier.example.name"></a>
+              </p>
             </div>
           </article>
         </template>
@@ -618,6 +622,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=b2a85d1168e1"></script>
+  <script src="assets/index.js?v=8ecce1d3daab"></script>
 </body>
 </html>
