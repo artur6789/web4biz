@@ -32,59 +32,73 @@ document.addEventListener('DOMContentLoaded', () => {
         tiers: [
           {
             id: 'seo-landing',
-            badge: { pl: 'SZYBKI START', en: 'QUICK START', it: 'PARTENZA RAPIDA' },
             timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: 'Tempi: circa 2 settimane' },
-            title: { pl: 'Strona wizytówka', en: 'Small Business Website', it: 'Sito vetrina' },
+            title: { pl: 'Strona firmowa', en: 'Business website', it: 'Sito aziendale' },
             desc: {
-              pl: 'Prosta strona, która pokazuje, czym zajmuje się Twoja firma i jak się z Tobą skontaktować. Wybierz landing page albo witrynę z maksymalnie trzema podstronami w jednym języku.',
-              en: 'A straightforward website that shows what your business does and how to get in touch. Choose a landing page or a site with up to three pages in one language.',
-              it: 'Un sito semplice che presenta la tua attività e spiega come contattarti. Puoi scegliere una landing page oppure un sito fino a tre pagine in una lingua.'
+              pl: 'Gdy chcesz jasno pokazać swoją ofertę i ułatwić klientom kontakt.',
+              en: 'Show customers what you offer and make it easy to get in touch.',
+              it: 'Presenta la tua offerta in modo chiaro e facilita il contatto con i clienti.'
+            },
+            deliverable: {
+              pl: 'Landing page lub strona z maks. trzema podstronami w jednym języku.',
+              en: 'A landing page or a website with up to three subpages in one language.',
+              it: 'Una landing page o un sito con un massimo di tre pagine interne, in una lingua.'
             },
             bullets: {
-              pl: ['Projekt i wdrożenie strony dopasowanej do telefonu i komputera', 'Formularz kontaktowy i podstawy technicznego SEO', 'Publikacja na Twojej domenie'],
+              pl: ['Projekt i wdrożenie na telefon i komputer', 'Formularz kontaktowy i podstawy technicznego SEO', 'Publikacja na Twojej domenie'],
               en: ['Design and build for mobile and desktop', 'Contact form and technical SEO basics', 'Launch on your domain'],
               it: ['Progettazione e sviluppo per smartphone e desktop', 'Modulo di contatto e basi di SEO tecnica', 'Pubblicazione sul tuo dominio']
             },
-            example: { pl: 'Przykład: ck-adrem.pl', en: 'Example: ck-adrem.pl', it: 'Esempio: ck-adrem.pl' }
+            example: { id: 'ckadrem', name: 'CK Ad Rem' }
           },
           {
             id: 'tools',
-            badge: { pl: 'NAJCZĘŚCIEJ WYBIERANY', en: 'MOST POPULAR', it: 'IL PIÙ SCELTO' },
             timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: 'Tempi: 2–3 settimane' },
-            title: { pl: 'Strona z narzędziem', en: 'Website with an Interactive Tool', it: 'Sito con uno strumento interattivo' },
+            title: { pl: 'Strona z narzędziem', en: 'Website with a tool', it: 'Sito con strumento interattivo' },
             desc: {
-              pl: 'Strona ofertowa z jednym narzędziem. Klient sam dobiera usługę albo sprawdza orientacyjny koszt, a w zapytaniu przesyła Ci od razu potrzebne dane.',
-              en: 'A website with one interactive tool. Customers can choose a service or get a cost estimate and send you the details with their enquiry.',
-              it: 'Un sito che presenta la tua offerta e include uno strumento interattivo. I clienti possono scegliere un servizio o stimare il costo e inviarti subito i dati nella richiesta.'
+              pl: 'Gdy klient chce sprawdzić orientacyjny koszt lub dobrać usługę przed kontaktem.',
+              en: 'Let customers estimate a cost or choose a service before getting in touch.',
+              it: 'Permetti ai clienti di stimare il costo o scegliere un servizio prima di contattarti.'
+            },
+            deliverable: {
+              pl: 'Strona ofertowa i jedno narzędzie, np. kalkulator, konfigurator lub formularz doboru usługi.',
+              en: 'A website and one interactive tool, such as a calculator, configurator or service selector.',
+              it: 'Un sito e uno strumento interattivo, come un calcolatore, un configuratore o una guida alla scelta del servizio.'
             },
             bullets: {
-              pl: ['Strona ofertowa z formularzem i podstawami SEO', 'Jedno narzędzie, np. kalkulator, konfigurator albo formularz doboru usługi', 'Wynik lub wybrane parametry dołączane do zapytania'],
-              en: ['A website with a contact form and SEO basics', 'One tool, such as a calculator, configurator or service selector', 'The result or selected options included in the enquiry'],
-              it: ['Sito con modulo di contatto e basi di SEO', 'Uno strumento, ad esempio un calcolatore, un configuratore o una guida alla scelta del servizio', 'Risultato o opzioni scelte allegati alla richiesta']
+              pl: ['Strona ofertowa z formularzem i podstawami SEO', 'Reguły narzędzia dopasowane do Twojej oferty', 'Wynik lub wybrane opcje dołączane do zapytania'],
+              en: ['Website with a contact form and SEO basics', 'Tool rules tailored to your services', 'The result or selected options travel with the enquiry'],
+              it: ['Sito con modulo di contatto e basi di SEO', 'Regole dello strumento adattate alla tua offerta', 'Risultato o opzioni scelte inclusi nella richiesta']
             },
-            example: { pl: 'Przykłady: KUBATURA / adremt2.pl', en: 'Examples: KUBATURA / adremt2.pl', it: 'Esempi: KUBATURA / adremt2.pl' }
+            example: { id: 'kubatura', name: 'KUBATURA' }
           },
           {
             id: 'react-app',
-            badge: { pl: 'APLIKACJA NA ZAMÓWIENIE', en: 'CUSTOM APP', it: 'APP SU MISURA' },
             timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: 'Tempi: 3–4 settimane' },
-            title: { pl: 'Aplikacja do konkretnego zadania', en: 'Web App for a Specific Task', it: 'App web per un’attività specifica' },
+            title: { pl: 'Aplikacja na zamówienie', en: 'Custom web app', it: 'App web su misura' },
             desc: {
-              pl: 'Przenieś do przeglądarki jedno zadanie, które dziś zajmuje zespołowi czas. Na przykład pracownik opisuje problem, odpowiada na kilka pytań i dostaje gotową listę działań do wykonania.',
-              en: 'Move one time-consuming task into a web app. For example, a team member describes a problem, answers a few questions and gets a checklist of what to do next.',
-              it: 'Porta nel browser un’attività che oggi richiede tempo al tuo team. Per esempio, un collaboratore descrive un problema, risponde a qualche domanda e ottiene una lista di azioni da fare.'
+              pl: 'Gdy zespół powtarza to samo zadanie, np. zbiera informacje i układa plan działania.',
+              en: 'Give your team one place to complete a recurring task, such as turning inputs into an action plan.',
+              it: 'Dai al tuo team uno strumento per svolgere un’attività ricorrente, come passare dalla raccolta dei dati a un piano d’azione.'
+            },
+            deliverable: {
+              pl: 'Aplikacja w przeglądarce do jednego zadania, od wpisania danych po gotowy wynik.',
+              en: 'A working browser app for one task, from entering information to getting a result.',
+              it: 'Un’app da usare nel browser per una sola attività, dall’inserimento dei dati al risultato.'
             },
             bullets: {
-              pl: ['Projekt i wdrożenie jednej ścieżki, od wpisania informacji do wyniku', 'Pytania, reguły i ekran wyniku dopasowane do Twojego zadania', 'Uruchomienie działającej aplikacji w przeglądarce', 'Konta użytkowników, historia i integracje wyceniane osobno'],
-              en: ['Design and build one flow from input to result', 'Questions, rules and a result screen tailored to the task', 'Launch a working app that runs in the browser', 'User accounts, saved history and integrations are quoted separately'],
-              it: ['Progettazione e sviluppo di un percorso, dall’inserimento dei dati al risultato', 'Domande, regole e schermata del risultato adatte all’attività', 'Pubblicazione di un’app utilizzabile nel browser', 'Account, storico e integrazioni con preventivo separato']
+              pl: ['Ekrany, pytania i reguły dopasowane do procesu', 'Ekran wyniku, np. lista kroków do wykonania', 'Konta użytkowników, historia i integracje ustalane osobno'],
+              en: ['Screens, questions and rules tailored to the task', 'A result screen, such as a checklist of next steps', 'User accounts, saved history and integrations scoped separately'],
+              it: ['Schermate, domande e regole adatte all’attività', 'Una schermata con il risultato, ad esempio un elenco di passi da seguire', 'Account, storico e integrazioni da concordare a parte']
             },
-            example: { pl: 'Przykład: 玄 GEMBA', en: 'Example: 玄 GEMBA', it: 'Esempio: 玄 GEMBA' }
+            example: { id: 'gemba', name: 'GEMBA' }
           }
         ],
 
         copy: {
           pl: {
+            tierDeliverable: 'W pakiecie',
+            tierExample: 'Zobacz realizację',
             tierOpenScope: 'Zobacz zakres',
             tierCloseScope: 'Zwiń zakres',
             tierQuote: 'Zapytaj',
@@ -106,6 +120,8 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Cztery projekty. Różne branże i wyzwania. Każdy z nich łączy czytelny projekt z konkretnym celem biznesowym.'
           },
           en: {
+            tierDeliverable: 'What you get',
+            tierExample: 'See the case study',
             tierOpenScope: 'View scope',
             tierCloseScope: 'Hide scope',
             tierQuote: 'Enquire',
@@ -127,6 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Four projects across different industries and challenges. Each pairs a clear experience with a specific business goal.'
           },
           it: {
+            tierDeliverable: 'Cosa include',
+            tierExample: 'Vedi il caso di studio',
             tierOpenScope: 'Vedi i dettagli',
             tierCloseScope: 'Nascondi i dettagli',
             tierQuote: 'Chiedi',

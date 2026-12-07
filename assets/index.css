@@ -646,7 +646,7 @@
       --tier-trail: #93ba36;
       position: relative;
       isolation: isolate;
-      grid-row: 1 / span var(--tier-rows, 4);
+      grid-row: 1 / span var(--tier-rows, 5);
       display: grid;
       grid-template-rows: subgrid;
       min-width: 0;
@@ -656,7 +656,7 @@
       background: var(--surface);
       transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
-    .tier-card.is-open { --tier-rows: 5; }
+    .tier-card.is-open { --tier-rows: 6; }
     :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
       --tier-glow: var(--accent);
       --tier-streak: color-mix(in srgb, var(--accent) 32%, white);
@@ -709,28 +709,24 @@
       -webkit-tap-highlight-color: transparent;
     }
     .tier-select:active { background: color-mix(in srgb, var(--tier-glow) 5%, transparent); }
-    .tier-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+    .tier-timeline {
+      margin: 0;
       align-self: start;
-      justify-content: space-between;
-      gap: 5px 12px;
-      color: var(--muted);
-      font: 600 0.72rem/1.45 var(--mono);
+      color: var(--signal);
+      font: 600 .75rem/1.45 var(--mono);
     }
-    .tier-badge { border-radius: var(--btn-radius); }
-    .tier-timeline { color: var(--signal); }
     .tier-title {
       margin: 16px 0 8px;
       font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
       letter-spacing: -0.035em;
     }
     .tier-description {
-      margin: 0 0 20px;
+      margin: 0 0 14px;
       color: var(--muted);
       font: 400 .9375rem/1.55 var(--sans);
     }
+    .tier-deliverable { margin: 0 0 20px; color: var(--ink); font: 500 .9rem/1.5 var(--sans); }
+    .tier-deliverable strong { display: block; margin-bottom: 4px; font-size: .8125rem; }
     .tier-actions {
       display: flex;
       align-items: center;
@@ -819,7 +815,18 @@
     }
     .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
     .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
-    .tier-example { margin: 0; color: var(--muted); font: 500 .72rem/1.45 var(--mono); }
+    .tier-example { margin: 0; }
+    .tier-example a {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font: 600 .875rem/1.4 var(--sans);
+      text-underline-offset: .22em;
+    }
+    .tier-example a:hover { color: var(--signal); }
     @media (max-width: 860px) {
       .tier-grid { grid-template-columns: 1fr; gap: 12px; }
       .tier-card { grid-row: auto; grid-template-rows: none; }
