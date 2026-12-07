@@ -621,82 +621,93 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════
-       6. OFERTA
+       6. PROCES WSPÓŁPRACY
        ═══════════════════════════════════════════════════════════════════ */
-    .services-section {
-      background: var(--bg-alt);
-      border-block: 1px solid var(--line);
+    .work-process {
+      --process-bg: #26362b;
+      --process-ink: #f5f6ef;
+      --process-muted: #d3ded2;
+      --process-accent: #d8fa52;
+      --process-line: rgb(245 246 239 / 24%);
+      --process-grid: rgb(245 246 239 / 5%);
+      position: relative;
+      isolation: isolate;
+      color: var(--process-ink);
+      border-block: 1px solid var(--process-line);
+      background-color: var(--process-bg);
+      background-image: linear-gradient(var(--process-grid) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--process-grid) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
-    .offer-title { margin-bottom: clamp(26px, 4vw, 52px); }
-    .offer-row {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: clamp(22px, 5vw, 80px);
-      padding-block: clamp(30px, 4.5vw, 58px);
-      border-top: 1px solid var(--line);
+    [data-theme="forest"] .work-process {
+      --process-bg: #28372b;
+      --process-accent: #ecd39e;
     }
-    .offer-heading h3 {
-      max-width: 20ch;
-      margin: 0 0 14px;
-      color: var(--ink);
-      font: 600 clamp(1.7rem, 3.6vw, 3.2rem)/1.07 var(--display);
-      letter-spacing: -.05em;
+    [data-theme="bento"] .work-process {
+      --process-bg: #14232b;
+      --process-muted: #d3e1ea;
+      --process-accent: #82eafa;
+    }
+    .work-process .section-kicker { color: var(--process-accent); }
+    .work-process .section-title {
+      max-width: 23ch;
+      color: var(--process-ink);
+      font-size: clamp(2.3rem, 5.1vw, 4.65rem);
       text-wrap: balance;
     }
-    .offer-heading p, .offer-items p, .offer-care p {
-      max-width: 62ch;
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-    .offer-heading p { max-width: 43ch; }
-    .offer-heading .offer-technology { margin-top: 16px; font-size: .9rem; }
-    .offer-items {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .work-process-steps {
       display: grid;
-      gap: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(16px, 2.4vw, 32px);
+      list-style: none;
+      padding: 0;
+      margin: clamp(28px, 4vw, 54px) 0;
     }
-    .offer-items h4 {
-      margin: 0 0 4px;
-      color: var(--ink);
-      font: 700 1.075rem/1.3 var(--sans);
+    .work-process-steps li {
+      min-width: 0;
+      border-top: 1px solid var(--process-line);
+      padding-top: 16px;
     }
-    .offer-example {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin-top: 8px;
-      color: var(--ink);
-      text-underline-offset: .23em;
-      text-decoration: underline;
-      font: 650 .9rem/1.35 var(--sans);
-    }
-    .offer-example:hover { color: var(--signal); }
-    .offer-use-cases { gap: 16px; }
-    .offer-use-cases li + li { padding-top: 16px; border-top: 1px solid var(--line); }
-    .offer-use-cases .offer-example { margin-top: 3px; }
-    .offer-care {
+    .work-process-meta {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px 30px;
-      padding: clamp(18px, 3vw, 32px);
-      border: 1px solid var(--line);
-      border-radius: var(--card-radius);
-      background: var(--surface);
+      align-items: baseline;
+      gap: 6px 12px;
+      min-height: 1.65rem;
+      margin-bottom: 12px;
+      font: 600 .8125rem/1.5 var(--mono);
+      color: var(--process-muted);
     }
-    .offer-care h3 {
-      margin: 0 0 6px;
-      font: 600 clamp(1.24rem, 2vw, 1.65rem)/1.2 var(--display);
+    .work-process-meta [aria-hidden] { color: var(--process-accent); }
+    .work-process-steps h3 {
+      margin: 0 0 8px;
+      font: 600 clamp(1.25rem, 1.8vw, 1.55rem)/1.18 var(--display);
       letter-spacing: -.025em;
     }
-    .offer-care .btn-primary { min-height: 44px; text-align: center; }
-    @media (max-width: 760px) {
-      .offer-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .work-process-steps p, .work-process-note {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--process-muted);
+    }
+    .work-process-note {
+      border-top: 1px solid var(--process-line);
+      padding-top: 18px;
+    }
+    .work-process-note a {
+      color: var(--process-ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+    .work-process-note a:hover { color: var(--process-accent); }
+    .work-process-note a:focus-visible { outline-color: var(--process-accent); }
+    @media (max-width: 1040px) {
+      .work-process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .work-process-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .work-process-meta { margin-bottom: 6px; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -854,7 +865,7 @@
       .ck-mini-nav { padding: 0 14px; font-size: 9.5px; }
       .ck-mini-nav span:last-child { display: none; }
 
-      /* Filtry, karty projektów, oferta i kontakt */
+      /* Filtry, karty projektów, proces i kontakt */
       .project-grid { grid-template-columns: 1fr; }
       .project-grid .project-card { grid-column: 1; }
       .project-grid .project-art-box { height: 250px; min-height: 250px; flex-basis: 250px; }

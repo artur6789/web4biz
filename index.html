@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=1f113d79dc34">
+  <link rel="stylesheet" href="assets/index.css?v=0327d10f0868">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
@@ -117,7 +117,7 @@
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Główna nawigacja">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Oferta</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
           <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
@@ -162,8 +162,8 @@
             </button>
           </div>
 
-          <a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" class="nav-cta tactile">
-            <span>Opowiedz o projekcie</span>
+          <a href="index.html#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="nav-cta tactile">
+            <span>Wyceń projekt</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
 
@@ -183,9 +183,9 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="Menu mobilne">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Oferta</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
-        <a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span>Opowiedz o projekcie</span>
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+        <a href="index.html#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+          <span>Wyceń projekt</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
         </a>
       </nav>
@@ -463,72 +463,46 @@
     </div>
   </section>
 
-  <!-- ═══ SECTION 04: OFERTA ═══ -->
-  <section class="services-section section-pad" id="estimator" aria-labelledby="offer-title">
+  <!-- ═══ SECTION 04: PROCES WSPÓŁPRACY ═══ -->
+  <section class="work-process section-pad" id="estimator" aria-labelledby="process-title">
     <div class="page-wrap">
-      <h2 class="section-title offer-title" id="offer-title" x-text="t.offer.title">Co mogę dla Ciebie zbudować</h2>
+      <p class="section-kicker" x-text="t.process.kicker">02 / WSPÓŁPRACA</p>
+      <h2 class="section-title" id="process-title" x-text="t.process.title">Jak pracuję: od problemu do działania</h2>
 
-      <article class="offer-row" aria-labelledby="offer-sites-title">
-        <div class="offer-heading">
-          <h3 id="offer-sites-title" x-text="t.offer.sitesTitle">Strony internetowe dla firm</h3>
-          <p x-text="t.offer.sitesIntro">Uporządkuję ofertę tak, żeby klient znalazł usługę dla siebie, zobaczył realizacje i wiedział, jak się skontaktować.</p>
-          <p class="offer-technology" x-text="t.offer.sitesTech">Astro generuje podstrony, np. menu i karty smaków w More Dough. SEO techniczne obejmuje nagłówki, metadane i mapę witryny.</p>
-        </div>
-        <div>
-          <ul class="offer-items">
-            <li>
-              <h4 x-text="t.offer.landingTitle">Landing page lub wizytówka</h4>
-              <p x-text="t.offer.landingText">Jedna strona dla konkretnej usługi, kampanii albo firmy, która potrzebuje prostego startu.</p>
-            </li>
-            <li>
-              <h4 x-text="t.offer.companyTitle">Strona firmowa z podstronami</h4>
-              <p x-text="t.offer.companyText">Osobne strony dla usług, miejsce na realizacje i odpowiedzi na pytania klientów. Przy różnych grupach odbiorców mogę przygotować osobne ścieżki.</p>
-            </li>
-            <li>
-              <h4 x-text="t.offer.languagesTitle">Strona wielojęzyczna</h4>
-              <p x-text="t.offer.languagesText">Osobne wersje językowe z nawigacją i formularzami w każdym języku. Zakres tłumaczeń ustalamy przed startem.</p>
-            </li>
-          </ul>
-          <a class="offer-example" href="case-studies/ckadrem/pl.html" :href="web4bizSeo.link('case-study.html?project=ckadrem', lang)"
-            x-text="t.offer.sitesExample">CK Ad Rem · osobne ścieżki dla firm i organizacji</a>
-        </div>
-      </article>
+      <ol class="work-process-steps" role="list">
+        <li>
+          <div class="work-process-meta">
+            <span aria-hidden="true">01</span>
+            <span x-text="t.process.callTime">30 min</span>
+          </div>
+          <h3 x-text="t.process.callTitle">Rozmowa i diagnoza</h3>
+          <p x-text="t.process.callText">Ustalamy, co chcesz usprawnić i jaki efekt ma dać projekt.</p>
+        </li>
+        <li>
+          <div class="work-process-meta">
+            <span aria-hidden="true">02</span>
+            <span x-text="t.process.scopeTime">48 h od rozmowy</span>
+          </div>
+          <h3 x-text="t.process.scopeTitle">Zakres, prototyp i wycena</h3>
+          <p x-text="t.process.scopeText">Pokazuję wstępny prototyp i proponuję zakres wraz z indywidualną wyceną.</p>
+        </li>
+        <li>
+          <div class="work-process-meta"><span aria-hidden="true">03</span></div>
+          <h3 x-text="t.process.buildTitle">Budowa w tygodniowych paczkach</h3>
+          <p x-text="t.process.buildText">Co tydzień pokazuję gotowy fragment. Twoje uwagi pomagają ustalić kolejny krok.</p>
+        </li>
+        <li>
+          <div class="work-process-meta"><span aria-hidden="true">04</span></div>
+          <h3 x-text="t.process.launchTitle">Wdrożenie na Twojej domenie</h3>
+          <p x-text="t.process.launchText">Publikuję projekt, sprawdzam kluczowe funkcje i przekazuję wskazówki do obsługi.</p>
+        </li>
+      </ol>
 
-      <article class="offer-row" aria-labelledby="offer-tools-title">
-        <div class="offer-heading">
-          <h3 id="offer-tools-title" x-text="t.offer.toolsTitle">Kalkulatory, konfiguratory i aplikacje webowe</h3>
-          <p x-text="t.offer.toolsIntro">Buduję je na podstawie danych i reguł, których już używasz. Mogą działać na stronie dla klientów albo osobno, dla Twojego zespołu.</p>
-          <p class="offer-technology" x-text="t.offer.toolsTech">Alpine.js do kalkulatorów na stronie. React do aplikacji z kilkoma ekranami, Tailwind CSS do spójnego wyglądu tych ekranów.</p>
-        </div>
-        <ul class="offer-items offer-use-cases">
-          <li>
-            <h4 x-text="t.offer.routeTitle">Zbierz dane do zapytania o transport</h4>
-            <p x-text="t.offer.routeText">Klient wybiera cel na mapie, sprawdza trasę z Warszawy i dołącza ją do zapytania o przewóz.</p>
-            <a class="offer-example" href="case-studies/adremt2/pl.html" :href="web4bizSeo.link('case-study.html?project=adremt2', lang)"
-              x-text="t.offer.routeExample">Zobacz AD REM T2</a>
-          </li>
-          <li>
-            <h4 x-text="t.offer.loadTitle">Oszacuj liczbę kursów przed przeprowadzką</h4>
-            <p x-text="t.offer.loadText">Klient wpisuje wyposażenie biura. Kalkulator liczy objętość i masę, szacuje liczbę kursów i przygotowuje listę do wyceny.</p>
-            <a class="offer-example" href="case-studies/kubatura/pl.html" :href="web4bizSeo.link('case-study.html?project=kubatura', lang)"
-              x-text="t.offer.loadExample">Zobacz KUBATURĘ</a>
-          </li>
-          <li>
-            <h4 x-text="t.offer.planTitle">Zamień opis problemu w plan działania</h4>
-            <p x-text="t.offer.planText">Pracownik opisuje problem z produkcji. Aplikacja sugeruje metodę Lean i pomaga przejść od diagnozy do kolejnych kroków.</p>
-            <a class="offer-example" href="case-studies/gemba/pl.html" :href="web4bizSeo.link('case-study.html?project=gemba', lang)"
-              x-text="t.offer.planExample">Zobacz GEMBA</a>
-          </li>
-        </ul>
-      </article>
-
-      <div class="offer-care">
-        <div>
-          <h3 x-text="t.offer.careTitle">Hosting i opieka po wdrożeniu</h3>
-          <p x-text="t.offer.careText">Pomogę dobrać hosting, podłączyć domenę i uruchomić projekt. Zakres późniejszej opieki, sprawdzania działania strony i zmian ustalamy przed startem.</p>
-        </div>
-        <a class="btn-primary tactile" href="#contact" x-text="t.offer.action">Opowiedz o projekcie</a>
-      </div>
+      <p class="work-process-note">
+        <span x-text="t.process.note">Projektuję proste strony, narzędzia ofertowe i dedykowane aplikacje.</span>
+        <a href="#contact-form" x-text="t.process.action">Napisz, co chcesz usprawnić.</a>
+        <span x-text="t.process.reply">Odpowiem w ciągu 24 h w dni robocze.</span>
+      </p>
     </div>
   </section>
 
@@ -584,7 +558,7 @@
         </div>
       </div>
 
-      <form @submit.prevent="sendMail()" style="display:flex; flex-direction:column; gap:20px; padding-top:16px;">
+      <form id="contact-form" tabindex="-1" @submit.prevent="sendMail()" style="display:flex; flex-direction:column; gap:20px; padding-top:16px;">
         <!-- Ukryte pole antyspamowe (Honeypot) -->
         <input type="text" x-model="form.honey" style="display:none;" tabindex="-1" autocomplete="off"/>
 
@@ -599,7 +573,7 @@
         </label>
 
         <label style="display:flex; flex-direction:column; gap:6px; font:500 10.5px var(--mono); text-transform:uppercase;">
-          <span x-text="t.offer.message">Opis projektu</span>
+          <span x-text="t.projectDescription">Opis projektu</span>
           <textarea rows="4" class="contact-input" x-model="form.message" :placeholder="lang === 'it' ? &quot;Raccontami brevemente il tuo progetto…&quot; : lang === 'pl' ? 'Napisz kilka słów o swoim projekcie...' : 'Tell me briefly about your project...'" required></textarea>
         </label>
 
@@ -637,6 +611,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=3d68372cfa80"></script>
+  <script src="assets/index.js?v=2cd2722f28c5"></script>
 </body>
 </html>
