@@ -1,17 +1,3 @@
-    document.addEventListener('DOMContentLoaded', () => {
-      const section = document.querySelector('.work-process');
-      const spotlight = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-      if (!section) return;
-      section.addEventListener('pointermove', (event) => {
-        if (!spotlight.matches || event.pointerType !== 'mouse') return;
-        const bounds = section.getBoundingClientRect();
-        section.style.setProperty('--wp-x', (event.clientX - bounds.left) + 'px');
-        section.style.setProperty('--wp-y', (event.clientY - bounds.top) + 'px');
-        section.style.setProperty('--wp-spotlight', '1');
-      }, { passive: true });
-      section.addEventListener('pointerleave', () => section.style.removeProperty('--wp-spotlight'));
-    });
-
 document.addEventListener('DOMContentLoaded', () => {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.documentElement.classList.add('motion-ready');
@@ -45,24 +31,26 @@ document.addEventListener('DOMContentLoaded', () => {
           pl: {
             enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
             process: {
-              kicker: "02 / WSPÓŁPRACA",
+              kicker: "02 / TEMPO PRACY",
               title: "Pierwszy prototyp w",
-              subtitle: "Tak wygląda współpraca.",
-              weekUnit: "dni",
-
-              callTitle: "Rozmowa i diagnoza",
-
-              callText: "Ustalamy, co chcesz usprawnić i jaki efekt ma dać projekt.",
-              scopeTitle: "Zakres i wycena",
-              scopeTime: "48 h od rozmowy",
-              scopeText: "Pokazuję prototyp i przedstawiam zakres oraz wycenę.",
-              buildTitle: "Budowa etapami",
-              buildText: "Co tydzień pokazuję gotowy fragment i zbieram Twoje uwagi.",
-              launchTitle: "Wdrożenie",
-              launchText: "Publikuję projekt na Twojej domenie, testuję kluczowe funkcje i pokazuję, jak go obsługiwać.",
-              note: "Przyjdź z linkiem do obecnej strony, przykładem zapytania od klienta albo opisem zadania, które zespół wykonuje ręcznie.",
-              action: "Napisz o swoim projekcie",
-              reply: "Odpowiem w ciągu 24 h w dni robocze."
+              subtitle: "Bez lania wody.",
+              callLabel: "Start",
+              callTitle: "Konkretna rozmowa",
+              callText: "Ustalamy cel, blokadę do usunięcia i jaki wynik ma dać strona albo narzędzie.",
+              scopeLabel: "Kluczowa zasada",
+              scopeBadge: "Zanim podpiszesz całość",
+              scopeTitle: "Klikalny prototyp i indywidualna wycena",
+              scopeText: "W dwie doby po rozmowie dostajesz prototyp i jasny zakres. Widzisz, jak to działa, zanim zdecydujesz o wdrożeniu.",
+              action: "Sprawdź, co wymyślę w 48 h",
+              buildLabel: "Rytm",
+              weekDuration: "7d",
+              buildTitle: "Budowa etapami na żywo",
+              buildText: "Co tydzień dostajesz działający fragment do przetestowania. Na bieżąco korygujemy kolejny krok.",
+              launchLabel: "Finał",
+              launchTitle: "Wdrożenie na Twojej domenie",
+              launchText: "Publikuję projekt na Twojej domenie, testuję kluczowe ścieżki i pokazuję, jak go obsługiwać.",
+              note: "Przyjdź z linkiem do obecnej strony albo opisem zadania, które zespół wykonuje dziś ręcznie",
+              reply: "Odpowiadam w ciągu 24 h w dni robocze."
             },
             projectDescription: "Opis projektu",
             eyebrow: 'WEB4BIZ.PL · NIEZALEŻNA PRAKTYKA CYFROWA (POLSKA / EUROPA)',
@@ -80,23 +68,25 @@ document.addEventListener('DOMContentLoaded', () => {
           en: {
             enquirySubject: "New project enquiry – web4biz.pl",
             process: {
-              kicker: "02 / WORKING TOGETHER",
+              kicker: "02 / HOW WE WORK",
               title: "Your first prototype in",
-              subtitle: "Here’s how we work together.",
-              weekUnit: "days",
-
-              callTitle: "Discovery call",
-
-              callText: "We agree on what to improve and what the project should achieve.",
-              scopeTitle: "Scope and quote",
-              scopeTime: "48 h after the call",
-              scopeText: "I share a prototype, a proposed scope and a tailored quote.",
-              buildTitle: "Build in stages",
-              buildText: "Each week I show you a working piece and gather your feedback.",
-              launchTitle: "Launch",
-              launchText: "I launch on your domain, test key features and show you how to manage it.",
-              note: "Bring a link to your current website, a sample customer enquiry or a task your team does by hand.",
-              action: "Tell me about your project",
+              subtitle: "Straight to the point.",
+              callLabel: "Start",
+              callTitle: "A focused conversation",
+              callText: "We agree on the goal, the problem to solve and what the website or tool should achieve.",
+              scopeLabel: "Key principle",
+              scopeBadge: "Before you commit",
+              scopeTitle: "Clickable prototype and tailored quote",
+              scopeText: "Within two days of our call, you get a first prototype and a clear scope. You can try it before deciding whether to go ahead.",
+              action: "See what I can come up with in 48 h",
+              buildLabel: "Weekly rhythm",
+              weekDuration: "7d",
+              buildTitle: "Build and test in stages",
+              buildText: "Each week you get a working piece to test. We use your feedback to shape the next step.",
+              launchLabel: "Launch",
+              launchTitle: "Launch on your domain",
+              launchText: "I publish your project, test the key user journeys and show you how to manage it.",
+              note: "Share a link to your current site or describe a task your team still does by hand",
               reply: "I reply within 24 hours on business days."
             },
             projectDescription: "Project description",
@@ -115,23 +105,25 @@ document.addEventListener('DOMContentLoaded', () => {
           it: {
             enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
             process: {
-              kicker: "02 / COME COLLABORIAMO",
+              kicker: "02 / COME LAVORIAMO",
               title: "Il primo prototipo in",
-              subtitle: "Ecco come collaboriamo.",
-              weekUnit: "giorni",
-
-              callTitle: "Colloquio e analisi",
-
-              callText: "Definiamo cosa migliorare e quale risultato vuoi ottenere.",
-              scopeTitle: "Ambito e preventivo",
-              scopeTime: "48 ore dal colloquio",
-              scopeText: "Ti presento un prototipo, la proposta di lavoro e il preventivo.",
-              buildTitle: "Sviluppo per fasi",
-              buildText: "Ogni settimana ti mostro una parte funzionante e raccolgo i tuoi commenti.",
-              launchTitle: "Pubblicazione",
-              launchText: "Pubblico sul tuo dominio, verifico le funzioni e ti spiego come gestirle.",
-              note: "Porta il link al tuo sito, un esempio di richiesta di un cliente o la descrizione di un’attività che il team svolge a mano.",
-              action: "Raccontami il tuo progetto",
+              subtitle: "Dritti al punto.",
+              callLabel: "Inizio",
+              callTitle: "Un colloquio concreto",
+              callText: "Definiamo l’obiettivo, l’ostacolo da rimuovere e il risultato che deve ottenere il sito o lo strumento.",
+              scopeLabel: "Punto chiave",
+              scopeBadge: "Prima di confermare",
+              scopeTitle: "Prototipo navigabile e preventivo su misura",
+              scopeText: "Entro due giorni dal colloquio ricevi un primo prototipo e una proposta chiara. Puoi provare come funziona prima di decidere se procedere.",
+              action: "Scopri cosa posso proporti in 48 ore",
+              buildLabel: "Ritmo",
+              weekDuration: "7g",
+              buildTitle: "Sviluppo e prove per fasi",
+              buildText: "Ogni settimana ricevi una parte funzionante da provare. Usiamo i tuoi riscontri per definire il passo successivo.",
+              launchLabel: "Consegna",
+              launchTitle: "Pubblicazione sul tuo dominio",
+              launchText: "Pubblico il progetto sul tuo dominio, verifico i percorsi principali e ti mostro come gestirlo.",
+              note: "Mandami il link al tuo sito o descrivi un’attività che il tuo team svolge ancora a mano",
               reply: "Rispondo entro 24 ore nei giorni lavorativi."
             },
             projectDescription: "Descrizione del progetto",

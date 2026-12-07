@@ -86,13 +86,14 @@
   </script>
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/space-grotesk-latin-wght-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dm-sans-latin-wght-normal.woff2">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js (bez zbędnego GSAP) -->
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=40692c449855">
+  <link rel="stylesheet" href="assets/index.css?v=1b1191a3d8fa">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
@@ -466,65 +467,66 @@
   <!-- ═══ SECTION 04: PROCES WSPÓŁPRACY ═══ -->
   <section class="work-process section-pad" id="jak-pracuje" aria-labelledby="process-title">
     <div class="page-wrap">
-      <p class="section-kicker" x-text="t.process.kicker">02 / WSPÓŁPRACA</p>
+      <p class="section-kicker" x-text="t.process.kicker">02 / TEMPO PRACY</p>
       <h2 class="section-title" id="process-title">
-        <span><span x-text="t.process.title">Pierwszy prototyp w</span> <mark class="work-process-slab">48 h</mark></span>
-        <span x-text="t.process.subtitle">Tak wygląda współpraca.</span>
+        <span><span x-text="t.process.title">Pierwszy prototyp w</span> <mark class="work-process-slab">48 h.</mark></span>
+        <span x-text="t.process.subtitle">Bez lania wody.</span>
       </h2>
-      <div class="wp-progress" aria-hidden="true"></div>
       <ol class="work-process-steps" role="list">
         <li class="wp-card wp-card--01">
-          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">01</span></div>
+          <div class="wp-card-head">
+            <span class="work-process-meta">01 / <span x-text="t.process.callLabel">Start</span></span>
+          </div>
           <div>
-            <div class="wp-stat">30 <small>min</small></div>
-            <h3 x-text="t.process.callTitle">Rozmowa i diagnoza</h3>
-            <p x-text="t.process.callText">Ustalamy, co chcesz usprawnić i jaki efekt ma dać projekt.</p>
-            <div class="wp-art wp-art--check" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="wp-stat"><span aria-hidden="true">30m</span><span class="wp-duration">30 min</span></div>
+            <h3 x-text="t.process.callTitle">Konkretna rozmowa</h3>
+            <p x-text="t.process.callText">Ustalamy cel, blokadę do usunięcia i jaki wynik ma dać strona albo narzędzie.</p>
           </div>
         </li>
         <li class="wp-card wp-card--02 wp-card--hero">
           <div class="wp-card-head">
-            <span class="work-process-meta" aria-hidden="true">02</span>
-            <span class="wp-badge" x-text="t.process.scopeTime">48 h od rozmowy</span>
+            <span class="work-process-meta">02 / <span x-text="t.process.scopeLabel">Kluczowa zasada</span></span>
+            <span class="wp-badge" x-text="t.process.scopeBadge">Zanim podpiszesz całość</span>
           </div>
-          <div class="wp-hero-body">
-            <div aria-hidden="true">
-              <div class="wp-stat">48 <small>h</small></div>
-              <div class="wp-art wp-art--wire"><i></i><i></i><i></i></div>
-            </div>
+          <div class="wp-split-body">
+            <div class="wp-stat" aria-hidden="true">48h</div>
             <div>
-              <h3 x-text="t.process.scopeTitle">Zakres i wycena</h3>
-              <p x-text="t.process.scopeText">Pokazuję prototyp i przedstawiam zakres oraz wycenę.</p>
-              <a href="#contact-form" class="wp-cta tactile"><span x-text="t.process.action">Napisz o swoim projekcie</span> <span aria-hidden="true">↓</span></a>
+              <h3 x-text="t.process.scopeTitle">Klikalny prototyp i indywidualna wycena</h3>
+              <p x-text="t.process.scopeText">W dwie doby po rozmowie dostajesz prototyp i jasny zakres. Widzisz, jak to działa, zanim zdecydujesz o wdrożeniu.</p>
+              <a href="#contact-form" class="wp-cta tactile"><span x-text="t.process.action">Sprawdź, co wymyślę w 48 h</span> <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </li>
         <li class="wp-card wp-card--03">
-          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">03</span></div>
+          <div class="wp-card-head">
+            <span class="work-process-meta">03 / <span x-text="t.process.buildLabel">Rytm</span></span>
+          </div>
           <div class="wp-split-body">
-            <div class="wp-stat" aria-hidden="true">07 <small x-text="t.process.weekUnit">dni</small></div>
+            <div class="wp-stat" aria-hidden="true" x-text="t.process.weekDuration">7d</div>
             <div>
-              <h3 x-text="t.process.buildTitle">Budowa etapami</h3>
-              <p x-text="t.process.buildText">Co tydzień pokazuję gotowy fragment i zbieram Twoje uwagi.</p>
-              <div class="wp-art wp-art--segments" aria-hidden="true"><i></i><i></i><i></i></div>
+              <h3 x-text="t.process.buildTitle">Budowa etapami na żywo</h3>
+              <p x-text="t.process.buildText">Co tydzień dostajesz działający fragment do przetestowania. Na bieżąco korygujemy kolejny krok.</p>
             </div>
           </div>
         </li>
         <li class="wp-card wp-card--04">
-          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">04</span></div>
+          <div class="wp-card-head">
+            <span class="work-process-meta">04 / <span x-text="t.process.launchLabel">Finał</span></span>
+            <span class="wp-live-tag"><span class="wp-live-dot" aria-hidden="true"></span> Online</span>
+          </div>
           <div class="wp-split-body">
             <div class="wp-stat" aria-hidden="true">LIVE</div>
             <div>
-              <h3 x-text="t.process.launchTitle">Wdrożenie</h3>
-              <p x-text="t.process.launchText">Publikuję projekt na Twojej domenie, testuję kluczowe funkcje i pokazuję, jak go obsługiwać.</p>
-              <div class="wp-art" aria-hidden="true"><span class="wp-live-dot"></span></div>
+              <h3 x-text="t.process.launchTitle">Wdrożenie na Twojej domenie</h3>
+              <p x-text="t.process.launchText">Publikuję projekt na Twojej domenie, testuję kluczowe ścieżki i pokazuję, jak go obsługiwać.</p>
             </div>
           </div>
         </li>
       </ol>
       <p class="work-process-note">
-        <span x-text="t.process.note">Przyjdź z linkiem do obecnej strony, przykładem zapytania od klienta albo opisem zadania, które zespół wykonuje ręcznie.</span>
-        <span x-text="t.process.reply">Odpowiem w ciągu 24 h w dni robocze.</span>
+        <span x-text="t.process.note">Przyjdź z linkiem do obecnej strony albo opisem zadania, które zespół wykonuje dziś ręcznie</span>
+        <span aria-hidden="true"> · </span>
+        <span x-text="t.process.reply">Odpowiadam w ciągu 24 h w dni robocze.</span>
       </p>
     </div>
   </section>
@@ -576,7 +578,7 @@
 
           <span class="sla-note">
             <i aria-hidden="true"></i>
-            <span x-text="t.process.reply">Odpowiem w ciągu 24 h w dni robocze.</span>
+            <span x-text="t.process.reply">Odpowiadam w ciągu 24 h w dni robocze.</span>
           </span>
         </div>
       </div>
@@ -634,6 +636,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=10922c7cc1d4"></script>
+  <script src="assets/index.js?v=46601ce3082b"></script>
 </body>
 </html>
