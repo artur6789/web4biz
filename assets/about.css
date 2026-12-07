@@ -91,7 +91,7 @@ html:has(.w4-about) {
   padding: 18px 12px;
   border-bottom: 1px solid var(--w4-line);
 }
-.about-benefits li, .about-process li {
+:is(.about-benefits > li, .about-process > li, .technology-row) {
   border-radius: 8px;
   transition: background-color 220ms cubic-bezier(.22,1,.36,1);
 }
@@ -136,12 +136,12 @@ html:has(.w4-about) {
   text-decoration: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .about-benefits li:hover, .about-process li:hover { background: color-mix(in srgb, var(--w4-surface) 80%, var(--w4-ink) 5%); }
+  :is(.about-benefits > li, .about-process > li, .technology-row):hover { background: color-mix(in srgb, var(--w4-surface) 80%, var(--w4-ink) 5%); }
   .about-jump a:hover { color: var(--w4-signal); }
 }
 @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.about-benefits,.about-process) li > * { transition: transform 220ms cubic-bezier(.22,1,.36,1); }
-  :is(.about-benefits,.about-process) li:hover > * { transform: translateX(8px); }
+  :is(.about-benefits > li, .about-process > li, .technology-row) > * { transition: transform 220ms cubic-bezier(.22,1,.36,1); }
+  :is(.about-benefits > li, .about-process > li, .technology-row):hover > * { transform: translateX(8px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .about-row-entered { animation: about-row-appear 520ms cubic-bezier(.22,1,.36,1) both; }
