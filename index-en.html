@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=20f126e92645">
+  <link rel="stylesheet" href="assets/index.css?v=40692c449855">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
@@ -467,42 +467,63 @@
   <section class="work-process section-pad" id="jak-pracuje" aria-labelledby="process-title">
     <div class="page-wrap">
       <p class="section-kicker" x-text="t.process.kicker">02 / WORKING TOGETHER</p>
-      <h2 class="section-title" id="process-title"><span x-text="t.process.title">How I work:</span> <span x-text="t.process.subtitle">from problem to solution</span></h2>
-
+      <h2 class="section-title" id="process-title">
+        <span><span x-text="t.process.title">Your first prototype in</span> <mark class="work-process-slab">48 h</mark></span>
+        <span x-text="t.process.subtitle">Here’s how we work together.</span>
+      </h2>
+      <div class="wp-progress" aria-hidden="true"></div>
       <ol class="work-process-steps" role="list">
-        <li>
-          <div class="work-process-meta">
-            <span aria-hidden="true">01</span>
-            <span x-text="t.process.callTime">30 min</span>
+        <li class="wp-card wp-card--01">
+          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">01</span></div>
+          <div>
+            <div class="wp-stat">30 <small>min</small></div>
+            <h3 x-text="t.process.callTitle">Discovery call</h3>
+            <p x-text="t.process.callText">We agree on what to improve and what the project should achieve.</p>
+            <div class="wp-art wp-art--check" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
-          <h3 x-text="t.process.callTitle">Discovery call</h3>
-          <p x-text="t.process.callText">We agree on what to improve and what the project should achieve.</p>
         </li>
-        <li>
-          <div class="work-process-meta">
-            <span aria-hidden="true">02</span>
-            <span x-text="t.process.scopeTime">48 h after the call</span>
+        <li class="wp-card wp-card--02 wp-card--hero">
+          <div class="wp-card-head">
+            <span class="work-process-meta" aria-hidden="true">02</span>
+            <span class="wp-badge" x-text="t.process.scopeTime">48 h after the call</span>
           </div>
-          <h3 x-text="t.process.scopeTitle">Scope and quote</h3>
-          <p x-text="t.process.scopeText">I share a prototype, a proposed scope and a tailored quote.</p>
+          <div class="wp-hero-body">
+            <div aria-hidden="true">
+              <div class="wp-stat">48 <small>h</small></div>
+              <div class="wp-art wp-art--wire"><i></i><i></i><i></i></div>
+            </div>
+            <div>
+              <h3 x-text="t.process.scopeTitle">Scope and quote</h3>
+              <p x-text="t.process.scopeText">I share a prototype, a proposed scope and a tailored quote.</p>
+              <a href="#contact-form" class="wp-cta tactile"><span x-text="t.process.action">Tell me about your project</span> <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
         </li>
-        <li>
-          <div class="work-process-meta"><span aria-hidden="true">03</span> <span x-text="t.process.buildTiming">Every week</span></div>
-          <h3 x-text="t.process.buildTitle">Build in stages</h3>
-          <p x-text="t.process.buildText">Each week I show you a working piece and gather your feedback.</p>
+        <li class="wp-card wp-card--03">
+          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">03</span></div>
+          <div class="wp-split-body">
+            <div class="wp-stat" aria-hidden="true">07 <small x-text="t.process.weekUnit">days</small></div>
+            <div>
+              <h3 x-text="t.process.buildTitle">Build in stages</h3>
+              <p x-text="t.process.buildText">Each week I show you a working piece and gather your feedback.</p>
+              <div class="wp-art wp-art--segments" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </li>
-        <li>
-          <div class="work-process-meta"><span aria-hidden="true">04</span> <span x-text="t.process.launchTiming">Ready to use</span></div>
-          <h3 x-text="t.process.launchTitle">Launch</h3>
-          <p x-text="t.process.launchText">I launch on your domain, test key features and show you how to manage it.</p>
+        <li class="wp-card wp-card--04">
+          <div class="wp-card-head"><span class="work-process-meta" aria-hidden="true">04</span></div>
+          <div class="wp-split-body">
+            <div class="wp-stat" aria-hidden="true">LIVE</div>
+            <div>
+              <h3 x-text="t.process.launchTitle">Launch</h3>
+              <p x-text="t.process.launchText">I launch on your domain, test key features and show you how to manage it.</p>
+              <div class="wp-art" aria-hidden="true"><span class="wp-live-dot"></span></div>
+            </div>
+          </div>
         </li>
       </ol>
-
       <p class="work-process-note">
         <span x-text="t.process.note">Bring a link to your current website, a sample customer enquiry or a task your team does by hand.</span>
-      </p>
-      <p class="work-process-next">
-        <a href="#contact-form" x-text="t.process.action">Tell me what you want to improve.</a>
         <span x-text="t.process.reply">I reply within 24 hours on business days.</span>
       </p>
     </div>
@@ -613,6 +634,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=80690e83da99"></script>
+  <script src="assets/index.js?v=10922c7cc1d4"></script>
 </body>
 </html>
