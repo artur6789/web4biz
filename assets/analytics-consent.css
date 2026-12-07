@@ -1,7 +1,7 @@
 .w4-analytics-consent {
   box-sizing: border-box;
   position: fixed;
-  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  inset: auto auto max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   z-index: 120;
   width: min(440px, calc(100% - 24px));
   padding: clamp(14px, 3.5vw, 22px);

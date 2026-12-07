@@ -85,8 +85,12 @@ window.web4bizUtilityNav = (lang) => ({
     });
 
     const pagePath = location.pathname.slice(web4bizNavBase.pathname.length);
-    if (!pagePath || /^index(?:-en)?\.html$/.test(pagePath)) {
+    if (!pagePath || /^index(?:-en|-it)?\.html$/.test(pagePath)) {
       const moveOldLink = () => {
+        if (location.hash === '#estimator') {
+          location.replace('#jak-pracuje');
+          return;
+        }
         if (location.hash === '#what-i-do' || location.hash === '#how-i-work') {
           const lang = typeof web4bizSeo === 'undefined' ? root.lang : web4bizSeo.language();
           location.replace(window.web4bizNavHref('about', lang, location.hash));

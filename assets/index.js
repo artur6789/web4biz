@@ -32,7 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
             process: {
               kicker: "02 / WSPÓŁPRACA",
-              title: "Jak pracuję: od problemu do działania",
+              title: "Jak pracuję:",
+              subtitle: "od problemu do działania",
+              buildTiming: "Co tydzień",
+              launchTiming: "Gotowe do pracy",
               callTitle: "Rozmowa i diagnoza",
               callTime: "30 min",
               callText: "Ustalamy, co chcesz usprawnić i jaki efekt ma dać projekt.",
@@ -43,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
               buildText: "Co tydzień pokazuję gotowy fragment. Twoje uwagi pomagają ustalić kolejny krok.",
               launchTitle: "Wdrożenie na Twojej domenie",
               launchText: "Publikuję projekt, sprawdzam kluczowe funkcje i przekazuję wskazówki do obsługi.",
-              note: "Projektuję proste strony, narzędzia ofertowe i dedykowane aplikacje.",
+              note: "Przyjdź z linkiem do obecnej strony, przykładem zapytania od klienta albo opisem zadania, które zespół wykonuje ręcznie.",
               action: "Napisz, co chcesz usprawnić.",
               reply: "Odpowiem w ciągu 24 h w dni robocze."
             },
@@ -64,7 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "New project enquiry – web4biz.pl",
             process: {
               kicker: "02 / WORKING TOGETHER",
-              title: "How I work: from problem to solution",
+              title: "How I work:",
+              subtitle: "from problem to solution",
+              buildTiming: "Every week",
+              launchTiming: "Ready to use",
               callTitle: "Discovery call",
               callTime: "30 min",
               callText: "We identify what you want to improve and what the project should achieve.",
@@ -75,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
               buildText: "I show you a working piece each week. Your feedback helps shape the next step.",
               launchTitle: "Launch on your domain",
               launchText: "I publish the project, check its key features and show you how to run it.",
-              note: "I build simple websites, tools that help customers choose, and custom web apps.",
+              note: "Bring a link to your current website, a sample customer enquiry or a task your team does by hand.",
               action: "Tell me what you want to improve.",
               reply: "I reply within 24 hours on business days."
             },
@@ -96,7 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
             process: {
               kicker: "02 / COME COLLABORIAMO",
-              title: "Come lavoro: dal problema alla soluzione",
+              title: "Come lavoro:",
+              subtitle: "dal problema alla soluzione",
+              buildTiming: "Ogni settimana",
+              launchTiming: "Pronto all’uso",
               callTitle: "Colloquio e analisi",
               callTime: "30 min",
               callText: "Definiamo cosa vuoi migliorare e quale risultato deve ottenere il progetto.",
@@ -107,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
               buildText: "Ogni settimana ti mostro una parte funzionante. Il tuo riscontro aiuta a definire il passo successivo.",
               launchTitle: "Pubblicazione sul tuo dominio",
               launchText: "Pubblico il progetto, verifico le funzioni principali e ti spiego come gestirlo.",
-              note: "Realizzo siti semplici, strumenti per orientare i clienti e applicazioni web su misura.",
+              note: "Porta il link al tuo sito, un esempio di richiesta di un cliente o la descrizione di un’attività che il team svolge a mano.",
               action: "Scrivimi cosa vuoi migliorare.",
               reply: "Rispondo entro 24 ore nei giorni lavorativi."
             },

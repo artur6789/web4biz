@@ -24,14 +24,14 @@ function navHtml(page, lang, count, prefix, project) {
   ).join('');
   const links = [
     { page: 'projects', url: prefix + seo.path('projects', lang), copy: `${localize('Projekty', 'Projects', 'Progetti')} (${count})` },
-    { page: 'index', hash: '#estimator', url: home + '#estimator', icon: 'process', copy: localize('Jak pracuję', 'How I work', 'Come lavoro') },
+    { page: 'index', hash: '#jak-pracuje', url: home + '#jak-pracuje', icon: 'process', copy: localize('Jak pracuję', 'How I work', 'Come lavoro') },
     { page: 'about', url: prefix + seo.path('about', lang), copy: localize('O firmie', 'About', 'Chi sono') },
     { page: 'index', hash: '#contact', url: home + '#contact', copy: localize('Kontakt', 'Contact', 'Contatti') }
   ];
-  const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>';
+  const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8m-3-3 3 3 3-3"/></svg>';
   const icons = {
     projects: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/>',
-    process: '<rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/>',
+    process: '<path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/>',
     about: '<path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/>',
     index: '<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/>'
   };
@@ -99,7 +99,7 @@ function navHtml(page, lang, count, prefix, project) {
 
           <a href="${home}#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="nav-cta tactile">
             <span>${localize('Wyceń projekt', 'Get a quote', 'Chiedi un preventivo')}</span>
-            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8m-3-3 3 3 3-3"/></svg>
           </a>
 
           <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
