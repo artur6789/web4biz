@@ -23,90 +23,42 @@ document.addEventListener('DOMContentLoaded', () => {
         lang: web4bizSeo.language(),
         projectsCount: projectsCount,
 
-        selectedTier: '',
-        openTier: '',
         form: { name: '', email: '', message: '', honey: '' },
         formStatus: 'idle',
         formFeedback: '',
 
-        tiers: [
-          {
-            id: 'seo-landing',
-            timeline: { pl: 'Czas: ~2 tygodnie', en: 'Timeline: ~2 weeks', it: 'Tempi: circa 2 settimane' },
-            title: { pl: 'Strona firmowa', en: 'Business website', it: 'Sito aziendale' },
-            desc: {
-              pl: 'Gdy chcesz jasno pokazać swoją ofertę i ułatwić klientom kontakt.',
-              en: 'Show customers what you offer and make it easy to get in touch.',
-              it: 'Presenta la tua offerta in modo chiaro e facilita il contatto con i clienti.'
-            },
-            deliverable: {
-              pl: 'Landing page lub strona z maks. trzema podstronami w jednym języku.',
-              en: 'A landing page or a website with up to three subpages in one language.',
-              it: 'Una landing page o un sito con un massimo di tre pagine interne, in una lingua.'
-            },
-            bullets: {
-              pl: ['Projekt i wdrożenie na telefon i komputer', 'Formularz kontaktowy i podstawy technicznego SEO', 'Publikacja na Twojej domenie'],
-              en: ['Design and build for mobile and desktop', 'Contact form and technical SEO basics', 'Launch on your domain'],
-              it: ['Progettazione e sviluppo per smartphone e desktop', 'Modulo di contatto e basi di SEO tecnica', 'Pubblicazione sul tuo dominio']
-            },
-            example: { id: 'ckadrem', name: 'CK Ad Rem' }
-          },
-          {
-            id: 'tools',
-            timeline: { pl: 'Czas: 2–3 tygodnie', en: 'Timeline: 2–3 weeks', it: 'Tempi: 2–3 settimane' },
-            title: { pl: 'Strona z narzędziem', en: 'Website with a tool', it: 'Sito con strumento interattivo' },
-            desc: {
-              pl: 'Gdy klient chce sprawdzić orientacyjny koszt lub dobrać usługę przed kontaktem.',
-              en: 'Let customers estimate a cost or choose a service before getting in touch.',
-              it: 'Permetti ai clienti di stimare il costo o scegliere un servizio prima di contattarti.'
-            },
-            deliverable: {
-              pl: 'Strona ofertowa i jedno narzędzie, np. kalkulator, konfigurator lub formularz doboru usługi.',
-              en: 'A website and one interactive tool, such as a calculator, configurator or service selector.',
-              it: 'Un sito e uno strumento interattivo, come un calcolatore, un configuratore o una guida alla scelta del servizio.'
-            },
-            bullets: {
-              pl: ['Strona ofertowa z formularzem i podstawami SEO', 'Reguły narzędzia dopasowane do Twojej oferty', 'Wynik lub wybrane opcje dołączane do zapytania'],
-              en: ['Website with a contact form and SEO basics', 'Tool rules tailored to your services', 'The result or selected options travel with the enquiry'],
-              it: ['Sito con modulo di contatto e basi di SEO', 'Regole dello strumento adattate alla tua offerta', 'Risultato o opzioni scelte inclusi nella richiesta']
-            },
-            example: { id: 'kubatura', name: 'KUBATURA' }
-          },
-          {
-            id: 'react-app',
-            timeline: { pl: 'Czas: 3–4 tygodnie', en: 'Timeline: 3–4 weeks', it: 'Tempi: 3–4 settimane' },
-            title: { pl: 'Aplikacja na zamówienie', en: 'Custom web app', it: 'App web su misura' },
-            desc: {
-              pl: 'Gdy zespół powtarza to samo zadanie, np. zbiera informacje i układa plan działania.',
-              en: 'Give your team one place to complete a recurring task, such as turning inputs into an action plan.',
-              it: 'Dai al tuo team uno strumento per svolgere un’attività ricorrente, come passare dalla raccolta dei dati a un piano d’azione.'
-            },
-            deliverable: {
-              pl: 'Aplikacja w przeglądarce do jednego zadania, od wpisania danych po gotowy wynik.',
-              en: 'A working browser app for one task, from entering information to getting a result.',
-              it: 'Un’app da usare nel browser per una sola attività, dall’inserimento dei dati al risultato.'
-            },
-            bullets: {
-              pl: ['Ekrany, pytania i reguły dopasowane do procesu', 'Ekran wyniku, np. lista kroków do wykonania', 'Konta użytkowników, historia i integracje ustalane osobno'],
-              en: ['Screens, questions and rules tailored to the task', 'A result screen, such as a checklist of next steps', 'User accounts, saved history and integrations scoped separately'],
-              it: ['Schermate, domande e regole adatte all’attività', 'Una schermata con il risultato, ad esempio un elenco di passi da seguire', 'Account, storico e integrazioni da concordare a parte']
-            },
-            example: { id: 'gemba', name: 'GEMBA' }
-          }
-        ],
-
         copy: {
           pl: {
-            tierDeliverable: 'W pakiecie',
-            tierExample: 'Zobacz realizację',
-            tierOpenScope: 'Zobacz zakres',
-            tierCloseScope: 'Zwiń zakres',
-            tierQuote: 'Zapytaj',
-            tierSelect: 'Wybierz pakiet',
-            navEstimator: 'Co robię',
-            navAbout: 'Jak pracuję',
-            navContact: 'Kontakt',
-            navCta: 'Wyceń projekt',
+            enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
+            offer: {
+              sitesTech: "Astro generuje podstrony, np. menu i karty smaków w More Dough. SEO techniczne obejmuje nagłówki, metadane i mapę witryny.",
+              toolsTech: "Alpine.js do kalkulatorów na stronie. React do aplikacji z kilkoma ekranami, Tailwind CSS do spójnego wyglądu tych ekranów.",
+              title: "Co mogę dla Ciebie zbudować",
+              sitesTitle: "Strony internetowe dla firm",
+              sitesIntro: "Uporządkuję ofertę tak, żeby klient znalazł usługę dla siebie, zobaczył realizacje i wiedział, jak się skontaktować.",
+              landingTitle: "Landing page lub wizytówka",
+              landingText: "Jedna strona dla konkretnej usługi, kampanii albo firmy, która potrzebuje prostego startu.",
+              companyTitle: "Strona firmowa z podstronami",
+              companyText: "Osobne strony dla usług, miejsce na realizacje i odpowiedzi na pytania klientów. Przy różnych grupach odbiorców mogę przygotować osobne ścieżki.",
+              languagesTitle: "Strona wielojęzyczna",
+              languagesText: "Osobne wersje językowe z nawigacją i formularzami w każdym języku. Zakres tłumaczeń ustalamy przed startem.",
+              sitesExample: "CK Ad Rem · osobne ścieżki dla firm i organizacji",
+              toolsTitle: "Kalkulatory, konfiguratory i aplikacje webowe",
+              toolsIntro: "Buduję je na podstawie danych i reguł, których już używasz. Mogą działać na stronie dla klientów albo osobno, dla Twojego zespołu.",
+              routeTitle: "Zbierz dane do zapytania o transport",
+              routeText: "Klient wybiera cel na mapie, sprawdza trasę z Warszawy i dołącza ją do zapytania o przewóz.",
+              routeExample: "Zobacz AD REM T2",
+              loadTitle: "Oszacuj liczbę kursów przed przeprowadzką",
+              loadText: "Klient wpisuje wyposażenie biura. Kalkulator liczy objętość i masę, szacuje liczbę kursów i przygotowuje listę do wyceny.",
+              loadExample: "Zobacz KUBATURĘ",
+              planTitle: "Zamień opis problemu w plan działania",
+              planText: "Pracownik opisuje problem z produkcji. Aplikacja sugeruje metodę Lean i pomaga przejść od diagnozy do kolejnych kroków.",
+              planExample: "Zobacz GEMBA",
+              careTitle: "Hosting i opieka po wdrożeniu",
+              careText: "Pomogę dobrać hosting, podłączyć domenę i uruchomić projekt. Zakres późniejszej opieki, sprawdzania działania strony i zmian ustalamy przed startem.",
+              action: "Opowiedz o projekcie",
+              message: "Opis projektu"
+            },
             eyebrow: 'WEB4BIZ.PL · NIEZALEŻNA PRAKTYKA CYFROWA (POLSKA / EUROPA)',
             heroLine1: 'Strony.',
             heroLine2: 'Narzędzia.',
@@ -120,16 +72,36 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Cztery projekty. Różne branże i wyzwania. Każdy z nich łączy czytelny projekt z konkretnym celem biznesowym.'
           },
           en: {
-            tierDeliverable: 'What you get',
-            tierExample: 'See the case study',
-            tierOpenScope: 'View scope',
-            tierCloseScope: 'Hide scope',
-            tierQuote: 'Enquire',
-            tierSelect: 'Select package',
-            navEstimator: 'What I do',
-            navAbout: 'How I work',
-            navContact: 'Contact',
-            navCta: 'Start a project',
+            enquirySubject: "New project enquiry – web4biz.pl",
+            offer: {
+              sitesTech: "Astro generates content pages, such as the menu and flavour pages in More Dough. Technical SEO covers headings, metadata and the sitemap.",
+              toolsTech: "Alpine.js for on-site calculators. React for apps with several screens, with Tailwind CSS for consistent styling.",
+              title: "What I can build for your business",
+              sitesTitle: "Business websites",
+              sitesIntro: "I organise your offer so customers can find the right service, see examples of your work and know how to get in touch.",
+              landingTitle: "Landing page or one-page website",
+              landingText: "A single page for a specific service, campaign or business that needs a simple first website.",
+              companyTitle: "Multi-page business website",
+              companyText: "Dedicated service pages, project examples and answers to common questions. Different customer groups can have their own paths.",
+              languagesTitle: "Multilingual website",
+              languagesText: "Separate language versions with navigation and forms in each language. We agree the translation scope before work starts.",
+              sitesExample: "CK Ad Rem · separate paths for businesses and nonprofits",
+              toolsTitle: "Calculators, configurators and web apps",
+              toolsIntro: "I build around the data and rules you already use. The tool can sit on your website for customers or run separately for your team.",
+              routeTitle: "Collect the details for a freight enquiry",
+              routeText: "The customer selects a destination on a map, checks the route from Warsaw and includes it in the freight enquiry.",
+              routeExample: "See AD REM T2",
+              loadTitle: "Estimate how many trips an office move needs",
+              loadText: "The customer enters the office inventory. The calculator estimates volume, weight and the number of trips, then prepares a list for quoting.",
+              loadExample: "See KUBATURA",
+              planTitle: "Turn a problem on the shop floor into an action plan",
+              planText: "A team member describes a production problem. The app suggests a Lean method and helps them work through the next steps.",
+              planExample: "See GEMBA",
+              careTitle: "Hosting and post-launch support",
+              careText: "I can help choose hosting, connect your domain and launch the project. We agree the scope of ongoing support, checks and changes before work starts.",
+              action: "Tell me about your project",
+              message: "Project description"
+            },
             eyebrow: 'WEB4BIZ.PL · INDEPENDENT DIGITAL PRACTICE (POLAND / EUROPE)',
             heroLine1: 'Websites.',
             heroLine2: 'Tools.',
@@ -143,16 +115,36 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Four projects across different industries and challenges. Each pairs a clear experience with a specific business goal.'
           },
           it: {
-            tierDeliverable: 'Cosa include',
-            tierExample: 'Vedi il caso di studio',
-            tierOpenScope: 'Vedi i dettagli',
-            tierCloseScope: 'Nascondi i dettagli',
-            tierQuote: 'Chiedi',
-            tierSelect: 'Seleziona il pacchetto',
-            navEstimator: "Cosa faccio",
-            navAbout: "Come lavoro",
-            navContact: "Contatti",
-            navCta: "Parliamo del progetto",
+            enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
+            offer: {
+              sitesTech: "Astro genera le pagine, come il menù e le schede dei gusti di More Dough. La SEO tecnica include titoli, metadati e sitemap.",
+              toolsTech: "Alpine.js per i calcolatori sul sito. React per app con più schermate e Tailwind CSS per uno stile coerente.",
+              title: "Cosa posso realizzare per la tua azienda",
+              sitesTitle: "Siti web per aziende",
+              sitesIntro: "Organizzo la tua offerta così i clienti possono trovare il servizio adatto, vedere i tuoi lavori e contattarti facilmente.",
+              landingTitle: "Landing page o sito vetrina",
+              landingText: "Una sola pagina per un servizio, una campagna o un’azienda che ha bisogno di un primo sito semplice.",
+              companyTitle: "Sito aziendale con più pagine",
+              companyText: "Pagine dedicate ai servizi, esempi di lavori e risposte alle domande frequenti. Posso creare percorsi distinti per pubblici diversi.",
+              languagesTitle: "Sito multilingue",
+              languagesText: "Versioni separate con menu e moduli in ogni lingua. Concordiamo il lavoro di traduzione prima di iniziare.",
+              sitesExample: "CK Ad Rem · percorsi distinti per aziende ed enti non profit",
+              toolsTitle: "Calcolatori, configuratori e app web",
+              toolsIntro: "Sviluppo strumenti a partire dai dati e dalle regole che usi già. Possono stare sul sito per i clienti o funzionare a parte per il tuo team.",
+              routeTitle: "Raccogli i dati per una richiesta di trasporto",
+              routeText: "Il cliente sceglie una destinazione sulla mappa, controlla il percorso da Varsavia e lo allega alla richiesta di trasporto.",
+              routeExample: "Vedi AD REM T2",
+              loadTitle: "Stima il numero di viaggi per un trasloco d’ufficio",
+              loadText: "Il cliente inserisce l’inventario dell’ufficio. Il calcolatore stima volume, peso e numero di viaggi, poi prepara un elenco per il preventivo.",
+              loadExample: "Vedi KUBATURA",
+              planTitle: "Trasforma un problema in produzione in un piano d’azione",
+              planText: "Un collaboratore descrive un problema in produzione. L’app suggerisce un metodo Lean e aiuta a definire i passi successivi.",
+              planExample: "Vedi GEMBA",
+              careTitle: "Hosting e assistenza dopo il lancio",
+              careText: "Posso aiutarti a scegliere l’hosting, collegare il dominio e pubblicare il progetto. Concordiamo prima assistenza, verifiche e modifiche future.",
+              action: "Parlami del tuo progetto",
+              message: "Descrizione del progetto"
+            },
             eyebrow: "WEB4BIZ.PL · STUDIO DIGITALE INDIPENDENTE (POLONIA / EUROPA)",
             heroLine1: "Siti web.",
             heroLine2: "Strumenti.",
@@ -171,10 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
           return this.copy[this.lang];
         },
 
-        get activeTierObj() {
-          return this.tiers.find(item => item.id === this.selectedTier) || this.tiers[1];
-        },
-
         setDirection(dir) {
           document.documentElement.classList.add('theme-selected');
           this.direction = dir;
@@ -184,21 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateDocumentMetadata() {
           web4bizSeo.apply('index', this.lang);
-        },
-
-        prefillContact() {
-          const tier = this.activeTierObj;
-          if (this.lang === 'it') {
-            this.form.message = `Buongiorno, mi interessa il pacchetto «${tier.title.it}» (${tier.timeline.it}).\n\nBreve descrizione del progetto: `;
-          } else if (this.lang === 'pl') {
-            this.form.message = `Dzień dobry, interesuje mnie wariant: ${tier.title.pl} (${tier.timeline.pl}).\n\nKrótki opis mojego projektu: `;
-          } else {
-            this.form.message = `Hi, I am interested in the "${tier.title.en}" tier (${tier.timeline.en}).\n\nBrief description of my project: `;
-          }
-          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-          setTimeout(() => {
-            document.getElementById('contact-name')?.focus({ preventScroll: true });
-          }, 420);
         },
 
         async sendMail() {
@@ -227,12 +200,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Accept': 'application/json'
               },
               body: JSON.stringify({
-                _subject: this.lang === 'it' ? `Nuova richiesta (${this.activeTierObj.title.it}) – web4biz.pl` : this.lang === 'pl'
-                  ? `Nowe zapytanie (${this.activeTierObj.title.pl}) - web4biz.pl`
-                  : `New enquiry (${this.activeTierObj.title.en}) - web4biz.pl`,
+                _subject: this.t.enquirySubject,
                 Imię: name,
                 Email: email,
-                Pakiet: this.activeTierObj.title[this.lang],
                 Wiadomość: msg,
                 _template: 'table'
               })

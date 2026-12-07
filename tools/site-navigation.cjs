@@ -24,14 +24,14 @@ function navHtml(page, lang, count, prefix, project) {
   ).join('');
   const links = [
     { page: 'projects', url: prefix + seo.path('projects', lang), copy: `${localize('Projekty', 'Projects', 'Progetti')} (${count})` },
-    { page: 'index', hash: '#estimator', url: home + '#estimator', icon: 'packages', copy: localize('Pakiety', 'Packages', 'Pacchetti') },
+    { page: 'index', hash: '#estimator', url: home + '#estimator', icon: 'services', copy: localize('Oferta', 'Services', 'Servizi') },
     { page: 'about', url: prefix + seo.path('about', lang), copy: localize('O firmie', 'About', 'Chi sono') },
     { page: 'index', hash: '#contact', url: home + '#contact', copy: localize('Kontakt', 'Contact', 'Contatti') }
   ];
   const arrow = '<svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>';
   const icons = {
     projects: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/>',
-    packages: '<rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/>',
+    services: '<rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/>',
     about: '<path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/>',
     index: '<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/>'
   };
@@ -97,8 +97,8 @@ function navHtml(page, lang, count, prefix, project) {
             </button>
           </div>
 
-          <a href="${home}#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="nav-cta tactile">
-            <span>${localize('Wyceń projekt', 'Start a project', 'Parliamo del progetto')}</span>
+          <a href="${home}#contact" :href="web4bizNavHref('index', lang, '#contact')" class="nav-cta tactile">
+            <span>${localize('Opowiedz o projekcie', 'Tell me about your project', 'Parlami del tuo progetto')}</span>
             <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
           </a>
 
@@ -119,8 +119,8 @@ function navHtml(page, lang, count, prefix, project) {
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="${localize('Menu mobilne', 'Mobile navigation', 'Menu mobile')}">
         ${tabs(true)}
-        <a href="${home}#estimator" :href="web4bizNavHref('index', lang, '#estimator')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
-          <span>${localize('Wyceń projekt', 'Start a project', 'Parliamo del progetto')}</span>
+        <a href="${home}#contact" :href="web4bizNavHref('index', lang, '#contact')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
+          <span>${localize('Opowiedz o projekcie', 'Tell me about your project', 'Parlami del tuo progetto')}</span>
           ${arrow}
         </a>
       </nav>

@@ -621,220 +621,82 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════
-       6. WYBÓR 3 PAKIETÓW PROJEKTOWYCH
+       6. OFERTA
        ═══════════════════════════════════════════════════════════════════ */
     .services-section {
       background: var(--bg-alt);
+      border-block: 1px solid var(--line);
+    }
+    .offer-title { margin-bottom: clamp(26px, 4vw, 52px); }
+    .offer-row {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(22px, 5vw, 80px);
+      padding-block: clamp(30px, 4.5vw, 58px);
       border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
-    /* Watermelon pricing pattern with an independent disclosure in each plan. */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: clamp(12px, 2vw, 24px);
-      margin-top: 32px;
-    }
-    @property --tier-angle {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: 0turn;
-    }
-    .tier-card {
-      --tier-glow: var(--signal);
-      --tier-streak: #315510;
-      --tier-trail: #93ba36;
-      position: relative;
-      isolation: isolate;
-      grid-row: 1 / span var(--tier-rows, 5);
-      display: grid;
-      grid-template-rows: subgrid;
-      min-width: 0;
-      padding: clamp(17px, 2.4vw, 30px);
-      border: 1px solid var(--line);
-      border-radius: var(--card-radius);
-      background: var(--surface);
-      transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
-    }
-    .tier-card.is-open { --tier-rows: 6; }
-    :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
-      --tier-glow: var(--accent);
-      --tier-streak: color-mix(in srgb, var(--accent) 32%, white);
-      --tier-trail: var(--accent);
-    }
-    .tier-card::before, .tier-card::after {
-      position: absolute;
-      pointer-events: none;
-    }
-    .tier-card::before {
-      content: '';
-      inset: -1px;
-      border: 1px solid var(--tier-glow);
-      border-radius: inherit;
-      box-shadow: 0 0 15px color-mix(in srgb, var(--tier-glow) 28%, transparent);
-      opacity: 0;
-      transition: opacity 180ms var(--ease-out-quart);
-    }
-    .tier-card:is(.is-selected, :has(:focus-visible))::before { opacity: 1; }
-    .tier-card.is-selected {
-      --tier-ring-opacity: 1;
-      --tier-ring-motion: running;
-      border-color: var(--tier-glow);
-      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-    }
-    @supports (mask-composite: exclude) {
-      .tier-card::after {
-        content: '';
-        inset: -3px;
-        z-index: 3;
-        padding: 3px;
-        border-radius: calc(var(--card-radius) + 2px);
-        background: conic-gradient(from var(--tier-angle), transparent 0deg 258deg, color-mix(in srgb, var(--tier-trail) 50%, transparent) 290deg, var(--tier-trail) 322deg, var(--tier-streak) 341deg, var(--tier-streak) 350deg, transparent 360deg);
-        mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-        mask-composite: exclude;
-        opacity: var(--tier-ring-opacity, 0);
-        animation: tier-ring 7s linear infinite var(--tier-ring-motion, paused);
-      }
-    }
-    @keyframes tier-ring { to { --tier-angle: 1turn; } }
-    .tier-select {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      border: 0;
-      border-radius: inherit;
-      background: transparent;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .tier-select:active { background: color-mix(in srgb, var(--tier-glow) 5%, transparent); }
-    .tier-timeline {
-      margin: 0;
-      align-self: start;
-      color: var(--signal);
-      font: 600 .75rem/1.45 var(--mono);
-    }
-    .tier-title {
-      margin: 16px 0 8px;
-      font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
-      letter-spacing: -0.035em;
-    }
-    .tier-description {
+    .offer-heading h3 {
+      max-width: 20ch;
       margin: 0 0 14px;
-      color: var(--muted);
-      font: 400 .9375rem/1.55 var(--sans);
+      color: var(--ink);
+      font: 600 clamp(1.7rem, 3.6vw, 3.2rem)/1.07 var(--display);
+      letter-spacing: -.05em;
+      text-wrap: balance;
     }
-    .tier-deliverable { margin: 0 0 20px; color: var(--ink); font: 500 .9rem/1.5 var(--sans); }
-    .tier-deliverable strong { display: block; margin-bottom: 4px; font-size: .8125rem; }
-    .tier-actions {
+    .offer-heading p, .offer-items p, .offer-care p {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .offer-heading p { max-width: 43ch; }
+    .offer-heading .offer-technology { margin-top: 16px; font-size: .9rem; }
+    .offer-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+    .offer-items h4 {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font: 700 1.075rem/1.3 var(--sans);
+    }
+    .offer-example {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 8px;
+      color: var(--ink);
+      text-underline-offset: .23em;
+      text-decoration: underline;
+      font: 650 .9rem/1.35 var(--sans);
+    }
+    .offer-example:hover { color: var(--signal); }
+    .offer-use-cases { gap: 16px; }
+    .offer-use-cases li + li { padding-top: 16px; border-top: 1px solid var(--line); }
+    .offer-use-cases .offer-example { margin-top: 3px; }
+    .offer-care {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-    }
-    .tier-actions > button {
-      position: relative;
-      z-index: 2;
-      min-height: 44px;
-      touch-action: manipulation;
-    }
-    .tier-card .tier-quote {
-      display: inline-flex;
-      flex: 0 0 auto;
-      width: auto;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 8px 13px;
+      flex-wrap: wrap;
+      gap: 16px 30px;
+      padding: clamp(18px, 3vw, 32px);
       border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      font: 700 .875rem/1.25 var(--sans);
-      white-space: nowrap;
+      border-radius: var(--card-radius);
+      background: var(--surface);
     }
-    .tier-card.is-selected .tier-quote {
-      border-color: var(--btn-bg);
-      background: var(--btn-bg);
-      color: var(--btn-ink);
+    .offer-care h3 {
+      margin: 0 0 6px;
+      font: 600 clamp(1.24rem, 2vw, 1.65rem)/1.2 var(--display);
+      letter-spacing: -.025em;
     }
-    .tier-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 0;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      text-align: left;
-      font: 600 .875rem/1.25 var(--sans);
-      cursor: pointer;
-    }
-    .tier-select:focus-visible, .tier-trigger:focus-visible, .tier-quote:focus-visible {
-      outline: 2px solid var(--signal);
-      outline-offset: 3px;
-    }
-    .tier-chevron {
-      width: 7px;
-      height: 7px;
-      flex: 0 0 auto;
-      border: solid currentColor;
-      border-width: 0 1.5px 1.5px 0;
-      transform: translateY(-2px) rotate(45deg);
-      transition: transform 170ms var(--ease-out-quart);
-    }
-    .tier-trigger[aria-expanded="true"] .tier-chevron { transform: translateY(2px) rotate(225deg); }
-    @media (hover: hover) and (pointer: fine) {
-      .tier-card:hover {
-        --tier-ring-opacity: 1;
-        --tier-ring-motion: running;
-      }
-      .tier-grid:has(.tier-card:hover) .tier-card.is-selected:not(:hover) {
-        --tier-ring-opacity: 0;
-        --tier-ring-motion: paused;
-      }
-      .tier-card:hover::before { opacity: 1; }
-      .tier-trigger:hover { color: var(--ink); }
-      .tier-card:not(.is-selected) .tier-quote:hover { border-color: var(--signal); }
-    }
-    .tier-panel { padding-top: 14px; animation: tier-reveal 180ms var(--ease-out-quart) both; }
-    @keyframes tier-reveal {
-      from { opacity: 0; transform: translateY(-3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tier-bullets {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 14px;
-      display: grid;
-      gap: 8px;
-      color: var(--ink);
-      font: 400 .875rem/1.5 var(--sans);
-    }
-    .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
-    .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
-    .tier-example { margin: 0; }
-    .tier-example a {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--ink);
-      font: 600 .875rem/1.4 var(--sans);
-      text-underline-offset: .22em;
-    }
-    .tier-example a:hover { color: var(--signal); }
-    @media (max-width: 860px) {
-      .tier-grid { grid-template-columns: 1fr; gap: 12px; }
-      .tier-card { grid-row: auto; grid-template-rows: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .tier-panel { animation: none; }
-      .tier-card::after { display: none; animation: none; }
-      .tier-card, .tier-card::before, .tier-chevron { transition: none; }
+    .offer-care .btn-primary { min-height: 44px; text-align: center; }
+    @media (max-width: 760px) {
+      .offer-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -992,7 +854,7 @@
       .ck-mini-nav { padding: 0 14px; font-size: 9.5px; }
       .ck-mini-nav span:last-child { display: none; }
 
-      /* Filtry, karty projektów, pakiety i kontakt */
+      /* Filtry, karty projektów, oferta i kontakt */
       .project-grid { grid-template-columns: 1fr; }
       .project-grid .project-card { grid-column: 1; }
       .project-grid .project-art-box { height: 250px; min-height: 250px; flex-basis: 250px; }
