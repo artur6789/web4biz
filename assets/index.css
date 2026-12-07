@@ -663,10 +663,56 @@
       padding: 0;
       margin: clamp(28px, 4vw, 54px) 0;
     }
-    .work-process-steps li {
+    @property --process-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0turn;
+    }
+    .work-process-steps > li {
+      position: relative;
       min-width: 0;
-      border-top: 1px solid var(--process-line);
-      padding-top: 16px;
+      padding: clamp(14px, 1.65vw, 23px);
+      border: 1px solid var(--process-line);
+      border-radius: var(--card-radius);
+      background-color: var(--process-bg);
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .work-process-steps > li:hover {
+        border-color: color-mix(in oklab, var(--process-accent) 65%, var(--process-bg));
+        background-color: color-mix(in oklab, var(--process-accent) 6%, var(--process-bg));
+        box-shadow: 0 0 18px color-mix(in oklab, var(--process-accent) 24%, transparent);
+      }
+    }
+    @supports (mask-composite: exclude) {
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .work-process-steps > li::after {
+          --process-trail: color-mix(in oklab, var(--process-accent) 50%, transparent);
+          --process-streak: color-mix(in oklab, var(--process-accent) 65%, white);
+          content: '';
+          position: absolute;
+          inset: -2px;
+          padding: 2px;
+          border-radius: calc(var(--card-radius) + 1px);
+          background: conic-gradient(from var(--process-angle), transparent 0deg 258deg,
+            var(--process-trail) 290deg, var(--process-accent) 322deg,
+            var(--process-streak) 341deg 350deg, transparent 360deg);
+          mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+          mask-composite: exclude;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 180ms ease;
+          animation: process-ring 7s linear infinite paused;
+        }
+        .work-process-steps > li:hover::after {
+          opacity: 1;
+          animation-play-state: running;
+        }
+      }
+    }
+    @keyframes process-ring { to { --process-angle: 1turn; } }
+    @media (prefers-reduced-motion: reduce) {
+      .work-process-steps > li { transition: none; }
     }
     .work-process-meta {
       display: flex;
@@ -683,6 +729,7 @@
       margin: 0 0 8px;
       font: 600 clamp(1.25rem, 1.8vw, 1.55rem)/1.18 var(--display);
       letter-spacing: -.025em;
+      text-wrap: balance;
     }
     .work-process-steps p, .work-process-note {
       margin: 0;
@@ -711,8 +758,13 @@
     .work-process-next a:focus-visible { outline-color: var(--process-accent); }
     @supports (grid-template-rows: subgrid) {
       @media (min-width: 601px) {
-        .work-process-steps { row-gap: 0; }
-        .work-process-steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-bottom: 12px; }
+        .work-process-steps > li {
+          display: grid;
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+          row-gap: 0;
+          align-items: start;
+        }
       }
     }
     @media (max-width: 1040px) {
