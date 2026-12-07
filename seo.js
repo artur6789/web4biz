@@ -5,8 +5,8 @@ const web4bizSeo = (() => {
   const pages = {
     index: {
       pl: ['Strony internetowe, narzędzia i aplikacje dla firm', 'Projektuję strony B2B, narzędzia online i aplikacje webowe. Zobacz realizacje, poznaj sposób współpracy i sprawdź, jaki zakres pasuje do Twojej firmy.'],
-      en: ['Websites, tools and web apps for businesses', 'Explore B2B websites, online tools and web apps by web4biz. See selected work, compare project options and discuss what your business needs.'],
-      it: ["Siti web, strumenti e applicazioni web per le aziende", "Scopri i siti B2B, gli strumenti online e le applicazioni web realizzati da web4biz. Esplora i progetti, confronta i pacchetti e raccontami cosa serve alla tua azienda."]
+      en: ['Websites, tools and web apps for businesses', 'Explore B2B websites, online tools and web apps by web4biz. See website, calculator and app projects and discuss what your business needs.'],
+      it: ["Siti web, strumenti e applicazioni web per le aziende", "Scopri i siti B2B, gli strumenti online e le applicazioni web realizzati da web4biz. Esplora siti, calcolatori e app e raccontami cosa serve alla tua azienda."]
     },
     projects: {
       pl: ['Portfolio stron internetowych i aplikacji webowych', 'Zobacz realizacje i projekty koncepcyjne, od planera tras po interaktywne menu pizzerii.'],
