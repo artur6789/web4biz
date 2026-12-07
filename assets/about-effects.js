@@ -1,6 +1,6 @@
 (() => {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const rows = document.querySelectorAll('.about-benefits > li, .about-process > li');
+  const rows = document.querySelectorAll('.about-benefits > li, .about-process > li, .technology-row');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
