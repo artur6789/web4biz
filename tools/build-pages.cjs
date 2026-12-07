@@ -260,11 +260,22 @@ function aboutProjectLabels(html, lang) {
     });
 }
 
+const processController = read('assets/index.js');
+function aboutProcessHeadings(html, lang) {
+  const { callTitle, scopeTitle, buildTitle, launchTitle } = contextFor(processController, 'index', lang).t.process;
+  const titles = [callTitle, scopeTitle, buildTitle, launchTitle];
+  return html.replace(/<ol class="about-process"[^]*?<\/ol>/, list => {
+    let index = 0;
+    return list.replace(/<h3>[^<]*<\/h3>/g, heading =>
+      index < titles.length ? '<h3>' + esc(titles[index++]) + '</h3>' : heading);
+  });
+}
+
 for (const lang of locales) {
   const file = seo.path('about', lang);
   const html = lang === 'it' ? localizeStatic('about.html').replace(/(case-studies\/[\w-]+\/)en\.html/g, '$1it.html')
     .replace(/index-en\.html/g, 'index-it.html').replace(/projects-en\.html/g, 'projects-it.html') : read(file);
-  write(file, withSiteNavigation(aboutFooter(head(aboutProjectLabels(html, lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
+  write(file, withSiteNavigation(aboutFooter(head(aboutProcessHeadings(aboutProjectLabels(html, lang), lang), 'about', lang), lang), 'about', lang, { count: projects.length }));
 }
 const errorPage = read('404.html');
 write('404.html', withSiteNavigation(errorPage, '404', 'pl', { count: projects.length }));

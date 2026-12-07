@@ -92,17 +92,17 @@
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=0327d10f0868">
+  <link rel="stylesheet" href="assets/index.css?v=40b48c729aaa">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
   <script src="seo.js?v=db0d35450678"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
-  <script src="assets/site-navigation.js?v=d584cb38bb49"></script>
+  <script src="assets/site-navigation.js?v=7f88ff34aa22"></script>
   <link rel="stylesheet" href="assets/contact-email.css?v=a6bbcacf722d">
   <script defer src="assets/contact-email.js?v=0d65b8419c23"></script>
-  <link rel="stylesheet" href="assets/analytics-consent.css?v=58eb0ec2aff4">
+  <link rel="stylesheet" href="assets/analytics-consent.css?v=8157d2a8d6e0">
   <script defer src="assets/analytics-consent.js?v=e2b11521c22e" data-hide-footer-settings></script>
   <!-- w4 nav assets:end -->
 </head>
@@ -117,7 +117,7 @@
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Główna nawigacja">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         </nav>
         <div class="nav-actions">
           <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
@@ -164,7 +164,7 @@
 
           <a href="index.html#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="nav-cta tactile">
             <span>Wyceń projekt</span>
-            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8m-3-3 3 3 3-3"/></svg>
           </a>
 
           <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
@@ -183,10 +183,10 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="Menu mobilne">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#estimator" :href="web4bizNavHref('index', lang, '#estimator')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 9h16m-11 4h6"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects.html" :href="web4bizNavHref('projects', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projekty (8)</span></a><a href="index.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>Jak pracuję</span></a><a href="o-firmie.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>O firmie</span></a><a href="index.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Kontakt</span></a></div>
         <a href="index.html#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span>Wyceń projekt</span>
-          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+          <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8m-3-3 3 3 3-3"/></svg>
         </a>
       </nav>
     </div>
@@ -464,10 +464,10 @@
   </section>
 
   <!-- ═══ SECTION 04: PROCES WSPÓŁPRACY ═══ -->
-  <section class="work-process section-pad" id="estimator" aria-labelledby="process-title">
+  <section class="work-process section-pad" id="jak-pracuje" aria-labelledby="process-title">
     <div class="page-wrap">
       <p class="section-kicker" x-text="t.process.kicker">02 / WSPÓŁPRACA</p>
-      <h2 class="section-title" id="process-title" x-text="t.process.title">Jak pracuję: od problemu do działania</h2>
+      <h2 class="section-title" id="process-title"><span x-text="t.process.title">Jak pracuję:</span> <span x-text="t.process.subtitle">od problemu do działania</span></h2>
 
       <ol class="work-process-steps" role="list">
         <li>
@@ -487,19 +487,21 @@
           <p x-text="t.process.scopeText">Pokazuję wstępny prototyp i proponuję zakres wraz z indywidualną wyceną.</p>
         </li>
         <li>
-          <div class="work-process-meta"><span aria-hidden="true">03</span></div>
+          <div class="work-process-meta"><span aria-hidden="true">03</span> <span x-text="t.process.buildTiming">Co tydzień</span></div>
           <h3 x-text="t.process.buildTitle">Budowa w tygodniowych paczkach</h3>
           <p x-text="t.process.buildText">Co tydzień pokazuję gotowy fragment. Twoje uwagi pomagają ustalić kolejny krok.</p>
         </li>
         <li>
-          <div class="work-process-meta"><span aria-hidden="true">04</span></div>
+          <div class="work-process-meta"><span aria-hidden="true">04</span> <span x-text="t.process.launchTiming">Gotowe do pracy</span></div>
           <h3 x-text="t.process.launchTitle">Wdrożenie na Twojej domenie</h3>
           <p x-text="t.process.launchText">Publikuję projekt, sprawdzam kluczowe funkcje i przekazuję wskazówki do obsługi.</p>
         </li>
       </ol>
 
       <p class="work-process-note">
-        <span x-text="t.process.note">Projektuję proste strony, narzędzia ofertowe i dedykowane aplikacje.</span>
+        <span x-text="t.process.note">Przyjdź z linkiem do obecnej strony, przykładem zapytania od klienta albo opisem zadania, które zespół wykonuje ręcznie.</span>
+      </p>
+      <p class="work-process-next">
         <a href="#contact-form" x-text="t.process.action">Napisz, co chcesz usprawnić.</a>
         <span x-text="t.process.reply">Odpowiem w ciągu 24 h w dni robocze.</span>
       </p>
@@ -553,7 +555,7 @@
 
           <span class="sla-note">
             <i aria-hidden="true"></i>
-            <span x-text="lang === 'it' ? &quot;Rispondo entro 24 ore nei giorni lavorativi.&quot; : lang === 'pl' ? 'Odpowiadam w ciągu 24h w dni robocze.' : 'Response within 24h on business days.'">Odpowiadam w ciągu 24h w dni robocze.</span>
+            <span x-text="t.process.reply">Odpowiem w ciągu 24 h w dni robocze.</span>
           </span>
         </div>
       </div>
@@ -611,6 +613,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=2cd2722f28c5"></script>
+  <script src="assets/index.js?v=8c97d333da51"></script>
 </body>
 </html>
