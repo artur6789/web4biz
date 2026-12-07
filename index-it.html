@@ -92,7 +92,7 @@
   <script src="projects-data.js?v=7a1d38b8c678"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="assets/index.css?v=24442f6b1864">
+  <link rel="stylesheet" href="assets/index.css?v=9910e7aabade">
   <link rel="stylesheet" href="project-previews.css?v=d9eb608f6e94"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
   <script src="project-previews.js?v=73cc8e17b676"></script>
@@ -486,11 +486,6 @@
               <span class="tier-timeline tabular" x-text="tier.timeline[lang]"></span>
             </div>
             <h3 class="tier-title" :id="'tier-title-' + tier.id" x-text="tier.title[lang]"></h3>
-            <p class="tier-price">
-              <span x-text="t.tierFrom">da</span>
-              <strong class="tabular" x-text="formatTierPrice(tier.price[lang]) + ' ' + t.tierCurrency"></strong>
-              <span x-text="t.tierTax">IVA esclusa</span>
-            </p>
             <p class="tier-description" x-text="tier.desc[lang]"></p>
             <div class="tier-actions">
               <button type="button" class="tier-trigger" :aria-expanded="openTier === tier.id"
@@ -514,7 +509,6 @@
           </article>
         </template>
       </div>
-      <p class="tier-price-note" x-text="t.tierPriceNote">Il preventivo finale dipende dalla portata del progetto.</p>
 
     </div>
   </section>
@@ -624,6 +618,6 @@
     </div>
   </footer>
 
-  <script src="assets/index.js?v=2b8cf73540e9"></script>
+  <script src="assets/index.js?v=b2a85d1168e1"></script>
 </body>
 </html>
