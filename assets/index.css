@@ -667,13 +667,9 @@
       --process-bg: #14222a;
       --process-ink: #edf6fa;
       --process-muted: #d3e1ea;
-      --process-accent: #94e5f4;
       --process-surface: #182831;
       --process-hero-surface: #1d3039;
-      --process-accent-ink: #07090b;
       --process-signal: var(--process-accent);
-      --process-cta-bg: var(--process-accent);
-      --process-cta-ink: var(--process-accent-ink);
       --process-line: rgb(240 247 250 / 20%);
       --process-grid: rgb(240 247 250 / 6%);
     }
