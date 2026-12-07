@@ -646,7 +646,7 @@
       --tier-trail: #93ba36;
       position: relative;
       isolation: isolate;
-      grid-row: 1 / span var(--tier-rows, 5);
+      grid-row: 1 / span var(--tier-rows, 4);
       display: grid;
       grid-template-rows: subgrid;
       min-width: 0;
@@ -656,7 +656,7 @@
       background: var(--surface);
       transition: border-color 160ms var(--ease-out-quart), background-color 160ms var(--ease-out-quart);
     }
-    .tier-card.is-open { --tier-rows: 6; }
+    .tier-card.is-open { --tier-rows: 5; }
     :is([data-theme="forest"], [data-theme="bento"]) .tier-card {
       --tier-glow: var(--accent);
       --tier-streak: color-mix(in srgb, var(--accent) 32%, white);
@@ -725,17 +725,6 @@
       margin: 16px 0 8px;
       font: 600 clamp(1.25rem, 2.05vw, 1.75rem)/1.13 var(--display);
       letter-spacing: -0.035em;
-    }
-    .tier-price {
-      align-self: start;
-      margin: 0 0 10px;
-      color: var(--ink);
-      font: 500 .81rem/1.35 var(--sans);
-    }
-    .tier-price strong {
-      margin-inline: .12em;
-      font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.15 var(--display);
-      white-space: nowrap;
     }
     .tier-description {
       margin: 0 0 20px;
@@ -831,7 +820,6 @@
     .tier-bullets li { display: flex; align-items: flex-start; gap: 8px; }
     .tier-bullets li i { color: var(--signal); font-style: normal; font-weight: 700; }
     .tier-example { margin: 0; color: var(--muted); font: 500 .72rem/1.45 var(--mono); }
-    .tier-price-note { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
     @media (max-width: 860px) {
       .tier-grid { grid-template-columns: 1fr; gap: 12px; }
       .tier-card { grid-row: auto; grid-template-rows: none; }
