@@ -71,9 +71,10 @@ const web4bizSeo = (() => {
   }
   function language() {
     const current = route();
+    // Localized routes must match the language of their generated markup.
+    if (current.lang) return current.lang;
     const requested = new URLSearchParams(location.search).get('lang');
     if (languages.includes(requested)) return requested;
-    if (current.lang) return current.lang;
     if (current.page === 'index' || current.page === 'projects') return 'pl';
     try {
       const saved = localStorage.getItem('lang');
