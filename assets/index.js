@@ -1,3 +1,17 @@
+    document.addEventListener('DOMContentLoaded', () => {
+      const section = document.querySelector('.work-process');
+      const spotlight = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      if (!section) return;
+      section.addEventListener('pointermove', (event) => {
+        if (!spotlight.matches || event.pointerType !== 'mouse') return;
+        const bounds = section.getBoundingClientRect();
+        section.style.setProperty('--wp-x', (event.clientX - bounds.left) + 'px');
+        section.style.setProperty('--wp-y', (event.clientY - bounds.top) + 'px');
+        section.style.setProperty('--wp-spotlight', '1');
+      }, { passive: true });
+      section.addEventListener('pointerleave', () => section.style.removeProperty('--wp-spotlight'));
+    });
+
 document.addEventListener('DOMContentLoaded', () => {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.documentElement.classList.add('motion-ready');
@@ -9,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-      document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+      document.querySelectorAll('[data-reveal], .wp-live-dot').forEach((element) => revealObserver.observe(element));
     });
 
     function web4bizApp() {
@@ -32,12 +46,12 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
             process: {
               kicker: "02 / WSPÓŁPRACA",
-              title: "Jak pracuję:",
-              subtitle: "od problemu do działania",
-              buildTiming: "Co tydzień",
-              launchTiming: "Gotowe do pracy",
+              title: "Pierwszy prototyp w",
+              subtitle: "Tak wygląda współpraca.",
+              weekUnit: "dni",
+
               callTitle: "Rozmowa i diagnoza",
-              callTime: "30 min",
+
               callText: "Ustalamy, co chcesz usprawnić i jaki efekt ma dać projekt.",
               scopeTitle: "Zakres i wycena",
               scopeTime: "48 h od rozmowy",
@@ -45,9 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
               buildTitle: "Budowa etapami",
               buildText: "Co tydzień pokazuję gotowy fragment i zbieram Twoje uwagi.",
               launchTitle: "Wdrożenie",
-              launchText: "Wdrażam na Twojej domenie, testuję i pokazuję, jak obsługiwać projekt.",
+              launchText: "Publikuję projekt na Twojej domenie, testuję kluczowe funkcje i pokazuję, jak go obsługiwać.",
               note: "Przyjdź z linkiem do obecnej strony, przykładem zapytania od klienta albo opisem zadania, które zespół wykonuje ręcznie.",
-              action: "Napisz, co chcesz usprawnić.",
+              action: "Napisz o swoim projekcie",
               reply: "Odpowiem w ciągu 24 h w dni robocze."
             },
             projectDescription: "Opis projektu",
@@ -67,12 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "New project enquiry – web4biz.pl",
             process: {
               kicker: "02 / WORKING TOGETHER",
-              title: "How I work:",
-              subtitle: "from problem to solution",
-              buildTiming: "Every week",
-              launchTiming: "Ready to use",
+              title: "Your first prototype in",
+              subtitle: "Here’s how we work together.",
+              weekUnit: "days",
+
               callTitle: "Discovery call",
-              callTime: "30 min",
+
               callText: "We agree on what to improve and what the project should achieve.",
               scopeTitle: "Scope and quote",
               scopeTime: "48 h after the call",
@@ -82,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
               launchTitle: "Launch",
               launchText: "I launch on your domain, test key features and show you how to manage it.",
               note: "Bring a link to your current website, a sample customer enquiry or a task your team does by hand.",
-              action: "Tell me what you want to improve.",
+              action: "Tell me about your project",
               reply: "I reply within 24 hours on business days."
             },
             projectDescription: "Project description",
@@ -102,12 +116,12 @@ document.addEventListener('DOMContentLoaded', () => {
             enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
             process: {
               kicker: "02 / COME COLLABORIAMO",
-              title: "Come lavoro:",
-              subtitle: "dal problema alla soluzione",
-              buildTiming: "Ogni settimana",
-              launchTiming: "Pronto all’uso",
+              title: "Il primo prototipo in",
+              subtitle: "Ecco come collaboriamo.",
+              weekUnit: "giorni",
+
               callTitle: "Colloquio e analisi",
-              callTime: "30 min",
+
               callText: "Definiamo cosa migliorare e quale risultato vuoi ottenere.",
               scopeTitle: "Ambito e preventivo",
               scopeTime: "48 ore dal colloquio",
@@ -117,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
               launchTitle: "Pubblicazione",
               launchText: "Pubblico sul tuo dominio, verifico le funzioni e ti spiego come gestirle.",
               note: "Porta il link al tuo sito, un esempio di richiesta di un cliente o la descrizione di un’attività che il team svolge a mano.",
-              action: "Scrivimi cosa vuoi migliorare.",
+              action: "Raccontami il tuo progetto",
               reply: "Rispondo entro 24 ore nei giorni lavorativi."
             },
             projectDescription: "Descrizione del progetto",

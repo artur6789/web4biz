@@ -623,156 +623,401 @@
     /* ═══════════════════════════════════════════════════════════════════
        6. PROCES WSPÓŁPRACY
        ═══════════════════════════════════════════════════════════════════ */
-    .work-process {
-      --process-bg: #26362b;
-      --process-ink: #f5f6ef;
-      --process-muted: #d3ded2;
-      --process-accent: #d8fa52;
-      --process-line: rgb(245 246 239 / 24%);
-      --process-grid: rgb(245 246 239 / 5%);
-      position: relative;
-      isolation: isolate;
-      color: var(--process-ink);
-      border-block: 1px solid var(--process-line);
-      background-color: var(--process-bg);
-      background-image: linear-gradient(var(--process-grid) 1px, transparent 1px),
-                        linear-gradient(90deg, var(--process-grid) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    [data-theme="forest"] .work-process {
-      --process-bg: #28372b;
-      --process-accent: #ecd39e;
-    }
-    [data-theme="bento"] .work-process {
-      --process-bg: #14232b;
-      --process-muted: #d3e1ea;
-      --process-accent: #82eafa;
-    }
-    .work-process .section-kicker { color: var(--process-accent); }
-    .work-process .section-title {
-      max-width: 23ch;
-      color: var(--process-ink);
-      font-size: clamp(2.3rem, 5.1vw, 4.65rem);
-      text-wrap: balance;
-    }
-    .work-process-steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(16px, 2.4vw, 32px);
-      list-style: none;
-      padding: 0;
-      margin: clamp(28px, 4vw, 54px) 0;
-    }
     @property --process-angle {
       syntax: "<angle>";
       inherits: false;
       initial-value: 0turn;
     }
-    .work-process-steps > li {
+    @keyframes process-ring {
+      to { --process-angle: 1turn; }
+    }
+    @keyframes live-dot-pulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+    .work-process {
+      --process-bg: #26362b;
+      --process-ink: #f5f6ef;
+      --process-muted: #d3ded2;
+      --process-accent: #d8fa52;
+      --process-accent-ink: #172019;
+      --process-line: rgb(245 246 239 / 22%);
+      --process-grid: rgb(245 246 239 / 5%);
+      --process-surface: color-mix(in oklab, var(--process-bg) 93%, white);
+      --process-hero-surface: color-mix(in oklab, var(--process-bg) 88%, white);
       position: relative;
-      min-width: 0;
-      padding: clamp(14px, 1.65vw, 23px);
-      border: 1px solid var(--process-line);
-      border-radius: var(--card-radius);
+      isolation: isolate;
       background-color: var(--process-bg);
-      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+      color: var(--process-ink);
+      border-block: 1px solid var(--process-line);
+      background-image:
+        linear-gradient(to right, var(--process-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--process-grid) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
-    @media (hover: hover) and (pointer: fine) {
-      .work-process-steps > li:hover {
-        border-color: color-mix(in oklab, var(--process-accent) 65%, var(--process-bg));
-        background-color: color-mix(in oklab, var(--process-accent) 6%, var(--process-bg));
-        box-shadow: 0 0 18px color-mix(in oklab, var(--process-accent) 24%, transparent);
-      }
+    [data-theme="forest"] .work-process {
+      --process-bg: #28372b;
+      --process-accent: #ecd39e;
+      --process-accent-ink: #172019;
     }
-    @supports (mask-composite: exclude) {
-      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        .work-process-steps > li::after {
-          --process-trail: color-mix(in oklab, var(--process-accent) 50%, transparent);
-          --process-streak: color-mix(in oklab, var(--process-accent) 65%, white);
-          content: '';
-          position: absolute;
-          inset: -2px;
-          padding: 2px;
-          border-radius: calc(var(--card-radius) + 1px);
-          background: conic-gradient(from var(--process-angle), transparent 0deg 258deg,
-            var(--process-trail) 290deg, var(--process-accent) 322deg,
-            var(--process-streak) 341deg 350deg, transparent 360deg);
-          mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-          mask-composite: exclude;
-          pointer-events: none;
-          opacity: 0;
-          transition: opacity 180ms ease;
-          animation: process-ring 7s linear infinite paused;
-        }
-        .work-process-steps > li:hover::after {
-          opacity: 1;
-          animation-play-state: running;
-        }
-      }
+    [data-theme="bento"] .work-process {
+      --process-bg: #14232b;
+      --process-muted: #d3e1ea;
+      --process-accent: #82eafa;
+      --process-accent-ink: #07090b;
+      --process-line: rgb(240 247 250 / 20%);
+      --process-grid: rgb(240 247 250 / 6%);
     }
-    @keyframes process-ring { to { --process-angle: 1turn; } }
-    @media (prefers-reduced-motion: reduce) {
-      .work-process-steps > li { transition: none; }
+    .work-process .section-kicker {
+      color: var(--process-accent);
     }
-    .work-process-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 12px;
-      min-height: 1.65rem;
-      margin-bottom: 12px;
-      font: 600 .8125rem/1.5 var(--mono);
-      color: var(--process-muted);
-    }
-    .work-process-meta [aria-hidden] { color: var(--process-accent); }
-    .work-process-steps h3 {
-      margin: 0 0 8px;
-      font: 600 clamp(1.25rem, 1.8vw, 1.55rem)/1.18 var(--display);
-      letter-spacing: -.025em;
+    .work-process .section-title {
+      color: var(--process-ink);
+      max-width: 24ch;
+      margin-bottom: clamp(20px, 3vw, 36px);
+      font-size: clamp(2.15rem, 4.8vw, 4.35rem);
+      line-height: 1.02;
       text-wrap: balance;
     }
-    .work-process-steps p, .work-process-note {
+    .work-process #process-title > span {
+      display: block;
+    }
+    .work-process-slab {
+      display: inline-block;
+      padding: 0.03em 0.24em 0.08em;
+      margin-inline: 0.06em;
+      background: var(--process-accent);
+      color: var(--process-accent-ink);
+      transform: rotate(-2.5deg);
+      border-radius: 4px;
+    }
+    .work-process-steps {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 22px);
+      list-style: none;
       margin: 0;
-      font-size: 1rem;
-      line-height: 1.62;
+      padding: 0;
+    }
+    .work-process-steps > .wp-card {
+      --step-streak: color-mix(in oklab, var(--process-accent) 32%, white);
+      grid-row: auto;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(20px, 2.2vw, 28px);
+      border: 1px solid var(--process-line);
+      border-radius: var(--card-radius, 8px);
+      background-color: var(--process-surface);
+      transition:
+        border-color 180ms var(--ease-out-quart, ease),
+        background-color 180ms var(--ease-out-quart, ease),
+        box-shadow 180ms var(--ease-out-quart, ease),
+        translate 180ms var(--ease-out-quart, ease);
+    }
+    .wp-card--01 { grid-column: span 4; }
+    .wp-card--02 { grid-column: span 8; }
+    .wp-card--03,
+    .wp-card--04 { grid-column: span 6; }
+    .work-process-steps > .wp-card--hero {
+      background-color: var(--process-hero-surface);
+      border-color: color-mix(in oklab, var(--process-accent) 52%, var(--process-line));
+      box-shadow: 0 0 28px color-mix(in oklab, var(--process-accent) 12%, transparent);
+    }
+    .work-process-meta {
+      font: 600 0.75rem/1.2 var(--mono, monospace);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--process-muted);
     }
-    .work-process-note {
-      border-top: 1px solid var(--process-line);
-      padding-top: 18px;
+    .wp-card--hero .work-process-meta {
+      color: var(--process-accent);
     }
-    .work-process #process-title > span { display: block; }
-    .work-process-next {
-      margin: 10px 0 0;
-      color: var(--process-muted);
-      font-size: 1rem;
-      line-height: 1.62;
+    .wp-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+      margin-bottom: 16px;
     }
-    .work-process-next a {
+    .wp-badge {
+      font: 600 0.75rem/1.2 var(--mono, monospace);
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: var(--process-accent);
+      border: 1px solid color-mix(in oklab, var(--process-accent) 45%, transparent);
+    }
+    .wp-hero-body,
+    .wp-split-body {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(16px, 2.2vw, 28px);
+      align-items: start;
+    }
+    .wp-stat {
+      font-family: var(--display, sans-serif);
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      white-space: nowrap;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       color: var(--process-ink);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: .22em;
     }
-    .work-process-next a:hover { color: var(--process-accent); }
-    .work-process-next a:focus-visible { outline-color: var(--process-accent); }
-    @supports (grid-template-rows: subgrid) {
-      @media (min-width: 601px) {
-        .work-process-steps > li {
-          display: grid;
-          grid-row: span 3;
-          grid-template-rows: subgrid;
-          row-gap: 0;
-          align-items: start;
-        }
+    .wp-card--01 .wp-stat {
+      margin-bottom: 10px;
+    }
+    .wp-card--hero .wp-stat {
+      font-size: clamp(3.6rem, 6.8vw, 6rem);
+      color: var(--process-accent);
+    }
+    .wp-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--process-ink);
+    }
+    .wp-card--hero h3 {
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+    }
+    .wp-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--process-muted);
+    }
+    .wp-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: var(--btn-radius, 6px);
+      background: var(--process-accent);
+      color: var(--process-accent-ink);
+      font: 700 0.9375rem/1.2 var(--sans, sans-serif);
+      text-decoration: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .wp-cta:hover {
+      opacity: 0.92;
+    }
+    .wp-cta:focus-visible {
+      outline: 2px solid var(--process-accent);
+      outline-offset: 3px;
+    }
+    .wp-live-dot {
+      position: relative;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--process-accent);
+      flex-shrink: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .wp-live-dot.is-inview::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        border-radius: inherit;
+        background: var(--process-accent);
+        animation: live-dot-pulse 1.2s ease-out 3;
       }
     }
-    @media (max-width: 1040px) {
-      .work-process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-process-note {
+      margin: clamp(20px, 2.6vw, 28px) 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--process-line);
+      font: 500 0.9375rem/1.55 var(--sans, sans-serif);
+      color: var(--process-muted);
+    }
+    /* Obracająca się kometa conic-gradient z #estimator */
+    @supports (mask-composite: exclude) {
+      .work-process-steps > .wp-card::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        z-index: 2;
+        padding: 2px;
+        border-radius: calc(var(--card-radius, 8px) + 2px);
+        pointer-events: none;
+        background: conic-gradient(
+          from var(--process-angle),
+          transparent 0deg 255deg,
+          color-mix(in oklab, var(--process-accent) 45%, transparent) 290deg,
+          var(--process-accent) 322deg,
+          var(--step-streak) 344deg,
+          transparent 360deg
+        );
+        -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+        mask-composite: exclude;
+        opacity: var(--ring-opacity, 0);
+        animation: process-ring 7s linear infinite var(--ring-motion, paused);
+        transition: opacity 180ms var(--ease-out-quart, ease);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .work-process-steps > .wp-card:hover {
+        --ring-opacity: 1;
+        --ring-motion: running;
+        border-color: color-mix(in oklab, var(--process-accent) 68%, var(--process-bg));
+        box-shadow: 0 0 20px color-mix(in oklab, var(--process-accent) 24%, transparent);
+      }
+    }
+    @media (max-width: 1060px) {
+      .wp-card--01,
+      .wp-card--02,
+      .wp-card--03,
+      .wp-card--04 {
+        grid-column: span 6;
+      }
+      .wp-hero-body,
+      .wp-split-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     @media (max-width: 600px) {
-      .work-process-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-      .work-process-meta { margin-bottom: 6px; }
+      .work-process-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wp-card--01,
+      .wp-card--02,
+      .wp-card--03,
+      .wp-card--04 {
+        grid-column: auto;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-process-steps > .wp-card::after,
+      .wp-live-dot::after {
+        display: none;
+        animation: none;
+      }
+      .work-process-steps > .wp-card,
+      .wp-cta {
+        transition: none;
+      }
+    }
+    .wp-stat small { font-size: .45em; letter-spacing: 0; }
+    .wp-progress {
+      height: 2px;
+      margin-bottom: clamp(14px, 1.8vw, 22px);
+      background: var(--process-line);
+    }
+    .wp-progress::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: .7;
+      background: var(--process-accent);
+    }
+    @supports (animation-timeline: view()) and (animation-range: entry 0% cover 55%) {
+      @media (prefers-reduced-motion: no-preference) {
+        .work-process { view-timeline-name: --process-view; }
+        .wp-progress::before {
+          transform-origin: left center;
+          animation: wp-progress linear both;
+          animation-timeline: --process-view;
+          animation-range: entry 0% cover 55%;
+        }
+        .work-process-steps > .wp-card {
+          animation: wp-enter linear both;
+          animation-timeline: --process-view;
+          animation-range: entry 10% entry 37%;
+        }
+        .work-process-steps > .wp-card:nth-child(2) { animation-range: entry 18% entry 45%; }
+        .work-process-steps > .wp-card:nth-child(3) { animation-range: entry 26% entry 53%; }
+        .work-process-steps > .wp-card:nth-child(4) { animation-range: entry 34% entry 61%; }
+        @keyframes wp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes wp-enter { from { transform: translateY(10px); } to { transform: translateY(0); } }
+      }
+    }
+    .wp-art {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      margin-top: 16px;
+      padding-inline: 10px;
+      gap: 5px;
+      border: 1px solid var(--process-line);
+      border-radius: 4px;
+      color: var(--process-accent);
+      background: color-mix(in oklab, var(--process-bg) 85%, black);
+    }
+    .wp-art i { display: block; border-radius: 2px; opacity: .5; background: currentColor; }
+    .wp-art--check { flex-direction: column; align-items: flex-start; justify-content: center; }
+    .wp-art--check i { width: 55%; height: 2px; }
+    .wp-art--check i:nth-child(2) { width: 75%; }
+    .wp-art--check i:nth-child(3) { width: 45%; }
+    .wp-art--wire { display: grid; grid-template: 3px 14px / 1fr 1fr; align-content: center; }
+    .wp-art--wire i:first-child { grid-column: span 2; }
+    .wp-art--wire i { height: 100%; }
+    .wp-art--segments i { flex: 1; height: 5px; }
+    .wp-art--segments i:nth-child(3) { opacity: .27; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .work-process::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: var(--wp-spotlight, 0);
+        transition: opacity 180ms ease;
+        background:
+          linear-gradient(to right, currentColor 1px, transparent 1px),
+          linear-gradient(to bottom, currentColor 1px, transparent 1px);
+        background-size: 40px 40px;
+        color: color-mix(in oklab, var(--process-accent) 60%, transparent);
+        mask-image: radial-gradient(320px circle at var(--wp-x, 50%) var(--wp-y, 50%), black, transparent 70%);
+      }
+      .work-process-steps:has(> li:hover) > li:not(:hover) {
+        background-color: var(--process-bg);
+        box-shadow: none;
+      }
+      .wp-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 12px;
+        right: 12px;
+        height: 1px;
+        background: var(--process-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 230ms ease;
+        pointer-events: none;
+      }
+      .wp-card:hover { translate: 0 -3px; }
+      .wp-card:hover::before { transform: scaleX(1); }
+      .wp-card-head::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        color: var(--process-accent);
+        background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+                    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+        opacity: .55;
+        transition: transform 230ms ease;
+      }
+      .wp-card:hover .wp-card-head::after { transform: rotate(45deg); }
+      .wp-art i { transition: opacity 180ms ease, transform 180ms ease; }
+      .wp-card:hover .wp-art i { opacity: .9; }
+      .wp-card:hover .wp-art i:nth-child(2) { transition-delay: 70ms; }
+      .wp-card:hover .wp-art i:nth-child(3) { transition-delay: 140ms; }
+      .wp-card:hover .wp-art--wire i:nth-child(2) { transform: translateX(-3px); }
+      .wp-card:hover .wp-art--wire i:nth-child(3) { transform: translateX(3px); }
     }
 
     /* ═══════════════════════════════════════════════════════════════════
