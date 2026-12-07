@@ -784,8 +784,12 @@
       margin-bottom: 18px;
     }
     .wp-card--hero .wp-stat {
+      align-self: center;
       font-size: clamp(4rem, 8.15vw, 7.25rem);
       color: var(--process-signal);
+    }
+    :root:not([data-theme="forest"], [data-theme="bento"]) .wp-card--hero .wp-stat {
+      color: var(--process-ink);
     }
     .wp-card h3 {
       margin: 0 0 10px;
