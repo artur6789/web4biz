@@ -636,15 +636,18 @@
       100% { transform: scale(2.35); opacity: 0; }
     }
     .work-process {
-      --process-bg: #26362b;
-      --process-ink: #f5f6ef;
-      --process-muted: #d3ded2;
-      --process-accent: #d8fa52;
-      --process-accent-ink: #172019;
-      --process-line: rgb(245 246 239 / 22%);
-      --process-grid: rgb(245 246 239 / 5%);
-      --process-surface: color-mix(in oklab, var(--process-bg) 96%, white);
-      --process-hero-surface: color-mix(in oklab, var(--process-bg) 92%, white);
+      --process-bg: var(--bg);
+      --process-ink: var(--ink);
+      --process-muted: var(--muted);
+      --process-accent: var(--accent);
+      --process-accent-ink: var(--accent-ink);
+      --process-signal: var(--signal);
+      --process-cta-bg: var(--btn-bg);
+      --process-cta-ink: var(--btn-ink);
+      --process-line: var(--line);
+      --process-grid: color-mix(in oklab, var(--process-ink) 5%, transparent);
+      --process-surface: var(--surface);
+      --process-hero-surface: var(--process-surface);
       position: relative;
       padding-block: clamp(50px, 4.65vw, 84px);
       background-color: var(--process-bg);
@@ -656,9 +659,9 @@
       background-size: 40px 40px;
     }
     [data-theme="forest"] .work-process {
-      --process-bg: #28372b;
-      --process-accent: #ecd39e;
-      --process-accent-ink: #172019;
+      --process-bg: var(--hero-bg);
+      --process-muted: var(--hero-muted);
+      --process-signal: var(--process-accent);
     }
     [data-theme="bento"] .work-process {
       --process-bg: #14222a;
@@ -668,11 +671,14 @@
       --process-surface: #182831;
       --process-hero-surface: #1d3039;
       --process-accent-ink: #07090b;
+      --process-signal: var(--process-accent);
+      --process-cta-bg: var(--process-accent);
+      --process-cta-ink: var(--process-accent-ink);
       --process-line: rgb(240 247 250 / 20%);
       --process-grid: rgb(240 247 250 / 6%);
     }
     .work-process .section-kicker {
-      color: var(--process-accent);
+      color: var(--process-signal);
     }
     .work-process .section-title {
       color: var(--process-ink);
@@ -702,7 +708,7 @@
       padding: 0;
     }
     .work-process-steps > .wp-card {
-      --step-streak: color-mix(in oklab, var(--process-accent) 32%, white);
+      --step-streak: color-mix(in oklab, var(--process-signal) 32%, white);
       position: relative;
       isolation: isolate;
       display: flex;
@@ -724,7 +730,7 @@
     .wp-card--04 { grid-column: span 6; }
     .work-process-steps > .wp-card--hero {
       background-color: var(--process-hero-surface);
-      border-color: color-mix(in oklab, var(--process-accent) 58%, var(--process-bg));
+      border-color: color-mix(in oklab, var(--process-signal) 58%, var(--process-bg));
     }
     .work-process-meta {
       font: 500 0.875rem/1.2 var(--mono);
@@ -734,7 +740,7 @@
     }
     .wp-card--hero .work-process-meta {
       font-weight: 700;
-      color: var(--process-accent);
+      color: var(--process-signal);
     }
     .wp-card-head {
       display: flex;
@@ -750,8 +756,8 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 4px;
-      color: var(--process-accent);
-      border: 1px solid color-mix(in oklab, var(--process-accent) 45%, transparent);
+      color: var(--process-signal);
+      border: 1px solid color-mix(in oklab, var(--process-signal) 45%, transparent);
     }
     .wp-split-body {
       display: grid;
@@ -779,7 +785,7 @@
     }
     .wp-card--hero .wp-stat {
       font-size: clamp(4rem, 8.15vw, 7.25rem);
-      color: var(--process-accent);
+      color: var(--process-signal);
     }
     .wp-card h3 {
       margin: 0 0 10px;
@@ -805,8 +811,8 @@
       margin-top: 18px;
       padding: 10px clamp(14px, 1.8vw, 22px);
       border-radius: var(--btn-radius, 6px);
-      background: var(--process-accent);
-      color: var(--process-accent-ink);
+      background: var(--process-cta-bg);
+      color: var(--process-cta-ink);
       font: 800 clamp(0.9375rem, 1.35vw, 1.125rem)/1.24 var(--sans);
       text-decoration: none;
       transition: opacity 150ms ease, transform 150ms ease;
@@ -815,14 +821,14 @@
       opacity: 0.92;
     }
     .wp-cta:focus-visible {
-      outline: 2px solid var(--process-accent);
+      outline: 2px solid var(--process-signal);
       outline-offset: 3px;
     }
     .wp-live-tag {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: var(--process-accent);
+      color: var(--process-signal);
       text-transform: uppercase;
       font: 500 0.8125rem/1 var(--mono);
     }
@@ -832,8 +838,8 @@
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background: var(--process-accent);
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--process-accent) 40%, transparent);
+      background: var(--process-signal);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--process-signal) 40%, transparent);
       flex-shrink: 0;
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -843,7 +849,7 @@
         inset: 0;
         opacity: 0;
         border-radius: inherit;
-        background: var(--process-accent);
+        background: var(--process-signal);
         animation: live-dot-pulse 1.2s ease-out 3;
       }
     }
@@ -865,8 +871,8 @@
         background: conic-gradient(
           from var(--process-angle),
           transparent 0deg 255deg,
-          color-mix(in oklab, var(--process-accent) 45%, transparent) 290deg,
-          var(--process-accent) 322deg,
+          color-mix(in oklab, var(--process-signal) 45%, transparent) 290deg,
+          var(--process-signal) 322deg,
           var(--step-streak) 344deg,
           transparent 360deg
         );
@@ -883,8 +889,8 @@
       .work-process-steps > .wp-card:hover {
         --ring-opacity: 1;
         --ring-motion: running;
-        border-color: color-mix(in oklab, var(--process-accent) 68%, var(--process-bg));
-        box-shadow: 0 0 20px color-mix(in oklab, var(--process-accent) 24%, transparent);
+        border-color: color-mix(in oklab, var(--process-signal) 68%, var(--process-bg));
+        box-shadow: 0 0 20px color-mix(in oklab, var(--process-signal) 24%, transparent);
       }
     }
     @media (min-width: 1061px) {
@@ -937,7 +943,6 @@
       border-top: 1px solid var(--line);
     }
     #contact-form:focus { outline: none; }
-    [data-theme="forest"] .work-process + .contact-section { border-top-color: #9c8b62; }
     [data-theme="bento"] .work-process + .contact-section { border-top-color: #526977; }
     .contact-grid {
       display: grid;
