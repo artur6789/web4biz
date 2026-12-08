@@ -49,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
               launchLabel: "Finał",
               launchTitle: "Wdrożenie na Twojej domenie",
               launchText: "Publikuję projekt na Twojej domenie, testuję kluczowe ścieżki i pokazuję, jak go obsługiwać.",
-              note: "Przyjdź z linkiem do obecnej strony albo opisem zadania, które zespół wykonuje dziś ręcznie",
               reply: "Odpowiadam w ciągu 24 h w dni robocze."
             },
             projectDescription: "Opis projektu",
@@ -86,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
               launchLabel: "Launch",
               launchTitle: "Launch on your domain",
               launchText: "I publish your project, test the key user journeys and show you how to manage it.",
-              note: "Share a link to your current site or describe a task your team still does by hand",
               reply: "I reply within 24 hours on business days."
             },
             projectDescription: "Project description",
@@ -123,7 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
               launchLabel: "Consegna",
               launchTitle: "Pubblicazione sul tuo dominio",
               launchText: "Pubblico il progetto sul tuo dominio, verifico i percorsi principali e ti mostro come gestirlo.",
-              note: "Mandami il link al tuo sito o descrivi un’attività che il tuo team svolge ancora a mano",
               reply: "Rispondo entro 24 ore nei giorni lavorativi."
             },
             projectDescription: "Descrizione del progetto",
