@@ -192,9 +192,9 @@ window.WEB4BIZ_DATA = {
         "it": "02 · Finanza / Servizi B2B"
       },
       "technology": {
-        "pl": "Bootstrap 5",
-        "en": "Bootstrap 5",
-        "it": "Bootstrap 5"
+        "pl": "HTML · CSS · JavaScript · PHP",
+        "en": "HTML · CSS · JavaScript · PHP",
+        "it": "HTML · CSS · JavaScript · PHP"
       },
       "sections": {
         "pl": [
