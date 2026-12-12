@@ -55,7 +55,7 @@ window.WEB4BIZ_DATA = {
         "b2b",
         "tools"
       ],
-      "url": "https://adremt2.pl/index2.html",
+      "url": "https://adremt2.pl/index.html",
       "external": true,
       "shortName": {
         "pl": "AD REM T2",
