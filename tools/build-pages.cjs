@@ -182,9 +182,10 @@ function caseFallback(html, project, lang) {
   const sections = project.sections[lang].map((section, i) =>
     '<section id="case-section-' + (i + 1) + '"><h2>' + esc(section.heading) + '</h2><p>' + esc(section.body) + '</p></section>').join('\n');
   const base = dataContext.window.projectPreview(project.id, lang);
-  if (project.id === 'more-dough') {
-    html = html.replace('class="case-tool-link" x-show="projectId === \'more-dough\'" x-cloak',
-      'class="case-tool-link" x-show="projectId === \'more-dough\'" href="' + esc(seo.link(project.url, lang)) + '"');
+  if (project.id === 'more-dough' || project.demoLanguage) {
+    html = html.replace(/(class="case-tool-link" x-show="[^"]+") x-cloak/,
+      '$1 href="' + esc(seo.link(project.url, lang)) + '"' +
+      (project.demoLanguage ? ' hreflang="' + esc(project.demoLanguage) + '"' : ''));
   }
   return html.replace(/(x-html="projectPreview\(projectId, lang\)">)<\/div>/, (_, tag) => tag + base + '</div>')
     .replace('<div class="case-prose">', '<div class="case-prose"><noscript>' + sections + '</noscript>')

@@ -1140,6 +1140,7 @@
     .project-card:nth-child(2) { z-index: 2; }
     .project-card:nth-child(3) { z-index: 3; }
     .project-card:nth-child(4) { z-index: 4; }
+    .project-card:nth-child(5) { z-index: 5; }
     .project-card:hover { transform: none; border-color: color-mix(in srgb, var(--signal) 40%, var(--line)); box-shadow: 0 30px 74px rgba(0,0,0,.24); }
     .project-body { grid-area: copy; padding: clamp(28px, 3.4vw, 54px); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
     .project-body h3 { color: var(--ink); font-size: clamp(1.8rem, 2.7vw, 3rem); line-height: 1.02; letter-spacing: -.055em; }

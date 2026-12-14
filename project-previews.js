@@ -143,10 +143,14 @@
       </div>`;
   }
 
+  function dalejRazem() {
+    return `<img class="pv-dalej-razem-image" src="${assetRoot}assets/dalej-razem-preview.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">`;
+  }
+
   const render = new Map([
     ['adremt2', route], ['ckadrem', accounting],
     ['kubatura', kubatura], ['gemba', gemba], ['superagents', superagents],
-    ['hauhaus', daycare], ['piec', piec], ['more-dough', moreDough]
+    ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough]
   ]);
 
   window.projectPreview = function projectPreview(id, language = 'pl') {

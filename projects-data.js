@@ -900,6 +900,119 @@ window.WEB4BIZ_DATA = {
         "en": "Pizza website and tray builder",
         "it": "Sito per pizzeria e configuratore della teglia"
       }
+    },
+    {
+      "id": "dalej-razem",
+      "concept": true,
+      "num": "09",
+      "year": "2026",
+      "categories": [
+        "brand",
+        "tools"
+      ],
+      "url": "https://dalej-razem-web4biz.felinegrain4.chatgpt.site/",
+      "external": true,
+      "demoLanguage": "pl",
+      "shortName": {
+        "pl": "Dalej, razem",
+        "en": "Dalej, razem",
+        "it": "Dalej, razem"
+      },
+      "cardTitle": {
+        "pl": "Dalej, razem – strona grupy wsparcia",
+        "en": "Dalej, razem – support group website",
+        "it": "Dalej, razem – sito per un gruppo di supporto"
+      },
+      "cardDesc": {
+        "pl": "Podczas przewijania jedno krzesło zamienia się w krąg. Dalej czeka kalendarz spotkań, warsztatów i wyjazdów.",
+        "en": "As you scroll, a single chair becomes a circle. Next comes a calendar of meetings, workshops and trips.",
+        "it": "Scorrendo la pagina, da una sedia si passa a un cerchio. Segue il calendario di incontri, laboratori e uscite."
+      },
+      "liveLabel": {
+        "pl": "Otwórz demo",
+        "en": "Open the demo",
+        "it": "Apri la demo"
+      },
+      "title": {
+        "pl": "Dalej, razem – od sceny 3D do kalendarza spotkań",
+        "en": "Dalej, razem – from a 3D scene to a meeting calendar",
+        "it": "Dalej, razem – dalla scena 3D al calendario degli incontri"
+      },
+      "subtitle": {
+        "pl": "Koncepcja strony grupy wsparcia dla osób po psychoterapii. Przewijanie prowadzi od pierwszego krzesła do kręgu, a kalendarz pozwala sprawdzić termin i zapisać go u siebie.",
+        "en": "A concept website for a support group after psychotherapy. Scrolling takes visitors from a single chair to a circle, then the calendar lets them find a date and save it.",
+        "it": "Progetto per un gruppo di supporto rivolto a chi ha concluso la psicoterapia. Scorrendo si passa da una sedia a un cerchio, poi si può trovare una data e salvarla nel proprio calendario."
+      },
+      "tag": {
+        "pl": "09 · Wsparcie i psychoedukacja",
+        "en": "09 · Support and psychoeducation",
+        "it": "09 · Supporto e psicoeducazione"
+      },
+      "technology": {
+        "pl": "Three.js · WebGL · JavaScript",
+        "en": "Three.js · WebGL · JavaScript",
+        "it": "Three.js · WebGL · JavaScript"
+      },
+      "sections": {
+        "pl": [
+          {
+            "heading": "Co zobaczę, zanim przyjdę?",
+            "body": "Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Krzesło otwiera opowieść o tym, że można zacząć od słuchania. Link do kalendarza w menu prowadzi prosto do terminów."
+          },
+          {
+            "heading": "Od jednego krzesła do kręgu",
+            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. W ostatniej odsłonie pojawiają się dwa kolejne krzesła. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
+          },
+          {
+            "heading": "Od terminu do własnego kalendarza",
+            "body": "Spotkania, warsztaty i wyjazdy można filtrować. Wybrany termin eksportuje się jako plik ICS ze strefą Europe/Warsaw. Edytor pozwala organizatorowi dodać cykl i przełożyć lub odwołać pojedyncze spotkanie. Zmiany publikuje się przez podmianę jednego pliku z wydarzeniami. Terminy w demie są przykładowe."
+          }
+        ],
+        "en": [
+          {
+            "heading": "What can I find out before I come?",
+            "body": "The site answers two questions before a first visit: what taking part looks like and when the group meets. A chair introduces the idea of starting by listening. The navigation also links straight to the calendar."
+          },
+          {
+            "heading": "From one chair to a circle",
+            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join the scene in the final chapter. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
+          },
+          {
+            "heading": "From finding a date to saving it",
+            "body": "Visitors can filter meetings, workshops and trips, then export a date as an ICS file in the Europe/Warsaw time zone. The calendar editor lets organisers add a recurring series and move or cancel a single occurrence. Changes go live when the organiser replaces one event file. The demo uses sample dates."
+          }
+        ],
+        "it": [
+          {
+            "heading": "Cosa posso sapere prima di partecipare?",
+            "body": "Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una sedia introduce la possibilità di cominciare ascoltando. Il menu porta direttamente al calendario."
+          },
+          {
+            "heading": "Da una sedia al cerchio",
+            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Nell’ultima parte compaiono altre due sedie. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
+          },
+          {
+            "heading": "Dal sito al proprio calendario",
+            "body": "Si possono filtrare incontri, laboratori e uscite, poi esportare una data in un file ICS con il fuso Europe/Warsaw. L’editor permette di aggiungere una serie e di spostare o annullare una singola occorrenza. Per pubblicare le modifiche basta sostituire il file degli eventi. Le date della demo sono di esempio."
+          }
+        ]
+      },
+      "industry": {
+        "pl": "Wsparcie i psychoedukacja",
+        "en": "Support and psychoeducation",
+        "it": "Supporto e psicoeducazione"
+      },
+      "tool": {
+        "pl": "Kalendarz wydarzeń i eksport ICS",
+        "en": "Event calendar and ICS export",
+        "it": "Calendario eventi ed esportazione ICS"
+      },
+      "seoTopic": {
+        "pl": "Strona grupy wsparcia z kalendarzem",
+        "en": "Support group website with a calendar",
+        "it": "Sito per un gruppo di supporto con calendario"
+      },
+      "shareImage": "assets/dalej-razem-preview.webp"
     }
   ]
 };
