@@ -4,7 +4,6 @@
   const journey = document.querySelector('.journey');
   const story = journey.querySelector('.story');
   const stage = journey.querySelector('.story-stage');
-  const matte = stage.querySelector('.scene-matte');
   const object = stage.querySelector('.story-object');
   const closing = story.querySelector('.closing');
   const sections = [...journey.querySelectorAll('[data-scene]')];
@@ -18,15 +17,15 @@
   let enabled = true;
   let frame = null;
 
-  const gather = { orbit: 0, height: 2.98, zoom: 6.0, spacing: 1, table: 0, tone: [52, 78, 62] };
+  const gather = { orbit: 0, height: 2.98, zoom: 6.0, spacing: 1, table: 0, x: .76, y: .49, tone: [52, 78, 62] };
   const views = {
-    calendar: { orbit: .26, height: 5.85, zoom: 6.2, spacing: 1, table: 0, tone: [105, 75, 58] },
-    meeting: { orbit: -.43, height: 3.25, zoom: 5.8, spacing: .92, table: 0, tone: [109, 81, 69] },
-    workshop: { orbit: .68, height: 4.62, zoom: 6.12, spacing: 1.18, table: 1, tone: [91, 52, 40] },
-    trip: { orbit: 1.24, height: 4.14, zoom: 6.84, spacing: 1.46, table: 0, tone: [58, 81, 64] },
-    reading: { orbit: 1.57, height: 6.05, zoom: 6.45, spacing: 1.02, table: .76, tone: [93, 73, 52] },
-    gallery: { orbit: 2.36, height: 4.28, zoom: 6.03, spacing: 1.17, table: 0, tone: [101, 69, 57] },
-    footer: { orbit: 3.10, height: 7.9, zoom: 6.03, spacing: 1, table: 0, tone: [56, 55, 48] },
+    calendar: { orbit: .26, height: 5.85, zoom: 6.2, spacing: 1, table: 0, x: .765, y: .49, tone: [105, 75, 58] },
+    meeting: { orbit: -.43, height: 3.25, zoom: 5.8, spacing: .92, table: 0, x: .785, y: .53, tone: [109, 81, 69] },
+    workshop: { orbit: .68, height: 4.62, zoom: 6.12, spacing: 1.18, table: 1, x: .75, y: .48, tone: [91, 52, 40] },
+    trip: { orbit: 1.24, height: 4.14, zoom: 6.84, spacing: 1.46, table: 0, x: .775, y: .52, tone: [58, 81, 64] },
+    reading: { orbit: 1.57, height: 6.05, zoom: 6.45, spacing: 1.02, table: .76, x: .755, y: .47, tone: [93, 73, 52] },
+    gallery: { orbit: 2.36, height: 4.28, zoom: 6.03, spacing: 1.17, table: 0, x: .783, y: .51, tone: [101, 69, 57] },
+    footer: { orbit: 3.10, height: 7.9, zoom: 6.03, spacing: 1, table: 0, x: .715, y: .496, tone: [56, 55, 48] },
   };
 
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -56,6 +55,8 @@
         zoom: mix(pose.zoom, next.zoom, progress),
         spacing: mix(pose.spacing, next.spacing, progress),
         table: mix(pose.table, next.table, progress),
+        x: mix(pose.x, next.x, progress),
+        y: mix(pose.y, next.y, progress),
         tone: colorAt(pose.tone, next.tone, progress),
       };
       if (progress < 1) break;
@@ -88,32 +89,36 @@
     }
     if (!active) return;
 
-    const color = colorAt(colorAt([53, 36, 32], [141, 87, 54], light), gather.tone, tint);
-    story.style.setProperty('--story-color', rgb(color));
-    story.style.setProperty('--paper-scene', String(room * .35));
-    story.style.setProperty('--group', String(group));
-    stage.style.setProperty('--turn', String(turn));
-
+    const introTone = colorAt(colorAt([53, 36, 32], [141, 87, 54], light), gather.tone, tint);
     const startX = mobile ? 0 : -screenWidth * .28 * group;
     const calendarTop = calendar.getBoundingClientRect().top - headerHeight;
     const height = stage.clientHeight;
-    const dock = renderModel ? ease((height * .92 - calendarTop) / (height * (mobile ? .70 : .61))) : 0;
-    const panel = matte.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const sceneX = mix(startX, panel.left - stageRect.left + panel.width / 2 - object.offsetLeft - object.clientWidth / 2, dock);
-    const sceneY = mix(0, panel.top - stageRect.top + panel.height / 2 - object.offsetTop - object.clientHeight / 2, dock);
-    const arc = Math.sin(Math.PI * dock);
+    const handoff = renderModel ? ease((height * .86 - calendarTop) / (height * .80)) : 0;
     const remaining = root.scrollHeight - screenHeight - window.scrollY;
     const pose = viewAt(screenHeight, headerHeight, remaining);
-    const fit = Math.min(.78, (panel.width - 22) / (object.clientHeight * .78), (panel.height - 18) / (object.clientHeight * .61));
-    const sceneScale = fit / (1 + Math.max(0, pose.spacing - 1) * .55);
+    const nearHeading = mobile ? Math.min(...sections.map(section =>
+      Math.abs(section.getBoundingClientRect().top - headerHeight))) : 0;
+    const reading = ease((nearHeading / height - .08) / .56) * (1 - ease(1 - remaining / (height * .44)));
+    const centreX = screenWidth * (mobile ? .53 : pose.x);
+    const centreY = height * (mobile ? .27 - reading * .09 : pose.y);
+    const sceneX = mix(startX, centreX - object.offsetLeft - object.clientWidth / 2, handoff);
+    const sceneY = mix(0, centreY - object.offsetTop - object.clientHeight / 2, handoff);
+    const scale = mobile ? mix(.96, .79, reading) : Math.min(1.17, screenWidth / (height * 1.08));
+    const opacity = renderModel ? 1 - reading * handoff * .43 : ease(calendarTop / (height * .6));
+    const arc = Math.sin(Math.PI * handoff);
+
+    stage.style.setProperty('--story-color', rgb(colorAt(introTone, pose.tone, handoff)));
+    stage.style.setProperty('--paper-scene', String(room * .35));
+    stage.style.setProperty('--shade-right', String(group * (1 - handoff)));
+    stage.style.setProperty('--light-x', mix(70 - group * 28, mobile ? 54 : pose.x * 100, handoff) + '%');
+    stage.style.setProperty('--turn', String(turn));
     stage.style.setProperty('--object-x', sceneX + 'px');
-    stage.style.setProperty('--object-y', sceneY - arc * height * .21 + 'px');
-    stage.style.setProperty('--object-scale', String(mix(1, Math.max(.18, sceneScale), dock)));
-    stage.style.setProperty('--object-opacity', String(renderModel ? 1 - arc * .74 : ease(calendarTop / (height * .6))));
-    stage.style.setProperty('--dock', String(ease((dock - .57) / .43)));
-    stage.style.setProperty('--matte', rgb(pose.tone));
-    if (renderModel) renderModel(turn, group, inward, dock, pose, mobile);
+    stage.style.setProperty('--object-y', sceneY - arc * height * .11 + 'px');
+    stage.style.setProperty('--object-scale', String(mix(1, scale, handoff)));
+    stage.style.setProperty('--object-opacity', String(opacity));
+    stage.style.setProperty('--reading-shade', String(handoff * (mobile ? mix(.69, 1, reading) : .90)));
+    if (renderModel) renderModel(turn, group, inward, handoff, pose, mobile);
+
   }
 
   function schedule() {
@@ -132,9 +137,7 @@
     const hasModel = active && Boolean(renderModel);
     journey.classList.toggle('rendered', hasModel);
     root.classList.toggle('has-journey', hasModel);
-    if (!active) {
-      for (const name of ['--story-color', '--paper-scene', '--turn', '--group']) story.style.removeProperty(name);
-    }
+    if (!active) stage.removeAttribute('style');
     schedule();
   }
 
@@ -303,7 +306,7 @@
 
     let previousWidth = 0;
     let previousHeight = 0;
-    renderModel = (turn, group, inward, dock, pose, mobile) => {
+    renderModel = (turn, group, inward, handoff, pose, mobile) => {
       const width = Math.max(1, object.clientWidth);
       const height = Math.max(1, object.clientHeight);
       if (width !== previousWidth || height !== previousHeight) {
@@ -313,11 +316,11 @@
         previousWidth = width;
         previousHeight = height;
       }
-      const zoom = mix(mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group), pose.zoom, dock);
-      camera.position.set(0, mix(mix(1.48, gather.height, group), pose.height, dock), zoom);
+      const zoom = mix(mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group), pose.zoom, handoff);
+      camera.position.set(0, mix(mix(1.48, gather.height, group), pose.height, handoff), zoom);
       camera.lookAt(mobile ? 0 : -.12, mix(1.11, .96, group), -.10);
-      const spacing = mix(1, pose.spacing, dock);
-      front.rotation.y = pose.orbit * dock;
+      const spacing = mix(1, pose.spacing, handoff);
+      front.rotation.y = pose.orbit * handoff;
       lead.position.set(mix(.13, -.15, group), 0, mix(0, .91 * spacing, group));
       lead.rotation.y = mix(mix(-.56, 2.02, turn), Math.atan2(-lead.position.x, -lead.position.z), inward);
       const sides = [left, right];
@@ -337,8 +340,8 @@
         shadow.scale.setScalar(item.scale.x);
       });
       circle.scale.setScalar(spacing);
-      circle.material.opacity = group * mix(.28, .54, dock);
-      const tableReveal = pose.table * dock;
+      circle.material.opacity = group * mix(.28, .54, handoff);
+      const tableReveal = pose.table * handoff;
       table.visible = tableReveal > .025;
       table.scale.setScalar(Math.max(.001, tableReveal));
       renderer.render(scene, camera);
