@@ -961,7 +961,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "Od jednego krzesła do kręgu",
-            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. Do pierwszego krzesła dołączają dwa kolejne i wszystkie obracają się ku środkowi. Kiedy wchodzi kalendarz, scena odsuwa się na bok. W tej samej scenie na stoliku pojawia się notes, potem otwiera się książka, a galeria pokazuje zdjęcia jako odbitki. Na końcu przewijanie odsłania trasę przez leśny krajobraz, który przechodzi w stopkę. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
+            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. Do pierwszego krzesła dołączają dwa kolejne i wszystkie obracają się ku środkowi. Kiedy wchodzi kalendarz, scena odsuwa się na bok. Kamera zbliża się do notesu na stoliku warsztatowym. Przewijanie otwiera notes, przewraca kartkę i odsłania mapę. Kadr wchodzi w ścieżkę z mapy, a leśny plener prowadzi do stopki. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
           },
           {
             "heading": "Od terminu do własnego kalendarza",
@@ -975,7 +975,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "From one chair to a circle",
-            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join and turn to face the centre. The scene moves aside for the calendar. A notebook appears on the workshop table, an open book introduces the reading section and photographic prints fill the gallery. The closing scene traces a route through woodland and continues into the footer. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
+            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join and turn to face the centre. The scene moves aside for the calendar. The camera approaches the notebook on the workshop table. Scrolling opens it, turns the page and reveals a map. The scene moves into the woodland path on the map and continues into the footer. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
           },
           {
             "heading": "From finding a date to saving it",
@@ -989,7 +989,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "Da una sedia al cerchio",
-            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Altre due sedie entrano nella scena e si orientano verso il centro. La scena si sposta per lasciare spazio al calendario. Sul tavolino compare un quaderno per i laboratori, poi un libro aperto accompagna le letture e delle stampe fotografiche animano la galleria. Nel finale lo scorrimento traccia un sentiero nel bosco che prosegue fino al piè di pagina. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
+            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Altre due sedie entrano nella scena e si orientano verso il centro. La scena si sposta per lasciare spazio al calendario. La camera si avvicina al quaderno sul tavolino dei laboratori. Scorrendo, il quaderno si apre e una pagina si volta per mostrare la mappa. L’inquadratura entra nel sentiero nel bosco e lo segue fino al piè di pagina. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
           },
           {
             "heading": "Dal sito al proprio calendario",

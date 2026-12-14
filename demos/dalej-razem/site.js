@@ -1,16 +1,3 @@
-const gallery = document.querySelector('#gallery-view');
-let galleryOpener;
-document.querySelectorAll('.photo').forEach(button => button.addEventListener('click', () => {
-  const image = button.querySelector('img');
-  const enlarged = gallery.querySelector('img');
-  enlarged.src = image.src;
-  enlarged.alt = image.alt;
-  gallery.querySelector('p').textContent = button.nextElementSibling.textContent;
-  galleryOpener = button;
-  gallery.showModal();
-}));
-gallery.addEventListener('close', () => galleryOpener?.focus());
-
 const {
   kinds, dateFormat, monthFormat, today, shiftMonth, occurrences, toIcs, download,
 } = window.DalejCalendar;

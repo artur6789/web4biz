@@ -9,6 +9,7 @@
   const sections = [...journey.querySelectorAll('[data-scene]')];
   const calendar = sections[0];
   const trip = journey.querySelector('#wyjazdy');
+  const readingContent = journey.querySelector('#materialy .reading');
   const toggle = document.querySelector('.motion-switch');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const links = [...header.querySelectorAll('nav a')].map(link => [link, document.querySelector(link.hash)]);
@@ -19,14 +20,15 @@
   let frame = null;
 
   const gather = { orbit: 0, height: 2.98, zoom: 6.0, spacing: 1, table: 0, x: .76, y: .49, tone: [52, 78, 62] };
+  const readingView = { orbit: .88, height: 2.45, zoom: 1.94, spacing: 1.18, table: 1, x: .758, y: .49, tone: [96, 63, 48], book: 1 };
+  const tripView = { ...readingView, tone: [76, 57, 42], travel: 1 };
   const views = {
     calendar: { orbit: .26, height: 5.85, zoom: 6.2, spacing: 1, table: 0, x: .765, y: .49, tone: [105, 75, 58] },
     meeting: { orbit: -.43, height: 3.25, zoom: 5.8, spacing: .92, table: 0, x: .762, y: .53, tone: [109, 81, 69] },
     workshop: { orbit: .68, height: 4.62, zoom: 6.12, spacing: 1.18, table: 1, x: .75, y: .48, tone: [91, 52, 40] },
-    reading: { orbit: 1.08, height: 4.72, zoom: 5.85, spacing: 1.02, table: .65, x: .733, y: .47, tone: [100, 79, 56], book: 1 },
-    gallery: { orbit: 1.4, height: 3.25, zoom: 6.12, spacing: 1, table: 0, x: .720, y: .49, tone: [98, 68, 61], prints: 1 },
-    trip: { orbit: 1.7, height: 4.96, zoom: 6.52, spacing: 1, table: 0, x: .724, y: .52, tone: [63, 90, 67], land: 1 },
-    footer: { orbit: 1.97, height: 6.36, zoom: 7.0, spacing: 1, table: 0, x: .74, y: .44, tone: [48, 65, 53], land: 1 },
+    reading: readingView,
+    trip: tripView,
+    footer: { ...tripView, tone: [58, 45, 37] },
   };
 
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -44,12 +46,14 @@
     const transition = Math.min(140, screenHeight * .15);
     for (const section of sections) {
       const top = section.getBoundingClientRect().top;
-      const isFooter = section.dataset.scene === 'footer';
-      const progress = isFooter
+      const sceneName = section.dataset.scene;
+      const progress = sceneName === 'footer'
         ? ease(1 - remaining / (screenHeight * .58))
-        : ease((focus + transition - top) / (transition * 2));
+        : sceneName === 'trip'
+          ? ease((screenHeight * .72 - top) / (screenHeight * .61))
+          : ease((focus + transition - top) / (transition * 2));
       if (progress === 0) break;
-      const next = views[section.dataset.scene];
+      const next = views[sceneName];
       pose = {
         orbit: mix(pose.orbit, next.orbit, progress),
         height: mix(pose.height, next.height, progress),
@@ -60,8 +64,7 @@
         y: mix(pose.y, next.y, progress),
         tone: colorAt(pose.tone, next.tone, progress),
         book: mix(pose.book ?? 0, next.book ?? 0, progress),
-        prints: mix(pose.prints ?? 0, next.prints ?? 0, progress),
-        land: mix(pose.land ?? 0, next.land ?? 0, progress),
+        travel: mix(pose.travel ?? 0, next.travel ?? 0, progress),
       };
       if (progress < 1) break;
     }
@@ -111,11 +114,13 @@
     const centreY = height * (mobile ? .27 - reading * .09 : pose.y);
     const sceneX = mix(startX, centreX - object.offsetLeft - object.clientWidth / 2, handoff);
     const sceneY = mix(0, centreY - object.offsetTop - object.clientHeight / 2, handoff);
-    const illustration = (pose.book ?? 0) + (pose.prints ?? 0) + (pose.land ?? 0);
-    const fit = mix(1.08, 1.22, illustration);
-    const scale = mobile ? mix(.96, .79, reading) : Math.min(1.17, screenWidth / (height * fit));
-    const opacity = renderModel ? 1 - reading * handoff * .43 : ease(calendarTop / (height * .6));
+    const scale = mobile ? mix(.96, .79, reading) : Math.min(1.17, screenWidth / (height * 1.08));
+    const travel = (pose.travel ?? 0) * handoff;
+    const reveal = ease((travel - .35) / .60);
+    const opacity = renderModel ? (1 - reading * handoff * .43) * (1 - ease((travel - .55) / .33)) : ease(calendarTop / (height * .6));
     const arc = Math.sin(Math.PI * handoff);
+    const objectY = sceneY - arc * height * .11;
+    const objectScale = mix(1, scale, handoff);
 
     stage.style.setProperty('--story-color', rgb(colorAt(introTone, pose.tone, handoff)));
     stage.style.setProperty('--paper-scene', String(room * .35));
@@ -123,13 +128,31 @@
     stage.style.setProperty('--light-x', mix(70 - group * 28, mobile ? 54 : pose.x * 100, handoff) + '%');
     stage.style.setProperty('--turn', String(turn));
     stage.style.setProperty('--object-x', sceneX + 'px');
-    stage.style.setProperty('--object-y', sceneY - arc * height * .11 + 'px');
-    stage.style.setProperty('--object-scale', String(mix(1, scale, handoff)));
+    stage.style.setProperty('--object-y', objectY + 'px');
+    stage.style.setProperty('--object-scale', String(objectScale));
     stage.style.setProperty('--object-opacity', String(opacity));
-    stage.style.setProperty('--reading-shade', String(handoff * (mobile ? mix(.69, 1, reading) : .90)));
-    if (renderModel) {
-      const trail = pose.land ? clamp((height * .62 - trip.getBoundingClientRect().top + headerHeight) / (trip.offsetHeight * .85)) : 0;
-      renderModel(turn, group, inward, handoff, pose, mobile, trail);
+    stage.style.setProperty('--object-feather', mix(.1, 21, ease((travel - .28) / .48)) + '%');
+    stage.style.setProperty('--reading-shade', String(handoff * (mobile ? mix(mix(.69, 1, reading), .3, reveal) : .90)));
+    if (mobile) {
+      const readingBounds = readingContent.getBoundingClientRect();
+      const overlap = ease((height * .38 - readingBounds.top + headerHeight) / (height * .23))
+        * ease((readingBounds.bottom - headerHeight) / (height * .23));
+      stage.style.setProperty('--top-shade', String(overlap * .8));
+    }
+    const mapPoint = opacity > 0 ? renderModel?.(turn, group, inward, handoff, pose, mobile, travel) : null;
+    stage.style.setProperty('--trail-opacity', String(ease(reveal * 1.65)));
+    if (reveal > 0) {
+      if (mapPoint) {
+        const x = object.offsetLeft + sceneX + object.clientWidth * (.5 + mapPoint.x * objectScale / 2);
+        const y = object.offsetTop + objectY + object.clientHeight * (.5 - mapPoint.y * objectScale / 2);
+        stage.style.setProperty('--trail-x', x + 'px');
+        stage.style.setProperty('--trail-y', y + 'px');
+      }
+      const walk = clamp((height * .17 - trip.getBoundingClientRect().top + headerHeight) / trip.offsetHeight);
+      stage.style.setProperty('--trail-solid', mix(1, 150, reveal) + '%');
+      stage.style.setProperty('--trail-edge', mix(10, 178, reveal) + '%');
+      stage.style.setProperty('--trail-zoom', String(mix(1.04, 1.24, ease(walk))));
+      stage.style.setProperty('--trail-shift', -height * .035 * ease(walk) + 'px');
     }
   }
 
@@ -311,129 +334,96 @@
     mesh(table, new THREE.CylinderGeometry(.42, .42, .062, 48), edge, 0, .69, 0);
     mesh(table, new THREE.CylinderGeometry(.046, .075, .64, 18), walnut, 0, .36, 0);
     mesh(table, new THREE.CylinderGeometry(.22, .24, .04, 32), walnut, 0, .04, 0);
-    const notebook = new THREE.MeshStandardMaterial({ color: '#e7ccab', roughness: .88 });
-    const sheet = mesh(table, new THREE.BoxGeometry(.21, .018, .27), notebook, .062, .73, -.045);
-    sheet.rotation.y = .34;
-    mesh(table, new THREE.BoxGeometry(.014, .014, .19), walnut, -.111, .738, -.015).rotation.y = -.29;
-
     const book = new THREE.Group();
-    scene.add(book);
-    const leaves = new THREE.MeshStandardMaterial({ color: '#e5cbaa', roughness: .88 });
-    const binding = new THREE.MeshStandardMaterial({ color: '#673d31', roughness: .79 });
-    const ink = ['#7a6152', '#8e4835'];
-    const bookPages = [-1, 1].map(side => {
-      const hinge = new THREE.Group();
-      book.add(hinge);
-      mesh(hinge, new THREE.BoxGeometry(1.43, 1.86, .069), binding, side * .713, 0, -.044);
-      mesh(hinge, new THREE.BoxGeometry(1.33, 1.76, .081), leaves, side * .678, 0, .013);
-      const page = texture(320, 420, (ctx, width, height) => {
-        ctx.fillStyle = '#f1dfbf';
+    table.add(book);
+    const paper = new THREE.MeshStandardMaterial({ color: '#e5cbaa', roughness: .88 });
+    const binding = new THREE.MeshStandardMaterial({ color: '#7c4935', roughness: .82 });
+    const hinge = new THREE.Group();
+    const turningPage = new THREE.Group();
+    book.add(hinge, turningPage);
+
+    function sheet(parent, material, x, y, side = 1, width = .258, length = .326, z = 0) {
+      const leaf = mesh(parent, new THREE.PlaneGeometry(width, length), material, x, y, z);
+      leaf.rotation.x = side * -Math.PI / 2;
+      return leaf;
+    }
+
+    function notesTexture(reverse) {
+      return texture(384, 480, (ctx, width, height) => {
+        ctx.fillStyle = '#efdbb8';
         ctx.fillRect(0, 0, width, height);
-        const shade = ctx.createLinearGradient(0, 0, width, 0);
-        shade.addColorStop(side < 0 ? 1 : 0, '#9d6c5045');
-        shade.addColorStop(side < 0 ? .72 : .28, '#9d6c5000');
-        ctx.fillStyle = shade;
+        const fold = ctx.createLinearGradient(0, 0, width, 0);
+        fold.addColorStop(reverse ? 1 : 0, '#8059355a');
+        fold.addColorStop(reverse ? .78 : .22, '#80593500');
+        ctx.fillStyle = fold;
         ctx.fillRect(0, 0, width, height);
-        ctx.fillStyle = ink[1];
-        ctx.fillRect(38, 51, side < 0 ? 122 : 78, 4);
-        ctx.fillStyle = ink[0];
+        ctx.fillStyle = '#8f533a';
+        ctx.fillRect(43, 62, reverse ? 122 : 87, 5);
+        ctx.fillStyle = '#8b7662';
         for (let i = 0; i < 13; i++) {
-          const lineWidth = i % 5 === 4 ? 132 : 242 - (i * 13 + side * 4) % 40;
-          ctx.fillRect(38, 84 + 18 * i + 10 * Math.floor(i / 5), lineWidth, 2);
+          const lineWidth = i % 4 === 3 ? 136 : 270 - (i * 13) % 35;
+          ctx.fillRect(43, 101 + i * 22 + Math.floor(i / 4) * 8, lineWidth, 2.3);
         }
-        ctx.fillRect(side < 0 ? 37 : width - 49, height - 33, 12, 2);
       });
-      const print = new THREE.MeshStandardMaterial({ map: page, roughness: .87 });
-      mesh(hinge, new THREE.PlaneGeometry(1.33, 1.76), print, side * .678, 0, .055);
-      return hinge;
-    });
-    const ribbon = new THREE.MeshStandardMaterial({ color: '#a34c3b', roughness: .91 });
-    tube(book, [[0, .21, .08], [.016, -.75, .075], [.058, -.99, .023], [.163, -1.08, .045]], .019, ribbon);
+    }
+    const leftNotes = new THREE.MeshStandardMaterial({ map: notesTexture(true), roughness: .9 });
+    const rightNotes = new THREE.MeshStandardMaterial({ map: notesTexture(false), roughness: .9 });
 
-    const photoStack = new THREE.Group();
-    scene.add(photoStack);
-    const photoPaper = new THREE.MeshStandardMaterial({ color: '#e5d2b7', roughness: .83 });
-    const photos = [...journey.querySelectorAll('.gallery .photo')];
-    const prints = photos.map(() => {
-      const print = new THREE.Group();
-      photoStack.add(print);
-      mesh(print, new THREE.BoxGeometry(1.32, 1.48, .035), photoPaper, 0, 0, 0);
-      const image = new THREE.MeshBasicMaterial({ color: '#e0cab1', toneMapped: false });
-      mesh(print, new THREE.PlaneGeometry(1.19, 1.19), image, 0, .074, .019);
-      return { print, image, lift: 0, from: 0 };
-    });
-    let photosRequested = false;
-    let hoveredPhoto = -1;
-    let focusedPhoto = -1;
-    let selectedPhoto = -1;
-    let selectionStart = 0;
-    photos.forEach((photo, i) => {
-      photo.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch') return;
-        hoveredPhoto = i;
+    mesh(book, new THREE.BoxGeometry(.278, .014, .356), binding, .139, .009, 0);
+    mesh(book, new THREE.BoxGeometry(.26, .012, .336), paper, .132, .021, 0);
+    mesh(hinge, new THREE.BoxGeometry(.278, .014, .356), binding, .139, .002, 0);
+    mesh(hinge, new THREE.BoxGeometry(.26, .010, .336), paper, .132, -.009, 0);
+    sheet(hinge, leftNotes, .132, -.016, -1);
+    const coverLabel = new THREE.MeshStandardMaterial({ color: '#d9bc8b', roughness: .92 });
+    sheet(hinge, coverLabel, .139, .01, 1, .083, .05, -.062);
+
+    turningPage.position.y = .030;
+    sheet(turningPage, rightNotes, .131, .002);
+    sheet(turningPage, leftNotes, .131, -.0005, -1);
+    const mapMaterial = new THREE.MeshStandardMaterial({ color: '#e8d2ac', roughness: .89 });
+    sheet(book, mapMaterial, .132, .028);
+    const mapFocus = new THREE.Vector3(.13, .030, -.013);
+    const mapPoint = new THREE.Vector3();
+    const face = new Image();
+    let mapRequested = false;
+
+    function loadMap() {
+      mapRequested = true;
+      face.addEventListener('load', () => {
+        mapMaterial.map = texture(448, 560, (ctx, width, height) => {
+          ctx.fillStyle = '#ecd6ae';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(face, 42, 48, 364, 364);
+          ctx.strokeStyle = '#f5daa6';
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(310, 409);
+          ctx.bezierCurveTo(294, 365, 229, 344, 257, 314);
+          ctx.bezierCurveTo(272, 293, 209, 278, 214, 249);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(214, 249, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#f5daa6';
+          ctx.fill();
+          ctx.fillStyle = '#8f533a';
+          ctx.fillRect(42, 449, 135, 4);
+          ctx.fillStyle = '#8b7662';
+          ctx.fillRect(42, 473, 252, 3);
+          ctx.fillRect(42, 487, 190, 3);
+        });
+        mapMaterial.color.set('#ffffff');
+        mapMaterial.needsUpdate = true;
         schedule();
-      });
-      photo.addEventListener('pointerleave', () => { hoveredPhoto = -1; schedule(); });
-      photo.addEventListener('focus', () => { focusedPhoto = i; schedule(); });
-      photo.addEventListener('blur', () => { focusedPhoto = -1; schedule(); });
-    });
-
-    const landscape = new THREE.Group();
-    scene.add(landscape);
-    function elevation(x, z) {
-      const edgeFade = clamp((1 - Math.hypot(x / 2.03, z / 1.51)) * 4.2);
-      const ridge = .61 * Math.exp(-((x - .65) ** 2 * .7 + (z + .54) ** 2 * 1.9));
-      const knoll = .28 * Math.exp(-((x + 1.0) ** 2 * 2.3 + (z + .48) ** 2 * 1.6));
-      return .06 + edgeFade * (.045 + ridge + knoll + .075 * Math.sin(x * 3 + z * 3.7));
+      }, { once: true });
+      face.src = 'assets/wyjazd.webp';
     }
-    const ground = new THREE.PlaneGeometry(2, 2, 52, 40);
-    const points = ground.attributes.position;
-    const forest = new THREE.Color('#314932');
-    const clearing = new THREE.Color('#99a575');
-    const colors = [];
-    for (let i = 0; i < points.count; i++) {
-      const u = points.getX(i);
-      const v = points.getY(i);
-      const x = 2.03 * u * Math.sqrt(1 - v * v / 2);
-      const z = -1.51 * v * Math.sqrt(1 - u * u / 2);
-      const y = elevation(x, z);
-      points.setXYZ(i, x, y, z);
-      const light = clamp(.58 - y * .38 + .17 * Math.sin(x * 4 + z * 6));
-      const color = forest.clone().lerp(clearing, light);
-      colors.push(color.r, color.g, color.b);
-    }
-    ground.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    ground.computeVertexNormals();
-    mesh(landscape, ground, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 0, 0, 0);
 
-    const trunk = new THREE.MeshStandardMaterial({ color: '#604836', roughness: 1 });
-    const firs = ['#395c43', '#4b684d', '#567856'].map(color => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
-    const stemShape = new THREE.CylinderGeometry(.017, .024, .20, 7);
-    const crownShape = new THREE.ConeGeometry(.15, .41, 8);
-    const treePositions = [
-      [-1.46, .06], [-1.27, .23], [-1.19, -.04], [-1.34, -.32], [-.98, -.22], [-.82, -.55],
-      [-1.12, -.64], [-.65, -.79], [-.44, -.87], [.07, -1.03], [.29, -.83], [.53, -1.02],
-      [1.01, -.73], [1.23, -.66], [1.39, -.36], [1.15, -.16], [1.58, -.12], [1.34, .18],
-      [1.55, .28], [1.27, .54], [.98, .73], [1.11, .38], [.75, .84], [-.52, .66], [-.91, .53],
-    ];
-    treePositions.forEach(([x, z], i) => {
-      const y = elevation(x, z);
-      const size = .64 + (i * 13 % 11) * .058;
-      mesh(landscape, stemShape, trunk, x, y + .09 * size, z).scale.setScalar(size);
-      mesh(landscape, crownShape, firs[i % firs.length], x, y + .26 * size, z).scale.setScalar(size);
-      mesh(landscape, crownShape, firs[i % firs.length], x, y + .4 * size, z).scale.setScalar(size * .75);
-    });
-    const route = new THREE.CatmullRomCurve3([
-      [-.44, 1.23], [-.10, .95], [.35, .63], [.32, .36], [-.27, .23],
-      [-.46, -.02], [-.15, -.32], [.44, -.39], [.76, -.55], [.73, -.94],
-    ].map(([x, z]) => new THREE.Vector3(x, 0, z)));
-    const trailSamples = route.getPoints(48).map(point => [point.x, elevation(point.x, point.z) + .018, point.z]);
-    const trail = tube(landscape, trailSamples, .018, new THREE.MeshBasicMaterial({ color: '#f5cb92' }));
-    const pin = mesh(landscape, new THREE.SphereGeometry(.052, 20, 12), new THREE.MeshBasicMaterial({ color: '#ffead0' }), 0, 0, 0);
+    mesh(table, new THREE.BoxGeometry(.013, .013, .204), walnut, -.229, .732, .021).rotation.y = -.34;
 
     let previousWidth = 0;
     let previousHeight = 0;
-    renderModel = (turn, group, inward, handoff, pose, mobile, trailProgress) => {
+    renderModel = (turn, group, inward, handoff, pose, mobile, travel) => {
       const width = Math.max(1, object.clientWidth);
       const height = Math.max(1, object.clientHeight);
       if (width !== previousWidth || height !== previousHeight) {
@@ -443,19 +433,18 @@
         previousWidth = width;
         previousHeight = height;
       }
-      const zoom = mix(mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group), pose.zoom, handoff);
-      camera.position.set(0, mix(mix(1.48, gather.height, group), pose.height, handoff), zoom);
-      camera.lookAt(mobile ? 0 : -.12, mix(1.11, .96, group), -.10);
+      const desk = (pose.book ?? 0) * handoff;
+      const opening = ease(desk / .86);
       const spacing = mix(1, pose.spacing, handoff);
       front.rotation.y = pose.orbit * handoff;
-      lead.position.set(mix(.13, -.15, group), 0, mix(0, .91 * spacing, group));
+      lead.position.set(mix(.13, -.15, group) + desk * 1.30, 0, mix(0, .91 * spacing, group));
       lead.rotation.y = mix(mix(-.56, 2.02, turn), Math.atan2(-lead.position.x, -lead.position.z), inward);
       const sides = [left, right];
       for (let i = 0; i < sides.length; i++) {
         const sign = i === 0 ? -1 : 1;
         const item = sides[i];
         item.visible = group > .015;
-        item.position.set(sign * mix(3.8, 1.14 * spacing, group), 0, mix(-2.2, -.71 * spacing, group));
+        item.position.set(sign * (mix(3.8, 1.14 * spacing, group) + desk * .49), 0, mix(-2.2, -.71 * spacing, group));
         item.rotation.y = mix(sign * mix(.25, .92, group), Math.atan2(-item.position.x, -item.position.z), inward);
         item.scale.setScalar(mix(.58, .86, group));
       }
@@ -472,69 +461,27 @@
       table.visible = tableReveal > .025;
       table.scale.setScalar(Math.max(.001, tableReveal));
 
-      const bookReveal = (pose.book ?? 0) * handoff;
-      const photoReveal = (pose.prints ?? 0) * handoff;
-      const landReveal = (pose.land ?? 0) * handoff;
-      const chairsReveal = 1 - clamp(bookReveal + photoReveal + landReveal);
-      front.visible = chairsReveal > .02;
-      front.scale.setScalar(mix(.45, 1, chairsReveal));
-      front.position.y = -.25 * (1 - chairsReveal);
+      book.position.set(mix(-.11, 0, opening), .723, .012);
+      book.rotation.y = mix(.29, -.54, opening);
+      hinge.position.y = mix(.046, .016, opening);
+      hinge.rotation.z = Math.PI * opening;
+      const pageTurn = ease((travel - .04) / .36);
+      turningPage.rotation.z = Math.PI * pageTurn;
+      turningPage.position.y = mix(.030, .057, pageTurn);
+      if (travel > 0 && !mapRequested) loadMap();
 
-      book.visible = bookReveal > .025;
-      if (book.visible) {
-        book.position.set(0, mix(.63, 1.1, bookReveal), .04);
-        book.rotation.set(-.37, mix(.6, -.12, bookReveal), -.13);
-        book.scale.setScalar(mix(.18, 1, bookReveal));
-        bookPages.forEach((page, i) => {
-          page.rotation.y = (i === 0 ? -1 : 1) * mix(1.4, .14, bookReveal);
-        });
-      }
-
-      photoStack.visible = photoReveal > .025;
-      if (photoStack.visible) {
-        if (!photosRequested) {
-          photosRequested = true;
-          const loader = new THREE.TextureLoader();
-          photos.forEach((photo, i) => {
-            const material = prints[i].image;
-            const source = photo.querySelector('img');
-            material.map = loader.load(source.currentSrc || source.src, schedule);
-            material.map.colorSpace = THREE.SRGBColorSpace;
-          });
-        }
-        photoStack.position.y = mix(.62, 1.06, photoReveal);
-        photoStack.scale.setScalar(mix(.38, .89, photoReveal));
-        const activePhoto = hoveredPhoto >= 0 ? hoveredPhoto : focusedPhoto;
-        const now = performance.now();
-        if (selectedPhoto !== activePhoto) {
-          prints.forEach(item => { item.from = item.lift; });
-          selectedPhoto = activePhoto;
-          selectionStart = now;
-        }
-        const liftProgress = clamp((now - selectionStart) / 160);
-        const liftEase = 1 - (1 - liftProgress) ** 3;
-        prints.forEach((item, i) => {
-          const side = i - 1;
-          const { print } = item;
-          item.lift = mix(item.from, i === selectedPhoto ? 1 : 0, liftEase);
-          print.position.set(side * mix(.18, 1.04, photoReveal), -.15 * side * side + item.lift * .14, mix(.22 - .28 * Math.abs(side), .53, item.lift));
-          print.rotation.set(-.13, -.27 * side, -.18 * side);
-          print.scale.setScalar(1 + .13 * item.lift);
-        });
-        if (liftProgress < 1) schedule();
-      }
-
-      landscape.visible = landReveal > .025;
-      if (landscape.visible) {
-        landscape.position.set(0, mix(.16, .60, landReveal), .08);
-        landscape.rotation.y = mix(-.56, .26, pose.orbit - 1);
-        landscape.scale.setScalar(mix(.40, .96, landReveal));
-        const { path, tubularSegments } = trail.geometry.parameters;
-        const stride = trail.geometry.index.count / tubularSegments;
-        trail.geometry.setDrawRange(0, Math.ceil(trailProgress * tubularSegments) * stride);
-        path.getPointAt(trailProgress, pin.position);
-      }
+      const approach = ease((travel - .16) / .62);
+      const zoom = mix(mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group), pose.zoom, handoff);
+      const heightAt = mix(mix(1.48, gather.height, group), pose.height, handoff);
+      book.localToWorld(mapPoint.copy(mapFocus));
+      camera.position.set(mix(0, mapPoint.x, approach), mix(heightAt, 1.20, approach), mix(zoom, mapPoint.z + .45, approach));
+      camera.lookAt(
+        mix(mobile ? 0 : -.12 * (1 - desk), mapPoint.x, approach),
+        mix(mix(mix(1.11, .96, group), .73, desk), mapPoint.y, approach),
+        mix(mix(-.1, 0, desk), mapPoint.z, approach)
+      );
       renderer.render(scene, camera);
+      return travel > 0 ? mapPoint.project(camera) : null;
     };
 
     canvas.addEventListener('webglcontextlost', event => {
