@@ -17,6 +17,6 @@ Edytor można otwierać z lokalnej kopii pakietu. Do publicznego działania stro
 
 ## Przed publikacją
 
-Podmień demonstracyjne wydarzenia i przykładowe kadry na własne materiały. Uzupełnij informacje o prowadzących, zasadach dołączenia, miejscu i sposobie kontaktu zgodnie z rzeczywistą organizacją grupy. Teksty i podpisy galerii są w `index.html`. W edytorze można wyłączyć oznaczenie przykładowych terminów. Stopka i podpis galerii są częścią treści strony.
+Podmień demonstracyjne wydarzenia na własny harmonogram. Uzupełnij informacje o prowadzących, zasadach dołączenia, miejscu i sposobie kontaktu zgodnie z rzeczywistą organizacją grupy. Teksty strony są w `index.html`. W edytorze można wyłączyć oznaczenie przykładowych terminów.
 
 Strona nie gromadzi zapisów uczestników. Przycisk „Dodaj do kalendarza” pobiera plik z terminem. Dane widoczne w kalendarzu są publiczne, więc wprowadzaj tam wyłącznie informacje przeznaczone do publikacji.

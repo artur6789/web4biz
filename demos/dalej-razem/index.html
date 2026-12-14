@@ -12,19 +12,19 @@
   <meta property="og:description" content="Przewiń scenę 3D i sprawdź demonstracyjny kalendarz spotkań.">
   <meta property="og:image" content="https://artur6789.github.io/web4biz/demos/dalej-razem/assets/podglad.webp?v=f0400963e664">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=6c2ee1793f71">
+  <link rel="stylesheet" href="style.css?v=28cebd6823be">
   <script src="calendar.js" defer></script>
   <script src="events.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=b209eba9751d" defer></script>
   <script src="assets/three-0.159.0.min.js" defer></script>
-  <script src="krag.js?v=f5ee96fa6db2" defer></script>
+  <script src="krag.js?v=6934a8f1b778" defer></script>
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#" aria-label="Dalej, razem — strona główna"><span class="brand-mark" aria-hidden="true"></span>Dalej, razem</a>
-      <nav aria-label="Menu główne"><a href="#pierwsze-spotkanie">O grupie</a><a href="#spotkania">Kalendarz</a><a href="#materialy">Psychoedukacja</a><a href="#galeria">Galeria</a></nav>
+      <nav aria-label="Menu główne"><a href="#pierwsze-spotkanie">O grupie</a><a href="#spotkania">Kalendarz</a><a href="#materialy">Psychoedukacja</a><a href="#wyjazdy">Wyjazdy</a></nav>
       <button type="button" class="motion-switch" aria-pressed="true" aria-label="Ruch na stronie">Ruch <span aria-hidden="true">wł.</span></button>
     </div>
 
@@ -32,6 +32,7 @@
   <div class="journey">
     <div class="story-stage" aria-hidden="true">
       <div class="backdrop"></div>
+      <div class="trail-view"></div>
       <div class="story-object">
         <img class="chair-poster" src="assets/krzeslo.webp" width="660" height="990" alt="" fetchpriority="high">
         <canvas id="chair-model"></canvas>
@@ -139,18 +140,6 @@
           </div>
         </section>
 
-        <section class="gallery editorial-scene" data-scene="gallery" id="galeria" aria-labelledby="gallery-title">
-          <div class="wrap section">
-            <h2 id="gallery-title">Galeria</h2>
-            <p class="section-copy">Ilustracyjne zdjęcia sali, warsztatów i pleneru.</p>
-            <div class="gallery-grid">
-              <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie sali spotkań"><img src="assets/sala.webp" width="724" height="724" loading="lazy" alt="Puste krzesła ustawione w kręgu przy oknie"></button><figcaption>Miejsce spotkań</figcaption></figure>
-              <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie materiałów warsztatowych"><img src="assets/notatki.webp" width="724" height="724" loading="lazy" alt="Notatniki i szklanka wody na stole"></button><figcaption>Materiały warsztatowe</figcaption></figure>
-              <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie z pleneru"><img src="assets/plener.webp" width="724" height="724" loading="lazy" alt="Drewniana ścieżka wśród nadmorskich wydm"></button><figcaption>Wyjazdy w plener</figcaption></figure>
-            </div>
-          </div>
-        </section>
-
         <section class="trips editorial-scene" data-scene="trip" id="wyjazdy" aria-labelledby="trip-title">
           <div class="wrap section">
             <div class="reading">
@@ -167,10 +156,5 @@
     </footer>
   </div>
 
-  <dialog id="gallery-view" aria-labelledby="gallery-caption">
-    <form method="dialog"><button class="dialog-close" aria-label="Zamknij podgląd" autofocus>×</button></form>
-    <img alt="">
-    <p id="gallery-caption"></p>
-  </dialog>
 </body>
 </html>
