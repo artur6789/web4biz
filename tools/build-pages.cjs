@@ -307,6 +307,10 @@ for (const demo of ['hauhaus', 'kubatura']) {
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(shareImage) + '$2'));
 }
 
+const groupDemo = 'demos/dalej-razem/index.html';
+write(groupDemo, read(groupDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
+  '$1' + esc(versionedShareImage('demos/dalej-razem/assets/podglad.webp')) + '$2'));
+
 const pizzaTitles = {
   'index.html': 'More Dough | Pizza alta al taglio',
   'menu/pepperoni-po-uszy/index.html': 'Pepperoni a volontà | More Dough',
