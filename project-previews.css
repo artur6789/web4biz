@@ -97,6 +97,9 @@
 .pv-piec { --paper: #171211; }
 .pv-piec .pv-canvas { padding: 0; }
 .pv-piec-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pv-dalej-razem { --paper: #281c20; }
+.pv-dalej-razem .pv-canvas { width: 100%; height: 100%; padding: 0; }
+.pv-dalej-razem-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .pv-ckadrem { --paper: #fff; --accent: #c51936; }
 .pv-ckadrem .pv-top { padding-bottom: 1em; border-bottom: 1px solid #d7d6d3; }

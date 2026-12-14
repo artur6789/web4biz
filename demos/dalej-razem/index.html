@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Dalej, razem — projekt koncepcyjny Web4biz</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Projekt Web4biz łączący opowieść 3D sterowaną przewijaniem z interaktywnym kalendarzem grupy wsparcia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dalej, razem — projekt koncepcyjny Web4biz">
+  <meta property="og:description" content="Przewiń scenę 3D i sprawdź demonstracyjny kalendarz spotkań.">
+  <meta property="og:image" content="https://dalej-razem-web4biz.felinegrain4.chatgpt.site/assets/podglad.webp">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="calendar.js" defer></script>
+  <script src="events.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="assets/three-0.159.0.min.js" defer></script>
+  <script src="krag.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Dalej, razem — strona główna"><span class="brand-mark" aria-hidden="true"></span>Dalej, razem</a>
+      <nav aria-label="Menu główne"><a href="#pierwsze-spotkanie">O grupie</a><a href="#spotkania">Kalendarz</a><a href="#materialy">Psychoedukacja</a><a href="#galeria">Galeria</a></nav>
+      <button type="button" class="motion-switch" aria-pressed="true" aria-label="Ruch na stronie">Ruch <span aria-hidden="true">wł.</span></button>
+    </div>
+
+  </header>
+  <main id="tresc">
+    <div class="story">
+      <div class="story-stage" aria-hidden="true">
+        <div class="backdrop"></div>
+        <div class="story-object">
+          <img class="chair-poster" src="assets/krzeslo.webp" width="660" height="990" alt="" fetchpriority="high">
+          <canvas id="chair-model"></canvas>
+        </div>
+      </div>
+      <section class="story-chapter opening" aria-labelledby="main-title">
+        <div class="wrap story-copy">
+          <p class="kicker">Grupa wsparcia po psychoterapii</p>
+          <h1 id="main-title">Dalej,<br><em>razem.</em></h1>
+          <p class="story-lede">Spotykamy się, żeby porozmawiać o tym, co z terapii zabieramy w codzienne życie.</p>
+          <a class="story-link" href="#pierwsze-spotkanie">Jak wygląda spotkanie <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section class="story-chapter" id="pierwsze-spotkanie" aria-labelledby="first-title">
+        <div class="wrap story-copy">
+          <h2 id="first-title">Możesz po prostu<br><em>posłuchać.</em></h2>
+          <p class="story-lede">Na pierwszym spotkaniu samodzielnie decydujesz, ile chcesz powiedzieć o sobie. Możesz zostać przy słuchaniu.</p>
+          <a class="story-link" href="#zasady">Dla kogo jest grupa <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section class="story-chapter closing" aria-labelledby="circle-title">
+        <div class="wrap story-copy">
+          <h2 id="circle-title">Miejsce<br><em>w kręgu.</em></h2>
+          <p class="story-lede">Rozmowy w grupie, warsztaty i wspólne wyjazdy.</p>
+          <a class="story-link story-primary" href="#spotkania">Zobacz terminy <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="agenda" id="spotkania" aria-labelledby="agenda-title">
+      <div class="wrap content-grid">
+        <div>
+          <h2 id="agenda-title">Kiedy się spotykamy?</h2>
+          <p class="section-copy" id="calendar-note">Terminy w tym podglądzie są przykładowe.</p>
+        </div>
+        <div class="calendar">
+          <div class="filters" role="group" aria-label="Rodzaj wydarzenia">
+            <button type="button" data-category="all" aria-pressed="true">Wszystkie</button>
+            <button type="button" data-category="meeting" aria-pressed="false">Spotkania</button>
+            <button type="button" data-category="workshop" aria-pressed="false">Warsztaty</button>
+            <button type="button" data-category="trip" aria-pressed="false">Wyjazdy</button>
+          </div>
+          <div class="month-nav">
+            <button type="button" id="prev-month" aria-label="Poprzedni miesiąc">←</button>
+            <h3 id="month-label"></h3>
+            <button type="button" id="next-month" aria-label="Następny miesiąc">→</button>
+          </div>
+          <p id="calendar-status" class="sr-only" role="status"></p>
+          <p id="calendar-empty" class="calendar-empty" hidden></p>
+          <ul id="event-list" class="events" aria-labelledby="month-label"></ul>
+          <noscript><p>Włącz JavaScript, aby przeglądać kalendarz.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="first" id="zasady" aria-labelledby="about-title">
+      <div class="wrap first-grid">
+        <figure>
+          <div class="feature-photo"><img src="assets/spotkanie.webp" width="724" height="724" loading="lazy" alt="Drewniane krzesła ustawione w kręgu"></div>
+          <figcaption>Ilustracja miejsca spotkań</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 id="about-title">Zanim dołączysz</h2>
+
+          <details>
+            <summary>Dla kogo jest grupa?</summary>
+            <p>Dla osób po zakończonej psychoterapii, które chcą porozmawiać o codzienności i o tym, co zostało z terapii.</p>
+          </details>
+          <details>
+            <summary>Co zostaje w grupie?</summary>
+            <p>Umawiamy się, że nie przekazujemy dalej cudzych historii. Każdy sam decyduje, ile chce powiedzieć o sobie.</p>
+          </details>
+          <a class="text-link" href="#spotkania">Zobacz najbliższe spotkania <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="activities" aria-labelledby="activities-title">
+      <div class="wrap section">
+        <h2 id="activities-title">Poza spotkaniami</h2>
+        <div class="activity-list">
+          <article>
+            <div class="feature-photo"><img src="assets/warsztat.webp" width="724" height="724" loading="lazy" alt="Kartki, ołówki i filiżanki na stole"></div>
+            <div class="reading">
+              <h3>Warsztaty</h3>
+              <p>Pracujemy nad jednym tematem, na przykład jak nazwać własną granicę albo poprosić o wsparcie.</p>
+              <a class="text-link" href="#spotkania" data-jump="workshop">Zobacz terminy warsztatów <span aria-hidden="true">↑</span></a>
+            </div>
+          </article>
+          <article>
+            <div class="feature-photo"><img src="assets/wyjazd.webp" width="724" height="724" loading="lazy" alt="Ścieżka wśród traw prowadząca w stronę lasu"></div>
+            <div class="reading">
+              <h3>Wyjazdy</h3>
+              <p>Wspólne zajęcia i spacery poza salą spotkań. Informacje o miejscu i planie są przy terminie wyjazdu.</p>
+              <a class="text-link" href="#spotkania" data-jump="trip">Zobacz terminy wyjazdów <span aria-hidden="true">↑</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap content-grid section materials" id="materialy" aria-labelledby="materials-title">
+      <div><h2 id="materials-title">Do poczytania</h2><p class="section-copy">Psychoedukacja i ćwiczenia między spotkaniami.</p></div>
+      <div class="reading lessons">
+        <details>
+          <summary>Co mi pomaga po zakończeniu terapii?</summary>
+          <p>Wróć do jednej konkretnej sytuacji z ostatniego tygodnia. Co zrobiłeś lub zrobiłaś inaczej niż dawniej? Co ci w tym pomogło? Zapisz jedno zdanie, do którego możesz wrócić w podobnej chwili.</p>
+        </details>
+        <details>
+          <summary>Jak mówić o granicach?</summary>
+          <p>Wybierz jedną codzienną sytuację i nazwij, na co masz przestrzeń. Możesz zacząć od prostego zdania „Dziś mogę rozmawiać przez kwadrans”. Zobacz, jak się czujesz, gdy mówisz to na głos.</p>
+        </details>
+        <details>
+          <summary>Jak poprosić o wsparcie?</summary>
+          <p>Zastanów się, jakiej pomocy teraz potrzebujesz. Czasem wystarczy wysłuchanie. Możesz powiedzieć „Czy masz dziś dziesięć minut, żeby mnie posłuchać?”. Konkretna prośba ułatwia drugiej osobie odpowiedź.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="wrap section">
+        <h2 id="gallery-title">Galeria</h2>
+        <p class="section-copy">Ilustracyjne zdjęcia sali, warsztatów i pleneru.</p>
+        <div class="gallery-grid">
+          <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie sali spotkań"><img src="assets/sala.webp" width="724" height="724" loading="lazy" alt="Puste krzesła ustawione w kręgu przy oknie"></button><figcaption>Miejsce spotkań</figcaption></figure>
+          <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie materiałów warsztatowych"><img src="assets/notatki.webp" width="724" height="724" loading="lazy" alt="Notatniki i szklanka wody na stole"></button><figcaption>Materiały warsztatowe</figcaption></figure>
+          <figure><button class="photo" type="button" aria-label="Powiększ zdjęcie z pleneru"><img src="assets/plener.webp" width="724" height="724" loading="lazy" alt="Drewniana ścieżka wśród nadmorskich wydm"></button><figcaption>Wyjazdy w plener</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Dalej, razem</a><p>Projekt koncepcyjny <a href="https://web4biz.pl/">Web4biz</a></p></footer>
+
+  <dialog id="gallery-view" aria-labelledby="gallery-caption">
+    <form method="dialog"><button class="dialog-close" aria-label="Zamknij podgląd" autofocus>×</button></form>
+    <img alt="">
+    <p id="gallery-caption"></p>
+  </dialog>
+</body>
+</html>

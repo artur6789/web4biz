@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Edytor kalendarza — Dalej, razem</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="calendar.js" defer></script>
+  <script src="events.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <main class="wrap section editor">
+    <a class="text-link" href="index.html">← Wróć do strony</a>
+    <h1>Edytor kalendarza</h1>
+    <p>Dodaj wydarzenia lub popraw terminy. Zmiany zapisują się jako szkic w tej przeglądarce. Aby opublikować kalendarz, pobierz plik <code>events.js</code> i podmień go na hostingu.</p>
+    <div class="editor-toolbar">
+      <label class="inline"><input name="demo" form="event-form" type="checkbox" id="demo-mode"> Pokaż informację o przykładowych terminach</label>
+      <button id="export" type="button">Pobierz events.js</button>
+      <button id="restore" type="button">Wczytaj dane z pliku strony</button>
+    </div>
+    <p class="editor-status" id="editor-status" role="status"></p>
+    <div class="editor-grid">
+      <div>
+        <h2>Wydarzenia i serie</h2>
+        <div id="editor-list"></div>
+      </div>
+      <div>
+        <form id="event-form" class="editor-form">
+          <h2 id="editor-form-title">Nowe wydarzenie</h2>
+          <label>Tytuł<input name="title" maxlength="120" required></label>
+          <div class="form-pair">
+            <label>Rodzaj<select name="kind"><option value="meeting">Spotkanie</option><option value="workshop">Warsztat</option><option value="trip">Wyjazd</option></select></label>
+            <label>Data lub początek serii<input type="date" name="date" min="2000-01-01" max="2099-12-31" required></label>
+          </div>
+          <div class="form-pair">
+            <label>Godzina rozpoczęcia<input type="time" name="time" value="18:30" required></label>
+            <label>Godzina zakończenia<input type="time" name="end" value="20:00" required></label>
+          </div>
+          <label>Liczba dodatkowych dni <small>0 dla jednodniowego wydarzenia, 1 dla dwóch dni.</small><input type="number" name="days" min="0" max="30" value="0" required></label>
+          <div class="form-pair">
+            <label>Powtarzanie<select name="repeat"><option value="0">Jednorazowo</option><option value="1">Co tydzień</option><option value="2">Co dwa tygodnie</option><option value="4">Co cztery tygodnie</option></select></label>
+            <label>Koniec serii <small>Opcjonalnie</small><input type="date" name="until" min="2000-01-01" max="2099-12-31"></label>
+          </div>
+          <label>Miejsce<input name="place" maxlength="160"></label>
+          <label>Opis<textarea name="description" rows="3" maxlength="900"></textarea></label>
+          <p id="event-error" class="editor-error" role="alert"></p>
+          <div class="editor-toolbar"><button type="submit">Zapisz w szkicu</button><button type="button" id="new-event">Nowe wydarzenie</button></div>
+        </form>
+
+        <form id="change-form" class="editor-form change-form" hidden>
+          <h2>Zmień jeden termin</h2>
+          <label>Termin z harmonogramu<input type="date" name="from" min="2000-01-01" max="2099-12-31" required></label>
+          <label class="inline"><input name="cancelled" type="checkbox"> Odwołaj ten termin</label>
+          <div class="form-pair" id="move-fields">
+            <label>Nowa data<input type="date" name="date" min="2000-01-01" max="2099-12-31" required></label>
+            <label>Nowa godzina <small>Opcjonalnie</small><input type="time" name="time"></label>
+          </div>
+          <p id="change-error" class="editor-error" role="alert"></p>
+          <button type="submit">Zapisz zmianę terminu</button>
+          <ul id="change-list"></ul>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
