@@ -961,7 +961,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "Od jednego krzesła do kręgu",
-            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. W ostatniej odsłonie pojawiają się dwa kolejne krzesła. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
+            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. Do pierwszego krzesła dołączają dwa kolejne i wszystkie obracają się ku środkowi. Kiedy wchodzi kalendarz, scena odsuwa się na bok. Zmienia kadr przy warsztatach, wyjazdach i pozostałych sekcjach, aż do ujęcia kręgu z góry w stopce. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
           },
           {
             "heading": "Od terminu do własnego kalendarza",
@@ -975,7 +975,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "From one chair to a circle",
-            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join the scene in the final chapter. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
+            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join and turn to face the centre. The scene moves aside for the calendar, then changes perspective through the workshops, trips and other sections. The footer closes with an overhead view of the circle. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
           },
           {
             "heading": "From finding a date to saving it",
@@ -989,7 +989,7 @@ window.WEB4BIZ_DATA = {
           },
           {
             "heading": "Da una sedia al cerchio",
-            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Nell’ultima parte compaiono altre due sedie. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
+            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Altre due sedie entrano nella scena e si orientano verso il centro. La scena si sposta per lasciare spazio al calendario e cambia inquadratura durante i laboratori, le uscite e le altre sezioni. Nel piè di pagina il cerchio si vede dall’alto. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
           },
           {
             "heading": "Dal sito al proprio calendario",

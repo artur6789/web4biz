@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=33181f2407ff"></script>
+  <script src="../../projects-data.js?v=f8bcce3774f2"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="../../assets/case-study.css?v=ecf0cd5a5d11">
@@ -651,7 +651,7 @@
 
         <!-- Main Prose Column -->
         <div class="case-prose"><noscript><section id="case-section-1"><h2>Cosa posso sapere prima di partecipare?</h2><p>Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una sedia introduce la possibilità di cominciare ascoltando. Il menu porta direttamente al calendario.</p></section>
-<section id="case-section-2"><h2>Da una sedia al cerchio</h2><p>Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Nell’ultima parte compaiono altre due sedie. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL.</p></section>
+<section id="case-section-2"><h2>Da una sedia al cerchio</h2><p>Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Altre due sedie entrano nella scena e si orientano verso il centro. La scena si sposta per lasciare spazio al calendario e cambia inquadratura durante i laboratori, le uscite e le altre sezioni. Nel piè di pagina il cerchio si vede dall’alto. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL.</p></section>
 <section id="case-section-3"><h2>Dal sito al proprio calendario</h2><p>Si possono filtrare incontri, laboratori e uscite, poi esportare una data in un file ICS con il fuso Europe/Warsaw. L’editor permette di aggiungere una serie e di spostare o annullare una singola occorrenza. Per pubblicare le modifiche basta sostituire il file degli eventi. Le date della demo sono di esempio.</p></section></noscript>
           <template x-for="(sec, idx) in currentCase.sections[lang]" :key="sec.heading">
             <section :id="'case-section-' + (idx + 1)">

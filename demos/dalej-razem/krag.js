@@ -1,9 +1,14 @@
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('header');
-  const story = document.querySelector('.story');
-  const stage = story.querySelector('.story-stage');
-  const chapters = [...story.querySelectorAll('.story-chapter')];
+  const journey = document.querySelector('.journey');
+  const story = journey.querySelector('.story');
+  const stage = journey.querySelector('.story-stage');
+  const matte = stage.querySelector('.scene-matte');
+  const object = stage.querySelector('.story-object');
+  const closing = story.querySelector('.closing');
+  const sections = [...journey.querySelectorAll('[data-scene]')];
+  const calendar = sections[0];
   const toggle = document.querySelector('.motion-switch');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const links = [...header.querySelectorAll('nav a')].map(link => [link, document.querySelector(link.hash)]);
@@ -13,40 +18,102 @@
   let enabled = true;
   let frame = null;
 
+  const gather = { orbit: 0, height: 2.98, zoom: 6.0, spacing: 1, table: 0, tone: [52, 78, 62] };
+  const views = {
+    calendar: { orbit: .26, height: 5.85, zoom: 6.2, spacing: 1, table: 0, tone: [105, 75, 58] },
+    meeting: { orbit: -.43, height: 3.25, zoom: 5.8, spacing: .92, table: 0, tone: [109, 81, 69] },
+    workshop: { orbit: .68, height: 4.62, zoom: 6.12, spacing: 1.18, table: 1, tone: [91, 52, 40] },
+    trip: { orbit: 1.24, height: 4.14, zoom: 6.84, spacing: 1.46, table: 0, tone: [58, 81, 64] },
+    reading: { orbit: 1.57, height: 6.05, zoom: 6.45, spacing: 1.02, table: .76, tone: [93, 73, 52] },
+    gallery: { orbit: 2.36, height: 4.28, zoom: 6.03, spacing: 1.17, table: 0, tone: [101, 69, 57] },
+    footer: { orbit: 3.10, height: 7.9, zoom: 6.03, spacing: 1, table: 0, tone: [56, 55, 48] },
+  };
+
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (a, b, t) => a + (b - a) * t;
+  const colorAt = (from, to, t) => from.map((value, i) => mix(value, to[i], t));
+  const rgb = color => 'rgb(' + color.map(Math.round).join(' ') + ')';
   function ease(value) {
     const t = clamp(value);
     return t * t * (3 - 2 * t);
   }
 
+  function viewAt(screenHeight, headerHeight, remaining) {
+    let pose = gather;
+    const focus = headerHeight + (screenHeight - headerHeight) * .29;
+    const transition = Math.min(140, screenHeight * .15);
+    for (const section of sections) {
+      const top = section.getBoundingClientRect().top;
+      const isFooter = section.dataset.scene === 'footer';
+      const progress = isFooter
+        ? ease(1 - remaining / (screenHeight * .58))
+        : ease((focus + transition - top) / (transition * 2));
+      if (progress === 0) break;
+      const next = views[section.dataset.scene];
+      pose = {
+        orbit: mix(pose.orbit, next.orbit, progress),
+        height: mix(pose.height, next.height, progress),
+        zoom: mix(pose.zoom, next.zoom, progress),
+        spacing: mix(pose.spacing, next.spacing, progress),
+        table: mix(pose.table, next.table, progress),
+        tone: colorAt(pose.tone, next.tone, progress),
+      };
+      if (progress < 1) break;
+    }
+    return pose;
+  }
+
   function draw() {
     frame = null;
     const headerHeight = header.offsetHeight;
-    const storyBounds = story.getBoundingClientRect();
+    const navHeight = headerHeight + 'px';
+    if (root.style.getPropertyValue('--nav-height') !== navHeight) root.style.setProperty('--nav-height', navHeight);
     const screenWidth = root.clientWidth;
     const screenHeight = root.clientHeight;
+    const mobile = screenWidth <= 760;
+    const storyBounds = story.getBoundingClientRect();
     const past = headerHeight - storyBounds.top;
-    const last = chapters.at(-1).offsetTop;
+    const last = closing.offsetTop;
     const progress = clamp(past / Math.max(1, last));
     const turn = ease(progress / .63);
     const group = ease((progress - .45) / .55);
+    const inward = ease((past - last + screenHeight * .10) / (screenHeight * .37));
     const light = ease(progress / .46);
     const tint = ease((progress - .45) / .40);
     const room = 1 - ease(progress / .45);
     const current = links.filter(([, target]) => target.getBoundingClientRect().top <= headerHeight + screenHeight * .3).at(-1)?.[0];
-    root.style.setProperty('--nav-height', headerHeight + 'px');
     for (const [link] of links) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (!active || storyBounds.bottom < headerHeight || storyBounds.top > screenHeight) return;
-    const color = [mix(mix(53, 141, light), 52, tint), mix(mix(36, 87, light), 78, tint), mix(mix(32, 54, light), 62, tint)];
-    story.style.setProperty('--story-color', 'rgb(' + color.map(Math.round).join(' ') + ')');
+    if (!active) return;
+
+    const color = colorAt(colorAt([53, 36, 32], [141, 87, 54], light), gather.tone, tint);
+    story.style.setProperty('--story-color', rgb(color));
     story.style.setProperty('--paper-scene', String(room * .35));
-    story.style.setProperty('--turn', String(turn));
     story.style.setProperty('--group', String(group));
-    if (renderModel) renderModel(turn, group, screenWidth <= 760);
+    stage.style.setProperty('--turn', String(turn));
+
+    const startX = mobile ? 0 : -screenWidth * .28 * group;
+    const calendarTop = calendar.getBoundingClientRect().top - headerHeight;
+    const height = stage.clientHeight;
+    const dock = renderModel ? ease((height * .92 - calendarTop) / (height * (mobile ? .70 : .61))) : 0;
+    const panel = matte.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const sceneX = mix(startX, panel.left - stageRect.left + panel.width / 2 - object.offsetLeft - object.clientWidth / 2, dock);
+    const sceneY = mix(0, panel.top - stageRect.top + panel.height / 2 - object.offsetTop - object.clientHeight / 2, dock);
+    const arc = Math.sin(Math.PI * dock);
+    const remaining = root.scrollHeight - screenHeight - window.scrollY;
+    const pose = viewAt(screenHeight, headerHeight, remaining);
+    const fit = Math.min(.78, (panel.width - 22) / (object.clientHeight * .78), (panel.height - 18) / (object.clientHeight * .61));
+    const sceneScale = fit / (1 + Math.max(0, pose.spacing - 1) * .55);
+    stage.style.setProperty('--object-x', sceneX + 'px');
+    stage.style.setProperty('--object-y', sceneY - arc * height * .21 + 'px');
+    stage.style.setProperty('--object-scale', String(mix(1, Math.max(.18, sceneScale), dock)));
+    stage.style.setProperty('--object-opacity', String(renderModel ? 1 - arc * .74 : ease(calendarTop / (height * .6))));
+    stage.style.setProperty('--dock', String(ease((dock - .57) / .43)));
+    stage.style.setProperty('--matte', rgb(pose.tone));
+    if (renderModel) renderModel(turn, group, inward, dock, pose, mobile);
   }
 
   function schedule() {
@@ -62,7 +129,9 @@
       triedModel = true;
       initModel();
     }
-    story.classList.toggle('rendered', active && Boolean(renderModel));
+    const hasModel = active && Boolean(renderModel);
+    journey.classList.toggle('rendered', hasModel);
+    root.classList.toggle('has-journey', hasModel);
     if (!active) {
       for (const name of ['--story-color', '--paper-scene', '--turn', '--group']) story.style.removeProperty(name);
     }
@@ -72,15 +141,14 @@
   function initModel() {
     const THREE = window.THREE;
     if (!THREE) return;
-    const canvas = story.querySelector('#chair-model');
-    const object = canvas.parentElement;
+    const canvas = stage.querySelector('#chair-model');
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
     renderer.setClearColor(0, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.03;
@@ -223,9 +291,19 @@
     }), 0, .018, -.19);
     circle.rotation.x = -Math.PI / 2;
 
+    const table = new THREE.Group();
+    front.add(table);
+    mesh(table, new THREE.CylinderGeometry(.42, .42, .062, 48), edge, 0, .69, 0);
+    mesh(table, new THREE.CylinderGeometry(.046, .075, .64, 18), walnut, 0, .36, 0);
+    mesh(table, new THREE.CylinderGeometry(.22, .24, .04, 32), walnut, 0, .04, 0);
+    const notebook = new THREE.MeshStandardMaterial({ color: '#e7ccab', roughness: .88 });
+    const sheet = mesh(table, new THREE.BoxGeometry(.21, .018, .27), notebook, .062, .73, -.045);
+    sheet.rotation.y = .34;
+    mesh(table, new THREE.BoxGeometry(.014, .014, .19), walnut, -.111, .738, -.015).rotation.y = -.29;
+
     let previousWidth = 0;
     let previousHeight = 0;
-    renderModel = (turn, group, mobile) => {
+    renderModel = (turn, group, inward, dock, pose, mobile) => {
       const width = Math.max(1, object.clientWidth);
       const height = Math.max(1, object.clientHeight);
       if (width !== previousWidth || height !== previousHeight) {
@@ -235,18 +313,20 @@
         previousWidth = width;
         previousHeight = height;
       }
-      const zoom = mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group);
-      camera.position.set(0, mix(1.48, 2.98, group), zoom);
+      const zoom = mix(mix(mobile ? 5.35 : 5.2, mobile ? 6.35 : 6.0, group), pose.zoom, dock);
+      camera.position.set(0, mix(mix(1.48, gather.height, group), pose.height, dock), zoom);
       camera.lookAt(mobile ? 0 : -.12, mix(1.11, .96, group), -.10);
-      lead.rotation.y = mix(-.56, 2.02, turn);
-      lead.position.set(mix(.13, -.15, group), 0, mix(0, .65, group));
+      const spacing = mix(1, pose.spacing, dock);
+      front.rotation.y = pose.orbit * dock;
+      lead.position.set(mix(.13, -.15, group), 0, mix(0, .91 * spacing, group));
+      lead.rotation.y = mix(mix(-.56, 2.02, turn), Math.atan2(-lead.position.x, -lead.position.z), inward);
       const sides = [left, right];
       for (let i = 0; i < sides.length; i++) {
         const sign = i === 0 ? -1 : 1;
         const item = sides[i];
         item.visible = group > .015;
-        item.position.set(sign * mix(3.8, 1.14, group), 0, mix(-2.2, -.79, group));
-        item.rotation.y = sign * mix(.25, .92, group);
+        item.position.set(sign * mix(3.8, 1.14 * spacing, group), 0, mix(-2.2, -.71 * spacing, group));
+        item.rotation.y = mix(sign * mix(.25, .92, group), Math.atan2(-item.position.x, -item.position.z), inward);
         item.scale.setScalar(mix(.58, .86, group));
       }
       [lead, left, right].forEach((item, index) => {
@@ -256,25 +336,35 @@
         shadow.position.z = item.position.z;
         shadow.scale.setScalar(item.scale.x);
       });
-      circle.material.opacity = group * .28;
+      circle.scale.setScalar(spacing);
+      circle.material.opacity = group * mix(.28, .54, dock);
+      const tableReveal = pose.table * dock;
+      table.visible = tableReveal > .025;
+      table.scale.setScalar(Math.max(.001, tableReveal));
       renderer.render(scene, camera);
     };
 
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
       renderModel = null;
-      story.classList.remove('rendered');
+      syncMotion();
     });
   }
 
   root.classList.add('js');
   toggle.addEventListener('click', () => {
+    const readingLine = header.offsetHeight + root.clientHeight * .3;
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
+    const top = current?.getBoundingClientRect().top;
     enabled = !enabled;
     syncMotion();
+    if (current) window.scrollBy(0, current.getBoundingClientRect().top - top);
   });
   preferences.addEventListener('change', syncMotion);
   window.addEventListener('scroll', schedule, { passive: true });
-  new ResizeObserver(schedule).observe(header);
+  const layout = new ResizeObserver(schedule);
+  layout.observe(header);
+  layout.observe(journey);
   window.addEventListener('resize', schedule);
   draw();
   syncMotion();

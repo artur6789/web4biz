@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=33181f2407ff"></script>
+  <script src="../../projects-data.js?v=f8bcce3774f2"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="../../assets/case-study.css?v=ecf0cd5a5d11">
@@ -651,7 +651,7 @@
 
         <!-- Main Prose Column -->
         <div class="case-prose"><noscript><section id="case-section-1"><h2>Co zobaczę, zanim przyjdę?</h2><p>Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Krzesło otwiera opowieść o tym, że można zacząć od słuchania. Link do kalendarza w menu prowadzi prosto do terminów.</p></section>
-<section id="case-section-2"><h2>Od jednego krzesła do kręgu</h2><p>Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. W ostatniej odsłonie pojawiają się dwa kolejne krzesła. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją.</p></section>
+<section id="case-section-2"><h2>Od jednego krzesła do kręgu</h2><p>Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. Do pierwszego krzesła dołączają dwa kolejne i wszystkie obracają się ku środkowi. Kiedy wchodzi kalendarz, scena odsuwa się na bok. Zmienia kadr przy warsztatach, wyjazdach i pozostałych sekcjach, aż do ujęcia kręgu z góry w stopce. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją.</p></section>
 <section id="case-section-3"><h2>Od terminu do własnego kalendarza</h2><p>Spotkania, warsztaty i wyjazdy można filtrować. Wybrany termin eksportuje się jako plik ICS ze strefą Europe/Warsaw. Edytor pozwala organizatorowi dodać cykl i przełożyć lub odwołać pojedyncze spotkanie. Zmiany publikuje się przez podmianę jednego pliku z wydarzeniami. Terminy w demie są przykładowe.</p></section></noscript>
           <template x-for="(sec, idx) in currentCase.sections[lang]" :key="sec.heading">
             <section :id="'case-section-' + (idx + 1)">
