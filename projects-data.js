@@ -910,8 +910,8 @@ window.WEB4BIZ_DATA = {
         "brand",
         "tools"
       ],
-      "url": "https://dalej-razem-web4biz.felinegrain4.chatgpt.site/",
-      "external": true,
+      "url": "demos/dalej-razem/index.html",
+      "external": false,
       "demoLanguage": "pl",
       "shortName": {
         "pl": "Dalej, razem",

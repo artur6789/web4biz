@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=34f9d0e49cb0"></script>
+  <script src="../../projects-data.js?v=33181f2407ff"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="../../assets/case-study.css?v=ecf0cd5a5d11">
@@ -246,7 +246,7 @@
       <div class="pv-canvas"><img class="pv-dalej-razem-image" src="../../assets/dalej-razem-preview.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
     </div></div>
       </div>
-      <a class="case-tool-link" x-show="projectId === 'more-dough' || currentCase.demoLanguage" href="https://dalej-razem-web4biz.felinegrain4.chatgpt.site/" hreflang="pl"
+      <a class="case-tool-link" x-show="projectId === 'more-dough' || currentCase.demoLanguage" href="../../demos/dalej-razem/index.html" hreflang="pl"
          :href="web4bizSeo.link(currentCase.url, lang)" :hreflang="currentCase.demoLanguage || (lang === 'it' ? 'it' : 'pl')">
         <span aria-hidden="true">▸</span>
         <span x-text="currentCase.liveLabel?.[lang] || window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Open the demo</span>
@@ -669,7 +669,7 @@
           </template>
 
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding-top:8px;">
-            <a href="https://dalej-razem-web4biz.felinegrain4.chatgpt.site/" :href="web4bizSeo.link(currentCase.url, lang)"
+            <a href="../../demos/dalej-razem/index.html" :href="web4bizSeo.link(currentCase.url, lang)"
                :hreflang="currentCase.demoLanguage || (projectId === 'more-dough' ? 'pl' : null)"
                :target="currentCase.url.startsWith('http') ? '_blank' : '_self'"
                :rel="currentCase.url.startsWith('http') ? 'noopener noreferrer' : ''"
