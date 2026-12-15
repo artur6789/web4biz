@@ -17,12 +17,12 @@
   const calendar = sections[0];
   const calendarCard = calendar.querySelector('.calendar');
   const trip = journey.querySelector('#wyjazdy');
-  const readingContent = journey.querySelector('#materialy .reading');
+  const readingContent = journey.querySelector('#psychoedukacja .reading');
   const toggle = document.querySelector('.motion-switch');
   const toggleState = toggle.querySelector('.motion-state');
   const chapterBadgeNum = header.querySelector('.chapter-badge-num');
   const railLinks = [...journey.querySelectorAll('.story-rail a')];
-  const studyDetails = [...journey.querySelectorAll('#materialy details[data-study-index]')];
+  const studyDetails = [...journey.querySelectorAll('#psychoedukacja details[data-study-index]')];
   const cursorAura = document.querySelector('.cursor-aura');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -100,15 +100,13 @@
   };
 
   const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, chairPart: 0, tableIn: 0, writePhase: 0, x: .735, y: .49, tone: [42, 32, 27] };
-  const workshopView = { orbit: -.06, height: 2.02, zoom: 1.46, spacing: 2.15, chairPart: 1, tableIn: 1, writePhase: .42, x: .72, y: .52, tone: [38, 27, 22], atelier: 1, study: .24 };
-  const readingView = { orbit: -.03, height: 1.96, zoom: 1.32, spacing: 2.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .72, y: .52, tone: [32, 23, 19], atelier: 1, study: 1 };
-  const tripView = { orbit: 0, height: 1.96, zoom: 1.32, spacing: 1.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .68, y: .51, tone: [26, 20, 17], atelier: 1, study: 1, travel: 1 };
+  const workshopView = { orbit: -.04, height: 1.98, zoom: 1.44, spacing: 2.15, chairPart: 1, tableIn: 1, writePhase: 1, x: .72, y: .51, tone: [34, 24, 20], atelier: 1, study: 1 };
+  const tripView = { orbit: 0, height: 1.98, zoom: 1.44, spacing: 1.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .68, y: .51, tone: [26, 20, 17], atelier: 1, study: 1, travel: 1 };
   const footerTone = [20, 15, 14];
   const views = {
     calendar: { orbit: -.26, height: 3.82, zoom: 6.08, spacing: 1.24, chairPart: .08, tableIn: 1, writePhase: 0, x: .73, y: .50, tone: [72, 52, 41] },
     meeting: { orbit: -.04, height: 2.52, zoom: 3.30, spacing: 1.48, chairPart: .52, tableIn: 1, writePhase: 0, x: .72, y: .51, tone: [56, 40, 31], atelier: .28 },
     workshop: workshopView,
-    reading: readingView,
     trip: tripView,
   };
 
@@ -279,14 +277,11 @@
       const top = docTop - scrollY;
       let progress = 0;
       if (scene === 'workshop') {
-        const span = Math.max(540, screenHeight * .95);
-        progress = smoothSmoother((screenHeight * 1.16 - top) / span);
-      } else if (scene === 'reading') {
-        const span = Math.max(440, screenHeight * .74);
-        progress = smoothSmoother((screenHeight * .88 - top) / span);
-      } else if (scene === 'trip') {
-        const span = Math.max(660, screenHeight * 1.08);
+        const span = Math.max(580, screenHeight * .96);
         progress = smoothSmoother((screenHeight * 1.14 - top) / span);
+      } else if (scene === 'trip') {
+        const span = Math.max(760, screenHeight * 1.16);
+        progress = smoothSmoother((screenHeight * 1.08 - top) / span);
       } else {
         progress = ease((focus + baseTransition - top) / (baseTransition * 2));
       }
@@ -836,6 +831,45 @@
         nCtx.strokeStyle = '#24130c';
         nCtx.lineWidth = 1.1;
       });
+
+      // Right half (x: 520..1000, y: 590..1010) holds delicate pre-printed workshop workbook header & botanical sprig
+      nCtx.fillStyle = 'rgba(42, 24, 14, 0.82)';
+      nCtx.font = 'italic 38px "Instrument Serif", Georgia, serif';
+      nCtx.fillText('Notatki z kręgu', 536, 622);
+      nCtx.strokeStyle = 'rgba(54, 32, 18, 0.42)';
+      nCtx.lineWidth = 2.4;
+      nCtx.beginPath();
+      nCtx.moveTo(536, 652);
+      nCtx.lineTo(968, 652);
+      nCtx.stroke();
+
+      nCtx.strokeStyle = 'rgba(54, 32, 18, 0.22)';
+      nCtx.lineWidth = 1.8;
+      for (const ry of [712, 770, 828, 886, 944]) {
+        nCtx.beginPath();
+        nCtx.moveTo(536, ry);
+        nCtx.lineTo(968, ry);
+        nCtx.stroke();
+      }
+
+      // Delicate botanical eucalyptus sprig line drawing in lower right margin
+      nCtx.strokeStyle = 'rgba(38, 22, 14, 0.72)';
+      nCtx.lineWidth = 2.6;
+      nCtx.beginPath();
+      nCtx.moveTo(926, 998);
+      nCtx.quadraticCurveTo(896, 922, 858, 856);
+      nCtx.stroke();
+      for (const [lx, ly, ang, rx, ry] of [
+        [900, 952, -.65, 20, 8.5],
+        [922, 928, .48, 19, 8.0],
+        [878, 904, -.58, 21, 8.5],
+        [902, 882, .52, 17, 7.5],
+        [858, 856, -.35, 16, 7.0],
+      ]) {
+        nCtx.beginPath();
+        nCtx.ellipse(lx, ly, rx, ry, ang, 0, Math.PI * 2);
+        nCtx.stroke();
+      }
       nCtx.restore();
       noteTex.needsUpdate = true;
     }
@@ -893,7 +927,7 @@
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.02;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.localClippingEnabled = true;
@@ -905,39 +939,54 @@
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('#271915');
-    const winPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(9, 7),
-      new THREE.MeshBasicMaterial({ color: '#ffecd0', side: THREE.DoubleSide })
+    envScene.background = new THREE.Color('#211513');
+    const skyPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 10),
+      new THREE.MeshBasicMaterial({ color: '#e4ecf4', side: THREE.DoubleSide })
     );
-    winPanel.position.set(5.5, 3.4, 2.5);
-    winPanel.lookAt(0, 1, 0);
+    skyPanel.position.set(0, 7.2, 0);
+    skyPanel.lookAt(0, 1, 0);
+    for (const [wx, wy, wz, w, h, col] of [
+      [5.4, 3.8, 2.0, 3.6, 5.8, '#fff2db'],
+      [5.4, 3.8, -2.0, 3.2, 5.8, '#ffe6c2'],
+      [-5.4, 2.8, 1.5, 5.0, 4.5, '#684534'],
+    ]) {
+      const p = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+      );
+      p.position.set(wx, wy, wz);
+      p.lookAt(0, 1, 0);
+      envScene.add(p);
+    }
     const warmBounce = new THREE.Mesh(
       new THREE.PlaneGeometry(14, 14),
-      new THREE.MeshBasicMaterial({ color: '#7a4b32', side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: '#5c3622', side: THREE.DoubleSide })
     );
-    warmBounce.position.set(-4, -1.5, -3);
+    warmBounce.position.set(-2.5, -2.4, -1.5);
     warmBounce.lookAt(0, 1, 0);
-    envScene.add(winPanel, warmBounce);
-    scene.environment = pmrem.fromScene(envScene, .04).texture;
+    envScene.add(skyPanel, warmBounce);
+    scene.environment = pmrem.fromScene(envScene, .035).texture;
     pmrem.dispose();
 
-    const key = new THREE.DirectionalLight('#fff0d8', 2.55);
-    key.position.set(3.6, 5.8, 3.8);
+    const key = new THREE.DirectionalLight('#ffedd4', 2.55);
+    key.position.set(3.4, 5.2, 3.2);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.near = 1.0;
-    key.shadow.camera.far = 14.0;
+    key.shadow.camera.far = 13.5;
     key.shadow.camera.left = -3.2;
     key.shadow.camera.right = 3.2;
     key.shadow.camera.top = 3.2;
     key.shadow.camera.bottom = -3.2;
-    key.shadow.bias = -0.00042;
-    key.shadow.normalBias = 0.012;
+    key.shadow.bias = -0.00018;
+    key.shadow.normalBias = 0.0045;
     key.target.position.set(0, .9, -.19);
-    const rim = new THREE.DirectionalLight('#ffe7c6', 2.15);
-    rim.position.set(-5.2, 3.2, -3);
-    scene.add(new THREE.HemisphereLight('#fff0dd', '#543022', 1.38), key, key.target, rim);
+    const fill = new THREE.DirectionalLight('#d7e0eb', .56);
+    fill.position.set(-4.0, 4.2, 3.0);
+    const rim = new THREE.DirectionalLight('#ffe4bd', 1.85);
+    rim.position.set(-5.0, 2.8, -3.2);
+    scene.add(new THREE.HemisphereLight('#fff2e2', '#472a1d', 1.18), key, key.target, fill, rim);
 
     function texture(width, height, paint, isColor = true) {
       const surface = document.createElement('canvas');
@@ -1048,13 +1097,13 @@
       }
     }, false);
 
-    // Unifies chair wood & rattan with projected window tree-leaf dapple shadows matching the floor
+    // Unifies chair wood & rattan + macro tabletop with organic sunlit tree-leaf window gobo
     const chairShaderShared = {
       uTime: { value: 0 },
       uSunStrength: { value: 1 },
       uMoodTint: { value: new THREE.Vector3(1, 1, 1) },
     };
-    function applyChairWindowLight(mat, cacheKey = 'chair-window') {
+    function applyChairWindowLight(mat, cacheKey = 'chair-window', isTabletop = false) {
       mat.customProgramCacheKey = () => cacheKey;
       mat.onBeforeCompile = shader => {
         shader.uniforms.uChairTime = chairShaderShared.uTime;
@@ -1064,134 +1113,131 @@
           '#include <project_vertex>',
           '#include <project_vertex>\n  vChairWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
         );
-        shader.fragmentShader = 'uniform float uChairTime;\nuniform float uChairSun;\nuniform vec3 uChairMood;\nvarying vec3 vChairWorldPos;\n' + shader.fragmentShader.replace(
-          '#include <opaque_fragment>',
-          `#include <opaque_fragment>
+        const modSnippet = isTabletop
+          ? `#include <opaque_fragment>
+          vec2 tw = vChairWorldPos.xz - vec2(0.02, -0.20);
+          float beamBand = smoothstep(-0.34, 0.04, tw.x * 0.78 + tw.y * 0.62) * (1.0 - smoothstep(0.28, 0.62, tw.x * 0.78 + tw.y * 0.62));
+          float leaf1 = sin(tw.x * 16.5 + tw.y * 12.0 + uChairTime * 0.42) * cos(tw.y * 14.5 - tw.x * 11.0 - uChairTime * 0.28);
+          float leaf2 = sin(tw.x * 29.0 - tw.y * 23.0 - uChairTime * 0.35);
+          float canopyGap = smoothstep(-0.22, 0.56, leaf1 * 0.65 + leaf2 * 0.35);
+          float sunShaft = beamBand * mix(0.66, 1.24, canopyGap) + (1.0 - beamBand) * mix(0.82, 0.96, canopyGap);
+          gl_FragColor.rgb *= mix(0.92, sunShaft, clamp(uChairSun, 0.5, 1.2)) * uChairMood;`
+          : `#include <opaque_fragment>
           vec2 cw = vec2(vChairWorldPos.x * 0.88 - vChairWorldPos.z * 0.40, vChairWorldPos.y * 0.95 - vChairWorldPos.x * 0.25);
           float cLeaf = 0.5 + 0.5 * sin(cw.x * 3.4 + uChairTime * 0.35) * cos(cw.y * 3.1 - uChairTime * 0.24);
           float dappleMod = mix(0.84, 1.14, smoothstep(0.28, 0.78, cLeaf) * clamp(uChairSun, 0.5, 1.2));
-          gl_FragColor.rgb *= dappleMod * uChairMood;`
+          gl_FragColor.rgb *= dappleMod * uChairMood;`;
+        shader.fragmentShader = 'uniform float uChairTime;\nuniform float uChairSun;\nuniform vec3 uChairMood;\nvarying vec3 vChairWorldPos;\n' + shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          modSnippet
         );
       };
       return mat;
     }
 
-    // Rich sunlit aged European honey-walnut cathedral wood plank texture for central round workshop table
+    // Organic natural aged-walnut fallback before 1024px studio photo drewno.webp decodes (zero cartoon ellipse rings)
     const tableWoodColor = texture(512, 512, (ctx, w, h) => {
       const planks = 5;
       const pw = w / planks;
-      const tones = ['#7e4829', '#8e5432', '#744023', '#874f2d', '#7a4527'];
+      const tones = ['#5a3824', '#65402a', '#533220', '#603b26', '#583522'];
       for (let p = 0; p < planks; p++) {
         ctx.fillStyle = tones[p % tones.length];
         ctx.fillRect(p * pw, 0, pw, h);
-        // Organic cathedral heartwood figure & medullary rays per plank
-        const cx = p * pw + pw * (.42 + ((p * 37) % 10) * .018);
-        for (let r = 0; r < 18; r++) {
-          ctx.strokeStyle = r % 3 === 0 ? 'rgba(232, 174, 118, 0.22)' : 'rgba(42, 20, 10, 0.24)';
-          ctx.lineWidth = 1.4 + (r % 3) * .5;
-          ctx.beginPath();
-          ctx.ellipse(cx, h * (.25 + (p % 2) * .45), 10 + r * 4.8, 95 + r * 28, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        for (let i = 0; i < 48; i++) {
-          const lx = p * pw + ((i * 29 + 5) % Math.max(8, pw - 2));
-          const wave = 1.8 + (i % 5) * .6;
-          ctx.strokeStyle = i % 3 === 0 ? 'rgba(224, 166, 110, 0.16)' : 'rgba(38, 18, 9, 0.22)';
-          ctx.lineWidth = i % 6 === 0 ? 1.8 : 1.0;
+        for (let i = 0; i < 95; i++) {
+          const lx = p * pw + ((i * 23 + p * 11) % Math.max(8, pw - 2));
+          const wave = 1.4 + (i % 6) * .55;
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(182, 128, 86, 0.14)' : 'rgba(26, 13, 7, 0.24)';
+          ctx.lineWidth = i % 5 === 0 ? 1.6 : .9;
           ctx.beginPath();
           for (let y = 0; y <= h; y += 8) {
-            const xOff = Math.sin(y / 58 + i * .6 + p * 1.9) * wave;
+            const xOff = Math.sin(y / 68 + i * .5 + p * 2.1) * wave + Math.cos(y / 27 - i * .3) * .6;
             if (y === 0) ctx.moveTo(lx + xOff, y);
             else ctx.lineTo(lx + xOff, y);
           }
           ctx.stroke();
         }
-        ctx.fillStyle = 'rgba(28, 13, 7, 0.45)';
+        ctx.fillStyle = 'rgba(20, 10, 6, 0.42)';
         ctx.fillRect(p * pw, 0, 1.5, h);
       }
     });
     const tableWoodBump = texture(512, 512, (ctx, w, h) => {
-      ctx.fillStyle = '#848484';
+      ctx.fillStyle = '#808080';
       ctx.fillRect(0, 0, w, h);
       const planks = 5;
       const pw = w / planks;
       for (let p = 0; p < planks; p++) {
-        for (let i = 0; i < 55; i++) {
-          const lx = p * pw + ((i * 31 + 3) % Math.max(8, pw - 2));
-          ctx.strokeStyle = i % 3 === 0 ? '#b6b6b6' : '#525252';
-          ctx.lineWidth = 1.2;
+        for (let i = 0; i < 80; i++) {
+          const lx = p * pw + ((i * 29 + 3) % Math.max(8, pw - 2));
+          ctx.strokeStyle = i % 3 === 0 ? '#a4a4a4' : '#585858';
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           for (let y = 0; y <= h; y += 8) {
-            const xOff = Math.sin(y / 58 + i * .6 + p * 1.9) * 1.9;
+            const xOff = Math.sin(y / 68 + i * .5 + p * 2.1) * 1.6;
             if (y === 0) ctx.moveTo(lx + xOff, y);
             else ctx.lineTo(lx + xOff, y);
           }
           ctx.stroke();
         }
-        ctx.fillStyle = '#323232';
-        ctx.fillRect(p * pw, 0, 2, h);
+        ctx.fillStyle = '#383838';
+        ctx.fillRect(p * pw, 0, 1.5, h);
       }
     }, false);
     const tableWoodRough = texture(512, 512, (ctx, w, h) => {
-      ctx.fillStyle = '#6c6c6c';
+      ctx.fillStyle = '#7c7c7c';
       ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 160; i++) {
-        const lx = (i * 41) % w;
-        ctx.strokeStyle = i % 2 === 0 ? '#848484' : '#525252';
-        ctx.lineWidth = 2;
+      for (let i = 0; i < 180; i++) {
+        const lx = (i * 37) % w;
+        ctx.strokeStyle = i % 2 === 0 ? '#909090' : '#646464';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         for (let y = 0; y <= h; y += 12) {
-          ctx.lineTo(lx + Math.sin(y / 46 + i) * 2.2, y);
+          ctx.lineTo(lx + Math.sin(y / 52 + i) * 1.8, y);
         }
         ctx.stroke();
       }
     }, false);
 
-    // Artisanal dual-tone reactive stoneware glaze (unglazed terracotta foot -> wavy glaze drip -> satin eggshell speckle -> toasted kiln rim)
+    // Artisanal Japanese-Nordic muted oatmeal stoneware glaze (unglazed clay foot -> wavy glaze drip -> eggshell glaze -> toasted lip)
     const cupColor = texture(512, 512, (ctx, w, h) => {
-      // Top of canvas (v=1 -> inside well -> v=0.58 rim -> v=0.25 glaze drip -> v=0 matte raw clay base)
-      const upperGrad = ctx.createLinearGradient(0, 0, 0, h * .76);
-      upperGrad.addColorStop(0, '#cfc1ae');
-      upperGrad.addColorStop(.32, '#ebe0cf');
-      upperGrad.addColorStop(.52, '#a8704a'); // Toasted caramel/umber kiln drinking lip
-      upperGrad.addColorStop(.58, '#ede3d4'); // Warm eggshell cream outer glaze
-      upperGrad.addColorStop(.82, '#e2d2bb');
-      upperGrad.addColorStop(1, '#d3be9f');
+      const upperGrad = ctx.createLinearGradient(0, 0, 0, h * .78);
+      upperGrad.addColorStop(0, '#7c6552');   // Deep shadowed interior well bottom
+      upperGrad.addColorStop(.32, '#c8b6a0'); // Soft shaded interior cup wall
+      upperGrad.addColorStop(.52, '#966341'); // Toasted kiln rim band
+      upperGrad.addColorStop(.58, '#dfd2c0'); // Muted natural oat-stoneware exterior
+      upperGrad.addColorStop(.82, '#cfc0aa');
+      upperGrad.addColorStop(1, '#baa78e');
       ctx.fillStyle = upperGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Hand-dipped organic wavy stoneware glaze drip uncovering raw sandy clay base
-      ctx.fillStyle = '#9c7858';
+      ctx.fillStyle = '#6f523e';
       ctx.beginPath();
       ctx.moveTo(0, h);
       for (let x = 0; x <= w; x += 4) {
-        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        const dripY = h * .77 + Math.sin(x * .055) * 8 + Math.cos(x * .13) * 3.5;
         ctx.lineTo(x, dripY);
       }
       ctx.lineTo(w, h);
       ctx.closePath();
       ctx.fill();
 
-      // Glaze shadow border along dip line
-      ctx.strokeStyle = 'rgba(84, 52, 32, 0.35)';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(56, 36, 22, 0.36)';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 4) {
-        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        const dripY = h * .77 + Math.sin(x * .055) * 8 + Math.cos(x * .13) * 3.5;
         if (x === 0) ctx.moveTo(x, dripY);
         else ctx.lineTo(x, dripY);
       }
       ctx.stroke();
 
-      // Iron oxide glaze speckles & mineral grog flecks
-      for (let i = 0; i < 2400; i++) {
+      for (let i = 0; i < 2800; i++) {
         const fx = ((i * 131 + 17) % 1021) / 1021 * w;
         const fy = ((i * 223 + 31) % 1019) / 1019 * h;
-        const rawBase = fy > h * .76;
-        const r = rawBase ? .7 + (i % 4) * .45 : .4 + (i % 3) * .42;
+        const rawBase = fy > h * .77;
+        const r = rawBase ? .65 + (i % 4) * .4 : .35 + (i % 3) * .38;
         ctx.fillStyle = rawBase
-          ? (i % 2 === 0 ? 'rgba(58, 36, 22, 0.42)' : 'rgba(220, 195, 165, 0.25)')
-          : (i % 4 === 0 ? 'rgba(68, 42, 26, 0.48)' : 'rgba(116, 78, 48, 0.24)');
+          ? (i % 2 === 0 ? 'rgba(42, 26, 16, 0.44)' : 'rgba(205, 182, 155, 0.22)')
+          : (i % 4 === 0 ? 'rgba(64, 42, 28, 0.42)' : 'rgba(110, 76, 52, 0.20)');
         ctx.beginPath();
         ctx.arc(fx, fy, r, 0, Math.PI * 2);
         ctx.fill();
@@ -1201,20 +1247,19 @@
       ctx.fillStyle = '#808080';
       ctx.fillRect(0, 0, w, h);
       for (let y = 0; y < h; y += 2) {
-        const rib = Math.round(128 + Math.sin(y * .28) * 16 + (y > h * .76 ? ((y * 19) % 14 - 7) : 0));
+        const rib = Math.round(128 + Math.sin(y * .32) * 12 + (y > h * .77 ? ((y * 19) % 12 - 6) : 0));
         ctx.fillStyle = `rgb(${rib},${rib},${rib})`;
         ctx.fillRect(0, y, w, 2);
       }
     }, false);
     const cupRough = texture(512, 512, (ctx, w, h) => {
-      // Smooth glossy vitrified ceramic above drip line (#343434 -> low roughness), matte clay below (#e0e0e0 -> high roughness)
-      ctx.fillStyle = '#343434';
+      ctx.fillStyle = '#383838';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#e0e0e0';
+      ctx.fillStyle = '#e8e8e8';
       ctx.beginPath();
       ctx.moveTo(0, h);
       for (let x = 0; x <= w; x += 4) {
-        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        const dripY = h * .77 + Math.sin(x * .055) * 8 + Math.cos(x * .13) * 3.5;
         ctx.lineTo(x, dripY);
       }
       ctx.lineTo(w, h);
@@ -1222,31 +1267,130 @@
       ctx.fill();
     }, false);
 
-    // Warm cream deckle cotton paper & woven grey-beige linen binding cloth
-    const paperTex = texture(512, 512, (ctx, w, h) => {
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#efe3ce');
-      g.addColorStop(.5, '#f6ecda');
-      g.addColorStop(1, '#e8dac2');
-      ctx.fillStyle = g;
+    // Saucer glazed map with sunken contact well AO & ceramic speckles (prevents flat white disk blow-out)
+    const saucerColor = texture(512, 512, (ctx, w, h) => {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#725d4c');
+      grad.addColorStop(.16, '#9c8673');
+      grad.addColorStop(.32, '#cab9a4');
+      grad.addColorStop(.55, '#dcd0bf');
+      grad.addColorStop(.82, '#cfc1ae');
+      grad.addColorStop(1, '#7a6655');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2400; i++) {
-        const x = ((i * 173 + 7) % 1021) / 1021 * w;
-        const y = ((i * 251 + 19) % 1019) / 1019 * h;
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(130, 98, 68, 0.045)' : 'rgba(255, 249, 238, 0.06)';
-        ctx.fillRect(x, y, 2.2, 1.2);
+      for (let i = 0; i < 1600; i++) {
+        const fx = ((i * 149 + 29) % 1021) / 1021 * w;
+        const fy = ((i * 211 + 13) % 1019) / 1019 * h;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(66, 44, 28, 0.28)' : 'rgba(128, 92, 64, 0.16)';
+        ctx.beginPath();
+        ctx.arc(fx, fy, .35 + (i % 3) * .35, 0, Math.PI * 2);
+        ctx.fill();
       }
     });
-    const linenTex = texture(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#75685a';
+
+    // Woven raw oatmeal linen coaster texture & relief bump
+    const coasterTex = texture(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#8b7b67';
       ctx.fillRect(0, 0, w, h);
-      for (let x = 0; x < w; x += 4) {
-        ctx.fillStyle = x % 8 === 0 ? 'rgba(255,245,230,0.08)' : 'rgba(40,30,24,0.12)';
-        ctx.fillRect(x, 0, 2, h);
+      for (let y = 0; y < h; y += 5) {
+        ctx.fillStyle = y % 10 === 0 ? 'rgba(232, 218, 198, 0.22)' : 'rgba(54, 42, 32, 0.24)';
+        ctx.fillRect(0, y, w, 2.5);
       }
-      for (let y = 0; y < h; y += 4) {
-        ctx.fillStyle = y % 8 === 0 ? 'rgba(255,245,230,0.08)' : 'rgba(40,30,24,0.12)';
-        ctx.fillRect(0, y, w, 2);
+      for (let x = 0; x < w; x += 5) {
+        ctx.fillStyle = x % 10 === 0 ? 'rgba(228, 214, 192, 0.19)' : 'rgba(48, 36, 28, 0.22)';
+        ctx.fillRect(x, 0, 2.5, h);
+      }
+      for (let i = 0; i < 1200; i++) {
+        const fx = ((i * 197 + 11) % 1021) / 1021 * w;
+        const fy = ((i * 263 + 23) % 1019) / 1019 * h;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(245, 234, 216, 0.16)' : 'rgba(42, 30, 22, 0.18)';
+        ctx.fillRect(fx, fy, 3, 1.5);
+      }
+    });
+    const coasterBump = texture(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#787878';
+      ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 5) {
+        ctx.fillStyle = y % 10 === 0 ? '#b2b2b2' : '#4a4a4a';
+        ctx.fillRect(0, y, w, 2.5);
+      }
+      for (let x = 0; x < w; x += 5) {
+        ctx.fillStyle = x % 10 === 0 ? '#a6a6a6' : '#525252';
+        ctx.fillRect(x, 0, 2.5, h);
+      }
+    }, false);
+
+    // Rich dark roast espresso + foaming micro-bubble amber crema halo
+    const cremaTex = texture(512, 512, (ctx, w, h) => {
+      const cx = w / 2, cy = h / 2, rad = w / 2;
+      const g = ctx.createRadialGradient(cx, cy, rad * .08, cx, cy, rad);
+      g.addColorStop(0, '#0a0402');
+      g.addColorStop(.52, '#140804');
+      g.addColorStop(.72, '#4a2511');
+      g.addColorStop(.86, '#965c2b');
+      g.addColorStop(.95, '#be8446');
+      g.addColorStop(1, '#8c5325');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1800; i++) {
+        const ang = (i * 2.39996) % (Math.PI * 2);
+        const rr = (.64 + ((i * 41) % 100) / 100 * .34) * rad;
+        const px = cx + Math.cos(ang) * rr;
+        const py = cy + Math.sin(ang) * rr;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(222, 168, 104, 0.36)' : 'rgba(42, 18, 8, 0.32)';
+        ctx.beginPath();
+        ctx.arc(px, py, .8 + (i % 4) * .55, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    // Soft radial ambient occlusion contact shadow sprite for tabletop grounding
+    const contactAoTex = texture(256, 256, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, w * .08, w / 2, h / 2, w * .5);
+      g.addColorStop(0, 'rgba(10, 5, 3, 0.72)');
+      g.addColorStop(.45, 'rgba(10, 5, 3, 0.42)');
+      g.addColorStop(.78, 'rgba(10, 5, 3, 0.14)');
+      g.addColorStop(1, 'rgba(10, 5, 3, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    // Warm cream deckle cotton paper with delicate 4mm dot-grid & subtle warm edge vignette
+    const paperTex = texture(512, 512, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#eee2cd');
+      g.addColorStop(.5, '#f6ecda');
+      g.addColorStop(1, '#e6d8c0');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(105, 76, 52, 0.12)';
+      for (let y = 32; y < h - 20; y += 22) {
+        for (let x = 28; x < w - 24; x += 22) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
+      for (let i = 0; i < 2800; i++) {
+        const x = ((i * 173 + 7) % 1021) / 1021 * w;
+        const y = ((i * 251 + 19) % 1019) / 1019 * h;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(128, 96, 68, 0.05)' : 'rgba(255, 250, 240, 0.06)';
+        ctx.fillRect(x, y, 2.2, 1.2);
+      }
+      const vig = ctx.createRadialGradient(w / 2, h / 2, w * .30, w / 2, h / 2, w * .74);
+      vig.addColorStop(0, 'rgba(60, 40, 24, 0)');
+      vig.addColorStop(1, 'rgba(60, 40, 24, 0.10)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+    });
+    const linenTex = texture(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#4d4139';
+      ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 3) {
+        ctx.fillStyle = x % 6 === 0 ? 'rgba(255,244,228,0.07)' : 'rgba(22,16,12,0.16)';
+        ctx.fillRect(x, 0, 1.5, h);
+      }
+      for (let y = 0; y < h; y += 3) {
+        ctx.fillStyle = y % 6 === 0 ? 'rgba(255,244,228,0.07)' : 'rgba(22,16,12,0.16)';
+        ctx.fillRect(0, y, w, 1.5);
       }
     });
     const pageEdgeTex = texture(128, 128, (ctx, w, h) => {
@@ -1559,63 +1703,105 @@
     const TABLE_Y = 1.18;
     const TABLE_R = .64;
 
-    const tableWoodMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#a86b46',
-      roughness: .32,
-      metalness: .04,
-      envMapIntensity: 1.04,
+    const tableWoodMat = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#e5d1be',
+      roughness: .56,
+      metalness: .02,
+      clearcoat: .34,
+      clearcoatRoughness: .36,
+      envMapIntensity: .88,
       map: tableWoodColor,
       bumpMap: tableWoodBump,
-      bumpScale: .015,
+      bumpScale: .011,
       roughnessMap: tableWoodRough,
       clippingPlanes: [floorClipPlane],
-    }), 'table-wood-clipped');
+    }), 'table-wood-clipped-phys', true);
 
-    const tablePedestalMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#6e3820',
-      roughness: .38,
-      envMapIntensity: .90,
+    const tablePedestalMat = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#5a301c',
+      roughness: .44,
+      clearcoat: .26,
+      clearcoatRoughness: .38,
+      envMapIntensity: .84,
       map: grain,
       bumpMap: woodBump,
-      bumpScale: .016,
+      bumpScale: .014,
       roughnessMap: woodRough,
       clippingPlanes: [floorClipPlane],
     }), 'table-pedestal-clipped');
 
     const tableBrassMat = new THREE.MeshStandardMaterial({
-      color: '#cfa45e',
-      metalness: .86,
-      roughness: .24,
-      envMapIntensity: 1.15,
+      color: '#c29954',
+      metalness: .88,
+      roughness: .28,
+      envMapIntensity: 1.05,
       clippingPlanes: [floorClipPlane],
     });
+
+    // Subtle sunlit studio architectural wall glow behind table in macro Psychoedukacja so table sits in an inhabited room
+    const atelierHazeUniforms = { uTime: chairShaderShared.uTime, uOpacity: { value: 0 } };
+    const atelierWallHaze = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.2, 4.4),
+      new THREE.ShaderMaterial({
+        uniforms: atelierHazeUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          uniform float uTime;
+          uniform float uOpacity;
+          varying vec2 vUv;
+          void main() {
+            if (uOpacity <= 0.004) discard;
+            float beam = exp(-pow((vUv.x - 0.62 - (vUv.y - 0.5) * 0.35) * 2.8, 2.0));
+            float vert = smoothstep(0.08, 0.55, vUv.y) * (1.0 - smoothstep(0.75, 1.0, vUv.y));
+            float leaf = 0.85 + 0.15 * sin(vUv.x * 24.0 + uTime * 0.3) * cos(vUv.y * 18.0 - uTime * 0.25);
+            vec3 plaster = mix(vec3(0.085, 0.056, 0.048), vec3(0.26, 0.17, 0.11), beam * vert * leaf);
+            float vignette = smoothstep(0.0, 0.35, vUv.x) * (1.0 - smoothstep(0.78, 1.0, vUv.x)) * smoothstep(0.02, 0.25, vUv.y);
+            gl_FragColor = vec4(plaster, vignette * uOpacity);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+      })
+    );
+    atelierWallHaze.position.set(.25, 1.85, -2.56);
+    atelierWallHaze.visible = false;
+    front.add(atelierWallHaze);
 
     const workshopTable = new THREE.Group();
     workshopTable.position.set(TABLE_X, 0, TABLE_Z);
     workshopTable.visible = false;
     front.add(workshopTable);
 
-    // Molded round tabletop bevel rim + inlaid brushed-brass bead + parallel cathedral-grain top disk
+    // Molded round tabletop bevel rim + inlaid brushed-brass bead + smooth 96-seg disk
     const rimPoints = [
-      new THREE.Vector2(.14, TABLE_Y - .046),
-      new THREE.Vector2(.584, TABLE_Y - .046),
-      new THREE.Vector2(.620, TABLE_Y - .038),
-      new THREE.Vector2(.646, TABLE_Y - .022),
-      new THREE.Vector2(.638, TABLE_Y - .006),
+      new THREE.Vector2(.14, TABLE_Y - .044),
+      new THREE.Vector2(.588, TABLE_Y - .044),
+      new THREE.Vector2(.624, TABLE_Y - .034),
+      new THREE.Vector2(.642, TABLE_Y - .020),
+      new THREE.Vector2(.636, TABLE_Y - .005),
       new THREE.Vector2(.616, TABLE_Y),
     ];
-    const tableRim = new THREE.Mesh(new THREE.LatheGeometry(rimPoints, 64), tableWoodMat);
+    const tableRim = new THREE.Mesh(new THREE.LatheGeometry(rimPoints, 96), tableWoodMat);
     tableRim.castShadow = true;
     tableRim.receiveShadow = true;
     workshopTable.add(tableRim);
 
-    const rimBrassRing = new THREE.Mesh(new THREE.TorusGeometry(.632, .0038, 10, 72), tableBrassMat);
+    const rimBrassRing = new THREE.Mesh(new THREE.TorusGeometry(.632, .0030, 12, 96), tableBrassMat);
     rimBrassRing.rotation.x = Math.PI / 2;
-    rimBrassRing.position.y = TABLE_Y - .015;
+    rimBrassRing.position.y = TABLE_Y - .014;
     rimBrassRing.receiveShadow = true;
     workshopTable.add(rimBrassRing);
 
-    const tableTopGeo = new THREE.CircleGeometry(.618, 64);
+    const tableTopGeo = new THREE.CircleGeometry(.618, 96);
     tableTopGeo.rotateX(-Math.PI / 2);
     const tPos = tableTopGeo.attributes.position;
     const tUv = tableTopGeo.attributes.uv;
@@ -1677,116 +1863,190 @@
       mesh(workshopTable, rivetGeo, tableBrassMat, ca * .36, TABLE_Y - .048, sa * .36);
     }
 
-    // Separate props parented cleanly on tabletop so props can settle micro-moments behind rising tabletop
+    // Separate props parented cleanly on tabletop + grounded contact AO sprites
     const tablePropsGroup = new THREE.Group();
     workshopTable.add(tablePropsGroup);
 
-    // Artisanal Ceramic Saucer, Brass Spoon & Reactive Stoneware Coffee Cup + Rising Steam
+    const contactAoMat = new THREE.MeshBasicMaterial({
+      map: contactAoTex,
+      transparent: true,
+      opacity: .92,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      clippingPlanes: [floorClipPlane],
+    });
+    function addTableContactAo(x, z, w, d, rotY = 0, op = .88) {
+      const m = contactAoMat.clone();
+      m.opacity = op;
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m);
+      p.rotation.set(-Math.PI / 2, 0, rotY);
+      p.position.set(x, TABLE_Y + .0006, z);
+      tablePropsGroup.add(p);
+      return p;
+    }
+
+    // Tactile raw woven-linen coaster resting underneath ceramic coffee service
+    const coasterMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#d4c3ad',
+      map: coasterTex,
+      bumpMap: coasterBump,
+      bumpScale: .0045,
+      roughness: .94,
+      metalness: 0,
+      envMapIntensity: .28,
+      clippingPlanes: [floorClipPlane],
+    }), 'linen-coaster-clipped', true);
+    const coasterMesh = new THREE.Mesh(new THREE.CylinderGeometry(.142, .145, .0038, 64), coasterMat);
+    coasterMesh.position.set(.305, TABLE_Y + .0019, -.165);
+    coasterMesh.castShadow = true;
+    coasterMesh.receiveShadow = true;
+    tablePropsGroup.add(coasterMesh);
+    addTableContactAo(.302, -.162, .34, .34, 0, .74);
+
+    // Artisanal Ceramic Saucer, Ergonomic Curved Spoon & Stoneware Espresso Cup + Gossamer Steam
     const mugGroup = new THREE.Group();
-    mugGroup.position.set(.31, TABLE_Y, -.17);
+    mugGroup.position.set(.305, TABLE_Y + .0038, -.165);
     tablePropsGroup.add(mugGroup);
 
-    const ceramicMat = new THREE.MeshStandardMaterial({
+    const ceramicMat = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
       color: '#ffffff',
       map: cupColor,
       bumpMap: cupBump,
-      bumpScale: .0038,
+      bumpScale: .0032,
       roughnessMap: cupRough,
-      roughness: .88,
-      metalness: .03,
-      envMapIntensity: .95,
-      clippingPlanes: [floorClipPlane],
-    });
-    const saucerMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#e7dac6',
-      bumpMap: cupBump,
-      bumpScale: .0025,
-      roughness: .26,
+      roughness: .84,
+      clearcoat: .76,
+      clearcoatRoughness: .16,
       metalness: .02,
-      envMapIntensity: .95,
+      envMapIntensity: .88,
       clippingPlanes: [floorClipPlane],
-    }), 'ceramic-saucer-clipped');
+    }), 'ceramic-cup-phys-clipped', true);
+    const saucerMat = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#ffffff',
+      map: saucerColor,
+      bumpMap: cupBump,
+      bumpScale: .002,
+      roughness: .26,
+      clearcoat: .78,
+      clearcoatRoughness: .14,
+      metalness: .02,
+      envMapIntensity: .88,
+      clippingPlanes: [floorClipPlane],
+    }), 'ceramic-saucer-phys-clipped', true);
 
     const saucerProfile = [
-      new THREE.Vector2(.001, .0008),
-      new THREE.Vector2(.054, .0008),
-      new THREE.Vector2(.062, .005),
-      new THREE.Vector2(.096, .012),
-      new THREE.Vector2(.124, .021),
-      new THREE.Vector2(.128, .023),
-      new THREE.Vector2(.123, .025),
-      new THREE.Vector2(.088, .015),
-      new THREE.Vector2(.054, .009),
-      new THREE.Vector2(.048, .008),
-      new THREE.Vector2(.001, .008),
+      new THREE.Vector2(.001, .0006),
+      new THREE.Vector2(.054, .0006),
+      new THREE.Vector2(.063, .0045),
+      new THREE.Vector2(.094, .0115),
+      new THREE.Vector2(.122, .020),
+      new THREE.Vector2(.126, .0218),
+      new THREE.Vector2(.121, .0232),
+      new THREE.Vector2(.088, .014),
+      new THREE.Vector2(.053, .0082),
+      new THREE.Vector2(.048, .0076),
+      new THREE.Vector2(.001, .0076),
     ];
-    const saucerMesh = new THREE.Mesh(new THREE.LatheGeometry(saucerProfile, 56), saucerMat);
+    const saucerMesh = new THREE.Mesh(new THREE.LatheGeometry(saucerProfile, 72), saucerMat);
     saucerMesh.castShadow = true;
     saucerMesh.receiveShadow = true;
     mugGroup.add(saucerMesh);
 
-    // Brushed-brass teaspoon resting neatly along right rim of ceramic saucer
+    // Ergonomic sculpted champagne-brass teaspoon (concave teardrop bowl + slender curved handle)
     const spoonGroup = new THREE.Group();
-    spoonGroup.position.set(.084, .018, .018);
-    spoonGroup.rotation.set(.11, -.55, -.16);
-    const spoonHandle = new THREE.Mesh(new THREE.BoxGeometry(.0055, .002, .078), tableBrassMat);
-    spoonHandle.position.z = .024;
-    spoonHandle.castShadow = true;
-    const spoonBowl = new THREE.Mesh(new THREE.SphereGeometry(.012, 16, 12), tableBrassMat);
-    spoonBowl.scale.set(.85, .26, 1.25);
-    spoonBowl.position.set(0, .001, -.022);
+    spoonGroup.position.set(.082, .0175, .015);
+    spoonGroup.rotation.set(.10, -.52, -.15);
+    const sSw = 10, sSl = 12, sPos = [], sIdx = [];
+    for (let il = 0; il <= sSl; il++) {
+      const vl = il / sSl;
+      const z = (vl - .5) * .030;
+      const wProfile = Math.sin(Math.pow(vl, .82) * Math.PI) * .0105;
+      for (let iw = 0; iw <= sSw; iw++) {
+        const vw = (iw / sSw) * 2 - 1;
+        const x = vw * wProfile;
+        const r2 = Math.min(1, vw * vw + Math.pow((vl - .5) * 2, 2));
+        const y = -(1 - r2) * .0036;
+        sPos.push(x, y, z);
+      }
+    }
+    for (let il = 0; il < sSl; il++) {
+      for (let iw = 0; iw < sSw; iw++) {
+        const a = il * (sSw + 1) + iw, b = a + 1, c = a + sSw + 1, d = c + 1;
+        sIdx.push(a, b, c, b, d, c);
+      }
+    }
+    const spoonBowlGeo = new THREE.BufferGeometry();
+    spoonBowlGeo.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3));
+    spoonBowlGeo.setIndex(sIdx);
+    spoonBowlGeo.computeVertexNormals();
+    const spoonMat = new THREE.MeshStandardMaterial({
+      color: '#ba9254', metalness: .86, roughness: .28, envMapIntensity: 1.08, side: THREE.DoubleSide, clippingPlanes: [floorClipPlane],
+    });
+    const spoonBowl = new THREE.Mesh(spoonBowlGeo, spoonMat);
+    spoonBowl.position.set(0, .0015, -.024);
     spoonBowl.castShadow = true;
-    spoonGroup.add(spoonHandle, spoonBowl);
+    spoonGroup.add(spoonBowl);
+    const spoonStem = tube(spoonGroup, [
+      [0, .0016, -.009],
+      [0, .0048, .014],
+      [0, .0062, .042],
+      [0, .0046, .068],
+    ], .0021, spoonMat, false, true);
+    spoonStem.scale.set(1.45, .52, 1);
     mugGroup.add(spoonGroup);
 
-    // 21-point artisanal wheel-thrown tulip stoneware cup (v index aligns 1:1 with cupColor drip & kiln rim)
+    // Thin-walled sculpted stoneware cup with darker coffee rim contrast
     const mugProfile = [
-      new THREE.Vector2(.001, .0075),
-      new THREE.Vector2(.046, .0075),
-      new THREE.Vector2(.049, .015),
-      new THREE.Vector2(.055, .028),
-      new THREE.Vector2(.065, .046),
-      new THREE.Vector2(.073, .064),
-      new THREE.Vector2(.077, .084),
-      new THREE.Vector2(.077, .103),
-      new THREE.Vector2(.075, .120),
-      new THREE.Vector2(.073, .134),
-      new THREE.Vector2(.071, .141),
-      new THREE.Vector2(.068, .144),
-      new THREE.Vector2(.065, .143),
-      new THREE.Vector2(.064, .134),
-      new THREE.Vector2(.064, .116),
-      new THREE.Vector2(.063, .096),
-      new THREE.Vector2(.060, .074),
-      new THREE.Vector2(.055, .052),
-      new THREE.Vector2(.046, .034),
-      new THREE.Vector2(.030, .023),
-      new THREE.Vector2(.001, .021),
+      new THREE.Vector2(.001, .0072),
+      new THREE.Vector2(.045, .0072),
+      new THREE.Vector2(.048, .014),
+      new THREE.Vector2(.054, .028),
+      new THREE.Vector2(.064, .048),
+      new THREE.Vector2(.072, .068),
+      new THREE.Vector2(.075, .090),
+      new THREE.Vector2(.074, .112),
+      new THREE.Vector2(.072, .128),
+      new THREE.Vector2(.070, .137),
+      new THREE.Vector2(.0685, .141),
+      new THREE.Vector2(.0665, .142),
+      new THREE.Vector2(.0652, .1405),
+      new THREE.Vector2(.0646, .132),
+      new THREE.Vector2(.0644, .116),
+      new THREE.Vector2(.0625, .094),
+      new THREE.Vector2(.058, .072),
+      new THREE.Vector2(.052, .050),
+      new THREE.Vector2(.042, .032),
+      new THREE.Vector2(.026, .022),
+      new THREE.Vector2(.001, .020),
     ];
-    const mugBody = new THREE.Mesh(new THREE.LatheGeometry(mugProfile, 56), ceramicMat);
+    const mugBody = new THREE.Mesh(new THREE.LatheGeometry(mugProfile, 72), ceramicMat);
     mugBody.castShadow = true;
     mugBody.receiveShadow = true;
     mugGroup.add(mugBody);
 
     const mugHandle = tube(mugGroup, [
       [.068, .118, 0],
-      [.102, .126, 0],
-      [.115, .092, 0],
-      [.096, .054, 0],
+      [.100, .125, 0],
+      [.113, .091, 0],
+      [.094, .054, 0],
       [.064, .050, 0],
-    ], .0082, saucerMat);
-    mugHandle.scale.set(1, 1, .76);
+    ], .0074, saucerMat);
+    mugHandle.scale.set(1, 1, .74);
     mugHandle.rotation.y = .26;
 
     const coffeeUniforms = { uTime: chairShaderShared.uTime };
-    const coffeeMat = new THREE.MeshStandardMaterial({
-      color: '#1b0b05',
-      roughness: .04,
-      metalness: .14,
-      envMapIntensity: 1.9,
+    const coffeeMat = new THREE.MeshPhysicalMaterial({
+      color: '#ffffff',
+      map: cremaTex,
+      roughness: .07,
+      metalness: .04,
+      clearcoat: 1.0,
+      clearcoatRoughness: .04,
+      envMapIntensity: 2.1,
       clippingPlanes: [floorClipPlane],
     });
-    coffeeMat.customProgramCacheKey = () => 'coffee-crema-meniscus';
+    coffeeMat.customProgramCacheKey = () => 'coffee-crema-meniscus-phys';
     coffeeMat.onBeforeCompile = shader => {
       shader.uniforms.uCoffeeTime = coffeeUniforms.uTime;
       shader.vertexShader = 'varying vec2 vCoffeePos;\n' + shader.vertexShader.replace(
@@ -1796,20 +2056,19 @@
       shader.fragmentShader = 'uniform float uCoffeeTime;\nvarying vec2 vCoffeePos;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `#include <opaque_fragment>
-        float rNorm = clamp(length(vCoffeePos) / 0.064, 0.0, 1.0);
-        float crema = smoothstep(0.60, 0.96, rNorm);
-        float swirl = 0.72 + 0.28 * sin(atan(vCoffeePos.y, vCoffeePos.x) * 3.0 - uCoffeeTime * 0.55 + rNorm * 9.0);
-        vec3 foamTint = mix(vec3(0.45, 0.27, 0.12), vec3(0.68, 0.46, 0.25), smoothstep(0.76, 0.99, rNorm));
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, foamTint, crema * swirl * 0.72);`
+        float rNorm = clamp(length(vCoffeePos) / 0.0645, 0.0, 1.0);
+        float crema = smoothstep(0.66, 0.98, rNorm);
+        float swirl = 0.78 + 0.22 * sin(atan(vCoffeePos.y, vCoffeePos.x) * 3.0 - uCoffeeTime * 0.45 + rNorm * 8.0);
+        gl_FragColor.rgb *= mix(0.90, 1.08, crema * swirl);`
       );
     };
     const meniscusPts = [
-      new THREE.Vector2(.0001, .123),
-      new THREE.Vector2(.028, .1232),
-      new THREE.Vector2(.052, .1242),
-      new THREE.Vector2(.0635, .1262),
+      new THREE.Vector2(.0001, .1285),
+      new THREE.Vector2(.028, .1287),
+      new THREE.Vector2(.054, .1295),
+      new THREE.Vector2(.0645, .1312),
     ];
-    const coffeeLiquid = new THREE.Mesh(new THREE.LatheGeometry(meniscusPts, 48), coffeeMat);
+    const coffeeLiquid = new THREE.Mesh(new THREE.LatheGeometry(meniscusPts, 64), coffeeMat);
     coffeeLiquid.receiveShadow = true;
     mugGroup.add(coffeeLiquid);
 
@@ -1933,7 +2192,7 @@
             float envX = exp(-pow((vUv.x - 0.5) * 3.0, 2.0));
             float envY = smoothstep(0.0, 0.11, vUv.y) * (1.0 - smoothstep(0.48, 1.0, vUv.y));
             float rim = pow(abs(dot(normalize(vNormalW), normalize(vViewW))), 0.85);
-            float alpha = wisp * envX * envY * rim * 0.50 * uOpacity;
+            float alpha = wisp * envX * envY * rim * 0.21 * uOpacity;
             if (alpha <= 0.002) discard;
             vec3 col = mix(vec3(0.92, 0.84, 0.76), vec3(1.0, 0.95, 0.87), clamp(vUv.y * 0.6 + n2 * 0.4, 0.0, 1.0));
             gl_FragColor = vec4(col, alpha);
@@ -1967,21 +2226,27 @@
     }
 
     const notebookGroup = new THREE.Group();
-    notebookGroup.position.set(-.075, TABLE_Y + .0004, .055);
+    notebookGroup.position.set(-.078, TABLE_Y + .0004, .052);
     notebookGroup.rotation.y = .14;
     tablePropsGroup.add(notebookGroup);
+    addTableContactAo(-.078, .054, .60, .46, .14, .84);
+    addTableContactAo(.275, .048, .085, .28, .35, .64);
 
     const coverMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#6e6052', map: linenTex, roughness: .88, metalness: .02, envMapIntensity: .40,
+      color: '#4e423a', map: linenTex, roughness: .88, metalness: .02, envMapIntensity: .36,
       clippingPlanes: [floorClipPlane],
-    }), 'book-cover-clipped');
+    }), 'book-cover-clipped-2', true);
     const pageEdgeMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#e6d8c3', map: pageEdgeTex, roughness: .86, metalness: 0, envMapIntensity: .35,
+      color: '#e0d2bc', map: pageEdgeTex, roughness: .86, metalness: 0, envMapIntensity: .32,
       clippingPlanes: [floorClipPlane],
-    }), 'book-edge-clipped');
+    }), 'book-edge-clipped-2', true);
+    const ribbonMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#7a3326', roughness: .72, metalness: .04, envMapIntensity: .45,
+      clippingPlanes: [floorClipPlane],
+    }), 'book-ribbon-clipped', true);
 
     const spineMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(.012, .012, pageH + .016, 16, 1, false, Math.PI * .5, Math.PI),
+      new THREE.CylinderGeometry(.011, .011, pageH + .014, 20, 1, false, Math.PI * .5, Math.PI),
       coverMat
     );
     spineMesh.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
@@ -1989,19 +2254,71 @@
     spineMesh.receiveShadow = true;
     notebookGroup.add(spineMesh);
 
+    // Closed solid curved page-block geometry conforming directly to bookArch(uEdge) (zero hollow gap under page)
+    function buildPageBlockGeo(isRight) {
+      const segX = 28;
+      const verts = [];
+      const uvs = [];
+      const idx = [];
+      const sideSign = isRight ? 1 : -1;
+      const pushQuad = (a, b, c, d, u0, u1) => {
+        const base = verts.length / 3;
+        verts.push(...a, ...b, ...c, ...d);
+        uvs.push(u0, 0, u1, 0, u1, 1, u0, 1);
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      };
+      // Top & bottom curved edge ribbons along front (+Z) and back (-Z) edges
+      for (const zSign of [-1, 1]) {
+        const z = zSign * (pageH * .5 - .001);
+        for (let ix = 0; ix < segX; ix++) {
+          const u0 = ix / segX, u1 = (ix + 1) / segX;
+          const x0 = sideSign * (bookGutter + u0 * (pageW - .002));
+          const x1 = sideSign * (bookGutter + u1 * (pageW - .002));
+          const y0 = pageBedY + bookArch(u0) - .0002;
+          const y1 = pageBedY + bookArch(u1) - .0002;
+          const pBot0 = [x0, .006, z], pBot1 = [x1, .006, z];
+          const pTop0 = [x0, y0, z], pTop1 = [x1, y1, z];
+          if (sideSign * zSign > 0) pushQuad(pBot0, pBot1, pTop1, pTop0, u0, u1);
+          else pushQuad(pBot1, pBot0, pTop0, pTop1, u1, u0);
+        }
+      }
+      // Outer fore-edge strip
+      const xOut = sideSign * (bookGutter + (pageW - .002));
+      const yOut = pageBedY + bookArch(1) - .0002;
+      const zF = pageH * .5 - .001, zB = -(pageH * .5 - .001);
+      if (isRight) pushQuad([xOut, .006, zF], [xOut, .006, zB], [xOut, yOut, zB], [xOut, yOut, zF], 0, 1);
+      else pushQuad([xOut, .006, zB], [xOut, .006, zF], [xOut, yOut, zF], [xOut, yOut, zB], 0, 1);
+
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    }
+
     for (const sideSign of [-1, 1]) {
-      const board = new THREE.Mesh(new THREE.BoxGeometry(pageW + .012, .006, pageH + .014), coverMat);
-      board.position.set(sideSign * (bookGutter + (pageW + .012) * .5), .003, 0);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(pageW + .012, .0055, pageH + .014), coverMat);
+      board.position.set(sideSign * (bookGutter + (pageW + .012) * .5), .0028, 0);
       board.castShadow = true;
       board.receiveShadow = true;
       notebookGroup.add(board);
 
-      const block = new THREE.Mesh(new THREE.BoxGeometry(pageW - .002, .013, pageH - .004), pageEdgeMat);
-      block.position.set(sideSign * (bookGutter + pageW * .5), .0125, 0);
+      const block = new THREE.Mesh(buildPageBlockGeo(sideSign > 0), pageEdgeMat);
       block.castShadow = true;
       block.receiveShadow = true;
       notebookGroup.add(block);
     }
+
+    // Silk terracotta bookmark ribbon flowing out lower binding spine onto oak surface
+    const ribbon = tube(notebookGroup, [
+      [.003, .016, .08],
+      [.005, .010, .172],
+      [.012, .002, .206],
+      [.034, .0014, .248],
+      [.062, .0012, .282],
+    ], .0024, ribbonMat, false, true);
+    ribbon.scale.set(1.8, .35, 1);
 
     function buildCurvedPageGeo(isRight) {
       const segX = 28, segZ = 12;
@@ -2069,11 +2386,17 @@
 
         const inkLogic = isRight
           ? `
-            float spineCrease = smoothstep(0.18, 0.0, vBookUv.x) * 0.24;
+            float spineCrease = smoothstep(0.20, 0.0, vBookUv.x) * 0.28;
             gl_FragColor.rgb *= (1.0 - spineCrease);
+            if (vBookUv.x >= 0.08 && vBookUv.x <= 0.94 && vBookUv.y >= 0.14 && vBookUv.y <= 0.90) {
+              vec2 guideUv = vec2(0.5 + (vBookUv.x - 0.08) / 0.86 * 0.48, (vBookUv.y - 0.14) / 0.76 * 0.42);
+              vec4 guide = texture2D(uNoteTex, guideUv);
+              float focusFade = (uStudy > 0.20 && uStudyFocus > 0.02 && vBookUv.y > 0.36 && vBookUv.y < 0.72) ? 0.24 : 0.86;
+              gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.24, 0.15, 0.10), guide.a * focusFade);
+            }
             if (uStudy > 0.20 && uStudyFocus > 0.02) {
               float rtu = (vBookUv.x - 0.08) / 0.84;
-              float rtv = (vBookUv.y - 0.50) / 0.20;
+              float rtv = (vBookUv.y - 0.44) / 0.20;
               if (rtu >= 0.0 && rtu <= 1.0 && rtv >= 0.0 && rtv <= 1.0) {
                 float slot = clamp(floor(uStudyFocus - 0.5), 0.0, 2.0);
                 float bandTop = mix(0.4336, 0.1445, slot * 0.5);
@@ -2086,7 +2409,7 @@
             }
           `
           : `
-            float spineCrease = smoothstep(0.82, 1.0, vBookUv.x) * 0.24;
+            float spineCrease = smoothstep(0.80, 1.0, vBookUv.x) * 0.28;
             gl_FragColor.rgb *= (1.0 - spineCrease);
             if (uInkWrite > 0.005) {
               float spineBend = 0.055 * pow(max(0.0, vBookUv.x - 0.55), 1.8);
@@ -2107,10 +2430,13 @@
           shader.fragmentShader.replace(
             '#include <opaque_fragment>',
             `#include <opaque_fragment>
-            vec2 cw = vec2(vChairWorldPos.x * 0.88 - vChairWorldPos.z * 0.40, vChairWorldPos.y * 0.95 - vChairWorldPos.x * 0.25);
-            float cLeaf = 0.5 + 0.5 * sin(cw.x * 3.4 + uChairTime * 0.35) * cos(cw.y * 3.1 - uChairTime * 0.24);
-            float dappleMod = mix(0.86, 1.12, smoothstep(0.28, 0.78, cLeaf) * clamp(uChairSun, 0.5, 1.2));
-            gl_FragColor.rgb *= dappleMod * uChairMood;
+            vec2 tw = vChairWorldPos.xz - vec2(0.02, -0.20);
+            float beamBand = smoothstep(-0.34, 0.04, tw.x * 0.78 + tw.y * 0.62) * (1.0 - smoothstep(0.28, 0.62, tw.x * 0.78 + tw.y * 0.62));
+            float leaf1 = sin(tw.x * 16.5 + tw.y * 12.0 + uChairTime * 0.42) * cos(tw.y * 14.5 - tw.x * 11.0 - uChairTime * 0.28);
+            float leaf2 = sin(tw.x * 29.0 - tw.y * 23.0 - uChairTime * 0.35);
+            float canopyGap = smoothstep(-0.22, 0.56, leaf1 * 0.65 + leaf2 * 0.35);
+            float sunShaft = beamBand * mix(0.72, 1.18, canopyGap) + (1.0 - beamBand) * mix(0.84, 0.96, canopyGap);
+            gl_FragColor.rgb *= mix(0.92, sunShaft, clamp(uChairSun, 0.5, 1.2)) * uChairMood;
             ${inkLogic}`
           );
       };
@@ -2126,11 +2452,11 @@
     // Sculpted 3D Espresso Lacquer & Brushed-Brass Fountain Pen (origin (0,0,0) = exact gold nib tip)
     function createFountainPen() {
       const pen = new THREE.Group();
-      const espressoMat = new THREE.MeshStandardMaterial({
-        color: '#251711', roughness: .32, metalness: .10, envMapIntensity: 1.05, clippingPlanes: [floorClipPlane],
+      const espressoMat = new THREE.MeshPhysicalMaterial({
+        color: '#1b110d', roughness: .18, clearcoat: .92, clearcoatRoughness: .08, metalness: .06, envMapIntensity: 1.15, clippingPlanes: [floorClipPlane],
       });
       const brassMat = new THREE.MeshStandardMaterial({
-        color: '#d8b068', roughness: .22, metalness: .88, envMapIntensity: 1.2, clippingPlanes: [floorClipPlane],
+        color: '#cfa45a', roughness: .24, metalness: .90, envMapIntensity: 1.18, clippingPlanes: [floorClipPlane],
       });
       const eboniteMat = new THREE.MeshStandardMaterial({
         color: '#140d0a', roughness: .65, metalness: .04, clippingPlanes: [floorClipPlane],
@@ -2225,6 +2551,7 @@
       return pen;
     }
     const fountainPen = createFountainPen();
+    fountainPen.scale.setScalar(.84);
     tablePropsGroup.add(fountainPen);
 
     // Architectural Studio Exit Doors & Sunlit Forest Aperture (Point 7: exit room into Act 08 woods)
@@ -2322,12 +2649,12 @@
         }
       `,
     });
-    const forestDoorBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 4.2), forestDoorMat);
-    forestDoorBackdrop.position.set(0, 1.75, -3.38);
+    const forestDoorBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(2.70, 2.75), forestDoorMat);
+    forestDoorBackdrop.position.set(0, 1.34, -2.96);
     forestDoorBackdrop.visible = false;
     front.add(forestDoorBackdrop);
 
-    const restPenPos = new THREE.Vector3(.255, TABLE_Y + .00863, -.035);
+    const restPenPos = new THREE.Vector3(.252, TABLE_Y + .00725, -.034);
     const restPenDir = new THREE.Vector3(.34, .02245, .940).normalize();
     const writePenDir = new THREE.Vector3(.54, .72, .43).normalize();
     const penBasis = new THREE.Matrix4();
@@ -2425,22 +2752,22 @@
           return uv;
         }
         vec3 sampleWoodland(float screenAspect) {
-          vec2 focus = mix(vec2(0.52, 0.48), vec2(0.68, 0.48), uMobile);
+          vec2 focus = mix(vec2(0.50, 0.48), vec2(0.54, 0.47), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uTrailAspect, focus);
 
-          float walkScale = 1.06 + uWalk * 0.15;
-          vec2 walkPivot = mix(vec2(0.64, 0.46), vec2(0.60, 0.46), uMobile);
+          float walkScale = 1.00 + uWalk * 0.08;
+          vec2 walkPivot = mix(vec2(0.54, 0.46), vec2(0.53, 0.46), uMobile);
           baseUv = (baseUv - walkPivot) / walkScale + walkPivot;
 
           vec4 mapData = texture2D(uTrailDepth, clamp(baseUv, 0.008, 0.992));
           float depth = mapData.r;
           float foliage = mapData.g;
 
-          vec2 parallax = (uPointer * vec2(0.020, 0.014)) * (depth - 0.34);
-          vec2 walkExpand = (baseUv - walkPivot) * depth * uWalk * 0.07;
-          float breeze = sin(uTime * 1.15 + baseUv.x * 8.5 + baseUv.y * 3.5) * 0.0044 * foliage;
-          breeze += sin(uTime * 2.05 + baseUv.x * 14.5) * 0.0016 * foliage;
-          vec2 sampleUv = clamp(baseUv - parallax - walkExpand + vec2(breeze, breeze * 0.24), 0.008, 0.992);
+          vec2 parallax = (uPointer * vec2(0.016, 0.011)) * (depth - 0.34);
+          vec2 walkExpand = (baseUv - walkPivot) * depth * uWalk * 0.045;
+          float breeze = sin(uTime * 1.15 + baseUv.x * 8.5 + baseUv.y * 3.5) * 0.0032 * foliage;
+          breeze += sin(uTime * 2.05 + baseUv.x * 14.5) * 0.0012 * foliage;
+          vec2 sampleUv = clamp(baseUv - parallax - walkExpand + vec2(breeze, breeze * 0.22), 0.004, 0.996);
 
           vec3 col = texture2D(uTrailTex, sampleUv).rgb;
 
@@ -2452,7 +2779,7 @@
           float w2 = max(0.0001, 0.5 + 0.5 * sin(angle * 8.0 - uTime * 0.15));
           float ray = pow(w1, 2.0) * 0.60 + pow(w2, 2.6) * 0.40;
           float beamFalloff = smoothstep(1.15, 0.06, distSun) * (1.0 - depth * 0.42);
-          vec3 godRays = vec3(1.0, 0.80, 0.50) * ray * beamFalloff * (0.072 + 0.022 * sin(uTime * 0.45));
+          vec3 godRays = vec3(1.0, 0.80, 0.50) * ray * beamFalloff * (0.065 + 0.020 * sin(uTime * 0.45));
 
           float leftVignette = smoothstep(0.50, 0.08, vUv.x) * (1.0 - uMobile);
           float mobileBottom = smoothstep(0.68, 0.16, vUv.y) * uMobile;
@@ -2464,13 +2791,13 @@
         }
         void main() {
           float screenAspect = uResolution.x / max(1.0, uResolution.y);
-          float fSmooth = smoothstep(0.0, 1.0, clamp((uForestReveal - 0.72) / 0.25, 0.0, 1.0));
+          float fSmooth = smoothstep(0.0, 1.0, clamp((uForestReveal - 0.84) / 0.14, 0.0, 1.0));
           float n = fbm(vUv * 4.2 + vec2(uTime * 0.025, -uTime * 0.018));
-          float fMix = smoothstep(0.0, 1.0, fSmooth + (n - 0.5) * 0.08 * sin(3.14159 * fSmooth));
+          float fMix = smoothstep(0.0, 1.0, fSmooth + (n - 0.5) * 0.05 * sin(3.14159 * fSmooth));
           if (fMix <= 0.001) discard;
 
           vec3 forest = sampleWoodland(screenAspect);
-          float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.012;
+          float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.006;
           forest = max(vec3(0.0), forest + grain);
 
           gl_FragColor = vec4(forest, fMix);
@@ -2569,8 +2896,9 @@
         const tDepth = buildDepthMap(tImg);
         const tTex = new THREE.Texture(tImg);
         tTex.colorSpace = THREE.SRGBColorSpace;
-        tTex.minFilter = THREE.LinearFilter;
+        tTex.minFilter = THREE.LinearMipmapLinearFilter;
         tTex.magFilter = THREE.LinearFilter;
+        tTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         tTex.needsUpdate = true;
 
         editorialUniforms.uTrailTex.value = tTex;
@@ -2586,6 +2914,62 @@
       }
     }
 
+    async function decodeWoodPhoto(woodSrc) {
+      try {
+        const wImg = await loadSingleImage(woodSrc);
+        const wSize = 1024;
+        const bumpC = document.createElement('canvas');
+        bumpC.width = wSize; bumpC.height = wSize;
+        const bCtx = bumpC.getContext('2d');
+        bCtx.drawImage(wImg, 0, 0, wSize, wSize);
+        const src = bCtx.getImageData(0, 0, wSize, wSize).data;
+
+        const bumpOut = bCtx.createImageData(wSize, wSize);
+        const roughC = document.createElement('canvas');
+        roughC.width = wSize; roughC.height = wSize;
+        const rCtx = roughC.getContext('2d');
+        const roughOut = rCtx.createImageData(wSize, wSize);
+
+        for (let i = 0; i < wSize * wSize; i++) {
+          const j = i * 4;
+          const lum = (src[j] * .299 + src[j + 1] * .587 + src[j + 2] * .114) / 255;
+          const bVal = clampRange(Math.round(80 + lum * 175), 0, 255);
+          const rVal = clampRange(Math.round(184 - lum * 92), 68, 210);
+          bumpOut.data[j] = bumpOut.data[j + 1] = bumpOut.data[j + 2] = bVal; bumpOut.data[j + 3] = 255;
+          roughOut.data[j] = roughOut.data[j + 1] = roughOut.data[j + 2] = rVal; roughOut.data[j + 3] = 255;
+        }
+        bCtx.putImageData(bumpOut, 0, 0);
+        rCtx.putImageData(roughOut, 0, 0);
+
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const wTex = new THREE.Texture(wImg);
+        wTex.colorSpace = THREE.SRGBColorSpace;
+        wTex.wrapS = wTex.wrapT = THREE.RepeatWrapping;
+        wTex.minFilter = THREE.LinearMipmapLinearFilter;
+        wTex.magFilter = THREE.LinearFilter;
+        wTex.anisotropy = maxAniso;
+        wTex.needsUpdate = true;
+
+        const bTex = new THREE.CanvasTexture(bumpC);
+        bTex.wrapS = bTex.wrapT = THREE.RepeatWrapping;
+        bTex.minFilter = THREE.LinearMipmapLinearFilter;
+        bTex.anisotropy = maxAniso;
+
+        const rTex = new THREE.CanvasTexture(roughC);
+        rTex.wrapS = rTex.wrapT = THREE.RepeatWrapping;
+        rTex.minFilter = THREE.LinearMipmapLinearFilter;
+        rTex.anisotropy = maxAniso;
+
+        tableWoodMat.map = wTex;
+        tableWoodMat.bumpMap = bTex;
+        tableWoodMat.roughnessMap = rTex;
+        tableWoodMat.needsUpdate = true;
+        schedule(true);
+      } catch {
+        // Keeps natural organic walnut fallback
+      }
+    }
+
     function loadEditorialPhotos() {
       if (photosRequested) return;
       photosRequested = true;
@@ -2595,12 +2979,14 @@
         script.onload = () => {
           const data = window.DALEJ_SCENE_DATA;
           if (data?.trail) decodeTrailPhoto(data.trail);
+          if (data?.wood) decodeWoodPhoto(data.wood);
         };
         document.head.append(script);
         return;
       }
       const data = window.DALEJ_SCENE_DATA;
       decodeTrailPhoto(data?.trail || 'assets/wyjazd.webp');
+      decodeWoodPhoto(data?.wood || 'assets/drewno.webp');
     }
 
     if ('requestIdleCallback' in window) requestIdleCallback(loadEditorialPhotos, { timeout: 1000 });
@@ -2632,16 +3018,16 @@
       const introZoomOffset = mix(.22, 0, introEase) * introDecay;
       const introHeightOffset = mix(.08, 0, introEase) * introDecay;
 
-      // Point 7: Exit choreography (07 -> 08): pull camera back -> gather chairs around table -> open French doors -> walk past table out doors
-      const pullBack = smoothSmoother(travel / .36);
+      // Exit choreography (06 -> 07): unhurried stand-up behind table edge -> chairs arranged cleanly on flanks -> open French doors -> walk past table edge out doors
+      const pullBack = smoothSmoother(travel / .44);
       const doorReveal = smoothSmoother((travel - .02) / .24);
-      const doorOpen = smoothSmoother((travel - .22) / .38);
-      const walkOut = smoothSmoother((travel - .42) / .46);
+      const doorOpen = smoothSmoother((travel - .16) / .44);
+      const walkOut = smoothSmoother((travel - .36) / .52);
 
       const chairPart = mix(chairPartBase, .04, pullBack);
       const spacing = mix(spacingBase, 1.18, pullBack);
-      const chairsFade = Math.max(1 - ease((chairPartBase - .65) / .35), ease(pullBack / .55));
-      const exitFadeOut = 1 - smoothSmoother((travel - .76) / .22);
+      const chairsFade = Math.max(1 - ease((chairPartBase - .65) / .35), ease((pullBack - .10) / .52));
+      const exitFadeOut = 1 - smoothSmoother((travel - .78) / .20);
 
       const moodW = pose.moodWeight ?? 0;
       const moodMulR = calendarMood === 'trip' ? .88 : (calendarMood === 'workshop' ? 1.09 : 1.0);
@@ -2652,9 +3038,9 @@
       chairShaderShared.uTime.value = now * .001;
       chairShaderShared.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
 
-      // Tightly track shadow frustum onto central round table in macro, then widen again during Act 08 room exit
+      // Tightly track shadow frustum onto central round table in macro, then widen smoothly during room exit
       const tightShadow = ease(atelier) * (1 - pullBack);
-      const shadowHalf = mix(3.2, .88, tightShadow);
+      const shadowHalf = mix(3.2, .56, tightShadow);
       if (Math.abs(shadowHalf - prevShadowHalf) > .01) {
         key.shadow.camera.left = -shadowHalf;
         key.shadow.camera.right = shadowHalf;
@@ -2669,15 +3055,21 @@
       if (render3D) {
         front.rotation.y = mix(pose.orbit * handoff, 0, pullBack) + pointerX * mix(.024, .042, depthWeight) * (mobile ? 0 : 1) + breath * .012 * depthWeight;
 
-        // Chairs gather into circle, pause at 04 with center table, part for Acts 05-07, then re-tuck around table in Act 08
-        const leadFade = Math.max(chairsFade * (1 - ease((chairPartBase - .12) / .34)), ease((pullBack - .12) / .62));
+        // Chairs gather into circle, pause at 04 with center table, part for 05-06, then wait calmly around table flanks (keeping front-right exit corridor clear!)
+        const leadFade = Math.max(chairsFade * (1 - ease((chairPartBase - .12) / .34)), ease((pullBack - .14) / .52));
         lead.visible = leadFade > .01;
+        const baseLeadX = mix(.13, -.15, group) + chairPart * .95;
+        const baseLeadZ = mix(0, .91 * spacing, group) + chairPart * .85;
         lead.position.set(
-          mix(.13, -.15, group) + chairPart * .95,
+          mix(baseLeadX, -1.04, pullBack),
           0,
-          mix(0, .91 * spacing, group) + chairPart * .85
+          mix(baseLeadZ, .46, pullBack)
         );
-        lead.rotation.y = mix(mix(-.56, 2.02, turn), Math.atan2(-lead.position.x, -lead.position.z + TABLE_Z), inward) - chairPart * .28;
+        lead.rotation.y = mix(
+          mix(mix(-.56, 2.02, turn), Math.atan2(-baseLeadX, -baseLeadZ + TABLE_Z), inward) - chairPart * .28,
+          Math.atan2(-lead.position.x, -lead.position.z + TABLE_Z),
+          pullBack
+        );
 
         const sides = [left, right];
         const sideProgress = [ease(group / .94), ease((group - .05) / .95)];
@@ -2694,7 +3086,7 @@
           const partZ = i === 0
             ? baseZ - chairPart * .62
             : baseZ - chairPart * .42;
-          item.position.set(sign * partX, 0, partZ);
+          item.position.set(mix(sign * partX, i === 0 ? -1.08 : 1.26, pullBack), 0, mix(partZ, i === 0 ? -.76 : -.68, pullBack));
           item.rotation.y = mix(sign * mix(.25, .92, g), Math.atan2(-item.position.x, -item.position.z + TABLE_Z), inward);
           item.scale.setScalar(mix(.58, .86, g));
         }
@@ -2718,6 +3110,12 @@
           steamUniforms.uOpacity.value = ease((tablePresence - .66) / .34) * exitFadeOut;
         }
 
+        const wallHazeOpacity = ease(atelier) * (1 - doorReveal) * .72;
+        atelierWallHaze.visible = wallHazeOpacity > .004;
+        if (atelierWallHaze.visible) {
+          atelierHazeUniforms.uOpacity.value = wallHazeOpacity;
+        }
+
         // Studio walls & hinged French walnut doors open onto forest trail
         studioRoom.visible = doorReveal > .01;
         if (studioRoom.visible) {
@@ -2725,12 +3123,12 @@
           doorWoodMat.opacity = doorReveal;
           doorBrassMat.opacity = doorReveal;
           doorGlassMat.opacity = doorReveal * .18;
-          leftDoorPivot.rotation.y = doorOpen * 1.46;
-          rightDoorPivot.rotation.y = -doorOpen * 1.46;
+          leftDoorPivot.rotation.y = doorOpen * 1.48;
+          rightDoorPivot.rotation.y = -doorOpen * 1.48;
         }
         forestDoorBackdrop.visible = editorialReady && doorReveal > .02;
         if (forestDoorBackdrop.visible) {
-          forestDoorUniforms.uOpacity.value = ease((doorReveal - .10) / .65);
+          forestDoorUniforms.uOpacity.value = ease((doorReveal - .08) / .60);
         }
 
         // Fountain pen choreography: resting flush horizontally on walnut -> lift & write ink on curved 3D page -> return & rest flush
@@ -2847,23 +3245,23 @@
         let lookZ = mix(-.08, TABLE_Z + .02, ease(atelier + chairPartBase * .5));
 
         if (travel > .001) {
-          const roomCamZ = mobile ? 5.95 : 4.85;
-          const roomCamY = mobile ? 2.45 : 2.18;
-          const pbX = mix(camX, .16, pullBack);
+          const roomCamZ = mobile ? 3.55 : 2.95;
+          const roomCamY = mobile ? 2.15 : 1.88;
+          const pbX = mix(camX, mobile ? .34 : .46, pullBack);
           const pbY = mix(camY, roomCamY, pullBack);
           const pbZ = mix(camZ, roomCamZ, pullBack);
 
-          camX = mix(pbX, 0, walkOut) + Math.sin(Math.PI * walkOut) * 1.05;
+          camX = mix(pbX, 0, walkOut) + Math.sin(Math.PI * walkOut) * .22;
           camY = mix(pbY, 1.48, walkOut);
-          camZ = mix(pbZ, -2.54, walkOut);
+          camZ = mix(pbZ, -2.52, walkOut);
 
           const rLookX = mix(lookX, 0, pullBack);
-          const rLookY = mix(lookY, 1.24, pullBack);
-          const rLookZ = mix(lookZ, -1.35, pullBack);
+          const rLookY = mix(lookY, 1.32, pullBack);
+          const rLookZ = mix(lookZ, -1.55, pullBack);
 
           lookX = mix(rLookX, 0, walkOut);
-          lookY = mix(rLookY, 1.48, walkOut);
-          lookZ = mix(rLookZ, -4.60, walkOut);
+          lookY = mix(rLookY, 1.46, walkOut);
+          lookZ = mix(rLookZ, -4.80, walkOut);
         }
 
         camera.position.set(camX, camY, camZ);
@@ -2876,14 +3274,14 @@
         renderer.clear();
       }
 
-      if (editorialReady && travel > .70) {
+      if (editorialReady && travel > .82) {
         editorialUniforms.uTime.value = now * .001;
         editorialUniforms.uForestReveal.value = travel;
         editorialUniforms.uWalk.value = walk;
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
 
-        pollenMat.opacity = .36 * ease((travel - .76) / .22);
+        pollenMat.opacity = .36 * ease((travel - .84) / .14);
         const pAttr = pollenGeo.attributes.position;
         const wt = now * .00075;
         for (let i = 0; i < pollenCount; i++) {
