@@ -1,6 +1,8 @@
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('header');
+  const navCapsule = header.querySelector('.nav-capsule');
+  const navSlider = header.querySelector('.nav-slider');
   const journey = document.querySelector('.journey');
   const story = journey.querySelector('.story');
   const stage = journey.querySelector('.story-stage');
@@ -17,13 +19,14 @@
   const trip = journey.querySelector('#wyjazdy');
   const readingContent = journey.querySelector('#materialy .reading');
   const toggle = document.querySelector('.motion-switch');
+  const toggleState = toggle.querySelector('.motion-state');
   const chapterBadgeNum = header.querySelector('.chapter-badge-num');
   const railLinks = [...journey.querySelectorAll('.story-rail a')];
   const studyDetails = [...journey.querySelectorAll('#materialy details[data-study-index]')];
   const cursorAura = document.querySelector('.cursor-aura');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const links = [...header.querySelectorAll('nav a')].map(link => [link, document.querySelector(link.hash)]);
+  const links = [...header.querySelectorAll('.nav-capsule a')].map(link => [link, document.querySelector(link.hash)]);
   const revealTargets = [
     ...story.querySelectorAll('.story-chapter:not(.opening) .story-copy'),
     ...calendar.querySelectorAll('.content-grid > *'),
@@ -31,6 +34,24 @@
     journey.querySelector('.journey-footer .footer'),
   ].filter(Boolean);
   let pendingReveals = [...revealTargets];
+
+  const bootStarted = performance.now();
+  let stageReady = false;
+  function releaseStageCurtain() {
+    if (stageReady) return;
+    stageReady = true;
+    const elapsed = performance.now() - bootStarted;
+    const wait = targetScroll > 40 ? 0 : Math.max(0, 320 - elapsed);
+    setTimeout(() => {
+      root.classList.add('stage-ready');
+      if (introStart === 0) introStart = performance.now();
+    }, wait);
+  }
+  if (root.classList.contains('stage-boot')) {
+    setTimeout(releaseStageCurtain, 780);
+  } else {
+    stageReady = true;
+  }
 
   let renderModel;
   let triedModel = false;
@@ -53,11 +74,13 @@
   let targetStudyFocus = 0;
   let studyFocus = 0;
   let introStart = targetScroll > 40 ? -1 : 0;
-  const introDuration = 1200;
+  const introDuration = 950;
   let layout = null;
   let calendarBounds = null;
   let revealObserver = null;
   let lastChapterCode = '';
+  let activeNavLink = null;
+  let hoveredNavLink = null;
 
   const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, x: .735, y: .49, tone: [42, 32, 27] };
   const workshopView = { orbit: .74, height: 2.08, zoom: 3.65, spacing: 1.72, x: .73, y: .50, tone: [30, 21, 18], atelier: 1 };
@@ -87,13 +110,25 @@
     return t * t * t * (t * (t * 6 - 15) + 10);
   }
 
+  function updateNavSlider(target) {
+    if (!navCapsule || !navSlider || !layout) return;
+    const item = layout.navMetrics.find(entry => entry.link === target);
+    if (!item || item.width === 0) {
+      navCapsule.classList.remove('has-slider');
+      return;
+    }
+    navSlider.style.transform = `translate3d(${item.left}px, 0, 0)`;
+    navSlider.style.width = `${item.width}px`;
+    navCapsule.classList.add('has-slider');
+  }
+
   function measureLayout() {
     const scrollY = window.scrollY;
     const headerHeight = header.offsetHeight;
     const screenWidth = root.clientWidth;
     const screenHeight = root.clientHeight;
     const stageWidth = stage.clientWidth || screenWidth;
-    const stageHeight = stage.clientHeight || Math.max(490, screenHeight - headerHeight);
+    const stageHeight = stage.clientHeight || Math.max(490, screenHeight);
     const scrollMax = Math.max(0, root.scrollHeight - screenHeight);
     const storyTop = story.getBoundingClientRect().top + scrollY;
     const closingOffset = closing.offsetTop;
@@ -126,6 +161,11 @@
       target,
       target ? target.getBoundingClientRect().top + scrollY : 0,
     ]);
+    const navMetrics = links.map(([link]) => ({
+      link,
+      left: link.offsetLeft,
+      width: link.offsetWidth,
+    }));
     const readingAreas = [...journey.querySelectorAll('.editorial-scene .reading')];
     const maxReadingRight = readingAreas.reduce((max, el) => Math.max(max, el.getBoundingClientRect().right), 0);
     const desktopSafeLeft = Math.max(calendarCard.getBoundingClientRect().right, maxReadingRight) + 28;
@@ -154,12 +194,14 @@
       chapterMetrics,
       milestoneMetrics,
       linkTargets,
+      navMetrics,
     };
 
     const navHeight = headerHeight + 'px';
     if (root.style.getPropertyValue('--nav-height') !== navHeight) {
       root.style.setProperty('--nav-height', navHeight);
     }
+    updateNavSlider(hoveredNavLink || activeNavLink);
     revealVisibleTargets(scrollY);
   }
 
@@ -211,12 +253,12 @@
       let progress = 0;
       if (scene === 'workshop') {
         const span = Math.max(540, screenHeight * .95);
-        progress = smoothSmoother((screenHeight * 1.18 - top) / span);
+        progress = smoothSmoother((screenHeight * 1.16 - top) / span);
       } else if (scene === 'reading') {
-        const span = Math.max(420, screenHeight * .72);
-        progress = smoothSmoother((screenHeight * .86 - top) / span);
+        const span = Math.max(440, screenHeight * .74);
+        progress = smoothSmoother((screenHeight * .88 - top) / span);
       } else if (scene === 'trip') {
-        const span = Math.max(540, screenHeight * .96);
+        const span = Math.max(560, screenHeight * .98);
         progress = smoothSmoother((screenHeight * 1.06 - top) / span);
       } else {
         progress = ease((focus + baseTransition - top) / (baseTransition * 2));
@@ -263,9 +305,13 @@
         if (target && docTop - scrollY <= readingLine) current = link;
       }
     }
-    for (const [link] of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    if (current !== activeNavLink) {
+      activeNavLink = current;
+      for (const [link] of links) {
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (!hoveredNavLink) updateNavSlider(activeNavLink);
     }
 
     let activeMilestone = milestoneMetrics[0];
@@ -309,8 +355,8 @@
       return;
     }
 
-    if (introStart === 0) introStart = now;
-    const introProgress = introStart < 0 ? 1 : clamp((now - introStart) / introDuration);
+    if (introStart === 0 && stageReady) introStart = now;
+    const introProgress = introStart < 0 ? 1 : (introStart === 0 ? 0 : clamp((now - introStart) / introDuration));
     const introEase = easeOutExpo(introProgress);
 
     let dt = 1 / 60;
@@ -337,7 +383,7 @@
       studyFocus += (targetStudyFocus - studyFocus) * studyAlpha;
       if (Math.abs(targetStudyFocus - studyFocus) <= .002) studyFocus = targetStudyFocus;
 
-      if (cursorAura && finePointer.matches && pointerInside) {
+      if (cursorAura && finePointer.matches && pointerInside && m.screenWidth >= 960) {
         if (auraX < -500) {
           auraX = clientPointerX;
           auraY = clientPointerY;
@@ -418,7 +464,7 @@
     stage.style.setProperty('--shade-right', String(group * (1 - handoff)));
     stage.style.setProperty('--turn', String(turn));
     stage.style.setProperty('--object-opacity', String(canvasOpacity));
-    stage.style.setProperty('--reading-shade', String(handoff * (1 - ease(atelier * 1.05)) * (mobile ? mix(.68, .95, reading) : .86)));
+    stage.style.setProperty('--reading-shade', String(handoff * (1 - ease(atelier * 1.15)) * (mobile ? mix(.68, .95, reading) : .86)));
 
     if (glow) {
       const lightNormX = mix(.70 - group * .28, mobile ? .50 : pose.x, handoff);
@@ -499,11 +545,12 @@
     active = enabled && !preferences.matches;
     root.classList.toggle('has-motion', active);
     toggle.setAttribute('aria-pressed', String(active));
-    toggle.querySelector('span').textContent = enabled ? 'wł.' : 'wył.';
+    if (toggleState) toggleState.textContent = enabled ? 'wł.' : 'wył.';
     if (active && !triedModel) {
       triedModel = true;
       initModel();
     }
+    if (!active) releaseStageCurtain();
     const hasModel = active && Boolean(renderModel);
     journey.classList.toggle('rendered', hasModel);
     root.classList.toggle('has-journey', hasModel);
@@ -518,12 +565,16 @@
 
   function initModel() {
     const THREE = window.THREE;
-    if (!THREE) return;
+    if (!THREE) {
+      releaseStageCurtain();
+      return;
+    }
     const canvas = stage.querySelector('#chair-model');
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch {
+      releaseStageCurtain();
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -622,6 +673,40 @@
       }
     });
 
+    // Crisp handwritten journal prompt integrated directly onto left page paper
+    const noteCanvas = document.createElement('canvas');
+    noteCanvas.width = 1024;
+    noteCanvas.height = 640;
+    const noteTex = new THREE.CanvasTexture(noteCanvas);
+    noteTex.colorSpace = THREE.SRGBColorSpace;
+    noteTex.minFilter = THREE.LinearFilter;
+    noteTex.magFilter = THREE.LinearFilter;
+    noteTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    function paintNoteInk() {
+      const ctx = noteCanvas.getContext('2d');
+      ctx.clearRect(0, 0, noteCanvas.width, noteCanvas.height);
+      ctx.save();
+      ctx.fillStyle = '#24140e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'italic 102px "Instrument Serif", Georgia, serif';
+      ctx.shadowColor = 'rgba(36, 20, 14, 0.28)';
+      ctx.shadowBlur = 1.5;
+      ctx.fillText('Co chcę zabrać', 512, 232);
+      ctx.fillText('ze sobą?', 512, 344);
+      ctx.strokeStyle = 'rgba(54, 32, 22, 0.72)';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(300, 424);
+      ctx.quadraticCurveTo(512, 412, 724, 428);
+      ctx.stroke();
+      ctx.restore();
+      noteTex.needsUpdate = true;
+    }
+    paintNoteInk();
+    document.fonts?.ready.then(paintNoteInk);
+
     const walnut = new THREE.MeshStandardMaterial({ color: '#62321d', roughness: .40, envMapIntensity: .84, map: grain });
     const edge = new THREE.MeshStandardMaterial({ color: '#795138', roughness: .46, envMapIntensity: .76, map: grain });
     const wicker = new THREE.MeshStandardMaterial({ color: '#d1b18b', roughness: .77, envMapIntensity: .58, map: canvasWeave, side: THREE.DoubleSide });
@@ -689,14 +774,12 @@
           float edgeMask = 1.0 - smoothstep(1.9, 6.2, radial);
           if (edgeMask <= 0.001) discard;
 
-          // Subtle parquet plank grain
           float plankBand = floor((p.x + 10.0) * 1.85);
           float seamX = smoothstep(0.03, 0.0, abs(fract((p.x + 10.0) * 1.85) - 0.5));
           float plankTone = hash(vec2(plankBand, floor((p.y + 10.0) * 0.45)));
           vec3 woodBase = mix(vec3(0.068, 0.041, 0.032), vec3(0.105, 0.064, 0.046), plankTone);
           woodBase *= (1.0 - seamX * 0.25);
 
-          // Projected diagonal window-pane gobo + outside tree leaf dappled shadows
           vec2 winCoord = vec2(p.x * 0.85 - p.y * 0.42, p.y * 0.88 + p.x * 0.22);
           float paneX = smoothstep(-2.4, -1.7, winCoord.x) * (1.0 - smoothstep(1.9, 2.7, winCoord.x));
           float paneZ = smoothstep(-2.2, -1.4, winCoord.y) * (1.0 - smoothstep(1.8, 2.5, winCoord.y));
@@ -707,12 +790,10 @@
 
           vec3 col = woodBase + vec3(0.34, 0.21, 0.11) * sunMask * 0.58;
 
-          // Warm golden ring floor bounce
           float ringDist = abs(length(p - vec2(0.0, -0.19)) - uRingRadius);
           float ringGlow = smoothstep(0.45, 0.0, ringDist) * uRingOpacity;
           col += vec3(0.38, 0.24, 0.10) * ringGlow * 0.45;
 
-          // Chair contact shadows
           float ao = 1.0;
           for (int i = 0; i < 3; i++) {
             float vis = uChairs[i].w;
@@ -735,7 +816,6 @@
     studioFloor.position.y = .002;
     front.add(studioFloor);
 
-    // Volumetric diagonal sunbeam shaft coming from the upper-right room window
     const beamUniforms = { uTime: { value: 0 }, uOpacity: { value: .24 } };
     const beamMat = new THREE.ShaderMaterial({
       uniforms: beamUniforms,
@@ -861,6 +941,7 @@
     const editorialUniforms = {
       uWorkshopTex: { value: null },
       uWorkshopDepth: { value: null },
+      uNoteTex: { value: noteTex },
       uTrailTex: { value: null },
       uTrailDepth: { value: null },
       uResolution: { value: new THREE.Vector2(1, 1) },
@@ -892,6 +973,7 @@
         precision highp float;
         uniform sampler2D uWorkshopTex;
         uniform sampler2D uWorkshopDepth;
+        uniform sampler2D uNoteTex;
         uniform sampler2D uTrailTex;
         uniform sampler2D uTrailDepth;
         uniform vec2 uResolution;
@@ -946,16 +1028,17 @@
         }
 
         vec3 sampleWorkshop(float screenAspect) {
-          vec2 focus = mix(vec2(0.47, 0.48), vec2(0.66, 0.34), uMobile);
+          vec2 focus = mix(vec2(0.47, 0.48), vec2(0.58, 0.34), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uWorkshopAspect, focus);
           if (uMobile > 0.5) {
             baseUv.y = clamp((baseUv.y - 0.64) / 0.88 + 0.44, 0.008, 0.992);
           }
 
-          // Smooth overshoot margin + continuous push-in from room into sunlit oak journal
-          float enterGlide = (1.0 - uAtelierReveal) * 0.05;
-          float zoom = 1.055 + uStudy * 0.17 + enterGlide;
-          vec2 pivot = mix(vec2(0.58, 0.43), vec2(0.64, 0.40), uMobile);
+          float enterGlide = (1.0 - smoothstep(0.24, 0.96, uAtelierReveal)) * 0.055;
+          float forestPush = uForestReveal * 0.14;
+          float zoom = 1.055 + uStudy * mix(0.17, 0.04, uMobile) + forestPush + enterGlide;
+          vec2 pivot = mix(vec2(0.58, 0.43), vec2(0.57, 0.39), uMobile);
+          pivot = mix(pivot, vec2(0.68, 0.41), uForestReveal);
           baseUv = (baseUv - pivot) / zoom + pivot;
           baseUv.x -= enterGlide * 0.32;
 
@@ -967,12 +1050,30 @@
           vec2 sampleUv = clamp(baseUv - parallax, 0.006, 0.994);
           vec3 col = texture2D(uWorkshopTex, sampleUv).rgb;
 
-          // Alive botanical afternoon dapple + interactive accordion light shift
+          // Perspective-aligned handwritten calligraphy on left sunlit page ("Co chcę zabrać ze sobą?")
+          if (uStudy > 0.01) {
+            vec2 pBL = vec2(0.506, 0.292);
+            vec2 uVec = vec2(0.118, 0.060);
+            vec2 vUp = vec2(-0.050, 0.142);
+            float det = 0.019756;
+            vec2 d = sampleUv - pBL;
+            float tu = (d.x * vUp.y - d.y * vUp.x) / det;
+            float tv = (-d.x * uVec.y + d.y * uVec.x) / det;
+            if (tu >= 0.0 && tu <= 1.0 && tv >= 0.0 && tv <= 1.0) {
+              float spineBend = 0.055 * pow(max(0.0, tu - 0.55), 1.8);
+              vec4 ink = texture2D(uNoteTex, vec2(tu, clamp(tv + spineBend, 0.0, 1.0)));
+              float writeProg = smoothstep(0.10, 0.72, uStudy);
+              float strokeCoord = tu * 0.65 + (1.0 - tv) * 0.35;
+              float inkReveal = 1.0 - smoothstep(writeProg * 1.18 - 0.16, writeProg * 1.18 + 0.02, strokeCoord);
+              float inkAlpha = ink.a * inkReveal * (1.0 - smoothstep(0.42, 0.88, uForestReveal));
+              col = mix(col, col * vec3(0.20, 0.13, 0.09), inkAlpha * 0.95);
+            }
+          }
+
           float leafShift = fbm(sampleUv * 4.5 + vec2(uTime * 0.08, -uTime * 0.05));
           float dappleWave = 0.5 + 0.5 * sin(uTime * 0.65 + sampleUv.x * 7.0 - sampleUv.y * 5.0 + leafShift * 2.2);
           col += vec3(0.095, 0.064, 0.028) * sunMask * dappleWave * (0.42 + 0.58 * uStudy);
 
-          // Responsive subtle sunlight pool shifting on the open journal pages when accordions expand
           if (uStudyFocus > 0.02) {
             float pageOffset = (uStudyFocus - 1.0) * 0.08;
             vec2 bookSpot = mix(vec2(0.62 + pageOffset * 0.5, 0.38), vec2(0.58, 0.66), uMobile);
@@ -991,7 +1092,6 @@
           vec2 focus = mix(vec2(0.52, 0.48), vec2(0.68, 0.48), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uTrailAspect, focus);
 
-          // 1.06 safety overscan prevents any right/top edge clamp streaks during breeze or horizon walk
           float walkScale = 1.06 + uWalk * 0.15;
           vec2 walkPivot = mix(vec2(0.64, 0.46), vec2(0.60, 0.46), uMobile);
           baseUv = (baseUv - walkPivot) / walkScale + walkPivot;
@@ -1029,7 +1129,7 @@
 
         void main() {
           float screenAspect = uResolution.x / max(1.0, uResolution.y);
-          float n = fbm(vUv * 3.8 + vec2(uTime * 0.025, -uTime * 0.018));
+          float n = fbm(vUv * 4.2 + vec2(uTime * 0.025, -uTime * 0.018));
 
           vec3 color = vec3(0.0);
           float alpha = 1.0;
@@ -1042,29 +1142,29 @@
             if (uForestReveal >= 0.999) {
               color = forest;
             } else {
-              // Stepped out through golden window light: smooth optical halation portal rather than a circular crop
+              // Stepped out through the open right journal page: cotton brightness guides the meadow bloom
+              float workLum = dot(color, vec3(0.299, 0.587, 0.114));
               float fSmooth = smoothstep(0.0, 1.0, uForestReveal);
-              vec2 sunOrigin = mix(vec2(0.58, 0.62), vec2(0.52, 0.68), uMobile);
-              float radialDist = length((vUv - sunOrigin) * vec2(screenAspect * 0.65, 1.0));
-              float forestLum = dot(forest, vec3(0.299, 0.587, 0.114));
-              float portalWave = fSmooth * 1.48 - radialDist * 0.55 + (forestLum - 0.35) * 0.34 + (n - 0.5) * 0.20;
-              float fMix = smoothstep(0.05, 0.62, portalWave);
-              float bloomPeak = sin(3.14159 * uForestReveal);
-              float sunBloom = exp(-radialDist * radialDist * 1.65) * bloomPeak * bloomPeak;
-              color = mix(color, forest, fMix) + vec3(0.28, 0.20, 0.10) * sunBloom * 0.68;
+              vec2 pageCenter = mix(vec2(0.67, 0.42), vec2(0.56, 0.46), uMobile);
+              float pageDist = length((vUv - pageCenter) * vec2(screenAspect * 0.68, 1.0));
+              float paperAffinity = smoothstep(0.18, 0.66, workLum) * smoothstep(0.30, 0.65, vUv.x);
+              float portalWave = fSmooth * 1.48 - pageDist * 0.50 + paperAffinity * 0.36 * (1.0 - fSmooth * 0.4) + (n - 0.5) * 0.22;
+              float fMix = smoothstep(0.06, 0.62, portalWave);
+              float edgeGlow = fMix * (1.0 - fMix) * 4.0 * paperAffinity;
+              color = mix(color, forest, fMix) + vec3(0.14, 0.10, 0.05) * edgeGlow;
             }
           }
 
           if (uAtelierReveal < 0.999) {
-            // Architectural diagonal sunlit curtain sweep matching the sunlit right-hand room window
+            // Waits briefly until foreground chairs pan clear, then sweeps open seamlessly with window light
+            float sweep = smoothstep(0.26, 0.94, uAtelierReveal);
             float curtainAxis = dot(vUv, normalize(vec2(0.84, 0.42)));
-            float sweep = smoothstep(0.0, 1.0, uAtelierReveal);
-            float sweepPos = mix(1.38, -0.35, sweep);
-            float curtainEdge = curtainAxis - sweepPos + (n - 0.5) * 0.16 * sin(3.14159 * sweep);
-            float deskAlpha = smoothstep(-0.22, 0.34, curtainEdge);
+            float sweepPos = mix(1.42, -0.36, sweep);
+            float curtainEdge = curtainAxis - sweepPos + (n - 0.5) * 0.14 * sin(3.14159 * sweep);
+            float deskAlpha = smoothstep(-0.20, 0.34, curtainEdge);
             float shimmerRim = exp(-curtainEdge * curtainEdge * 22.0) * sin(3.14159 * sweep);
-            alpha = deskAlpha * smoothstep(0.0, 0.32, sweep);
-            color += vec3(0.24, 0.16, 0.075) * shimmerRim * 0.62;
+            alpha = deskAlpha * smoothstep(0.0, 0.30, sweep);
+            color += vec3(0.20, 0.14, 0.065) * shimmerRim * 0.55;
           }
 
           float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.013;
@@ -1239,18 +1339,23 @@
 
       const t = now * .00065;
       const breath = !document.hidden ? Math.sin(t) : 0;
-      const depthWeight = (1 - ease(atelier * 1.25)) * (mobile ? 0 : 1);
+      const depthWeight = (1 - ease(atelier * 1.3)) * (mobile ? 0 : 1);
       const spacing = mix(1, pose.spacing, handoff);
       const introDecay = 1 - ease(progress * 4);
-      const introLeadTurn = mix(-.26, 0, introEase) * introDecay;
-      const introZoomOffset = mix(.58, 0, introEase) * introDecay;
-      const introHeightOffset = mix(.26, 0, introEase) * introDecay;
+      const introZoomOffset = mix(.22, 0, introEase) * introDecay;
+      const introHeightOffset = mix(.08, 0, introEase) * introDecay;
 
-      const render3D = !(editorialReady && atelier >= .999);
+      // Sweeps chairs outward and dims before workshop table enters so zero ghost overlap remains
+      const chairWalkAway = ease(atelier / .52);
+      const chairsFade = 1 - ease(atelier / .46);
+
+      const render3D = !(editorialReady && atelier >= .55);
       if (render3D) {
         front.rotation.y = pose.orbit * handoff + pointerX * .042 * depthWeight + breath * .012 * depthWeight;
-        lead.position.set(mix(.13, -.15, group), 0, mix(0, .91 * spacing, group));
-        lead.rotation.y = mix(mix(-.56, 2.02, turn) + introLeadTurn, Math.atan2(-lead.position.x, -lead.position.z), inward);
+
+        lead.visible = chairsFade > .01;
+        lead.position.set(mix(.13, -.15, group) - chairWalkAway * 2.1, 0, mix(0, .91 * spacing, group) + chairWalkAway * 1.2);
+        lead.rotation.y = mix(mix(-.56, 2.02, turn), Math.atan2(-lead.position.x, -lead.position.z), inward);
 
         const sides = [left, right];
         const sideProgress = [ease(group / .94), ease((group - .05) / .95)];
@@ -1258,33 +1363,33 @@
           const sign = i === 0 ? -1 : 1;
           const item = sides[i];
           const g = sideProgress[i];
-          item.visible = g > .015;
-          item.position.set(sign * mix(3.8, 1.14 * spacing, g), 0, mix(-2.2, -.71 * spacing, g));
+          item.visible = g > .015 && chairsFade > .01;
+          item.position.set(sign * (mix(3.8, 1.14 * spacing, g) + chairWalkAway * 1.45), 0, mix(-2.2, -.71 * spacing, g) + chairWalkAway * .45);
           item.rotation.y = mix(sign * mix(.25, .92, g), Math.atan2(-item.position.x, -item.position.z), inward);
           item.scale.setScalar(mix(.58, .86, g));
         }
 
         const ringDraw = Math.round(ease((group - .04) / .88) * circleSegments) * 6;
-        circle.visible = ringDraw > 0;
+        circle.visible = ringDraw > 0 && chairsFade > .01;
         circle.geometry.setDrawRange(0, ringDraw);
         circle.scale.setScalar(spacing);
-        const ringAlpha = group * mix(.30, .54, handoff) * (1 - ease(atelier * 1.35));
+        const ringAlpha = group * mix(.30, .54, handoff) * chairsFade;
         circle.material.opacity = ringAlpha;
 
         floorUniforms.uTime.value = now * .001;
         floorUniforms.uRingRadius.value = 1.70 * spacing;
         floorUniforms.uRingOpacity.value = ringAlpha;
         floorUniforms.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
-        floorUniforms.uFade.value = (1 - ease(atelier * 1.1)) * introEase;
+        floorUniforms.uFade.value = chairsFade;
         [lead, left, right].forEach((item, index) => {
           floorUniforms.uChairs.value[index].set(item.position.x, item.position.z, item.scale.x, item.visible ? 1 : 0);
         });
 
         beamUniforms.uTime.value = now * .001;
-        beamUniforms.uOpacity.value = mix(.22, .12, group) * (1 - ease(atelier * 1.4)) * (mobile ? .7 : 1);
+        beamUniforms.uOpacity.value = mix(.22, .12, group) * chairsFade * (mobile ? .7 : 1);
         sunBeam.visible = beamUniforms.uOpacity.value > .004;
 
-        const moteOpacity = .38 * introEase * (1 - atelier) * (1 - reading * .35);
+        const moteOpacity = .38 * (1 - atelier) * (1 - reading * .35);
         motes.visible = moteOpacity > .01;
         if (motes.visible) {
           moteMaterial.opacity = moteOpacity;
@@ -1319,18 +1424,18 @@
           );
           const minDist = (halfWorld * (width / (2 * safeHalfPx))) / (tanHalfFov * aspect);
           const targetZoom = Math.sqrt(Math.max(0, minDist * minDist - Math.pow(heightAt - .95, 2)));
-          baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, group * (1 - atelier * .7)));
+          baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, group * (1 - chairWalkAway)));
         }
 
         camera.position.set(
-          pointerX * .045 * depthWeight + mix(0, .55, atelier),
+          pointerX * .045 * depthWeight + mix(0, .55, chairWalkAway),
           heightAt + introHeightOffset - pointerY * .032 * depthWeight + breath * .014 * depthWeight,
-          baseZoom + introZoomOffset - atelier * 1.15
+          baseZoom + introZoomOffset - chairWalkAway * 1.4
         );
         camera.lookAt(
-          mobile ? 0 : mix(-.08, .35, atelier),
-          mix(mix(1.11, .96, group), .82, atelier),
-          mix(-.08, -.28, atelier)
+          mobile ? 0 : mix(-.08, .35, chairWalkAway),
+          mix(mix(1.11, .96, group), .82, chairWalkAway),
+          mix(-.08, -.28, chairWalkAway)
         );
         camera.setViewOffset(width, height, -(targetX - width * .5), -(targetY - height * .5), width, height);
 
@@ -1340,7 +1445,7 @@
         renderer.clear();
       }
 
-      if (editorialReady && atelier > .001) {
+      if (editorialReady && atelier > .14) {
         editorialUniforms.uTime.value = now * .001;
         editorialUniforms.uAtelierReveal.value = atelier;
         editorialUniforms.uStudy.value = study;
@@ -1350,7 +1455,7 @@
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
 
-        pollenMat.opacity = .36 * ease((atelier - .18) / .52);
+        pollenMat.opacity = .36 * ease((atelier - .28) / .45);
         const pAttr = pollenGeo.attributes.position;
         const wt = now * .00075;
         for (let i = 0; i < pollenCount; i++) {
@@ -1362,6 +1467,8 @@
 
         renderer.render(editorialScene, orthoCamera);
       }
+
+      if (!stageReady) releaseStageCurtain();
     };
 
     canvas.addEventListener('webglcontextlost', event => {
@@ -1371,7 +1478,6 @@
     });
   }
 
-  // Track opened accordion in Do poczytania to shift warm sunlight onto open journal
   function syncStudyFocus() {
     const openIndex = studyDetails.findIndex(el => el.open);
     targetStudyFocus = openIndex >= 0 ? openIndex + 1 : 0;
@@ -1380,6 +1486,17 @@
   for (const el of studyDetails) {
     el.addEventListener('toggle', syncStudyFocus);
   }
+
+  for (const [link] of links) {
+    link.addEventListener('pointerenter', () => {
+      hoveredNavLink = link;
+      updateNavSlider(link);
+    });
+  }
+  navCapsule?.addEventListener('pointerleave', () => {
+    hoveredNavLink = null;
+    updateNavSlider(activeNavLink);
+  });
 
   root.classList.add('js');
   toggle.addEventListener('click', () => {

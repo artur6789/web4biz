@@ -3,6 +3,8 @@ const {
 } = window.DalejCalendar;
 const calendarData = window.DALEJ_EVENTS;
 const calendarBox = document.querySelector('.calendar');
+const filtersBox = calendarBox.querySelector('.filters');
+const filterSlider = filtersBox.querySelector('.filter-slider');
 const list = document.querySelector('#event-list');
 const monthLabel = document.querySelector('#month-label');
 const empty = document.querySelector('#calendar-empty');
@@ -37,6 +39,16 @@ function calendarIcon() {
   p1.setAttribute('d', 'M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4');
   svg.append(rect, p1);
   return svg;
+}
+
+function syncFilterSlider() {
+  if (!filterSlider) return;
+  const activeButton = filters.find(btn => btn.dataset.category === category);
+  if (!activeButton || activeButton.offsetWidth === 0) return;
+  filterSlider.style.transform = `translate3d(${activeButton.offsetLeft}px, ${activeButton.offsetTop}px, 0)`;
+  filterSlider.style.width = `${activeButton.offsetWidth}px`;
+  filterSlider.style.height = `${activeButton.offsetHeight}px`;
+  filtersBox.classList.add('has-slider');
 }
 
 function itemElement(event, index) {
@@ -118,6 +130,7 @@ function renderCalendar() {
     const badge = button.querySelector('.filter-count');
     if (badge) badge.textContent = String(counts[key] ?? 0);
   });
+  requestAnimationFrame(syncFilterSlider);
 }
 
 function updateCalendar() {
@@ -128,11 +141,15 @@ function updateCalendar() {
     return;
   }
   if ('startViewTransition' in Element.prototype && calendarBox) {
-    calendarBox.startViewTransition(renderCalendar).ready.catch(() => {});
+    const t = calendarBox.startViewTransition(renderCalendar);
+    t.ready.catch(() => {});
+    t.finished.then(syncFilterSlider).catch(() => {});
     return;
   }
   if (document.startViewTransition) {
-    document.startViewTransition(renderCalendar).ready.catch(() => {});
+    const t = document.startViewTransition(renderCalendar);
+    t.ready.catch(() => {});
+    t.finished.then(syncFilterSlider).catch(() => {});
     return;
   }
   renderCalendar();
@@ -164,5 +181,15 @@ document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('
   }
   updateCalendar();
 }));
+if ('ResizeObserver' in window && filtersBox) {
+  let rf = 0;
+  new ResizeObserver(() => {
+    if (rf) return;
+    rf = requestAnimationFrame(() => {
+      rf = 0;
+      syncFilterSlider();
+    });
+  }).observe(filtersBox);
+}
 if (calendarData?.demo === false) document.querySelector('#calendar-note').hidden = true;
 renderCalendar();
