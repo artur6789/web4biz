@@ -73,6 +73,11 @@
   let pointerInteractive = false;
   let targetStudyFocus = 0;
   let studyFocus = 0;
+  let calendarMood = root.dataset.calendarKind || 'all';
+  let moodTone = [72, 52, 41];
+  let moodTargetTone = [72, 52, 41];
+  let moodOrbit = 0;
+  let moodTargetOrbit = 0;
   let introStart = targetScroll > 40 ? -1 : 0;
   const introDuration = 950;
   let layout = null;
@@ -81,6 +86,13 @@
   let lastChapterCode = '';
   let activeNavLink = null;
   let hoveredNavLink = null;
+
+  const calendarMoods = {
+    all: { tone: [72, 52, 41], orbit: 0 },
+    meeting: { tone: [84, 58, 43], orbit: -.06 },
+    workshop: { tone: [94, 59, 36], orbit: .12 },
+    trip: { tone: [46, 62, 47], orbit: -.16 },
+  };
 
   const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, x: .735, y: .49, tone: [42, 32, 27] };
   const workshopView = { orbit: .74, height: 2.08, zoom: 3.65, spacing: 1.72, x: .73, y: .50, tone: [30, 21, 18], atelier: 1 };
@@ -109,6 +121,16 @@
     const t = clamp(value);
     return t * t * t * (t * (t * 6 - 15) + 10);
   }
+
+  function applyCalendarMood(kind) {
+    calendarMood = Object.hasOwn(calendarMoods, kind) ? kind : 'all';
+    const next = calendarMoods[calendarMood];
+    moodTargetTone = next.tone;
+    moodTargetOrbit = next.orbit;
+    schedule(false);
+  }
+  applyCalendarMood(calendarMood);
+  window.addEventListener('dalej:calendar', event => applyCalendarMood(event.detail?.category));
 
   function updateNavSlider(target) {
     if (!navCapsule || !navSlider || !layout) return;
@@ -242,7 +264,7 @@
 
   function viewAt(scrollY, m) {
     const { screenHeight, headerHeight, scrollMax, sectionMetrics } = m;
-    let pose = gather;
+    let pose = { ...gather, moodWeight: 0 };
     const focus = headerHeight + (screenHeight - headerHeight) * .32;
     const baseTransition = Math.min(340, screenHeight * .34);
     const remaining = scrollMax - scrollY;
@@ -264,18 +286,22 @@
         progress = ease((focus + baseTransition - top) / (baseTransition * 2));
       }
       if (progress === 0) break;
-      const next = views[scene];
+      const baseNext = views[scene];
+      const calActive = scene === 'calendar';
+      const targetTone = calActive ? moodTone : baseNext.tone;
+      const targetOrbit = calActive ? baseNext.orbit + moodOrbit : baseNext.orbit;
       pose = {
-        orbit: mix(pose.orbit, next.orbit, progress),
-        height: mix(pose.height, next.height, progress),
-        zoom: mix(pose.zoom, next.zoom, progress),
-        spacing: mix(pose.spacing, next.spacing, progress),
-        x: mix(pose.x, next.x, progress),
-        y: mix(pose.y, next.y, progress),
-        tone: colorAt(pose.tone, next.tone, progress),
-        atelier: mix(pose.atelier ?? 0, next.atelier ?? 0, progress),
-        study: mix(pose.study ?? 0, next.study ?? 0, progress),
-        travel: mix(pose.travel ?? 0, next.travel ?? 0, progress),
+        orbit: mix(pose.orbit, targetOrbit, progress),
+        height: mix(pose.height, baseNext.height, progress),
+        zoom: mix(pose.zoom, baseNext.zoom, progress),
+        spacing: mix(pose.spacing, baseNext.spacing, progress),
+        x: mix(pose.x, baseNext.x, progress),
+        y: mix(pose.y, baseNext.y, progress),
+        tone: colorAt(pose.tone, targetTone, progress),
+        atelier: mix(pose.atelier ?? 0, baseNext.atelier ?? 0, progress),
+        study: mix(pose.study ?? 0, baseNext.study ?? 0, progress),
+        travel: mix(pose.travel ?? 0, baseNext.travel ?? 0, progress),
+        moodWeight: mix(pose.moodWeight ?? 0, calActive ? 1 : 0, progress),
       };
       if (progress < 1) break;
     }
@@ -365,6 +391,8 @@
       pointerX = targetPointerX;
       pointerY = targetPointerY;
       studyFocus = targetStudyFocus;
+      moodTone = [...moodTargetTone];
+      moodOrbit = moodTargetOrbit;
       lastTime = now;
     } else {
       dt = lastTime ? Math.min(.05, (now - lastTime) / 1000) : 1 / 60;
@@ -382,6 +410,10 @@
       const studyAlpha = 1 - Math.exp(-5 * dt);
       studyFocus += (targetStudyFocus - studyFocus) * studyAlpha;
       if (Math.abs(targetStudyFocus - studyFocus) <= .002) studyFocus = targetStudyFocus;
+
+      const moodAlpha = 1 - Math.exp(-4.5 * dt);
+      moodTone = colorAt(moodTone, moodTargetTone, moodAlpha);
+      moodOrbit = mix(moodOrbit, moodTargetOrbit, moodAlpha);
 
       if (cursorAura && finePointer.matches && pointerInside && m.screenWidth >= 960) {
         if (auraX < -500) {
@@ -516,9 +548,10 @@
     const settlingIntro = introProgress < 1;
     const settlingPointer = Math.abs(targetPointerX - pointerX) > .001 || Math.abs(targetPointerY - pointerY) > .001;
     const settlingStudy = Math.abs(targetStudyFocus - studyFocus) > .002;
+    const settlingMood = Math.abs(moodOrbit - moodTargetOrbit) > .001 || Math.abs(moodTone[0] - moodTargetTone[0]) > .15;
     const liveScene = active && !document.hidden && (Boolean(renderModel) || (finePointer.matches && pointerInside));
 
-    if (settlingScroll || settlingIntro || settlingPointer || settlingStudy || liveScene) {
+    if (settlingScroll || settlingIntro || settlingPointer || settlingStudy || settlingMood || liveScene) {
       frame = requestAnimationFrame(draw);
     } else {
       frame = null;
@@ -561,6 +594,224 @@
     }
     measureLayout();
     schedule(true);
+  }
+
+  // Vector Bezier calligraphy curves + stroke-time encoder for authentic fountain pen script
+  function buildCalligraphyAssets(renderer) {
+    const glyphs = {
+      'C': { adv: 1.02, strokes: [
+        [[0.90,1.28], [0.64,1.58, 0.22,1.34, 0.14,0.68], [0.06,0.10, 0.36,-0.08, 0.86,0.22]]
+      ]},
+      'c': { adv: 0.64, strokes: [
+        [[0.02,0.14], [0.18,0.44, 0.34,0.86, 0.56,0.90], [0.46,0.96, 0.18,0.92, 0.13,0.42], [0.10,0.02, 0.36,-0.04, 0.66,0.20]]
+      ]},
+      'o': { adv: 0.68, strokes: [
+        [[0.02,0.16], [0.16,0.46, 0.24,0.88, 0.48,0.90], [0.22,0.94, 0.10,0.64, 0.12,0.22], [0.15,-0.05, 0.50,-0.02, 0.55,0.48], [0.58,0.82, 0.38,0.92, 0.29,0.74], [0.35,0.50, 0.56,0.54, 0.70,0.58]]
+      ]},
+      'h': { adv: 0.72, strokes: [
+        [[0.00,0.12], [0.16,0.48, 0.42,1.35, 0.34,1.62], [0.24,1.68, 0.14,1.10, 0.08,0.02], [0.14,0.48, 0.38,0.96, 0.52,0.84], [0.56,0.60, 0.44,0.06, 0.62,0.02], [0.68,0.02, 0.74,0.14, 0.76,0.20]]
+      ]},
+      'e': { adv: 0.62, strokes: [
+        [[0.02,0.14], [0.28,0.34, 0.52,0.58, 0.46,0.86], [0.40,0.98, 0.16,0.86, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.64,0.20]]
+      ]},
+      'ę': { adv: 0.64, strokes: [
+        [[0.02,0.14], [0.28,0.34, 0.52,0.58, 0.46,0.86], [0.40,0.98, 0.16,0.86, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.64,0.20]],
+        [[0.44,0.02], [0.30,-0.16, 0.38,-0.38, 0.56,-0.30]]
+      ]},
+      'z': { adv: 0.66, strokes: [
+        [[0.06,0.66], [0.22,0.94, 0.42,0.92, 0.54,0.86], [0.40,0.52, 0.22,0.18, 0.10,0.02], [0.28,-0.06, 0.48,0.02, 0.68,0.20]]
+      ]},
+      'a': { adv: 0.74, strokes: [
+        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.54,0.46], [0.58,0.72, 0.56,0.92, 0.54,0.88], [0.50,0.50, 0.48,0.04, 0.64,0.02], [0.70,0.02, 0.74,0.14, 0.76,0.20]]
+      ]},
+      'b': { adv: 0.72, strokes: [
+        [[0.02,0.12], [0.20,0.52, 0.44,1.38, 0.34,1.62], [0.24,1.66, 0.14,1.04, 0.12,0.22], [0.14,-0.04, 0.52,-0.02, 0.58,0.44], [0.60,0.78, 0.36,0.88, 0.30,0.68], [0.38,0.46, 0.58,0.50, 0.74,0.56]]
+      ]},
+      'r': { adv: 0.64, strokes: [
+        [[0.02,0.44], [0.14,0.64, 0.20,0.84, 0.22,0.92], [0.34,0.82, 0.46,0.82, 0.54,0.88], [0.44,0.54, 0.38,0.08, 0.52,0.02], [0.60,0.00, 0.66,0.14, 0.68,0.20]]
+      ]},
+      'ć': { adv: 0.66, strokes: [
+        [[0.02,0.12], [0.16,0.42, 0.32,0.88, 0.56,0.92], [0.48,0.98, 0.16,0.94, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.66,0.20]],
+        [[0.34,1.22], [0.46,1.34, 0.56,1.46, 0.62,1.52]]
+      ]},
+      's': { adv: 0.62, strokes: [
+        [[0.02,0.14], [0.18,0.42, 0.38,0.78, 0.44,0.90], [0.50,0.72, 0.54,0.30, 0.44,0.06], [0.36,-0.04, 0.18,-0.04, 0.15,0.12], [0.24,0.14, 0.46,0.12, 0.64,0.20]]
+      ]},
+      'ą': { adv: 0.74, strokes: [
+        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.54,0.46], [0.58,0.72, 0.56,0.92, 0.54,0.88], [0.50,0.50, 0.48,0.04, 0.64,0.02], [0.70,0.02, 0.74,0.14, 0.76,0.20]],
+        [[0.56,0.02], [0.44,-0.16, 0.50,-0.38, 0.66,-0.30]]
+      ]},
+      '?': { adv: 0.65, strokes: [
+        [[0.16,1.18], [0.20,1.58, 0.68,1.58, 0.64,1.14], [0.60,0.80, 0.34,0.72, 0.34,0.40]],
+        [[0.33,0.10], [0.34,0.04, 0.35,0.00, 0.36,0.04]]
+      ]},
+      ' ': { adv: 0.42, strokes: [] }
+    };
+
+    function cubicPt(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      return [
+        mt*mt*mt*p0[0] + 3*mt*mt*t*p1[0] + 3*mt*t*t*p2[0] + t*t*t*p3[0],
+        mt*mt*mt*p0[1] + 3*mt*mt*t*p1[1] + 3*mt*t*t*p2[1] + t*t*t*p3[1],
+      ];
+    }
+
+    function layoutLine(text, startX, baseY, scale) {
+      const pts = [];
+      let cursorX = startX;
+      const slant = .21;
+      for (const ch of text) {
+        const g = glyphs[ch] || glyphs[' '];
+        for (const stroke of g.strokes) {
+          let cur = stroke[0];
+          const segPts = [];
+          for (let i = 1; i < stroke.length; i++) {
+            const s = stroke[i];
+            const p1 = [s[0], s[1]], p2 = [s[2], s[3]], p3 = [s[4], s[5]];
+            const steps = 18;
+            for (let step = 0; step <= steps; step++) {
+              const [gx, gy] = cubicPt(cur, p1, p2, p3, step / steps);
+              const wx = cursorX + (gx + gy * slant) * scale;
+              const wy = baseY - gy * scale + Math.sin(wx * .014) * 2.5;
+              segPts.push([wx, wy]);
+            }
+            cur = p3;
+          }
+          pts.push(segPts);
+        }
+        cursorX += g.adv * scale;
+      }
+      return pts;
+    }
+
+    const line1 = layoutLine('Co chcę zabrać', 135, 224, 62);
+    const line2 = layoutLine('ze sobą?', 272, 358, 62);
+    const flourish = [Array.from({ length: 36 }, (_, i) => cubicPt([240, 416], [380, 394], [580, 390], [768, 406], i / 35))];
+    const strokes = [...line1, ...line2, ...flourish];
+
+    const segs = [];
+    let totalLen = 0;
+    for (const stroke of strokes) {
+      for (let i = 1; i < stroke.length; i++) {
+        const [x0, y0] = stroke[i - 1];
+        const [x1, y1] = stroke[i];
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const len = Math.max(.01, Math.hypot(dx, dy));
+        const downWeight = Math.max(0, dy / len);
+        const startLen = totalLen;
+        totalLen += len;
+        segs.push({ x0, y0, x1, y1, width: 2.7 + downWeight * 3.3, startLen, endLen: totalLen, angle: Math.atan2(dy, dx) });
+      }
+    }
+
+    // Main 1024x1024 texture: top 580px holds main cursive reflection, bottom 3 bands hold right-page margin notes
+    const W = 1024, H = 1024;
+    const noteCanvas = document.createElement('canvas');
+    noteCanvas.width = W;
+    noteCanvas.height = H;
+    const nCtx = noteCanvas.getContext('2d');
+    nCtx.strokeStyle = '#24140e';
+    nCtx.lineCap = 'round';
+    nCtx.lineJoin = 'round';
+
+    const progW = 512, progH = 300;
+    const progCanvas = document.createElement('canvas');
+    progCanvas.width = progW;
+    progCanvas.height = progH;
+    const pCtx = progCanvas.getContext('2d');
+    pCtx.fillStyle = '#000';
+    pCtx.fillRect(0, 0, progW, progH);
+    pCtx.lineCap = 'round';
+    pCtx.lineJoin = 'round';
+
+    for (const seg of segs) {
+      nCtx.lineWidth = seg.width;
+      nCtx.beginPath();
+      nCtx.moveTo(seg.x0, seg.y0);
+      nCtx.lineTo(seg.x1, seg.y1);
+      nCtx.stroke();
+
+      const tVal = seg.endLen / Math.max(1, totalLen);
+      const vByte = Math.round(10 + 242 * tVal);
+      pCtx.strokeStyle = `rgb(${vByte},${vByte},${vByte})`;
+      pCtx.lineWidth = seg.width * .5 + 8;
+      pCtx.beginPath();
+      pCtx.moveTo(seg.x0 * .5, seg.y0 * .5);
+      pCtx.lineTo(seg.x1 * .5, seg.y1 * .5);
+      pCtx.stroke();
+    }
+
+    const noteTex = new THREE.CanvasTexture(noteCanvas);
+    noteTex.colorSpace = THREE.SRGBColorSpace;
+    noteTex.minFilter = THREE.LinearFilter;
+    noteTex.magFilter = THREE.LinearFilter;
+    noteTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    const progTex = new THREE.CanvasTexture(progCanvas);
+    progTex.minFilter = THREE.LinearFilter;
+    progTex.magFilter = THREE.LinearFilter;
+    progTex.generateMipmaps = false;
+    progTex.needsUpdate = true;
+
+    function paintMarginBands() {
+      const bandTops = [580, 728, 876];
+      const cues = [
+        ['• jedno zdanie', '  na podobną chwilę'],
+        ['• „Dziś mogę', '  przez kwadrans”'],
+        ['• konkretna prośba', '  ułatwia odpowiedź'],
+      ];
+      nCtx.clearRect(0, 580, W, H - 580);
+      nCtx.save();
+      nCtx.fillStyle = '#2b1912';
+      nCtx.font = 'italic 40px "Instrument Serif", Georgia, serif';
+      nCtx.textAlign = 'left';
+      nCtx.textBaseline = 'middle';
+      cues.forEach(([l1, l2], idx) => {
+        const y0 = bandTops[idx];
+        nCtx.fillText(l1, 20, y0 + 44);
+        nCtx.fillText(l2, 20, y0 + 96);
+        nCtx.strokeStyle = 'rgba(54, 32, 22, 0.45)';
+        nCtx.lineWidth = 2;
+        nCtx.beginPath();
+        nCtx.moveTo(16, y0 + 124);
+        nCtx.quadraticCurveTo(200, y0 + 116, 380, y0 + 126);
+        nCtx.stroke();
+      });
+      nCtx.restore();
+      noteTex.needsUpdate = true;
+    }
+    paintMarginBands();
+    document.fonts?.ready.then(paintMarginBands);
+
+    // Precompute 160-entry LUT so pen nib glides accurately along every handwritten segment
+    const lutCount = 160;
+    const lut = Array.from({ length: lutCount }, (_, i) => {
+      const dTarget = (i / (lutCount - 1)) * totalLen;
+      const seg = segs.find(s => dTarget <= s.endLen) || segs[segs.length - 1];
+      const localT = clamp((dTarget - seg.startLen) / Math.max(.001, seg.endLen - seg.startLen));
+      const px = mix(seg.x0, seg.x1, localT);
+      const py = mix(seg.y0, seg.y1, localT);
+      return {
+        tu: px / 1024,
+        tv: 1 - py / 580,
+        slope: Math.sin(seg.angle) * .05,
+      };
+    });
+
+    function penSample(progress) {
+      const idxF = clamp(progress) * (lutCount - 1);
+      const i0 = Math.floor(idxF);
+      const i1 = Math.min(lutCount - 1, i0 + 1);
+      const f = idxF - i0;
+      return {
+        tu: mix(lut[i0].tu, lut[i1].tu, f),
+        tv: mix(lut[i0].tv, lut[i1].tv, f),
+        slope: mix(lut[i0].slope, lut[i1].slope, f),
+      };
+    }
+
+    return { noteTex, progTex, penSample };
   }
 
   function initModel() {
@@ -611,13 +862,13 @@
     rim.position.set(-5.2, 3.2, -3);
     scene.add(new THREE.HemisphereLight('#fff0dd', '#543022', 1.38), key, rim);
 
-    function texture(width, height, paint) {
+    function texture(width, height, paint, isColor = true) {
       const surface = document.createElement('canvas');
       surface.width = width;
       surface.height = height;
       paint(surface.getContext('2d'), width, height);
       const result = new THREE.CanvasTexture(surface);
-      result.colorSpace = THREE.SRGBColorSpace;
+      if (isColor) result.colorSpace = THREE.SRGBColorSpace;
       result.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       return result;
     }
@@ -649,6 +900,24 @@
         }
       }
     });
+    const weaveBump = texture(512, 512, (ctx, width, height) => {
+      ctx.fillStyle = '#505050';
+      ctx.fillRect(0, 0, width, height);
+      const spacing = 12;
+      ctx.fillStyle = '#dcdcdc';
+      for (let x = 1; x < width; x += spacing) ctx.fillRect(x, 0, 3, height);
+      for (let y = 2; y < height; y += spacing) ctx.fillRect(0, y, width, 3);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#b4b4b4';
+      for (const sign of [-1, 1]) {
+        for (let x = -width; x < width * 2; x += spacing) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + height * sign, height);
+          ctx.stroke();
+        }
+      }
+    }, false);
     const moteMap = texture(64, 64, (ctx, size) => {
       const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       gradient.addColorStop(0, '#fff7e6ff');
@@ -672,44 +941,78 @@
         ctx.stroke();
       }
     });
+    const woodBump = texture(256, 512, (ctx, width, height) => {
+      ctx.fillStyle = '#888888';
+      ctx.fillRect(0, 0, width, height);
+      ctx.lineWidth = 1.3;
+      for (let index = 0; index < 210; index++) {
+        const x = (index * 47) % width;
+        const waviness = 1.4 + (index % 7) * .45;
+        ctx.strokeStyle = index % 3 === 0 ? '#c2c2c2' : '#424242';
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 8) {
+          ctx.lineTo(x + Math.sin(y / 42 + index) * waviness, y);
+        }
+        ctx.stroke();
+      }
+    }, false);
+    const woodRough = texture(256, 512, (ctx, width, height) => {
+      ctx.fillStyle = '#909090';
+      ctx.fillRect(0, 0, width, height);
+      ctx.lineWidth = 2;
+      for (let index = 0; index < 140; index++) {
+        const x = (index * 53) % width;
+        ctx.strokeStyle = index % 2 === 0 ? '#a8a8a8' : '#707070';
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 10) {
+          ctx.lineTo(x + Math.sin(y / 38 + index) * 1.5, y);
+        }
+        ctx.stroke();
+      }
+    }, false);
 
-    // Crisp handwritten journal prompt integrated directly onto left page paper
-    const noteCanvas = document.createElement('canvas');
-    noteCanvas.width = 1024;
-    noteCanvas.height = 640;
-    const noteTex = new THREE.CanvasTexture(noteCanvas);
-    noteTex.colorSpace = THREE.SRGBColorSpace;
-    noteTex.minFilter = THREE.LinearFilter;
-    noteTex.magFilter = THREE.LinearFilter;
-    noteTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-
-    function paintNoteInk() {
-      const ctx = noteCanvas.getContext('2d');
-      ctx.clearRect(0, 0, noteCanvas.width, noteCanvas.height);
-      ctx.save();
-      ctx.fillStyle = '#24140e';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = 'italic 102px "Instrument Serif", Georgia, serif';
-      ctx.shadowColor = 'rgba(36, 20, 14, 0.28)';
-      ctx.shadowBlur = 1.5;
-      ctx.fillText('Co chcę zabrać', 512, 232);
-      ctx.fillText('ze sobą?', 512, 344);
-      ctx.strokeStyle = 'rgba(54, 32, 22, 0.72)';
-      ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      ctx.moveTo(300, 424);
-      ctx.quadraticCurveTo(512, 412, 724, 428);
-      ctx.stroke();
-      ctx.restore();
-      noteTex.needsUpdate = true;
+    // Unifies chair wood & rattan with projected window tree-leaf dapple shadows matching the floor
+    const chairShaderShared = {
+      uTime: { value: 0 },
+      uSunStrength: { value: 1 },
+      uMoodTint: { value: new THREE.Vector3(1, 1, 1) },
+    };
+    function applyChairWindowLight(mat) {
+      mat.onBeforeCompile = shader => {
+        shader.uniforms.uChairTime = chairShaderShared.uTime;
+        shader.uniforms.uChairSun = chairShaderShared.uSunStrength;
+        shader.uniforms.uChairMood = chairShaderShared.uMoodTint;
+        shader.vertexShader = 'varying vec3 vChairWorldPos;\n' + shader.vertexShader.replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\n  vChairWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+        );
+        shader.fragmentShader = 'uniform float uChairTime;\nuniform float uChairSun;\nuniform vec3 uChairMood;\nvarying vec3 vChairWorldPos;\n' + shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `#include <opaque_fragment>
+          vec2 cw = vec2(vChairWorldPos.x * 0.88 - vChairWorldPos.z * 0.40, vChairWorldPos.y * 0.95 - vChairWorldPos.x * 0.25);
+          float cLeaf = 0.5 + 0.5 * sin(cw.x * 3.4 + uChairTime * 0.35) * cos(cw.y * 3.1 - uChairTime * 0.24);
+          float dappleMod = mix(0.84, 1.14, smoothstep(0.28, 0.78, cLeaf) * clamp(uChairSun, 0.5, 1.2));
+          gl_FragColor.rgb *= dappleMod * uChairMood;`
+        );
+      };
+      return mat;
     }
-    paintNoteInk();
-    document.fonts?.ready.then(paintNoteInk);
 
-    const walnut = new THREE.MeshStandardMaterial({ color: '#62321d', roughness: .40, envMapIntensity: .84, map: grain });
-    const edge = new THREE.MeshStandardMaterial({ color: '#795138', roughness: .46, envMapIntensity: .76, map: grain });
-    const wicker = new THREE.MeshStandardMaterial({ color: '#d1b18b', roughness: .77, envMapIntensity: .58, map: canvasWeave, side: THREE.DoubleSide });
+    const walnut = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#62321d', roughness: .42, envMapIntensity: .84,
+      map: grain, bumpMap: woodBump, bumpScale: .018, roughnessMap: woodRough,
+    }));
+    const edge = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#795138', roughness: .48, envMapIntensity: .76,
+      map: grain, bumpMap: woodBump, bumpScale: .014, roughnessMap: woodRough,
+    }));
+    const wicker = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#d1b18b', roughness: .78, envMapIntensity: .56,
+      map: canvasWeave, bumpMap: weaveBump, bumpScale: .022, side: THREE.DoubleSide,
+    }));
+    const rivetMat = new THREE.MeshStandardMaterial({
+      color: '#9c7852', metalness: .65, roughness: .35, envMapIntensity: .9,
+    });
     const front = new THREE.Group();
     scene.add(front);
 
@@ -721,6 +1024,7 @@
       uRingOpacity: { value: 0 },
       uSunStrength: { value: 1 },
       uFade: { value: 1 },
+      uMoodTint: { value: new THREE.Vector3(1, 1, 1) },
     };
     const floorMaterial = new THREE.ShaderMaterial({
       uniforms: floorUniforms,
@@ -742,6 +1046,7 @@
         uniform float uRingOpacity;
         uniform float uSunStrength;
         uniform float uFade;
+        uniform vec3 uMoodTint;
         varying vec3 vWorld;
 
         float hash(vec2 p) {
@@ -788,7 +1093,7 @@
           float dapple = fbm(winCoord * 1.55 + vec2(leafShift, -leafShift * 0.6));
           float sunMask = paneX * paneZ * mullionX * smoothstep(0.32, 0.68, dapple) * uSunStrength;
 
-          vec3 col = woodBase + vec3(0.34, 0.21, 0.11) * sunMask * 0.58;
+          vec3 col = woodBase + vec3(0.34, 0.21, 0.11) * sunMask * 0.58 * uMoodTint;
 
           float ringDist = abs(length(p - vec2(0.0, -0.19)) - uRingRadius);
           float ringGlow = smoothstep(0.45, 0.0, ringDist) * uRingOpacity;
@@ -867,6 +1172,7 @@
       return item;
     }
 
+    const rivetGeo = new THREE.SphereGeometry(.016, 10, 8);
     function chair() {
       const item = new THREE.Group();
       const seat = mesh(item, new THREE.CylinderGeometry(.56, .55, .096, 56), walnut, 0, 1, .035);
@@ -880,6 +1186,10 @@
         tube(item, [[sign * .426, .027, .435], [sign * .405, .45, .405], [sign * .36, 1.004, .36]], .048, walnut);
         tube(item, [[sign * .465, .027, -.458], [sign * .388, .59, -.353], [sign * .37, 1.02, -.34], [sign * .386, 1.43, -.455], [sign * .434, 1.68, -.518]], .052, walnut);
         tube(item, [[sign * .484, 1.02, .014], [sign * .423, 1.16, -.22], [sign * .403, 1.37, -.40]], .028, edge);
+        // Brass bentwood bracket rivets
+        mesh(item, rivetGeo, rivetMat, sign * .405, 1.365, -.382);
+        mesh(item, rivetGeo, rivetMat, sign * .426, 1.16, -.198);
+        mesh(item, rivetGeo, rivetMat, sign * .486, 1.02, .035);
       }
       const backCenter = 1.676;
       const backDepth = -.51;
@@ -936,16 +1246,25 @@
     const motes = new THREE.Points(moteGeometry, moteMaterial);
     front.add(motes);
 
+    const calligraphy = buildCalligraphyAssets(renderer);
+
     const editorialScene = new THREE.Scene();
     const orthoCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const editorialUniforms = {
       uWorkshopTex: { value: null },
       uWorkshopDepth: { value: null },
-      uNoteTex: { value: noteTex },
+      uNoteTex: { value: calligraphy.noteTex },
+      uNoteProgTex: { value: calligraphy.progTex },
+      uPenTex: { value: null },
       uTrailTex: { value: null },
       uTrailDepth: { value: null },
       uResolution: { value: new THREE.Vector2(1, 1) },
       uPointer: { value: new THREE.Vector2(0, 0) },
+      uPenUv: { value: new THREE.Vector2(.80, .20) },
+      uPenAngle: { value: 0 },
+      uPenAlpha: { value: 0 },
+      uPenLift: { value: 0 },
+      uInkWrite: { value: 0 },
       uWorkshopAspect: { value: 16 / 9 },
       uTrailAspect: { value: 16 / 9 },
       uTime: { value: 0 },
@@ -974,10 +1293,17 @@
         uniform sampler2D uWorkshopTex;
         uniform sampler2D uWorkshopDepth;
         uniform sampler2D uNoteTex;
+        uniform sampler2D uNoteProgTex;
+        uniform sampler2D uPenTex;
         uniform sampler2D uTrailTex;
         uniform sampler2D uTrailDepth;
         uniform vec2 uResolution;
         uniform vec2 uPointer;
+        uniform vec2 uPenUv;
+        uniform float uPenAngle;
+        uniform float uPenAlpha;
+        uniform float uPenLift;
+        uniform float uInkWrite;
         uniform float uWorkshopAspect;
         uniform float uTrailAspect;
         uniform float uTime;
@@ -1027,6 +1353,17 @@
           return uv;
         }
 
+        vec3 sampleWorkshopDefocus(vec2 uv, float defocus) {
+          vec3 c = texture2D(uWorkshopTex, uv).rgb;
+          if (defocus <= 0.001) return c;
+          float r = defocus * 0.014;
+          vec3 s1 = texture2D(uWorkshopTex, clamp(uv + vec2(r, 0.0), 0.006, 0.994)).rgb;
+          vec3 s2 = texture2D(uWorkshopTex, clamp(uv + vec2(-r, 0.0), 0.006, 0.994)).rgb;
+          vec3 s3 = texture2D(uWorkshopTex, clamp(uv + vec2(0.0, r * 1.4), 0.006, 0.994)).rgb;
+          vec3 s4 = texture2D(uWorkshopTex, clamp(uv + vec2(0.0, -r * 1.4), 0.006, 0.994)).rgb;
+          return mix(c, (c + s1 + s2 + s3 + s4) * 0.2, clamp(defocus * 0.95, 0.0, 1.0));
+        }
+
         vec3 sampleWorkshop(float screenAspect) {
           vec2 focus = mix(vec2(0.47, 0.48), vec2(0.58, 0.34), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uWorkshopAspect, focus);
@@ -1048,25 +1385,49 @@
 
           vec2 parallax = (uPointer * vec2(0.017, 0.011)) * (depth - 0.36);
           vec2 sampleUv = clamp(baseUv - parallax, 0.006, 0.994);
-          vec3 col = texture2D(uWorkshopTex, sampleUv).rgb;
 
-          // Perspective-aligned handwritten calligraphy on left sunlit page ("Co chcę zabrać ze sobą?")
-          if (uStudy > 0.01) {
-            vec2 pBL = vec2(0.506, 0.292);
-            vec2 uVec = vec2(0.118, 0.060);
-            vec2 vUp = vec2(-0.050, 0.142);
-            float det = 0.019756;
+          // Optical rack-focus blur as camera arrives from 3D chairs onto the tabletop
+          float focusDefocus = 1.0 - smoothstep(0.28, 0.86, uAtelierReveal);
+          vec3 col = sampleWorkshopDefocus(sampleUv, focusDefocus);
+
+          // Handwritten vector stroke calligraphy on left page ("Co chcę zabrać / ze sobą?")
+          if (uInkWrite > 0.005) {
+            vec2 pBL = vec2(0.494, 0.278);
+            vec2 uVec = vec2(0.132, 0.068);
+            vec2 vUp = vec2(-0.058, 0.160);
+            float det = 0.025064;
             vec2 d = sampleUv - pBL;
             float tu = (d.x * vUp.y - d.y * vUp.x) / det;
             float tv = (-d.x * uVec.y + d.y * uVec.x) / det;
             if (tu >= 0.0 && tu <= 1.0 && tv >= 0.0 && tv <= 1.0) {
               float spineBend = 0.055 * pow(max(0.0, tu - 0.55), 1.8);
-              vec4 ink = texture2D(uNoteTex, vec2(tu, clamp(tv + spineBend, 0.0, 1.0)));
-              float writeProg = smoothstep(0.10, 0.72, uStudy);
-              float strokeCoord = tu * 0.65 + (1.0 - tv) * 0.35;
-              float inkReveal = 1.0 - smoothstep(writeProg * 1.18 - 0.16, writeProg * 1.18 + 0.02, strokeCoord);
-              float inkAlpha = ink.a * inkReveal * (1.0 - smoothstep(0.42, 0.88, uForestReveal));
-              col = mix(col, col * vec3(0.20, 0.13, 0.09), inkAlpha * 0.95);
+              float tvB = clamp(tv + spineBend, 0.0, 1.0);
+              float texV = mix(0.4336, 1.0, tvB);
+              vec4 ink = texture2D(uNoteTex, vec2(tu, texV));
+              float traceT = texture2D(uNoteProgTex, vec2(tu, tvB)).r;
+              float strokeReveal = smoothstep(traceT - 0.022, traceT + 0.008, uInkWrite) * step(0.01, traceT);
+              float inkAlpha = ink.a * strokeReveal * (1.0 - smoothstep(0.42, 0.88, uForestReveal));
+              col = mix(col, col * vec3(0.20, 0.13, 0.09), inkAlpha * 0.96);
+            }
+          }
+
+          // Right-page handwritten margin annotation synced to active accordion in Do poczytania
+          if (uStudy > 0.25 && uStudyFocus > 0.02) {
+            vec2 rBL = vec2(0.648, 0.356);
+            vec2 rU = vec2(0.160, 0.051);
+            vec2 rV = vec2(-0.036, 0.098);
+            float rDet = 0.017516;
+            vec2 rd = sampleUv - rBL;
+            float rtu = (rd.x * rV.y - rd.y * rV.x) / rDet;
+            float rtv = (-rd.x * rU.y + rd.y * rU.x) / rDet;
+            if (rtu >= 0.0 && rtu <= 1.0 && rtv >= 0.0 && rtv <= 1.0) {
+              float slot = clamp(floor(uStudyFocus - 0.5), 0.0, 2.0);
+              float bandTop = mix(0.4336, 0.1445, slot * 0.5);
+              float bandBot = bandTop - 0.1445;
+              float mV = mix(bandBot, bandTop, rtv);
+              vec4 mInk = texture2D(uNoteTex, vec2(rtu * 0.42, mV));
+              float mStrength = (1.0 - abs(uStudyFocus - 1.0 - slot)) * smoothstep(0.25, 0.65, uStudy) * (1.0 - smoothstep(0.35, 0.78, uForestReveal));
+              col = mix(col, col * vec3(0.24, 0.16, 0.12), mInk.a * clamp(mStrength, 0.0, 1.0) * 0.90);
             }
           }
 
@@ -1074,11 +1435,36 @@
           float dappleWave = 0.5 + 0.5 * sin(uTime * 0.65 + sampleUv.x * 7.0 - sampleUv.y * 5.0 + leafShift * 2.2);
           col += vec3(0.095, 0.064, 0.028) * sunMask * dappleWave * (0.42 + 0.58 * uStudy);
 
+          // Cast shadow + photorealistic brass-nib fountain pen integrated in table photo space
+          if (uPenAlpha > 0.01) {
+            float penScale = mix(0.29, 0.26, uStudy);
+            float ca = cos(uPenAngle);
+            float sa = sin(uPenAngle);
+
+            vec2 shOffset = vec2(-0.014, -0.012) * mix(0.55, 1.45, uPenLift);
+            vec2 sRel = (sampleUv - (uPenUv + shOffset)) * vec2(uWorkshopAspect, 1.0);
+            vec2 sRot = vec2(ca * sRel.x - sa * sRel.y, sa * sRel.x + ca * sRel.y);
+            vec2 sUv = sRot / penScale + vec2(0.1992, 0.1016);
+            if (sUv.x >= 0.0 && sUv.x <= 1.0 && sUv.y >= 0.0 && sUv.y <= 1.0) {
+              float sAlpha = texture2D(uPenTex, sUv).a;
+              col *= 1.0 - sAlpha * uPenAlpha * mix(0.46, 0.28, uPenLift);
+            }
+
+            vec2 pRel = (sampleUv - uPenUv) * vec2(uWorkshopAspect, 1.0);
+            vec2 pRot = vec2(ca * pRel.x - sa * pRel.y, sa * pRel.x + ca * pRel.y);
+            vec2 pUv = pRot / penScale + vec2(0.1992, 0.1016);
+            if (pUv.x >= 0.0 && pUv.x <= 1.0 && pUv.y >= 0.0 && pUv.y <= 1.0) {
+              vec4 pen = texture2D(uPenTex, pUv);
+              vec3 litPen = pen.rgb * (0.86 + 0.18 * sunMask * dappleWave);
+              col = mix(col, litPen, pen.a * uPenAlpha);
+            }
+          }
+
           if (uStudyFocus > 0.02) {
             float pageOffset = (uStudyFocus - 1.0) * 0.08;
-            vec2 bookSpot = mix(vec2(0.62 + pageOffset * 0.5, 0.38), vec2(0.58, 0.66), uMobile);
+            vec2 bookSpot = mix(vec2(0.64 + pageOffset * 0.4, 0.39), vec2(0.58, 0.66), uMobile);
             float bookAura = exp(-dot(vUv - bookSpot, vUv - bookSpot) * 14.0) * uStudy;
-            col += vec3(0.11, 0.075, 0.032) * bookAura;
+            col += vec3(0.10, 0.068, 0.028) * bookAura;
           }
 
           float leftVignette = smoothstep(0.56, 0.14, vUv.x) * (1.0 - uMobile);
@@ -1142,7 +1528,6 @@
             if (uForestReveal >= 0.999) {
               color = forest;
             } else {
-              // Stepped out through the open right journal page: cotton brightness guides the meadow bloom
               float workLum = dot(color, vec3(0.299, 0.587, 0.114));
               float fSmooth = smoothstep(0.0, 1.0, uForestReveal);
               vec2 pageCenter = mix(vec2(0.67, 0.42), vec2(0.56, 0.46), uMobile);
@@ -1156,7 +1541,6 @@
           }
 
           if (uAtelierReveal < 0.999) {
-            // Waits briefly until foreground chairs pan clear, then sweeps open seamlessly with window light
             float sweep = smoothstep(0.26, 0.94, uAtelierReveal);
             float curtainAxis = dot(vUv, normalize(vec2(0.84, 0.42)));
             float sweepPos = mix(1.42, -0.36, sweep);
@@ -1268,9 +1652,13 @@
       });
     }
 
-    async function decodePhotos(workshopSrc, trailSrc) {
+    async function decodePhotos(workshopSrc, trailSrc, penSrc) {
       try {
-        const [wImg, tImg] = await Promise.all([loadSingleImage(workshopSrc), loadSingleImage(trailSrc)]);
+        const [wImg, tImg, pImg] = await Promise.all([
+          loadSingleImage(workshopSrc),
+          loadSingleImage(trailSrc),
+          loadSingleImage(penSrc),
+        ]);
         const wDepth = buildDepthMap(wImg, false);
         const tDepth = buildDepthMap(tImg, true);
 
@@ -1286,6 +1674,12 @@
         tTex.magFilter = THREE.LinearFilter;
         tTex.needsUpdate = true;
 
+        const pTex = new THREE.Texture(pImg);
+        pTex.colorSpace = THREE.SRGBColorSpace;
+        pTex.minFilter = THREE.LinearFilter;
+        pTex.magFilter = THREE.LinearFilter;
+        pTex.needsUpdate = true;
+
         editorialUniforms.uWorkshopTex.value = wTex;
         editorialUniforms.uWorkshopDepth.value = wDepth;
         editorialUniforms.uWorkshopAspect.value = (wImg.naturalWidth || wImg.width || 16) / Math.max(1, wImg.naturalHeight || wImg.height || 9);
@@ -1293,6 +1687,8 @@
         editorialUniforms.uTrailTex.value = tTex;
         editorialUniforms.uTrailDepth.value = tDepth;
         editorialUniforms.uTrailAspect.value = (tImg.naturalWidth || tImg.width || 16) / Math.max(1, tImg.naturalHeight || tImg.height || 9);
+
+        editorialUniforms.uPenTex.value = pTex;
 
         editorialReady = true;
         journey.classList.add('has-editorial');
@@ -1310,13 +1706,15 @@
         script.src = 'assets/scene-photos.js';
         script.onload = () => {
           const data = window.DALEJ_SCENE_DATA;
-          if (data?.workshop && data?.trail) decodePhotos(data.workshop, data.trail);
+          if (data?.workshop && data?.trail) {
+            decodePhotos(data.workshop, data.trail, data.pen || 'assets/pioro.webp');
+          }
         };
         document.head.append(script);
         return;
       }
       const data = window.DALEJ_SCENE_DATA;
-      decodePhotos(data?.workshop || 'assets/warsztat.webp', data?.trail || 'assets/wyjazd.webp');
+      decodePhotos(data?.workshop || 'assets/warsztat.webp', data?.trail || 'assets/wyjazd.webp', data?.pen || 'assets/pioro.webp');
     }
 
     if ('requestIdleCallback' in window) requestIdleCallback(loadEditorialPhotos, { timeout: 1000 });
@@ -1345,9 +1743,17 @@
       const introZoomOffset = mix(.22, 0, introEase) * introDecay;
       const introHeightOffset = mix(.08, 0, introEase) * introDecay;
 
-      // Sweeps chairs outward and dims before workshop table enters so zero ghost overlap remains
       const chairWalkAway = ease(atelier / .52);
       const chairsFade = 1 - ease(atelier / .46);
+
+      const moodW = pose.moodWeight ?? 0;
+      const moodMulR = calendarMood === 'trip' ? .88 : (calendarMood === 'workshop' ? 1.09 : 1.0);
+      const moodMulG = calendarMood === 'trip' ? 1.04 : (calendarMood === 'workshop' ? .98 : 1.0);
+      const moodMulB = calendarMood === 'trip' ? .94 : (calendarMood === 'workshop' ? .86 : 1.0);
+      floorUniforms.uMoodTint.value.set(mix(1, moodMulR, moodW), mix(1, moodMulG, moodW), mix(1, moodMulB, moodW));
+      chairShaderShared.uMoodTint.value.copy(floorUniforms.uMoodTint.value);
+      chairShaderShared.uTime.value = now * .001;
+      chairShaderShared.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
 
       const render3D = !(editorialReady && atelier >= .55);
       if (render3D) {
@@ -1379,7 +1785,7 @@
         floorUniforms.uTime.value = now * .001;
         floorUniforms.uRingRadius.value = 1.70 * spacing;
         floorUniforms.uRingOpacity.value = ringAlpha;
-        floorUniforms.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
+        floorUniforms.uSunStrength.value = chairShaderShared.uSunStrength.value;
         floorUniforms.uFade.value = chairsFade;
         [lead, left, right].forEach((item, index) => {
           floorUniforms.uChairs.value[index].set(item.position.x, item.position.z, item.scale.x, item.visible ? 1 : 0);
@@ -1446,6 +1852,39 @@
       }
 
       if (editorialReady && atelier > .14) {
+        const inkWrite = smoothSmoother((study - .06) / .68);
+        const startUv = [.74, .32];
+        const endUv = [.78, .21];
+        const nibSample = calligraphy.penSample(inkWrite);
+        const pageUvX = .494 + nibSample.tu * .132 + nibSample.tv * -.058;
+        const pageUvY = .278 + nibSample.tu * .068 + nibSample.tv * .160;
+
+        let penU = endUv[0];
+        let penV = endUv[1];
+        let penLift = 0;
+        let penAngle = -.26;
+
+        if (study < .06) {
+          const enterArch = ease(study / .06);
+          penU = mix(startUv[0], pageUvX, enterArch);
+          penV = mix(startUv[1], pageUvY + .035 * Math.sin(Math.PI * enterArch), enterArch);
+          penLift = 1 - .75 * enterArch;
+          penAngle = mix(-.34, .06, enterArch);
+        } else if (inkWrite < 1) {
+          penU = pageUvX;
+          penV = pageUvY;
+          penLift = .25;
+          penAngle = .06 + nibSample.slope;
+        } else {
+          const settle = smoothSmoother((study - .74) / .24);
+          penU = mix(pageUvX, endUv[0], settle);
+          penV = mix(pageUvY, endUv[1], settle) + Math.sin(Math.PI * settle) * .038;
+          penLift = mix(.25, 0, settle) + Math.sin(Math.PI * settle) * .7;
+          penAngle = mix(.06, -.28, settle);
+        }
+
+        const penVis = smoothSmoother((atelier - .42) / .40) * (1 - ease((travel - .12) / .42));
+
         editorialUniforms.uTime.value = now * .001;
         editorialUniforms.uAtelierReveal.value = atelier;
         editorialUniforms.uStudy.value = study;
@@ -1454,6 +1893,11 @@
         editorialUniforms.uWalk.value = walk;
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
+        editorialUniforms.uInkWrite.value = inkWrite;
+        editorialUniforms.uPenUv.value.set(penU, penV);
+        editorialUniforms.uPenAngle.value = penAngle;
+        editorialUniforms.uPenAlpha.value = penVis;
+        editorialUniforms.uPenLift.value = clamp(penLift);
 
         pollenMat.opacity = .36 * ease((atelier - .28) / .45);
         const pAttr = pollenGeo.attributes.position;

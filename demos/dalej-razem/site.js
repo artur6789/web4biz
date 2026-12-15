@@ -130,6 +130,8 @@ function renderCalendar() {
     const badge = button.querySelector('.filter-count');
     if (badge) badge.textContent = String(counts[key] ?? 0);
   });
+  document.documentElement.dataset.calendarKind = category;
+  window.dispatchEvent(new CustomEvent('dalej:calendar', { detail: { category } }));
   requestAnimationFrame(syncFilterSlider);
 }
 

@@ -651,10 +651,34 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
 .reading details p { padding: 0 0 16px 2.15em; }
 
 /* Footer */
-.footer { min-height: 85px; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.footer { min-height: 85px; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 16px; }
 .footer-brand-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
 .footer-kicker { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .footer p { color: var(--muted); font-size: .86rem; }
+.footer-return {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 8px 18px; border-radius: 999px;
+  font-size: .86rem; font-weight: 650; text-decoration: none;
+  border: 1px solid var(--line); background: transparent;
+  transition: background-color .24s ease, border-color .24s ease, transform .24s var(--ease-out), box-shadow .24s ease;
+}
+.footer-return .brand-mark { width: 14px; height: 14px; }
+.footer-return .link-arrow { display: inline-block; transition: transform .28s var(--ease-out); }
+.footer-return:hover { background: rgb(50 31 33 / .08); transform: translateY(-2px); }
+.footer-return:hover .link-arrow { transform: translateY(-3px); }
+.footer-return:hover .brand-mark { transform: rotate(-18deg); }
+.has-journey .footer-return {
+  color: var(--chapter-accent);
+  background: rgb(22 15 13 / .64);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-color: rgb(255 213 143 / .28);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .28);
+}
+.has-journey .footer-return:hover {
+  background: rgb(32 22 19 / .84);
+  border-color: rgb(255 213 143 / .58);
+  box-shadow: 0 16px 36px rgb(0 0 0 / .38), 0 0 22px rgb(255 213 143 / .14);
+}
 
 /* Custom editorial aura follower (fine pointer desktop only) */
 .cursor-aura { display: none; }
@@ -855,7 +879,7 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
   .motion-switch, .motion-dot, .story-link, .story-link .link-arrow, .text-link, .text-link .link-arrow,
   .filters button, .filter-slider, .month-nav button, .calendar-download, .calendar-download svg,
   .editor button, .reading summary, .reading details, .faq-mark, .faq-mark::before, .faq-mark::after,
-  .events li, .rail-label, .rail-tick {
+  .events li, .rail-label, .rail-tick, .footer-return, .footer-return .link-arrow {
     transition: none; animation: none;
   }
   .has-motion .events.is-updating li { animation: none; }
