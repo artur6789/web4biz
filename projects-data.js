@@ -928,11 +928,6 @@ window.WEB4BIZ_DATA = {
         "en": "As you scroll, a single chair becomes a circle. Next comes a calendar of meetings, workshops and trips.",
         "it": "Scorrendo la pagina, da una sedia si passa a un cerchio. Segue il calendario di incontri, laboratori e uscite."
       },
-      "liveLabel": {
-        "pl": "Otwórz demo",
-        "en": "Open the demo",
-        "it": "Apri la demo"
-      },
       "title": {
         "pl": "Dalej, razem – od sceny 3D do kalendarza spotkań",
         "en": "Dalej, razem – from a 3D scene to a meeting calendar",
