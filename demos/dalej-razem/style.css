@@ -134,7 +134,7 @@ header.is-scrolled :is(.nav-island, .nav-capsule) {
   display: inline-flex; align-items: center; gap: 12px;
   min-height: 44px; padding: 4px 14px 4px 16px;
 }
-.brand { display: inline-flex; gap: 8px; align-items: center; font: 25px/.95 var(--serif); text-decoration: none; white-space: nowrap; }
+.brand { display: inline-flex; gap: 8px; align-items: center; font: 1.56rem/1.15 var(--serif); font-size-adjust: from-font; padding-inline-end: 4px; text-decoration: none; white-space: nowrap; }
 .brand-mark {
   width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; position: relative;
   transition: transform .4s var(--ease-soft);
@@ -214,7 +214,8 @@ section[id] { scroll-margin-top: calc(var(--nav-height) + 12px); }
 /* Editorial split-line reveals & architectural chapter index */
 .line-mask {
   display: block; overflow: clip;
-  padding-bottom: .16em; margin-bottom: -.16em;
+  padding: .20em .22em .28em .14em;
+  margin: -.20em -.22em -.28em -.14em;
 }
 .line-inner { display: block; }
 .chapter-index {
@@ -234,9 +235,19 @@ body .first .chapter-index { color: var(--muted); }
 body.has-motion.js .has-journey .chapter-index,
 :root.has-journey .chapter-index { color: rgb(255 213 143 / .82); }
 
-h1 { margin: 12px 0 18px; font: clamp(6.1rem, 13.4vw, 13.2rem)/.73 var(--serif); letter-spacing: -.05em; }
-h2 { font: clamp(3.15rem, 6.8vw, 7.15rem)/.84 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
-h1 em, h2 em { font-style: italic; font-weight: inherit; }
+h1 {
+  margin: 12px 0 18px;
+  font: clamp(5.8rem, 12.6vw, 12.4rem)/.85 var(--serif);
+  font-size-adjust: from-font;
+  letter-spacing: -.045em;
+}
+h2 {
+  font: clamp(3.15rem, 6.4vw, 6.9rem)/.93 var(--serif);
+  font-size-adjust: from-font;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08em; }
 
 /* Full-bleed Stage (reaches top edge y=0 under floating dock) */
 .journey {
@@ -383,8 +394,9 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
   opacity: var(--chapter-focus, 1);
   will-change: transform, opacity;
 }
-.has-motion .closing .story-copy { padding-left: 59%; }
-.story-copy h2 { font-size: clamp(4.2rem, 8.2vw, 8.6rem); line-height: .80; letter-spacing: -.04em; }
+.has-motion .closing .story-copy { padding-left: 51%; }
+.story-copy h2 { font-size: clamp(3.8rem, 7.2vw, 7.4rem); line-height: .90; letter-spacing: -.035em; }
+.has-motion .closing .story-copy h2 { font-size: clamp(3.55rem, 6.3vw, 6.65rem); line-height: .90; }
 .story-copy em { color: var(--chapter-accent); font-weight: inherit; }
 .kicker { font-size: .77rem; font-weight: 650; letter-spacing: .085em; text-transform: uppercase; line-height: 1.4; color: rgb(255 242 223 / .82); }
 .story-lede { max-width: 33ch; color: #f5e5d3; font-size: clamp(1.02rem, 1.45vw, 1.18rem); line-height: 1.56; margin-top: 20px; }
@@ -585,7 +597,8 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
 .editorial-scene h2 { font-size: clamp(3.1rem, 6.7vw, 6.9rem); line-height: .94; text-wrap: balance; }
 .editorial-scene em { color: var(--chapter-accent); font-weight: inherit; }
 .first em { color: #5b3123; }
-.has-journey .first em { color: var(--chapter-accent); }
+.agenda em { color: #6e3824; }
+.has-journey :is(.first, .agenda) em { color: var(--chapter-accent); }
 .editorial-scene .reading { max-width: 34rem; }
 .has-journey .editorial-scene .reading { max-width: 28.5rem; }
 .editorial-scene .reading > p { margin-top: 16px; max-width: 38ch; }
@@ -817,7 +830,7 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
   header { padding-top: 10px; }
   .nav { grid-template-columns: 1fr auto; gap: 6px 8px; }
   .brand-cluster { padding: 4px 12px; min-height: 40px; }
-  .brand { font-size: 23px; }
+  .brand { font-size: 1.44rem; }
   .nav-capsule {
     grid-row: 2; grid-column: 1 / -1; justify-self: stretch;
     justify-content: space-between; gap: 0; padding: 4px; overflow-x: auto; scrollbar-width: none;
@@ -828,8 +841,9 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; }
   .journey { --stage-height: 100svh; }
   .story-chapter { padding-block: 96px 34px; min-height: max(560px, calc(var(--stage-height) * .90)); align-items: end; }
   .story-chapter:is(.opening, .closing) { min-height: var(--stage-height); }
-  .story-copy h2 { font-size: clamp(3.55rem, 13vw, 6rem); }
-  h1 { font-size: clamp(4.8rem, 17.6vw, 8.6rem); margin-block: 10px 14px; }
+  .story-copy h2,
+  .has-motion .closing .story-copy h2 { font-size: clamp(3.35rem, 11.6vw, 5.6rem); line-height: .90; }
+  h1 { font-size: clamp(4.6rem, 16.5vw, 8.2rem); margin-block: 10px 14px; }
   .story-object { inset: 0 0 34%; }
   .journey.rendered .story-object { inset: 0; }
   .trail-view::before {

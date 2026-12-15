@@ -37,15 +37,20 @@
 
   const bootStarted = performance.now();
   let stageReady = false;
+  let fontsReadyFlag = false;
+  document.fonts?.ready.then(() => { fontsReadyFlag = true; }).catch(() => { fontsReadyFlag = true; });
   function releaseStageCurtain() {
     if (stageReady) return;
     stageReady = true;
     const elapsed = performance.now() - bootStarted;
-    const wait = targetScroll > 40 ? 0 : Math.max(0, 320 - elapsed);
-    setTimeout(() => {
+    const baseWait = targetScroll > 40 ? 0 : Math.max(0, 260 - elapsed);
+    const waitForFonts = fontsReadyFlag || targetScroll > 40 || !document.fonts?.ready
+      ? Promise.resolve()
+      : Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 480))]);
+    waitForFonts.then(() => setTimeout(() => {
       root.classList.add('stage-ready');
       if (introStart === 0) introStart = performance.now();
-    }, wait);
+    }, baseWait));
   }
   if (root.classList.contains('stage-boot')) {
     setTimeout(releaseStageCurtain, 780);
@@ -97,7 +102,7 @@
   const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, chairPart: 0, tableIn: 0, writePhase: 0, x: .735, y: .49, tone: [42, 32, 27] };
   const workshopView = { orbit: -.06, height: 2.02, zoom: 1.46, spacing: 2.15, chairPart: 1, tableIn: 1, writePhase: .42, x: .72, y: .52, tone: [38, 27, 22], atelier: 1, study: .24 };
   const readingView = { orbit: -.03, height: 1.96, zoom: 1.32, spacing: 2.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .72, y: .52, tone: [32, 23, 19], atelier: 1, study: 1 };
-  const tripView = { ...readingView, tone: [24, 18, 16], travel: 1 };
+  const tripView = { orbit: 0, height: 1.96, zoom: 1.32, spacing: 1.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .68, y: .51, tone: [26, 20, 17], atelier: 1, study: 1, travel: 1 };
   const footerTone = [20, 15, 14];
   const views = {
     calendar: { orbit: -.26, height: 3.82, zoom: 6.08, spacing: 1.24, chairPart: .08, tableIn: 1, writePhase: 0, x: .73, y: .50, tone: [72, 52, 41] },
@@ -280,8 +285,8 @@
         const span = Math.max(440, screenHeight * .74);
         progress = smoothSmoother((screenHeight * .88 - top) / span);
       } else if (scene === 'trip') {
-        const span = Math.max(560, screenHeight * .98);
-        progress = smoothSmoother((screenHeight * 1.06 - top) / span);
+        const span = Math.max(660, screenHeight * 1.08);
+        progress = smoothSmoother((screenHeight * 1.14 - top) / span);
       } else {
         progress = ease((focus + baseTransition - top) / (baseTransition * 2));
       }
@@ -891,6 +896,9 @@
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
+
+    const floorClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.002);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, .1, 60);
@@ -1068,59 +1076,68 @@
       return mat;
     }
 
-    // Procedural dark aged European walnut wood plank texture for central round workshop table
+    // Rich sunlit aged European honey-walnut cathedral wood plank texture for central round workshop table
     const tableWoodColor = texture(512, 512, (ctx, w, h) => {
-      const planks = 6;
+      const planks = 5;
       const pw = w / planks;
+      const tones = ['#7e4829', '#8e5432', '#744023', '#874f2d', '#7a4527'];
       for (let p = 0; p < planks; p++) {
-        const tone = p % 3 === 0 ? '#5c311b' : (p % 3 === 1 ? '#693921' : '#532b17');
-        ctx.fillStyle = tone;
+        ctx.fillStyle = tones[p % tones.length];
         ctx.fillRect(p * pw, 0, pw, h);
-        for (let i = 0; i < 65; i++) {
-          const lx = p * pw + ((i * 37) % Math.max(8, pw - 2));
-          const wave = 1.6 + (i % 5) * .65;
-          ctx.strokeStyle = i % 4 === 0 ? 'rgba(214, 152, 98, 0.16)' : 'rgba(32, 16, 10, 0.26)';
-          ctx.lineWidth = i % 7 === 0 ? 2.1 : 1.1;
+        // Organic cathedral heartwood figure & medullary rays per plank
+        const cx = p * pw + pw * (.42 + ((p * 37) % 10) * .018);
+        for (let r = 0; r < 18; r++) {
+          ctx.strokeStyle = r % 3 === 0 ? 'rgba(232, 174, 118, 0.22)' : 'rgba(42, 20, 10, 0.24)';
+          ctx.lineWidth = 1.4 + (r % 3) * .5;
+          ctx.beginPath();
+          ctx.ellipse(cx, h * (.25 + (p % 2) * .45), 10 + r * 4.8, 95 + r * 28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 48; i++) {
+          const lx = p * pw + ((i * 29 + 5) % Math.max(8, pw - 2));
+          const wave = 1.8 + (i % 5) * .6;
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(224, 166, 110, 0.16)' : 'rgba(38, 18, 9, 0.22)';
+          ctx.lineWidth = i % 6 === 0 ? 1.8 : 1.0;
           ctx.beginPath();
           for (let y = 0; y <= h; y += 8) {
-            const xOff = Math.sin(y / 52 + i * 0.7 + p * 2.1) * wave;
+            const xOff = Math.sin(y / 58 + i * .6 + p * 1.9) * wave;
             if (y === 0) ctx.moveTo(lx + xOff, y);
             else ctx.lineTo(lx + xOff, y);
           }
           ctx.stroke();
         }
-        ctx.fillStyle = 'rgba(22, 11, 7, 0.42)';
+        ctx.fillStyle = 'rgba(28, 13, 7, 0.45)';
         ctx.fillRect(p * pw, 0, 1.5, h);
       }
     });
     const tableWoodBump = texture(512, 512, (ctx, w, h) => {
       ctx.fillStyle = '#848484';
       ctx.fillRect(0, 0, w, h);
-      const planks = 6;
+      const planks = 5;
       const pw = w / planks;
       for (let p = 0; p < planks; p++) {
-        for (let i = 0; i < 60; i++) {
-          const lx = p * pw + ((i * 37) % Math.max(8, pw - 2));
-          ctx.strokeStyle = i % 3 === 0 ? '#b2b2b2' : '#525252';
+        for (let i = 0; i < 55; i++) {
+          const lx = p * pw + ((i * 31 + 3) % Math.max(8, pw - 2));
+          ctx.strokeStyle = i % 3 === 0 ? '#b6b6b6' : '#525252';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           for (let y = 0; y <= h; y += 8) {
-            const xOff = Math.sin(y / 52 + i * 0.7 + p * 2.1) * 2.0;
+            const xOff = Math.sin(y / 58 + i * .6 + p * 1.9) * 1.9;
             if (y === 0) ctx.moveTo(lx + xOff, y);
             else ctx.lineTo(lx + xOff, y);
           }
           ctx.stroke();
         }
-        ctx.fillStyle = '#303030';
+        ctx.fillStyle = '#323232';
         ctx.fillRect(p * pw, 0, 2, h);
       }
     }, false);
     const tableWoodRough = texture(512, 512, (ctx, w, h) => {
-      ctx.fillStyle = '#808080';
+      ctx.fillStyle = '#6c6c6c';
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < 160; i++) {
         const lx = (i * 41) % w;
-        ctx.strokeStyle = i % 2 === 0 ? '#9c9c9c' : '#666666';
+        ctx.strokeStyle = i % 2 === 0 ? '#848484' : '#525252';
         ctx.lineWidth = 2;
         ctx.beginPath();
         for (let y = 0; y <= h; y += 12) {
@@ -1130,33 +1147,79 @@
       }
     }, false);
 
-    // Artisanal speckled oatmeal stoneware ceramic texture
-    const mugColor = texture(256, 256, (ctx, w, h) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#c8ae8d');
-      grad.addColorStop(.08, '#dfc8a8');
-      grad.addColorStop(.78, '#cfb593');
-      grad.addColorStop(1, '#9c7e5d');
-      ctx.fillStyle = grad;
+    // Artisanal dual-tone reactive stoneware glaze (unglazed terracotta foot -> wavy glaze drip -> satin eggshell speckle -> toasted kiln rim)
+    const cupColor = texture(512, 512, (ctx, w, h) => {
+      // Top of canvas (v=1 -> inside well -> v=0.58 rim -> v=0.25 glaze drip -> v=0 matte raw clay base)
+      const upperGrad = ctx.createLinearGradient(0, 0, 0, h * .76);
+      upperGrad.addColorStop(0, '#cfc1ae');
+      upperGrad.addColorStop(.32, '#ebe0cf');
+      upperGrad.addColorStop(.52, '#a8704a'); // Toasted caramel/umber kiln drinking lip
+      upperGrad.addColorStop(.58, '#ede3d4'); // Warm eggshell cream outer glaze
+      upperGrad.addColorStop(.82, '#e2d2bb');
+      upperGrad.addColorStop(1, '#d3be9f');
+      ctx.fillStyle = upperGrad;
       ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 1100; i++) {
-        const fx = ((i * 97 + 13) % 997) / 997 * w;
-        const fy = ((i * 193 + 29) % 991) / 991 * h;
-        const r = .5 + (i % 4) * .42;
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(66, 44, 29, 0.45)' : 'rgba(98, 70, 48, 0.25)';
+
+      // Hand-dipped organic wavy stoneware glaze drip uncovering raw sandy clay base
+      ctx.fillStyle = '#9c7858';
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 4) {
+        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        ctx.lineTo(x, dripY);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glaze shadow border along dip line
+      ctx.strokeStyle = 'rgba(84, 52, 32, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        if (x === 0) ctx.moveTo(x, dripY);
+        else ctx.lineTo(x, dripY);
+      }
+      ctx.stroke();
+
+      // Iron oxide glaze speckles & mineral grog flecks
+      for (let i = 0; i < 2400; i++) {
+        const fx = ((i * 131 + 17) % 1021) / 1021 * w;
+        const fy = ((i * 223 + 31) % 1019) / 1019 * h;
+        const rawBase = fy > h * .76;
+        const r = rawBase ? .7 + (i % 4) * .45 : .4 + (i % 3) * .42;
+        ctx.fillStyle = rawBase
+          ? (i % 2 === 0 ? 'rgba(58, 36, 22, 0.42)' : 'rgba(220, 195, 165, 0.25)')
+          : (i % 4 === 0 ? 'rgba(68, 42, 26, 0.48)' : 'rgba(116, 78, 48, 0.24)');
         ctx.beginPath();
         ctx.arc(fx, fy, r, 0, Math.PI * 2);
         ctx.fill();
       }
     });
-    const mugBump = texture(256, 256, (ctx, w, h) => {
+    const cupBump = texture(512, 512, (ctx, w, h) => {
       ctx.fillStyle = '#808080';
       ctx.fillRect(0, 0, w, h);
       for (let y = 0; y < h; y += 2) {
-        const rib = Math.round(128 + Math.sin(y * .42) * 22);
+        const rib = Math.round(128 + Math.sin(y * .28) * 16 + (y > h * .76 ? ((y * 19) % 14 - 7) : 0));
         ctx.fillStyle = `rgb(${rib},${rib},${rib})`;
         ctx.fillRect(0, y, w, 2);
       }
+    }, false);
+    const cupRough = texture(512, 512, (ctx, w, h) => {
+      // Smooth glossy vitrified ceramic above drip line (#343434 -> low roughness), matte clay below (#e0e0e0 -> high roughness)
+      ctx.fillStyle = '#343434';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e0e0e0';
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 4) {
+        const dripY = h * .76 + Math.sin(x * .055) * 9 + Math.cos(x * .13) * 4;
+        ctx.lineTo(x, dripY);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
     }, false);
 
     // Warm cream deckle cotton paper & woven grey-beige linen binding cloth
@@ -1249,6 +1312,7 @@
       uRingOpacity: { value: 0 },
       uSunStrength: { value: 1 },
       uFade: { value: 1 },
+      uRoomReveal: { value: 0 },
       uMoodTint: { value: new THREE.Vector3(1, 1, 1) },
     };
     const floorMaterial = new THREE.ShaderMaterial({
@@ -1272,6 +1336,7 @@
         uniform float uRingOpacity;
         uniform float uSunStrength;
         uniform float uFade;
+        uniform float uRoomReveal;
         uniform vec3 uMoodTint;
         varying vec3 vWorld;
 
@@ -1302,8 +1367,10 @@
         void main() {
           vec2 p = vWorld.xz;
           float radial = length(p * vec2(0.88, 1.0));
-          float edgeMask = 1.0 - smoothstep(1.9, 6.2, radial);
-          if (edgeMask <= 0.001) discard;
+          float edgeMask = 1.0 - smoothstep(1.9, mix(6.2, 10.8, uRoomReveal), radial);
+          float roomSide = smoothstep(-2.60, -2.55, p.y);
+          float roomMask = mix(1.0, roomSide, uRoomReveal);
+          if (edgeMask * roomMask <= 0.001) discard;
 
           float plankBand = floor((p.x + 10.0) * 1.85);
           float seamX = smoothstep(0.03, 0.0, abs(fract((p.x + 10.0) * 1.85) - 0.5));
@@ -1323,7 +1390,8 @@
 
           float ringDist = abs(length(p - vec2(0.0, -0.19)) - uRingRadius);
           float ringGlow = smoothstep(0.45, 0.0, ringDist) * uRingOpacity;
-          col += vec3(0.38, 0.24, 0.10) * ringGlow * 0.45;
+          float centerWell = (1.0 - smoothstep(0.18, 0.74, length(p - vec2(0.0, -0.19)))) * clamp(uRingOpacity * 1.4, 0.0, 1.0);
+          col += vec3(0.42, 0.27, 0.12) * (ringGlow * 0.48 + centerWell * 0.34);
 
           float ao = 1.0;
           for (int i = 0; i < 3; i++) {
@@ -1343,7 +1411,8 @@
           }
           col *= ao;
 
-          float alpha = edgeMask * clamp(0.46 + sunMask * 0.42 + (1.0 - ao) * 0.48 + ringGlow * 0.3, 0.0, 0.92) * uFade;
+          float alphaBase = edgeMask * clamp(0.46 + sunMask * 0.42 + (1.0 - ao) * 0.48 + ringGlow * 0.3, 0.0, 0.92);
+          float alpha = mix(alphaBase, max(alphaBase, 0.995 * roomSide), uRoomReveal) * roomMask * uFade;
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -1484,41 +1553,67 @@
 
     const calligraphy = buildCalligraphyAssets(renderer);
 
-    // 3D Round Thonet Workshop Table + Open Arched Linen Notebook + Steaming Coffee Mug + Sculpted Fountain Pen
+    // 3D Round Thonet Workshop Table + Sculptural Under-Apron Joinery + Ceramic Coffee Service + Fountain Pen
     const TABLE_X = 0;
     const TABLE_Z = -.19;
     const TABLE_Y = 1.18;
     const TABLE_R = .64;
 
     const tableWoodMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#78462c',
-      roughness: .38,
+      color: '#a86b46',
+      roughness: .32,
       metalness: .04,
-      envMapIntensity: .88,
+      envMapIntensity: 1.04,
       map: tableWoodColor,
       bumpMap: tableWoodBump,
       bumpScale: .015,
+      roughnessMap: tableWoodRough,
+      clippingPlanes: [floorClipPlane],
+    }), 'table-wood-clipped');
+
+    const tablePedestalMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#6e3820',
+      roughness: .38,
+      envMapIntensity: .90,
+      map: grain,
+      bumpMap: woodBump,
+      bumpScale: .016,
       roughnessMap: woodRough,
-    }), 'table-wood');
+      clippingPlanes: [floorClipPlane],
+    }), 'table-pedestal-clipped');
+
+    const tableBrassMat = new THREE.MeshStandardMaterial({
+      color: '#cfa45e',
+      metalness: .86,
+      roughness: .24,
+      envMapIntensity: 1.15,
+      clippingPlanes: [floorClipPlane],
+    });
 
     const workshopTable = new THREE.Group();
     workshopTable.position.set(TABLE_X, 0, TABLE_Z);
     workshopTable.visible = false;
     front.add(workshopTable);
 
-    // Molded round tabletop bevel rim + parallel-plank flat top disk
+    // Molded round tabletop bevel rim + inlaid brushed-brass bead + parallel cathedral-grain top disk
     const rimPoints = [
-      [new THREE.Vector2(.12, TABLE_Y - .046)],
-      [new THREE.Vector2(.582, TABLE_Y - .046)],
-      [new THREE.Vector2(.618, TABLE_Y - .038)],
-      [new THREE.Vector2(.642, TABLE_Y - .022)],
-      [new THREE.Vector2(.636, TABLE_Y - .006)],
-      [new THREE.Vector2(.616, TABLE_Y)],
-    ].flat();
+      new THREE.Vector2(.14, TABLE_Y - .046),
+      new THREE.Vector2(.584, TABLE_Y - .046),
+      new THREE.Vector2(.620, TABLE_Y - .038),
+      new THREE.Vector2(.646, TABLE_Y - .022),
+      new THREE.Vector2(.638, TABLE_Y - .006),
+      new THREE.Vector2(.616, TABLE_Y),
+    ];
     const tableRim = new THREE.Mesh(new THREE.LatheGeometry(rimPoints, 64), tableWoodMat);
     tableRim.castShadow = true;
     tableRim.receiveShadow = true;
     workshopTable.add(tableRim);
+
+    const rimBrassRing = new THREE.Mesh(new THREE.TorusGeometry(.632, .0038, 10, 72), tableBrassMat);
+    rimBrassRing.rotation.x = Math.PI / 2;
+    rimBrassRing.position.y = TABLE_Y - .015;
+    rimBrassRing.receiveShadow = true;
+    workshopTable.add(rimBrassRing);
 
     const tableTopGeo = new THREE.CircleGeometry(.618, 64);
     tableTopGeo.rotateX(-Math.PI / 2);
@@ -1533,100 +1628,188 @@
     tableTopDisk.castShadow = true;
     workshopTable.add(tableTopDisk);
 
-    // Turned walnut baluster pedestal + 3 Thonet bentwood arch feet & brace ring
+    // Turned baluster pedestal column + sculpted collars + 4 steam-bent structural under-apron brackets
     const pedPoints = [
       new THREE.Vector2(.001, .28),
-      new THREE.Vector2(.055, .28),
-      new THREE.Vector2(.078, .34),
-      new THREE.Vector2(.058, .52),
+      new THREE.Vector2(.058, .28),
+      new THREE.Vector2(.084, .34),
+      new THREE.Vector2(.062, .48),
       new THREE.Vector2(.048, .72),
-      new THREE.Vector2(.062, .94),
-      new THREE.Vector2(.096, 1.09),
-      new THREE.Vector2(.155, TABLE_Y - .044),
+      new THREE.Vector2(.068, .92),
+      new THREE.Vector2(.094, 1.02),
+      new THREE.Vector2(.108, 1.08),
+      new THREE.Vector2(.172, TABLE_Y - .044),
     ];
-    const tablePedestal = new THREE.Mesh(new THREE.LatheGeometry(pedPoints, 32), walnut);
+    const tablePedestal = new THREE.Mesh(new THREE.LatheGeometry(pedPoints, 36), tablePedestalMat);
     tablePedestal.castShadow = true;
     tablePedestal.receiveShadow = true;
     workshopTable.add(tablePedestal);
 
-    oval(workshopTable, 36, a => [.235 * Math.cos(a), .185, .235 * Math.sin(a)], .019, edge);
+    const colRing = new THREE.Mesh(new THREE.TorusGeometry(.082, .007, 10, 32), tableBrassMat);
+    colRing.rotation.x = Math.PI / 2;
+    colRing.position.y = .34;
+    workshopTable.add(colRing);
+
+    oval(workshopTable, 36, a => [.245 * Math.cos(a), .185, .245 * Math.sin(a)], .019, tablePedestalMat);
     for (let k = 0; k < 3; k++) {
       const ang = k * (Math.PI * 2 / 3) + .52;
       const ca = Math.cos(ang), sa = Math.sin(ang);
       tube(workshopTable, [
         [ca * .068, .35, sa * .068],
-        [ca * .18, .28, sa * .18],
-        [ca * .32, .14, sa * .32],
-        [ca * .42, .024, sa * .42],
-      ], .028, walnut);
-      mesh(workshopTable, rivetGeo, rivetMat, ca * .235, .185, sa * .235);
+        [ca * .185, .28, sa * .185],
+        [ca * .325, .145, sa * .325],
+        [ca * .435, .024, sa * .435],
+      ], .028, tablePedestalMat);
+      mesh(workshopTable, rivetGeo, tableBrassMat, ca * .245, .185, sa * .245);
+      const ferrule = mesh(workshopTable, new THREE.CylinderGeometry(.024, .026, .032, 16), tableBrassMat, ca * .435, .016, sa * .435);
+      ferrule.rotation.set(sa * .42, 0, -ca * .42);
     }
 
-    // Handmade stoneware ceramic coffee mug + dark coffee + rising volumetric steam
-    const mugGroup = new THREE.Group();
-    mugGroup.position.set(.31, TABLE_Y, -.19);
-    workshopTable.add(mugGroup);
+    // Four steam-bent wood scroll brackets supporting underside of tabletop
+    for (let b = 0; b < 4; b++) {
+      const ang = b * (Math.PI * .5) + Math.PI * .25;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      tube(workshopTable, [
+        [ca * .088, TABLE_Y - .29, sa * .088],
+        [ca * .20, TABLE_Y - .14, sa * .20],
+        [ca * .36, TABLE_Y - .048, sa * .36],
+      ], .017, tablePedestalMat);
+      mesh(workshopTable, rivetGeo, tableBrassMat, ca * .36, TABLE_Y - .048, sa * .36);
+    }
 
-    const mugMat = new THREE.MeshStandardMaterial({
-      color: '#e5d4bc',
-      map: mugColor,
-      bumpMap: mugBump,
-      bumpScale: .004,
-      roughness: .38,
-      metalness: .04,
-      envMapIntensity: .85,
+    // Separate props parented cleanly on tabletop so props can settle micro-moments behind rising tabletop
+    const tablePropsGroup = new THREE.Group();
+    workshopTable.add(tablePropsGroup);
+
+    // Artisanal Ceramic Saucer, Brass Spoon & Reactive Stoneware Coffee Cup + Rising Steam
+    const mugGroup = new THREE.Group();
+    mugGroup.position.set(.31, TABLE_Y, -.17);
+    tablePropsGroup.add(mugGroup);
+
+    const ceramicMat = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      map: cupColor,
+      bumpMap: cupBump,
+      bumpScale: .0038,
+      roughnessMap: cupRough,
+      roughness: .88,
+      metalness: .03,
+      envMapIntensity: .95,
+      clippingPlanes: [floorClipPlane],
     });
-    const mugProfile = [
-      new THREE.Vector2(.001, .001),
-      new THREE.Vector2(.064, .001),
-      new THREE.Vector2(.070, .010),
-      new THREE.Vector2(.084, .052),
-      new THREE.Vector2(.088, .112),
-      new THREE.Vector2(.085, .156),
-      new THREE.Vector2(.080, .163),
-      new THREE.Vector2(.074, .158),
-      new THREE.Vector2(.072, .024),
-      new THREE.Vector2(.001, .020),
+    const saucerMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#e7dac6',
+      bumpMap: cupBump,
+      bumpScale: .0025,
+      roughness: .26,
+      metalness: .02,
+      envMapIntensity: .95,
+      clippingPlanes: [floorClipPlane],
+    }), 'ceramic-saucer-clipped');
+
+    const saucerProfile = [
+      new THREE.Vector2(.001, .0008),
+      new THREE.Vector2(.054, .0008),
+      new THREE.Vector2(.062, .005),
+      new THREE.Vector2(.096, .012),
+      new THREE.Vector2(.124, .021),
+      new THREE.Vector2(.128, .023),
+      new THREE.Vector2(.123, .025),
+      new THREE.Vector2(.088, .015),
+      new THREE.Vector2(.054, .009),
+      new THREE.Vector2(.048, .008),
+      new THREE.Vector2(.001, .008),
     ];
-    const mugBody = new THREE.Mesh(new THREE.LatheGeometry(mugProfile, 40), mugMat);
+    const saucerMesh = new THREE.Mesh(new THREE.LatheGeometry(saucerProfile, 56), saucerMat);
+    saucerMesh.castShadow = true;
+    saucerMesh.receiveShadow = true;
+    mugGroup.add(saucerMesh);
+
+    // Brushed-brass teaspoon resting neatly along right rim of ceramic saucer
+    const spoonGroup = new THREE.Group();
+    spoonGroup.position.set(.084, .018, .018);
+    spoonGroup.rotation.set(.11, -.55, -.16);
+    const spoonHandle = new THREE.Mesh(new THREE.BoxGeometry(.0055, .002, .078), tableBrassMat);
+    spoonHandle.position.z = .024;
+    spoonHandle.castShadow = true;
+    const spoonBowl = new THREE.Mesh(new THREE.SphereGeometry(.012, 16, 12), tableBrassMat);
+    spoonBowl.scale.set(.85, .26, 1.25);
+    spoonBowl.position.set(0, .001, -.022);
+    spoonBowl.castShadow = true;
+    spoonGroup.add(spoonHandle, spoonBowl);
+    mugGroup.add(spoonGroup);
+
+    // 21-point artisanal wheel-thrown tulip stoneware cup (v index aligns 1:1 with cupColor drip & kiln rim)
+    const mugProfile = [
+      new THREE.Vector2(.001, .0075),
+      new THREE.Vector2(.046, .0075),
+      new THREE.Vector2(.049, .015),
+      new THREE.Vector2(.055, .028),
+      new THREE.Vector2(.065, .046),
+      new THREE.Vector2(.073, .064),
+      new THREE.Vector2(.077, .084),
+      new THREE.Vector2(.077, .103),
+      new THREE.Vector2(.075, .120),
+      new THREE.Vector2(.073, .134),
+      new THREE.Vector2(.071, .141),
+      new THREE.Vector2(.068, .144),
+      new THREE.Vector2(.065, .143),
+      new THREE.Vector2(.064, .134),
+      new THREE.Vector2(.064, .116),
+      new THREE.Vector2(.063, .096),
+      new THREE.Vector2(.060, .074),
+      new THREE.Vector2(.055, .052),
+      new THREE.Vector2(.046, .034),
+      new THREE.Vector2(.030, .023),
+      new THREE.Vector2(.001, .021),
+    ];
+    const mugBody = new THREE.Mesh(new THREE.LatheGeometry(mugProfile, 56), ceramicMat);
     mugBody.castShadow = true;
     mugBody.receiveShadow = true;
     mugGroup.add(mugBody);
 
     const mugHandle = tube(mugGroup, [
-      [.080, .134, 0],
-      [.122, .138, 0],
-      [.134, .092, 0],
-      [.114, .052, 0],
-      [.078, .054, 0],
-    ], .011, mugMat);
-    mugHandle.rotation.y = .28;
+      [.068, .118, 0],
+      [.102, .126, 0],
+      [.115, .092, 0],
+      [.096, .054, 0],
+      [.064, .050, 0],
+    ], .0082, saucerMat);
+    mugHandle.scale.set(1, 1, .76);
+    mugHandle.rotation.y = .26;
 
     const coffeeUniforms = { uTime: chairShaderShared.uTime };
     const coffeeMat = new THREE.MeshStandardMaterial({
-      color: '#221008',
-      roughness: .08,
-      metalness: .10,
-      envMapIntensity: 1.6,
+      color: '#1b0b05',
+      roughness: .04,
+      metalness: .14,
+      envMapIntensity: 1.9,
+      clippingPlanes: [floorClipPlane],
     });
-    coffeeMat.customProgramCacheKey = () => 'coffee-crema';
+    coffeeMat.customProgramCacheKey = () => 'coffee-crema-meniscus';
     coffeeMat.onBeforeCompile = shader => {
       shader.uniforms.uCoffeeTime = coffeeUniforms.uTime;
-      shader.vertexShader = 'varying vec2 vCoffeeUv;\n' + shader.vertexShader.replace(
+      shader.vertexShader = 'varying vec2 vCoffeePos;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\n  vCoffeeUv = uv;'
+        '#include <begin_vertex>\n  vCoffeePos = position.xz;'
       );
-      shader.fragmentShader = 'uniform float uCoffeeTime;\nvarying vec2 vCoffeeUv;\n' + shader.fragmentShader.replace(
+      shader.fragmentShader = 'uniform float uCoffeeTime;\nvarying vec2 vCoffeePos;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `#include <opaque_fragment>
-        float radial = length((vCoffeeUv - 0.5) * 2.0);
-        float cremaRing = smoothstep(0.68, 0.96, radial) * (0.75 + 0.25 * sin(radial * 24.0 - uCoffeeTime * 0.9));
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb + vec3(0.18, 0.10, 0.04), cremaRing * 0.65);`
+        float rNorm = clamp(length(vCoffeePos) / 0.064, 0.0, 1.0);
+        float crema = smoothstep(0.60, 0.96, rNorm);
+        float swirl = 0.72 + 0.28 * sin(atan(vCoffeePos.y, vCoffeePos.x) * 3.0 - uCoffeeTime * 0.55 + rNorm * 9.0);
+        vec3 foamTint = mix(vec3(0.45, 0.27, 0.12), vec3(0.68, 0.46, 0.25), smoothstep(0.76, 0.99, rNorm));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, foamTint, crema * swirl * 0.72);`
       );
     };
-    const coffeeLiquid = new THREE.Mesh(new THREE.CircleGeometry(.076, 40), coffeeMat);
-    coffeeLiquid.rotation.x = -Math.PI / 2;
-    coffeeLiquid.position.y = .140;
+    const meniscusPts = [
+      new THREE.Vector2(.0001, .123),
+      new THREE.Vector2(.028, .1232),
+      new THREE.Vector2(.052, .1242),
+      new THREE.Vector2(.0635, .1262),
+    ];
+    const coffeeLiquid = new THREE.Mesh(new THREE.LatheGeometry(meniscusPts, 48), coffeeMat);
     coffeeLiquid.receiveShadow = true;
     mugGroup.add(coffeeLiquid);
 
@@ -1758,7 +1941,7 @@
         `,
       });
       const meshObj = new THREE.Mesh(geo, mat);
-      meshObj.position.y = .138;
+      meshObj.position.y = .125;
       meshObj.renderOrder = 2;
       return { meshObj, steamUniforms };
     }
@@ -1786,14 +1969,16 @@
     const notebookGroup = new THREE.Group();
     notebookGroup.position.set(-.075, TABLE_Y + .0004, .055);
     notebookGroup.rotation.y = .14;
-    workshopTable.add(notebookGroup);
+    tablePropsGroup.add(notebookGroup);
 
     const coverMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
       color: '#6e6052', map: linenTex, roughness: .88, metalness: .02, envMapIntensity: .40,
-    }), 'book-cover');
+      clippingPlanes: [floorClipPlane],
+    }), 'book-cover-clipped');
     const pageEdgeMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
       color: '#e6d8c3', map: pageEdgeTex, roughness: .86, metalness: 0, envMapIntensity: .35,
-    }), 'book-edge');
+      clippingPlanes: [floorClipPlane],
+    }), 'book-edge-clipped');
 
     const spineMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(.012, .012, pageH + .016, 16, 1, false, Math.PI * .5, Math.PI),
@@ -1864,8 +2049,9 @@
         roughness: .90,
         metalness: 0,
         envMapIntensity: .32,
+        clippingPlanes: [floorClipPlane],
       });
-      mat.customProgramCacheKey = () => (isRight ? 'book-page-right' : 'book-page-left');
+      mat.customProgramCacheKey = () => (isRight ? 'book-page-right-clipped' : 'book-page-left-clipped');
       mat.onBeforeCompile = shader => {
         shader.uniforms.uChairTime = chairShaderShared.uTime;
         shader.uniforms.uChairSun = chairShaderShared.uSunStrength;
@@ -1941,16 +2127,16 @@
     function createFountainPen() {
       const pen = new THREE.Group();
       const espressoMat = new THREE.MeshStandardMaterial({
-        color: '#251711', roughness: .32, metalness: .10, envMapIntensity: 1.05,
+        color: '#251711', roughness: .32, metalness: .10, envMapIntensity: 1.05, clippingPlanes: [floorClipPlane],
       });
       const brassMat = new THREE.MeshStandardMaterial({
-        color: '#d8b068', roughness: .22, metalness: .88, envMapIntensity: 1.2,
+        color: '#d8b068', roughness: .22, metalness: .88, envMapIntensity: 1.2, clippingPlanes: [floorClipPlane],
       });
       const eboniteMat = new THREE.MeshStandardMaterial({
-        color: '#140d0a', roughness: .65, metalness: .04,
+        color: '#140d0a', roughness: .65, metalness: .04, clippingPlanes: [floorClipPlane],
       });
       const nibMat = new THREE.MeshStandardMaterial({
-        color: '#ebca86', map: nibTex, roughness: .18, metalness: .90, envMapIntensity: 1.25, side: THREE.DoubleSide,
+        color: '#ebca86', map: nibTex, roughness: .18, metalness: .90, envMapIntensity: 1.25, side: THREE.DoubleSide, clippingPlanes: [floorClipPlane],
       });
 
       // Cambered sculpted gold nib starting cleanly at origin (0,0,0)
@@ -2039,7 +2225,107 @@
       return pen;
     }
     const fountainPen = createFountainPen();
-    workshopTable.add(fountainPen);
+    tablePropsGroup.add(fountainPen);
+
+    // Architectural Studio Exit Doors & Sunlit Forest Aperture (Point 7: exit room into Act 08 woods)
+    const studioRoom = new THREE.Group();
+    studioRoom.position.set(0, 0, -2.58);
+    studioRoom.visible = false;
+    front.add(studioRoom);
+
+    const wallMat = new THREE.MeshStandardMaterial({
+      color: '#221815', roughness: .92, metalness: .02, envMapIntensity: .25, transparent: true, opacity: 0,
+    });
+    const doorWoodMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#63331d', roughness: .42, envMapIntensity: .85,
+      map: grain, bumpMap: woodBump, bumpScale: .015, roughnessMap: woodRough,
+      transparent: true, opacity: 0,
+    }), 'door-walnut');
+    const doorBrassMat = new THREE.MeshStandardMaterial({
+      color: '#cfa45e', metalness: .86, roughness: .24, envMapIntensity: 1.15, transparent: true, opacity: 0,
+    });
+    const doorGlassMat = new THREE.MeshStandardMaterial({
+      color: '#ffe8c6', roughness: .10, metalness: .08, transparent: true, opacity: 0, side: THREE.DoubleSide,
+    });
+
+    // Studio walls cleanly surrounding 1.64m x 2.56m doorway aperture
+    const wLeft = mesh(studioRoom, new THREE.BoxGeometry(10, 8.2, .18), wallMat, -5.82, 3.1, 0, false);
+    const wRight = mesh(studioRoom, new THREE.BoxGeometry(10, 8.2, .18), wallMat, 5.82, 3.1, 0, false);
+    const wTop = mesh(studioRoom, new THREE.BoxGeometry(1.64, 4.64, .18), wallMat, 0, 2.56 + 2.32, 0, false);
+    wLeft.receiveShadow = wRight.receiveShadow = wTop.receiveShadow = true;
+
+    // Carved walnut door casing & slim architectural floor saddle threshold
+    mesh(studioRoom, new THREE.BoxGeometry(.09, 2.60, .24), doorWoodMat, -.865, 1.30, 0);
+    mesh(studioRoom, new THREE.BoxGeometry(.09, 2.60, .24), doorWoodMat, .865, 1.30, 0);
+    mesh(studioRoom, new THREE.BoxGeometry(1.86, .10, .25), doorWoodMat, 0, 2.61, 0);
+    mesh(studioRoom, new THREE.BoxGeometry(1.66, .012, .17), doorWoodMat, 0, .006, 0, false);
+
+    function createDoorWing(sideSign) {
+      const pivot = new THREE.Group();
+      pivot.position.set(sideSign * .82, 0, 0);
+      const wingW = .81;
+      const center = -sideSign * (wingW * .5);
+
+      // Vertical outer stiles, bottom kick plate & top rail
+      mesh(pivot, new THREE.BoxGeometry(.095, 2.54, .052), doorWoodMat, -sideSign * .048, 1.27, 0);
+      mesh(pivot, new THREE.BoxGeometry(.095, 2.54, .052), doorWoodMat, -sideSign * (wingW - .048), 1.27, 0);
+      mesh(pivot, new THREE.BoxGeometry(wingW, .72, .052), doorWoodMat, center, .36, 0);
+      mesh(pivot, new THREE.BoxGeometry(wingW, .12, .052), doorWoodMat, center, 2.48, 0);
+      // Horizontal glazing muntin bars for architectural French panes
+      for (const gy of [1.28, 1.88]) {
+        mesh(pivot, new THREE.BoxGeometry(wingW - .14, .04, .042), doorWoodMat, center, gy, 0);
+      }
+      mesh(pivot, new THREE.BoxGeometry(.036, 1.70, .040), doorWoodMat, center, 1.56, 0);
+      // Warm frosted-sunlit glass insert + brushed brass lever handle
+      mesh(pivot, new THREE.PlaneGeometry(wingW - .16, 1.68), doorGlassMat, center, 1.56, 0, false);
+      const handleBase = -sideSign * (wingW - .07);
+      mesh(pivot, new THREE.BoxGeometry(.028, .12, .062), doorBrassMat, handleBase, 1.02, 0);
+      mesh(pivot, new THREE.BoxGeometry(.10, .022, .085), doorBrassMat, handleBase + sideSign * .045, 1.04, 0);
+
+      studioRoom.add(pivot);
+      return pivot;
+    }
+    const leftDoorPivot = createDoorWing(-1);
+    const rightDoorPivot = createDoorWing(1);
+
+    // 3D Forest View plane glowing behind the open French doorway at z = -3.38
+    const forestDoorUniforms = {
+      uTrailTex: { value: null },
+      uTime: chairShaderShared.uTime,
+      uOpacity: { value: 0 },
+    };
+    const forestDoorMat = new THREE.ShaderMaterial({
+      uniforms: forestDoorUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTrailTex;
+        uniform float uTime;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          if (uOpacity <= 0.004) discard;
+          vec2 uv = clamp(vUv + vec2(sin(uTime * 0.8 + vUv.y * 5.0) * 0.0018, 0.0), 0.005, 0.995);
+          vec3 col = texture2D(uTrailTex, uv).rgb;
+          float glow = 1.0 + 0.14 * exp(-dot(vUv - vec2(0.55, 0.65), vUv - vec2(0.55, 0.65)) * 4.0);
+          gl_FragColor = vec4(col * glow, uOpacity);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+    });
+    const forestDoorBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 4.2), forestDoorMat);
+    forestDoorBackdrop.position.set(0, 1.75, -3.38);
+    forestDoorBackdrop.visible = false;
+    front.add(forestDoorBackdrop);
 
     const restPenPos = new THREE.Vector3(.255, TABLE_Y + .00863, -.035);
     const restPenDir = new THREE.Vector3(.34, .02245, .940).normalize();
@@ -2054,8 +2340,6 @@
     const tmpRef = new THREE.Vector3();
     const tmpNibBook = new THREE.Vector3();
     const tmpNibTable = new THREE.Vector3();
-    const portalWorldPt = new THREE.Vector3();
-    const portalNdc = new THREE.Vector3();
 
     function orientPen(pen, dir, refUpVec) {
       penY.copy(dir).normalize();
@@ -2074,7 +2358,6 @@
       uTrailDepth: { value: null },
       uResolution: { value: new THREE.Vector2(1, 1) },
       uPointer: { value: new THREE.Vector2(0, 0) },
-      uPortalCenter: { value: new THREE.Vector2(.68, .44) },
       uTrailAspect: { value: 16 / 9 },
       uTime: { value: 0 },
       uForestReveal: { value: 0 },
@@ -2100,7 +2383,6 @@
         uniform sampler2D uTrailDepth;
         uniform vec2 uResolution;
         uniform vec2 uPointer;
-        uniform vec2 uPortalCenter;
         uniform float uTrailAspect;
         uniform float uTime;
         uniform float uForestReveal;
@@ -2182,16 +2464,12 @@
         }
         void main() {
           float screenAspect = uResolution.x / max(1.0, uResolution.y);
-          float fSmooth = smoothstep(0.0, 1.0, uForestReveal);
+          float fSmooth = smoothstep(0.0, 1.0, clamp((uForestReveal - 0.72) / 0.25, 0.0, 1.0));
           float n = fbm(vUv * 4.2 + vec2(uTime * 0.025, -uTime * 0.018));
-          float pageDist = length((vUv - uPortalCenter) * vec2(screenAspect * 0.68, 1.0));
-          float portalWave = fSmooth * 1.54 - pageDist * 0.54 + (n - 0.5) * 0.22;
-          float fMix = smoothstep(0.04, 0.58, portalWave);
+          float fMix = smoothstep(0.0, 1.0, fSmooth + (n - 0.5) * 0.08 * sin(3.14159 * fSmooth));
           if (fMix <= 0.001) discard;
 
           vec3 forest = sampleWoodland(screenAspect);
-          float edgeGlow = fMix * (1.0 - fMix) * 4.0 * (1.0 - fSmooth * 0.5);
-          forest += vec3(0.16, 0.11, 0.05) * edgeGlow;
           float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.012;
           forest = max(vec3(0.0), forest + grain);
 
@@ -2298,6 +2576,7 @@
         editorialUniforms.uTrailTex.value = tTex;
         editorialUniforms.uTrailDepth.value = tDepth;
         editorialUniforms.uTrailAspect.value = (tImg.naturalWidth || tImg.width || 16) / Math.max(1, tImg.naturalHeight || tImg.height || 9);
+        forestDoorUniforms.uTrailTex.value = tTex;
 
         editorialReady = true;
         journey.classList.add('has-editorial');
@@ -2345,15 +2624,24 @@
 
       const t = now * .00065;
       const breath = !document.hidden ? Math.sin(t) : 0;
-      const depthWeight = (1 - ease(atelier * .85)) * (mobile ? 0 : 1);
-      const spacing = mix(1, pose.spacing, handoff);
-      const chairPart = clamp((pose.chairPart ?? 0) * handoff);
-      const tablePresence = smoothSmoother(((pose.tableIn ?? 0) * handoff - .04) / .58);
+      const depthWeight = (1 - ease(atelier * .85)) * (1 - ease(travel * 1.4)) * (mobile ? 0 : 1);
+      const spacingBase = mix(1, pose.spacing, handoff);
+      const chairPartBase = clamp((pose.chairPart ?? 0) * handoff);
+      const tablePresence = smoothSmoother(((pose.tableIn ?? 0) * handoff - .04) / .54);
       const introDecay = 1 - ease(progress * 4);
       const introZoomOffset = mix(.22, 0, introEase) * introDecay;
       const introHeightOffset = mix(.08, 0, introEase) * introDecay;
 
-      const chairsFade = 1 - ease((chairPart - .65) / .35);
+      // Point 7: Exit choreography (07 -> 08): pull camera back -> gather chairs around table -> open French doors -> walk past table out doors
+      const pullBack = smoothSmoother(travel / .36);
+      const doorReveal = smoothSmoother((travel - .02) / .24);
+      const doorOpen = smoothSmoother((travel - .22) / .38);
+      const walkOut = smoothSmoother((travel - .42) / .46);
+
+      const chairPart = mix(chairPartBase, .04, pullBack);
+      const spacing = mix(spacingBase, 1.18, pullBack);
+      const chairsFade = Math.max(1 - ease((chairPartBase - .65) / .35), ease(pullBack / .55));
+      const exitFadeOut = 1 - smoothSmoother((travel - .76) / .22);
 
       const moodW = pose.moodWeight ?? 0;
       const moodMulR = calendarMood === 'trip' ? .88 : (calendarMood === 'workshop' ? 1.09 : 1.0);
@@ -2364,8 +2652,9 @@
       chairShaderShared.uTime.value = now * .001;
       chairShaderShared.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
 
-      // Tightly track shadow frustum onto central round table as camera zooms into Acts 05-07
-      const shadowHalf = mix(3.2, .88, ease(atelier));
+      // Tightly track shadow frustum onto central round table in macro, then widen again during Act 08 room exit
+      const tightShadow = ease(atelier) * (1 - pullBack);
+      const shadowHalf = mix(3.2, .88, tightShadow);
       if (Math.abs(shadowHalf - prevShadowHalf) > .01) {
         key.shadow.camera.left = -shadowHalf;
         key.shadow.camera.right = shadowHalf;
@@ -2374,14 +2663,14 @@
         key.shadow.camera.updateProjectionMatrix();
         prevShadowHalf = shadowHalf;
       }
-      key.target.position.set(0, mix(.82, TABLE_Y, ease(atelier)), TABLE_Z);
+      key.target.position.set(0, mix(.82, TABLE_Y, tightShadow), TABLE_Z);
 
-      const render3D = !(editorialReady && travel >= .995);
+      const render3D = !(editorialReady && travel >= .985);
       if (render3D) {
-        front.rotation.y = pose.orbit * handoff + pointerX * mix(.024, .042, depthWeight) * (mobile ? 0 : 1) + breath * .012 * depthWeight;
+        front.rotation.y = mix(pose.orbit * handoff, 0, pullBack) + pointerX * mix(.024, .042, depthWeight) * (mobile ? 0 : 1) + breath * .012 * depthWeight;
 
-        // Chairs gather into circle, pause at 04 with center table, then part smoothly outward around the frame in 05-06
-        const leadFade = chairsFade * (1 - ease((chairPart - .12) / .34));
+        // Chairs gather into circle, pause at 04 with center table, part for Acts 05-07, then re-tuck around table in Act 08
+        const leadFade = Math.max(chairsFade * (1 - ease((chairPartBase - .12) / .34)), ease((pullBack - .12) / .62));
         lead.visible = leadFade > .01;
         lead.position.set(
           mix(.13, -.15, group) + chairPart * .95,
@@ -2414,16 +2703,34 @@
         circle.visible = ringDraw > 0 && chairsFade > .01;
         circle.geometry.setDrawRange(0, ringDraw);
         circle.scale.setScalar(spacing);
-        const ringAlpha = group * mix(.30, .54, handoff) * chairsFade;
+        const entryPulse = 1 + Math.sin(Math.PI * tablePresence) * .55 * (1 - pullBack);
+        const ringAlpha = group * mix(.30, .54, handoff) * Math.max(chairsFade, .45 * (1 - pullBack)) * entryPulse * exitFadeOut;
         circle.material.opacity = ringAlpha;
 
-        // Round Workshop Table rises smoothly at exact center of the 3-chair circle from Act 04 onwards
-        workshopTable.visible = tablePresence > .005;
+        // Round Workshop Table rises smoothly out of the golden aperture (clipped cleanly at floor y=0) + staggered prop settle
+        workshopTable.visible = tablePresence > .004;
         if (workshopTable.visible) {
-          const tScale = mix(.78, 1, tablePresence);
-          workshopTable.scale.setScalar(tScale);
-          workshopTable.position.y = mix(-.18, 0, tablePresence);
-          steamUniforms.uOpacity.value = ease((tablePresence - .15) / .75) * (1 - ease((travel - .10) / .45));
+          const tableRiseEase = easeOutExpo(tablePresence);
+          workshopTable.position.y = mix(-1.26, 0, tableRiseEase);
+          workshopTable.rotation.y = mix(-.34, 0, smoothSmoother(tablePresence));
+          const propSettle = smoothSmoother((tablePresence - .58) / .42);
+          tablePropsGroup.position.y = (1 - propSettle) * .026;
+          steamUniforms.uOpacity.value = ease((tablePresence - .66) / .34) * exitFadeOut;
+        }
+
+        // Studio walls & hinged French walnut doors open onto forest trail
+        studioRoom.visible = doorReveal > .01;
+        if (studioRoom.visible) {
+          wallMat.opacity = doorReveal;
+          doorWoodMat.opacity = doorReveal;
+          doorBrassMat.opacity = doorReveal;
+          doorGlassMat.opacity = doorReveal * .18;
+          leftDoorPivot.rotation.y = doorOpen * 1.46;
+          rightDoorPivot.rotation.y = -doorOpen * 1.46;
+        }
+        forestDoorBackdrop.visible = editorialReady && doorReveal > .02;
+        if (forestDoorBackdrop.visible) {
+          forestDoorUniforms.uOpacity.value = ease((doorReveal - .10) / .65);
         }
 
         // Fountain pen choreography: resting flush horizontally on walnut -> lift & write ink on curved 3D page -> return & rest flush
@@ -2437,7 +2744,7 @@
           const nibSample = calligraphy.penSample(inkWrite);
           tmpNibBook.copy(bookPageLocalPos('left', nibSample.tu, nibSample.tv));
           tmpNibBook.y += .0008 + nibSample.hop;
-          // Transform point from notebookGroup local space to workshopTable local space
+          // Transform point from notebookGroup local space to tablePropsGroup local space
           notebookGroup.updateMatrix();
           tmpNibTable.copy(tmpNibBook).applyMatrix4(notebookGroup.matrix);
 
@@ -2474,17 +2781,18 @@
         floorUniforms.uRingRadius.value = 1.70 * spacing;
         floorUniforms.uRingOpacity.value = ringAlpha;
         floorUniforms.uSunStrength.value = chairShaderShared.uSunStrength.value;
-        floorUniforms.uFade.value = mix(1, .35, ease(atelier)) * (1 - ease((travel - .10) / .55));
-        floorUniforms.uTableAo.value.set(mix(.78, 1, tablePresence), tablePresence * (1 - ease((travel - .10) / .55)));
+        floorUniforms.uFade.value = mix(mix(1, .35, ease(atelier)), 1, pullBack) * exitFadeOut;
+        floorUniforms.uRoomReveal.value = doorReveal;
+        floorUniforms.uTableAo.value.set(mix(.78, 1, tablePresence), tablePresence * exitFadeOut);
         [lead, left, right].forEach((item, index) => {
           floorUniforms.uChairs.value[index].set(item.position.x, item.position.z, item.scale.x, item.visible ? 1 : 0);
         });
 
         beamUniforms.uTime.value = now * .001;
-        beamUniforms.uOpacity.value = mix(.22, .14, group) * (1 - ease((travel - .10) / .45)) * (mobile ? .7 : 1);
+        beamUniforms.uOpacity.value = mix(.22, .14, group) * exitFadeOut * (mobile ? .7 : 1);
         sunBeam.visible = beamUniforms.uOpacity.value > .004;
 
-        const moteOpacity = .38 * (1 - travel) * (1 - reading * .25);
+        const moteOpacity = .38 * exitFadeOut * (1 - reading * .25);
         motes.visible = moteOpacity > .01;
         if (motes.visible) {
           moteMaterial.opacity = moteOpacity;
@@ -2528,40 +2836,54 @@
           baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, fitWeight));
         }
 
-        camera.position.set(
-          pointerX * mix(.028, .045, depthWeight) * (mobile ? 0 : 1),
-          heightAt + introHeightOffset - pointerY * mix(.020, .032, depthWeight) * (mobile ? 0 : 1) + breath * .014 * depthWeight,
-          baseZoom + introZoomOffset
-        );
+        // Compose normal Act 01-07 camera vs Act 08 pull-back & doorway walk-out
+        let camX = pointerX * mix(.028, .045, depthWeight) * (mobile ? 0 : 1);
+        let camY = heightAt + introHeightOffset - pointerY * mix(.020, .032, depthWeight) * (mobile ? 0 : 1) + breath * .014 * depthWeight;
+        let camZ = baseZoom + introZoomOffset;
+
         const lookFocusShift = studyFocus > .02 ? (studyFocus - 1) * .025 * study : 0;
-        camera.lookAt(
-          (mobile ? mix(0, .055, ease(atelier)) : mix(-.08, .03, ease(atelier))) + lookFocusShift,
-          mix(mix(1.11, .96, group), TABLE_Y + .04, ease(atelier + chairPart * .5)),
-          mix(-.08, TABLE_Z + .02, ease(atelier + chairPart * .5))
-        );
+        let lookX = (mobile ? mix(0, .055, ease(atelier)) : mix(-.08, .03, ease(atelier))) + lookFocusShift;
+        let lookY = mix(mix(1.11, .96, group), TABLE_Y + .04, ease(atelier + chairPartBase * .5));
+        let lookZ = mix(-.08, TABLE_Z + .02, ease(atelier + chairPartBase * .5));
+
+        if (travel > .001) {
+          const roomCamZ = mobile ? 5.95 : 4.85;
+          const roomCamY = mobile ? 2.45 : 2.18;
+          const pbX = mix(camX, .16, pullBack);
+          const pbY = mix(camY, roomCamY, pullBack);
+          const pbZ = mix(camZ, roomCamZ, pullBack);
+
+          camX = mix(pbX, 0, walkOut) + Math.sin(Math.PI * walkOut) * 1.05;
+          camY = mix(pbY, 1.48, walkOut);
+          camZ = mix(pbZ, -2.54, walkOut);
+
+          const rLookX = mix(lookX, 0, pullBack);
+          const rLookY = mix(lookY, 1.24, pullBack);
+          const rLookZ = mix(lookZ, -1.35, pullBack);
+
+          lookX = mix(rLookX, 0, walkOut);
+          lookY = mix(rLookY, 1.48, walkOut);
+          lookZ = mix(rLookZ, -4.60, walkOut);
+        }
+
+        camera.position.set(camX, camY, camZ);
+        camera.lookAt(lookX, lookY, lookZ);
         camera.setViewOffset(width, height, -(targetX - width * .5), -(targetY - height * .5), width, height);
 
         renderer.clear();
         renderer.render(scene, camera);
-
-        // Project right sunlit notebook page to screen UV for seamless portal dissolve into Act 08 forest trail
-        front.updateMatrixWorld(true);
-        camera.updateMatrixWorld();
-        portalWorldPt.set(.05, TABLE_Y + .03, -.19).applyMatrix4(front.matrixWorld);
-        portalNdc.copy(portalWorldPt).project(camera);
-        editorialUniforms.uPortalCenter.value.set(clamp(.5 + .5 * portalNdc.x), clamp(.5 + .5 * portalNdc.y));
       } else {
         renderer.clear();
       }
 
-      if (editorialReady && travel > .002) {
+      if (editorialReady && travel > .70) {
         editorialUniforms.uTime.value = now * .001;
         editorialUniforms.uForestReveal.value = travel;
         editorialUniforms.uWalk.value = walk;
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
 
-        pollenMat.opacity = .36 * ease((travel - .12) / .45);
+        pollenMat.opacity = .36 * ease((travel - .76) / .22);
         const pAttr = pollenGeo.attributes.position;
         const wt = now * .00075;
         for (let i = 0; i < pollenCount; i++) {
