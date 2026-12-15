@@ -22,6 +22,7 @@
   const toggleState = toggle.querySelector('.motion-state');
   const chapterBadgeNum = header.querySelector('.chapter-badge-num');
   const railLinks = [...journey.querySelectorAll('.story-rail a')];
+  const studyDetails = [...journey.querySelectorAll('#psychoedukacja details[data-study-index]')];
   const cursorAura = document.querySelector('.cursor-aura');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -41,18 +42,19 @@
   function releaseStageCurtain() {
     if (stageReady) return;
     stageReady = true;
+    clearTimeout(window.__dalejCurtainTimer);
     const elapsed = performance.now() - bootStarted;
-    const baseWait = targetScroll > 40 ? 0 : Math.max(0, 260 - elapsed);
+    const baseWait = targetScroll > 40 ? 0 : Math.max(0, 120 - elapsed);
     const waitForFonts = fontsReadyFlag || targetScroll > 40 || !document.fonts?.ready
       ? Promise.resolve()
-      : Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 480))]);
+      : Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 260))]);
     waitForFonts.then(() => setTimeout(() => {
       root.classList.add('stage-ready');
       if (introStart === 0) introStart = performance.now();
     }, baseWait));
   }
   if (root.classList.contains('stage-boot')) {
-    setTimeout(releaseStageCurtain, 780);
+    setTimeout(releaseStageCurtain, 620);
   } else {
     stageReady = true;
   }
@@ -60,9 +62,15 @@
   let renderModel;
   let triedModel = false;
   let active = false;
+  let stageVisible = true;
   let enabled = true;
   let frame = null;
+  let idleTimer = 0;
+  let lastActivity = performance.now();
   let lastTime = 0;
+  function touchActivity() {
+    lastActivity = performance.now();
+  }
   let targetScroll = window.scrollY;
   let smoothScroll = targetScroll;
   let targetPointerX = 0;
@@ -75,11 +83,32 @@
   let auraY = -999;
   let pointerInside = false;
   let pointerInteractive = false;
+  let activeStudyIndex = -1;
+  let studyAnimStart = 0;
+  let studyAnimDur = 1400;
+  let studyAnimMode = 'none';
+  let studyAnimProgress = 1;
   let calendarMood = root.dataset.calendarKind || 'all';
-  let moodTone = [72, 52, 41];
-  let moodTargetTone = [72, 52, 41];
-  let moodOrbit = 0;
-  let moodTargetOrbit = 0;
+  const calendarMoods = {
+    all: { tone: [72, 52, 41], orbit: -.22, height: 3.82, zoom: 6.18, chairPart: .08, lookX: -.08, lookY: .96, lookZ: -.19, doorGlow: 0 },
+    meeting: { tone: [84, 58, 43], orbit: .08, height: 2.38, zoom: 4.35, chairPart: .16, lookX: .34, lookY: 1.06, lookZ: .92, doorGlow: 0 },
+    workshop: { tone: [94, 59, 36], orbit: -.04, height: 2.34, zoom: 2.75, chairPart: .46, lookX: .02, lookY: 1.20, lookZ: -.12, doorGlow: 0 },
+    trip: { tone: [48, 64, 49], orbit: -.06, height: 2.55, zoom: 4.85, chairPart: .44, lookX: 0, lookY: 1.26, lookZ: -1.35, doorGlow: 1 },
+  };
+  let moodTone = [...calendarMoods.all.tone];
+  let moodTargetTone = [...calendarMoods.all.tone];
+  let moodOrbit = calendarMoods.all.orbit;
+  let moodTargetOrbit = calendarMoods.all.orbit;
+  let moodHeight = calendarMoods.all.height;
+  let moodTargetHeight = calendarMoods.all.height;
+  let moodZoom = calendarMoods.all.zoom;
+  let moodTargetZoom = calendarMoods.all.zoom;
+  let moodChairPart = calendarMoods.all.chairPart;
+  let moodTargetChairPart = calendarMoods.all.chairPart;
+  let moodLook = [calendarMoods.all.lookX, calendarMoods.all.lookY, calendarMoods.all.lookZ];
+  let moodTargetLook = [...moodLook];
+  let moodDoorGlow = 0;
+  let moodTargetDoorGlow = 0;
   let introStart = targetScroll > 40 ? -1 : 0;
   const introDuration = 950;
   let layout = null;
@@ -89,19 +118,12 @@
   let activeNavLink = null;
   let hoveredNavLink = null;
 
-  const calendarMoods = {
-    all: { tone: [72, 52, 41], orbit: 0 },
-    meeting: { tone: [84, 58, 43], orbit: -.06 },
-    workshop: { tone: [94, 59, 36], orbit: .12 },
-    trip: { tone: [46, 62, 47], orbit: -.16 },
-  };
-
   const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, chairPart: 0, tableIn: 1, writePhase: 0, x: .735, y: .49, tone: [42, 32, 27] };
   const workshopView = { orbit: -.02, height: 2.38, zoom: 1.18, spacing: 2.15, chairPart: 1, tableIn: 1, writePhase: 1, x: .72, y: .50, tone: [34, 24, 20], atelier: 1, study: 1 };
   const tripView = { orbit: 0, height: 2.38, zoom: 1.18, spacing: 1.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .68, y: .51, tone: [26, 20, 17], atelier: 1, study: 1, travel: 1 };
   const footerTone = [20, 15, 14];
   const views = {
-    calendar: { orbit: -.26, height: 3.82, zoom: 6.08, spacing: 1.24, chairPart: .08, tableIn: 1, writePhase: 0, x: .73, y: .50, tone: [72, 52, 41] },
+    calendar: { orbit: -.22, height: 3.82, zoom: 6.18, spacing: 1.24, chairPart: .08, tableIn: 1, writePhase: 0, x: .73, y: .50, tone: [72, 52, 41] },
     meeting: { orbit: -.04, height: 2.52, zoom: 3.30, spacing: 1.48, chairPart: .52, tableIn: 1, writePhase: 0, x: .72, y: .51, tone: [56, 40, 31], atelier: .28 },
     workshop: workshopView,
     trip: tripView,
@@ -127,6 +149,12 @@
     const next = calendarMoods[calendarMood];
     moodTargetTone = next.tone;
     moodTargetOrbit = next.orbit;
+    moodTargetHeight = next.height;
+    moodTargetZoom = next.zoom;
+    moodTargetChairPart = next.chairPart;
+    moodTargetLook = [next.lookX, next.lookY, next.lookZ];
+    moodTargetDoorGlow = next.doorGlow;
+    touchActivity();
     schedule(false);
   }
   applyCalendarMood(calendarMood);
@@ -274,10 +302,10 @@
       const top = docTop - scrollY;
       let progress = 0;
       if (scene === 'workshop') {
-        const span = Math.max(580, screenHeight * .96);
-        progress = smoothSmoother((screenHeight * 1.14 - top) / span);
+        const span = Math.max(820, screenHeight * 1.08);
+        progress = smoothSmoother((screenHeight * 1.15 - top) / span);
       } else if (scene === 'trip') {
-        const span = Math.max(760, screenHeight * 1.16);
+        const span = Math.max(1060, screenHeight * 1.32);
         progress = smoothSmoother((screenHeight * 1.08 - top) / span);
       } else {
         progress = ease((focus + baseTransition - top) / (baseTransition * 2));
@@ -286,13 +314,16 @@
       const baseNext = views[scene];
       const calActive = scene === 'calendar';
       const targetTone = calActive ? moodTone : baseNext.tone;
-      const targetOrbit = calActive ? baseNext.orbit + moodOrbit : baseNext.orbit;
+      const targetOrbit = calActive ? moodOrbit : baseNext.orbit;
+      const targetHeight = calActive ? moodHeight : baseNext.height;
+      const targetZoom = calActive ? moodZoom : baseNext.zoom;
+      const targetChairPart = calActive ? moodChairPart : (baseNext.chairPart ?? 0);
       pose = {
         orbit: mix(pose.orbit, targetOrbit, progress),
-        height: mix(pose.height, baseNext.height, progress),
-        zoom: mix(pose.zoom, baseNext.zoom, progress),
+        height: mix(pose.height, targetHeight, progress),
+        zoom: mix(pose.zoom, targetZoom, progress),
         spacing: mix(pose.spacing, baseNext.spacing, progress),
-        chairPart: mix(pose.chairPart ?? 0, baseNext.chairPart ?? 0, progress),
+        chairPart: mix(pose.chairPart ?? 0, targetChairPart, progress),
         tableIn: mix(pose.tableIn ?? 0, baseNext.tableIn ?? 0, progress),
         writePhase: mix(pose.writePhase ?? 0, baseNext.writePhase ?? 0, progress),
         x: mix(pose.x, baseNext.x, progress),
@@ -302,6 +333,8 @@
         study: mix(pose.study ?? 0, baseNext.study ?? 0, progress),
         travel: mix(pose.travel ?? 0, baseNext.travel ?? 0, progress),
         moodWeight: mix(pose.moodWeight ?? 0, calActive ? 1 : 0, progress),
+        moodDoorGlow: mix(pose.moodDoorGlow ?? 0, calActive ? moodDoorGlow : 0, progress),
+        moodLook: calActive ? moodLook : (pose.moodLook ?? null),
       };
       if (progress < 1) break;
     }
@@ -333,7 +366,29 @@
     }
     if (current !== activeNavLink) {
       activeNavLink = current;
-      for (const [link] of links) {
+      for (const el of studyDetails) {
+    el.addEventListener('toggle', () => {
+      touchActivity();
+      const idx = Number(el.dataset.studyIndex);
+      if (el.open) {
+        for (const sib of studyDetails) {
+          if (sib !== el && sib.open) sib.open = false;
+        }
+        activeStudyIndex = idx;
+        studyAnimStart = performance.now();
+        studyAnimMode = idx === 1 ? 'flip' : (idx === 2 ? 'flip-write' : 'write');
+        studyAnimDur = idx === 0 ? 1650 : (idx === 1 ? 950 : 2100);
+        studyAnimProgress = 0;
+      } else if (activeStudyIndex === idx && !studyDetails.some(d => d.open)) {
+        activeStudyIndex = -1;
+        studyAnimMode = 'none';
+        studyAnimProgress = 1;
+      }
+      schedule(false);
+    });
+  }
+
+  for (const [link] of links) {
         if (link === current) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
@@ -392,23 +447,34 @@
       pointerY = targetPointerY;
       moodTone = [...moodTargetTone];
       moodOrbit = moodTargetOrbit;
+      moodHeight = moodTargetHeight;
+      moodZoom = moodTargetZoom;
+      moodChairPart = moodTargetChairPart;
+      moodLook = [...moodTargetLook];
+      moodDoorGlow = moodTargetDoorGlow;
       lastTime = now;
     } else {
       dt = lastTime ? Math.min(.05, (now - lastTime) / 1000) : 1 / 60;
       lastTime = now;
-      const scrollAlpha = 1 - Math.exp(-13 * dt);
+      const scrollAlpha = 1 - Math.exp(-16 * dt);
       smoothScroll += (targetScroll - smoothScroll) * scrollAlpha;
       if (Math.abs(targetScroll - smoothScroll) <= .35) smoothScroll = targetScroll;
 
-      const pointerAlpha = 1 - Math.exp(-6.5 * dt);
+      const pointerAlpha = 1 - Math.exp(-7 * dt);
       pointerX += (targetPointerX - pointerX) * pointerAlpha;
       pointerY += (targetPointerY - pointerY) * pointerAlpha;
       if (Math.abs(targetPointerX - pointerX) <= .001) pointerX = targetPointerX;
       if (Math.abs(targetPointerY - pointerY) <= .001) pointerY = targetPointerY;
 
-      const moodAlpha = 1 - Math.exp(-4.5 * dt);
+      // Smooth 650-750ms 3D calendar transitions between categories
+      const moodAlpha = 1 - Math.exp(-5.4 * dt);
       moodTone = colorAt(moodTone, moodTargetTone, moodAlpha);
       moodOrbit = mix(moodOrbit, moodTargetOrbit, moodAlpha);
+      moodHeight = mix(moodHeight, moodTargetHeight, moodAlpha);
+      moodZoom = mix(moodZoom, moodTargetZoom, moodAlpha);
+      moodChairPart = mix(moodChairPart, moodTargetChairPart, moodAlpha);
+      moodLook = colorAt(moodLook, moodTargetLook, moodAlpha);
+      moodDoorGlow = mix(moodDoorGlow, moodTargetDoorGlow, moodAlpha);
 
       if (cursorAura && finePointer.matches && pointerInside && m.screenWidth >= 960) {
         if (auraX < -500) {
@@ -466,9 +532,9 @@
       }
     }
     const reading = mobile ? ease((nearHeading / stageHeight - .08) / .56) * (1 - ease(1 - remaining / (stageHeight * .44))) : 0;
-    const atelier = ease((pose.atelier ?? 0) * handoff);
-    const study = ease((pose.study ?? 0) * handoff);
-    const travel = ease((pose.travel ?? 0) * handoff);
+    const atelier = clamp((pose.atelier ?? 0) * handoff);
+    const study = clamp((pose.study ?? 0) * handoff);
+    const travel = clamp((pose.travel ?? 0) * handoff);
     const walk = ease(clamp((stageHeight * .26 - (m.tripTopDoc - scrollY) + headerHeight) / Math.max(1, m.tripHeight + stageHeight * .36)));
     const arc = Math.sin(Math.PI * handoff);
 
@@ -542,13 +608,27 @@
     const settlingScroll = Math.abs(targetScroll - smoothScroll) > .35;
     const settlingIntro = introProgress < 1;
     const settlingPointer = Math.abs(targetPointerX - pointerX) > .001 || Math.abs(targetPointerY - pointerY) > .001;
-    const settlingMood = Math.abs(moodOrbit - moodTargetOrbit) > .001 || Math.abs(moodTone[0] - moodTargetTone[0]) > .15;
-    const liveScene = active && !document.hidden && (Boolean(renderModel) || (finePointer.matches && pointerInside));
+    if (studyAnimMode !== 'none') {
+      studyAnimProgress = clamp((now - studyAnimStart) / Math.max(1, studyAnimDur));
+    }
+    const settlingStudy = studyAnimMode !== 'none' && studyAnimProgress < 1;
+    const settlingMood = Math.abs(moodOrbit - moodTargetOrbit) > .001
+      || Math.abs(moodZoom - moodTargetZoom) > .004
+      || Math.abs(moodDoorGlow - moodTargetDoorGlow) > .002
+      || Math.abs(moodTone[0] - moodTargetTone[0]) > .15;
+    const activeAmbient = stageVisible && active && !document.hidden && Boolean(renderModel)
+      && (now - lastActivity < 6500) && (atelier > .4 || travel > .4 || progress < .12 || (finePointer.matches && pointerInside));
 
-    if (settlingScroll || settlingIntro || settlingPointer || settlingMood || liveScene) {
+    frame = null;
+    if (settlingScroll || settlingIntro || settlingPointer || settlingStudy || settlingMood) {
       frame = requestAnimationFrame(draw);
-    } else {
-      frame = null;
+    } else if (activeAmbient) {
+      if (!idleTimer) {
+        idleTimer = setTimeout(() => {
+          idleTimer = 0;
+          schedule(false);
+        }, 36);
+      }
     }
   }
 
@@ -557,6 +637,10 @@
   }
 
   function schedule(instant = false) {
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+    }
     if (instant) {
       if (frame !== null) {
         cancelAnimationFrame(frame);
@@ -639,6 +723,57 @@
         [[0.16,1.18], [0.20,1.58, 0.68,1.58, 0.64,1.14], [0.60,0.80, 0.34,0.72, 0.34,0.40]],
         [[0.33,0.10], [0.34,0.04, 0.35,0.00, 0.36,0.04]]
       ]},
+      '.': { adv: 0.34, strokes: [
+        [[0.14,0.08], [0.16,0.02, 0.22,0.00, 0.24,0.06]]
+      ]},
+      'M': { adv: 1.24, strokes: [
+        [[0.04,0.04], [0.16,0.68, 0.24,1.22, 0.30,1.50], [0.38,1.02, 0.48,0.62, 0.56,0.34], [0.70,0.74, 0.88,1.22, 0.98,1.50], [1.02,1.04, 1.00,0.36, 1.12,0.04]]
+      ]},
+      'd': { adv: 0.72, strokes: [
+        [[0.48,0.82], [0.34,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.52,0.44], [0.56,0.84, 0.60,1.38, 0.56,1.62], [0.52,1.22, 0.48,0.22, 0.62,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
+      ]},
+      'i': { adv: 0.36, strokes: [
+        [[0.02,0.14], [0.12,0.48, 0.16,0.76, 0.18,0.90], [0.16,0.52, 0.14,0.08, 0.24,0.02], [0.28,0.02, 0.34,0.12, 0.36,0.18]],
+        [[0.18,1.20], [0.20,1.16, 0.24,1.16, 0.24,1.22]]
+      ]},
+      'ś': { adv: 0.62, strokes: [
+        [[0.02,0.14], [0.18,0.42, 0.38,0.78, 0.44,0.90], [0.50,0.72, 0.54,0.30, 0.44,0.06], [0.36,-0.04, 0.18,-0.04, 0.15,0.12], [0.24,0.14, 0.46,0.12, 0.64,0.20]],
+        [[0.34,1.22], [0.46,1.34, 0.56,1.46, 0.62,1.52]]
+      ]},
+      'p': { adv: 0.72, strokes: [
+        [[0.02,0.14], [0.14,0.50, 0.20,0.78, 0.20,0.90], [0.18,0.42, 0.12,-0.16, 0.08,-0.54]],
+        [[0.20,0.68], [0.36,0.94, 0.58,0.88, 0.58,0.44], [0.58,0.06, 0.32,-0.04, 0.20,0.14], [0.36,0.04, 0.56,0.08, 0.72,0.18]]
+      ]},
+      'm': { adv: 1.04, strokes: [
+        [[0.02,0.14], [0.12,0.54, 0.14,0.82, 0.14,0.90], [0.26,0.88, 0.42,0.90, 0.44,0.46], [0.46,0.12, 0.44,0.02, 0.44,0.02], [0.48,0.58, 0.68,0.92, 0.78,0.86], [0.84,0.64, 0.76,0.06, 0.92,0.02], [0.98,0.02, 1.02,0.14, 1.04,0.20]]
+      ]},
+      'g': { adv: 0.72, strokes: [
+        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.52,0.44], [0.56,0.76, 0.54,0.90, 0.52,0.86], [0.52,0.22, 0.48,-0.38, 0.24,-0.54], [0.06,-0.56, 0.08,-0.28, 0.34,-0.08], [0.50,0.04, 0.64,0.12, 0.74,0.18]]
+      ]},
+      'ł': { adv: 0.42, strokes: [
+        [[0.02,0.14], [0.18,0.62, 0.32,1.32, 0.24,1.62], [0.16,1.66, 0.10,0.92, 0.14,0.12], [0.16,-0.02, 0.28,0.04, 0.42,0.18]],
+        [[0.06,0.84], [0.20,0.94, 0.34,1.04, 0.42,1.10]]
+      ]},
+      'ó': { adv: 0.68, strokes: [
+        [[0.02,0.16], [0.16,0.46, 0.24,0.88, 0.48,0.90], [0.22,0.94, 0.10,0.64, 0.12,0.22], [0.15,-0.05, 0.50,-0.02, 0.55,0.48], [0.58,0.82, 0.38,0.92, 0.29,0.74], [0.35,0.50, 0.56,0.54, 0.70,0.58]],
+        [[0.36,1.18], [0.46,1.32, 0.56,1.44, 0.64,1.50]]
+      ]},
+      'w': { adv: 0.94, strokes: [
+        [[0.02,0.68], [0.12,0.88, 0.14,0.42, 0.18,0.08], [0.28,-0.04, 0.44,0.36, 0.48,0.82], [0.52,0.38, 0.60,-0.02, 0.70,0.06], [0.80,0.34, 0.78,0.74, 0.70,0.84], [0.76,0.62, 0.86,0.54, 0.96,0.56]]
+      ]},
+      'n': { adv: 0.70, strokes: [
+        [[0.02,0.14], [0.12,0.52, 0.16,0.82, 0.16,0.90], [0.28,0.88, 0.46,0.92, 0.52,0.82], [0.56,0.54, 0.44,0.06, 0.62,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
+      ]},
+      'y': { adv: 0.68, strokes: [
+        [[0.04,0.68], [0.14,0.88, 0.16,0.36, 0.24,0.08], [0.36,-0.02, 0.48,0.42, 0.54,0.86], [0.52,0.22, 0.46,-0.38, 0.24,-0.54], [0.06,-0.56, 0.08,-0.28, 0.34,-0.08], [0.50,0.04, 0.62,0.12, 0.70,0.18]]
+      ]},
+      'ż': { adv: 0.66, strokes: [
+        [[0.06,0.66], [0.22,0.94, 0.42,0.92, 0.54,0.86], [0.40,0.52, 0.22,0.18, 0.10,0.02], [0.28,-0.06, 0.48,0.02, 0.68,0.20]],
+        [[0.36,1.22], [0.38,1.18, 0.42,1.18, 0.42,1.24]]
+      ]},
+      'u': { adv: 0.70, strokes: [
+        [[0.02,0.66], [0.14,0.86, 0.16,0.36, 0.22,0.06], [0.32,-0.04, 0.48,0.40, 0.54,0.88], [0.54,0.44, 0.48,0.04, 0.64,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
+      ]},
       ' ': { adv: 0.42, strokes: [] }
     };
 
@@ -678,207 +813,225 @@
       return pts;
     }
 
-    const line1 = layoutLine('Co chcę zabrać', 135, 224, 62);
-    const line2 = layoutLine('ze sobą?', 272, 358, 62);
-    const flourish = [Array.from({ length: 36 }, (_, i) => cubicPt([240, 416], [380, 394], [580, 390], [768, 406], i / 35))];
-    const strokes = [...line1, ...line2, ...flourish];
+    function compileScript(linesSpec, canvasW, canvasH, withFlourish = true) {
+      const allStrokes = [];
+      for (const spec of linesSpec) {
+        allStrokes.push(...layoutLine(spec.text, spec.x, spec.y, spec.scale));
+      }
+      if (withFlourish) {
+        allStrokes.push([Array.from({ length: 36 }, (_, i) => cubicPt([240, 416], [380, 394], [580, 390], [768, 406], i / 35))]);
+      }
 
-    // Build motion segments including inked curves and airborne pen-lift transitions between separate strokes
-    const segs = [];
-    let totalMotionLen = 0;
-    let prevEnd = null;
-    for (const stroke of strokes) {
-      if (!stroke || stroke.length < 2) continue;
-      if (prevEnd) {
-        const [sx, sy] = stroke[0];
-        const jdx = sx - prevEnd[0];
-        const jdy = sy - prevEnd[1];
-        const jumpDist = Math.hypot(jdx, jdy);
-        if (jumpDist > 4) {
-          const jumpCost = clampRange(jumpDist * 0.42, 8, 92);
-          const steps = Math.max(2, Math.round(jumpCost / 10));
-          const jumpHeight = clampRange(jumpDist * 0.00018, .009, .026);
-          for (let k = 0; k < steps; k++) {
-            const t0 = k / steps;
-            const t1 = (k + 1) / steps;
-            const startM = totalMotionLen;
-            totalMotionLen += jumpCost / steps;
-            segs.push({
-              x0: mix(prevEnd[0], sx, t0),
-              y0: mix(prevEnd[1], sy, t0),
-              x1: mix(prevEnd[0], sx, t1),
-              y1: mix(prevEnd[1], sy, t1),
-              width: 0,
-              ink: false,
-              hop0: Math.sin(Math.PI * t0) * jumpHeight,
-              hop1: Math.sin(Math.PI * t1) * jumpHeight,
-              startM,
-              endM: totalMotionLen,
-              angle: Math.atan2(jdy, jdx),
-            });
+      const segs = [];
+      let totalLen = 0;
+      let prev = null;
+      for (const stroke of allStrokes) {
+        if (!stroke || stroke.length < 2) continue;
+        if (prev) {
+          const [sx, sy] = stroke[0];
+          const jdx = sx - prev[0];
+          const jdy = sy - prev[1];
+          const jumpDist = Math.hypot(jdx, jdy);
+          if (jumpDist > 4) {
+            const jumpCost = clampRange(jumpDist * .42, 8, 92);
+            const steps = Math.max(2, Math.round(jumpCost / 10));
+            const jumpH = clampRange(jumpDist * .00018, .009, .026);
+            for (let k = 0; k < steps; k++) {
+              const t0 = k / steps, t1 = (k + 1) / steps;
+              const startM = totalLen;
+              totalLen += jumpCost / steps;
+              segs.push({
+                x0: mix(prev[0], sx, t0), y0: mix(prev[1], sy, t0),
+                x1: mix(prev[0], sx, t1), y1: mix(prev[1], sy, t1),
+                width: 0, ink: false,
+                hop0: Math.sin(Math.PI * t0) * jumpH,
+                hop1: Math.sin(Math.PI * t1) * jumpH,
+                startM, endM: totalLen, angle: Math.atan2(jdy, jdx),
+              });
+            }
           }
         }
+        for (let i = 1; i < stroke.length; i++) {
+          const [x0, y0] = stroke[i - 1], [x1, y1] = stroke[i];
+          const dx = x1 - x0, dy = y1 - y0;
+          const len = Math.max(.01, Math.hypot(dx, dy));
+          const downW = Math.max(0, dy / len);
+          const startM = totalLen;
+          totalLen += len;
+          segs.push({
+            x0, y0, x1, y1,
+            width: 3.6 + downW * 4.2, ink: true, hop0: 0, hop1: 0,
+            startM, endM: totalLen, angle: Math.atan2(dy, dx),
+          });
+        }
+        prev = stroke[stroke.length - 1];
       }
-      for (let i = 1; i < stroke.length; i++) {
-        const [x0, y0] = stroke[i - 1];
-        const [x1, y1] = stroke[i];
-        const dx = x1 - x0;
-        const dy = y1 - y0;
-        const len = Math.max(.01, Math.hypot(dx, dy));
-        const downWeight = Math.max(0, dy / len);
-        const startM = totalMotionLen;
-        totalMotionLen += len;
-        segs.push({
-          x0, y0, x1, y1,
-          width: 3.6 + downWeight * 4.2,
-          ink: true,
-          hop0: 0,
-          hop1: 0,
-          startM,
-          endM: totalMotionLen,
-          angle: Math.atan2(dy, dx),
-        });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = canvasW;
+      canvas.height = canvasH;
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#140905';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const progW = canvasW >> 1, progH = canvasH >> 1;
+      const progCanvas = document.createElement('canvas');
+      progCanvas.width = progW;
+      progCanvas.height = progH;
+      const pCtx = progCanvas.getContext('2d');
+      pCtx.fillStyle = '#000';
+      pCtx.fillRect(0, 0, progW, progH);
+      pCtx.lineCap = 'round';
+      pCtx.lineJoin = 'round';
+
+      for (const seg of segs) {
+        if (!seg.ink) continue;
+        ctx.lineWidth = seg.width;
+        ctx.beginPath();
+        ctx.moveTo(seg.x0, seg.y0);
+        ctx.lineTo(seg.x1, seg.y1);
+        ctx.stroke();
+
+        const tVal = seg.endM / Math.max(1, totalLen);
+        const vByte = Math.round(10 + 242 * tVal);
+        pCtx.strokeStyle = `rgb(${vByte},${vByte},${vByte})`;
+        pCtx.lineWidth = seg.width * .5 + 8;
+        pCtx.beginPath();
+        pCtx.moveTo(seg.x0 * .5, seg.y0 * .5);
+        pCtx.lineTo(seg.x1 * .5, seg.y1 * .5);
+        pCtx.stroke();
       }
-      prevEnd = stroke[stroke.length - 1];
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      tex.needsUpdate = true;
+
+      const progTex = new THREE.CanvasTexture(progCanvas);
+      progTex.minFilter = THREE.LinearFilter;
+      progTex.magFilter = THREE.LinearFilter;
+      progTex.generateMipmaps = false;
+      progTex.needsUpdate = true;
+
+      const lutCount = 220;
+      const lut = Array.from({ length: lutCount }, (_, i) => {
+        const dTarget = (i / (lutCount - 1)) * totalLen;
+        const seg = segs.find(s => dTarget <= s.endM) || segs[segs.length - 1];
+        const localT = clamp((dTarget - seg.startM) / Math.max(.001, seg.endM - seg.startM));
+        const px = mix(seg.x0, seg.x1, localT);
+        const py = mix(seg.y0, seg.y1, localT);
+        return {
+          tu: px / canvasW,
+          tv: 1 - py / canvasH,
+          hop: mix(seg.hop0, seg.hop1, localT),
+          slope: Math.sin(seg.angle) * .05,
+        };
+      });
+
+      function samplePen(progress) {
+        const idxF = clamp(progress) * (lutCount - 1);
+        const i0 = Math.floor(idxF);
+        const i1 = Math.min(lutCount - 1, i0 + 1);
+        const f = idxF - i0;
+        return {
+          tu: mix(lut[i0].tu, lut[i1].tu, f),
+          tv: mix(lut[i0].tv, lut[i1].tv, f),
+          hop: mix(lut[i0].hop, lut[i1].hop, f),
+          slope: mix(lut[i0].slope, lut[i1].slope, f),
+        };
+      }
+      return { tex, progTex, samplePen };
     }
 
-    // Main 1024x1024 texture: top 580px holds main cursive reflection, bottom half holds permanent editorial notes on right page
-    const W = 1024, H = 1024;
-    const noteCanvas = document.createElement('canvas');
-    noteCanvas.width = W;
-    noteCanvas.height = H;
-    const nCtx = noteCanvas.getContext('2d');
-    nCtx.strokeStyle = '#140905';
-    nCtx.lineCap = 'round';
-    nCtx.lineJoin = 'round';
+    const mainScript = compileScript([
+      { text: 'Co chcę zabrać', x: 135, y: 224, scale: 62 },
+      { text: 'ze sobą?', x: 272, y: 358, scale: 62 },
+    ], 1024, 580, true);
 
-    const progW = 512, progH = 300;
-    const progCanvas = document.createElement('canvas');
-    progCanvas.width = progW;
-    progCanvas.height = progH;
-    const pCtx = progCanvas.getContext('2d');
-    pCtx.fillStyle = '#000';
-    pCtx.fillRect(0, 0, progW, progH);
-    pCtx.lineCap = 'round';
-    pCtx.lineJoin = 'round';
+    const studyScripts = [
+      compileScript([
+        { text: 'Co mi dziś', x: 168, y: 276, scale: 58 },
+        { text: 'pomogło?', x: 218, y: 396, scale: 58 },
+      ], 1024, 580, false),
+      compileScript([
+        { text: 'Mam prawo', x: 170, y: 276, scale: 58 },
+        { text: 'odmówić.', x: 222, y: 396, scale: 58 },
+      ], 1024, 580, false),
+      compileScript([
+        { text: 'Czy możesz mnie', x: 108, y: 272, scale: 50 },
+        { text: 'wysłuchać?', x: 214, y: 390, scale: 56 },
+      ], 1024, 580, false),
+    ];
 
-    for (const seg of segs) {
-      if (!seg.ink) continue;
-      nCtx.lineWidth = seg.width;
-      nCtx.beginPath();
-      nCtx.moveTo(seg.x0, seg.y0);
-      nCtx.lineTo(seg.x1, seg.y1);
-      nCtx.stroke();
+    // Right page quiet base sheet: header, gentle ruled workbook cues, and botanical eucalyptus sprig
+    const restCanvas = document.createElement('canvas');
+    restCanvas.width = 1024;
+    restCanvas.height = 1024;
+    const rCtx = restCanvas.getContext('2d');
+    const restTex = new THREE.CanvasTexture(restCanvas);
+    restTex.colorSpace = THREE.SRGBColorSpace;
+    restTex.minFilter = THREE.LinearFilter;
+    restTex.magFilter = THREE.LinearFilter;
+    restTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-      const tVal = seg.endM / Math.max(1, totalMotionLen);
-      const vByte = Math.round(10 + 242 * tVal);
-      pCtx.strokeStyle = `rgb(${vByte},${vByte},${vByte})`;
-      pCtx.lineWidth = seg.width * .5 + 8;
-      pCtx.beginPath();
-      pCtx.moveTo(seg.x0 * .5, seg.y0 * .5);
-      pCtx.lineTo(seg.x1 * .5, seg.y1 * .5);
-      pCtx.stroke();
-    }
+    function paintRightBaseSheet() {
+      rCtx.clearRect(0, 0, 1024, 1024);
+      rCtx.save();
+      rCtx.fillStyle = 'rgba(38, 22, 13, 0.84)';
+      rCtx.font = 'italic 54px "Instrument Serif", Georgia, serif';
+      rCtx.textAlign = 'left';
+      rCtx.textBaseline = 'middle';
+      rCtx.fillText('Notatki z kręgu', 72, 118);
+      rCtx.strokeStyle = 'rgba(54, 32, 18, 0.36)';
+      rCtx.lineWidth = 2.6;
+      rCtx.beginPath();
+      rCtx.moveTo(72, 176);
+      rCtx.lineTo(952, 176);
+      rCtx.stroke();
 
-    const noteTex = new THREE.CanvasTexture(noteCanvas);
-    noteTex.colorSpace = THREE.SRGBColorSpace;
-    noteTex.minFilter = THREE.LinearFilter;
-    noteTex.magFilter = THREE.LinearFilter;
-    noteTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-
-    const progTex = new THREE.CanvasTexture(progCanvas);
-    progTex.minFilter = THREE.LinearFilter;
-    progTex.magFilter = THREE.LinearFilter;
-    progTex.generateMipmaps = false;
-    progTex.needsUpdate = true;
-
-    function paintMarginBands() {
-      nCtx.clearRect(0, 580, W, H - 580);
-      nCtx.save();
-
-      // Right half (x: 520..1000, y: 590..1010) holds quiet permanent printed title, delicate handwritten notes & botanical sprig
-      nCtx.fillStyle = 'rgba(38, 22, 13, 0.86)';
-      nCtx.font = 'italic 38px "Instrument Serif", Georgia, serif';
-      nCtx.textAlign = 'left';
-      nCtx.textBaseline = 'middle';
-      nCtx.fillText('Notatki z kręgu', 536, 622);
-      nCtx.strokeStyle = 'rgba(54, 32, 18, 0.42)';
-      nCtx.lineWidth = 2.4;
-      nCtx.beginPath();
-      nCtx.moveTo(536, 652);
-      nCtx.lineTo(968, 652);
-      nCtx.stroke();
-
-      nCtx.strokeStyle = 'rgba(54, 32, 18, 0.22)';
-      nCtx.lineWidth = 1.8;
-      for (const ry of [712, 770, 828, 886, 944]) {
-        nCtx.beginPath();
-        nCtx.moveTo(536, ry);
-        nCtx.lineTo(968, ry);
-        nCtx.stroke();
+      rCtx.strokeStyle = 'rgba(54, 32, 18, 0.16)';
+      rCtx.lineWidth = 2.0;
+      for (const ry of [280, 392, 504, 616, 728, 840]) {
+        rCtx.beginPath();
+        rCtx.moveTo(72, ry);
+        rCtx.lineTo(952, ry);
+        rCtx.stroke();
       }
 
-      nCtx.fillStyle = 'rgba(34, 19, 12, 0.62)';
-      nCtx.font = 'italic 30px "Instrument Serif", Georgia, serif';
-      nCtx.fillText('•  nazwać jedną granicę', 540, 694);
-      nCtx.fillText('•  krótka chwila na oddech', 540, 752);
-      nCtx.fillText('•  proste słowo na wsparcie', 540, 810);
-
-      // Delicate botanical eucalyptus sprig line drawing in lower right margin
-      nCtx.strokeStyle = 'rgba(38, 22, 14, 0.72)';
-      nCtx.lineWidth = 2.6;
-      nCtx.beginPath();
-      nCtx.moveTo(926, 998);
-      nCtx.quadraticCurveTo(896, 922, 858, 856);
-      nCtx.stroke();
+      // Eucalyptus corner sprig drawing
+      rCtx.strokeStyle = 'rgba(38, 22, 14, 0.64)';
+      rCtx.lineWidth = 3.0;
+      rCtx.beginPath();
+      rCtx.moveTo(896, 962);
+      rCtx.quadraticCurveTo(852, 852, 792, 756);
+      rCtx.stroke();
       for (const [lx, ly, ang, rx, ry] of [
-        [900, 952, -.65, 20, 8.5],
-        [922, 928, .48, 19, 8.0],
-        [878, 904, -.58, 21, 8.5],
-        [902, 882, .52, 17, 7.5],
-        [858, 856, -.35, 16, 7.0],
+        [854, 898, -.65, 26, 11],
+        [886, 864, .48, 25, 10.5],
+        [822, 830, -.58, 28, 11.5],
+        [858, 800, .52, 22, 9.5],
+        [792, 756, -.35, 21, 9.0],
       ]) {
-        nCtx.beginPath();
-        nCtx.ellipse(lx, ly, rx, ry, ang, 0, Math.PI * 2);
-        nCtx.stroke();
+        rCtx.beginPath();
+        rCtx.ellipse(lx, ly, rx, ry, ang, 0, Math.PI * 2);
+        rCtx.stroke();
       }
-      nCtx.restore();
-      noteTex.needsUpdate = true;
+      rCtx.restore();
+      restTex.needsUpdate = true;
     }
-    paintMarginBands();
-    document.fonts?.ready.then(paintMarginBands);
+    paintRightBaseSheet();
+    document.fonts?.ready.then(paintRightBaseSheet);
 
-    // Precompute 220-entry LUT so pen nib glides smoothly through strokes AND inter-stroke air hops
-    const lutCount = 220;
-    const lut = Array.from({ length: lutCount }, (_, i) => {
-      const dTarget = (i / (lutCount - 1)) * totalMotionLen;
-      const seg = segs.find(s => dTarget <= s.endM) || segs[segs.length - 1];
-      const localT = clamp((dTarget - seg.startM) / Math.max(.001, seg.endM - seg.startM));
-      const px = mix(seg.x0, seg.x1, localT);
-      const py = mix(seg.y0, seg.y1, localT);
-      const hop = mix(seg.hop0, seg.hop1, localT);
-      return {
-        tu: px / 1024,
-        tv: 1 - py / 580,
-        hop,
-        slope: Math.sin(seg.angle) * .05,
-      };
-    });
-
-    function penSample(progress) {
-      const idxF = clamp(progress) * (lutCount - 1);
-      const i0 = Math.floor(idxF);
-      const i1 = Math.min(lutCount - 1, i0 + 1);
-      const f = idxF - i0;
-      return {
-        tu: mix(lut[i0].tu, lut[i1].tu, f),
-        tv: mix(lut[i0].tv, lut[i1].tv, f),
-        hop: mix(lut[i0].hop, lut[i1].hop, f),
-        slope: mix(lut[i0].slope, lut[i1].slope, f),
-      };
-    }
-
-    return { noteTex, progTex, penSample };
+    return {
+      noteTex: mainScript.tex,
+      progTex: mainScript.progTex,
+      penSample: mainScript.samplePen,
+      restTex,
+      studyScripts,
+    };
   }
 
   function initModel() {
@@ -895,7 +1048,8 @@
       releaseStageCurtain();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const mobileGpu = (layout ? layout.screenWidth : root.clientWidth) <= 760 || (navigator.hardwareConcurrency || 8) <= 4;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGpu ? 1.5 : 1.75));
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -904,6 +1058,7 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2('#1d1412', .016);
     const camera = new THREE.PerspectiveCamera(36, 1, .1, 60);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -941,7 +1096,8 @@
     const key = new THREE.DirectionalLight('#ffedd4', 2.55);
     key.position.set(3.4, 5.2, 3.2);
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    const shadowSize = mobileGpu ? 1024 : 2048;
+    key.shadow.mapSize.set(shadowSize, shadowSize);
     key.shadow.camera.near = 1.0;
     key.shadow.camera.far = 13.5;
     key.shadow.camera.left = -3.2;
@@ -973,13 +1129,14 @@
       ctx.fillRect(0, 0, width, height);
       const spacing = 12;
       for (let x = 1; x < width; x += spacing) {
-        ctx.fillStyle = '#e2a35a';
+        const shade = ((x / spacing) | 0) % 3 === 0 ? '#dca058' : '#e6ab62';
+        ctx.fillStyle = shade;
         ctx.fillRect(x, 0, 3, height);
         ctx.fillStyle = '#f5cb91';
         ctx.fillRect(x, 0, 1, height);
       }
       for (let y = 2; y < height; y += spacing) {
-        ctx.fillStyle = '#9b5b2c';
+        ctx.fillStyle = ((y / spacing) | 0) % 2 === 0 ? '#945427' : '#a46032';
         ctx.fillRect(0, y, width, 3);
         ctx.fillStyle = '#efb86a';
         ctx.fillRect(0, y, width, 1);
@@ -993,6 +1150,12 @@
           ctx.lineTo(x + height * sign, height);
           ctx.stroke();
         }
+      }
+      for (let i = 0; i < 650; i++) {
+        const px = ((i * 197 + 7) % 509);
+        const py = ((i * 271 + 13) % 509);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 224, 178, 0.08)' : 'rgba(42, 22, 12, 0.14)';
+        ctx.fillRect(px, py, 3, 2);
       }
     });
     const weaveBump = texture(512, 512, (ctx, width, height) => {
@@ -1022,19 +1185,32 @@
       ctx.fillRect(0, 0, size, size);
     });
     const grain = texture(256, 512, (ctx, width, height) => {
-      ctx.fillStyle = '#c9a082';
+      const baseGrad = ctx.createLinearGradient(0, 0, width, 0);
+      baseGrad.addColorStop(0, '#c49674');
+      baseGrad.addColorStop(.5, '#cfa686');
+      baseGrad.addColorStop(1, '#ba8b68');
+      ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);
-      ctx.lineWidth = 1.2;
-      for (let index = 0; index < 210; index++) {
+      ctx.lineWidth = 1.25;
+      for (let index = 0; index < 260; index++) {
         const x = (index * 47) % width;
-        const waviness = 1.4 + (index % 7) * .45;
-        ctx.strokeStyle = index % 4 === 0 ? '#f6dcc478' : '#4a2b1c48';
+        const waviness = 1.6 + (index % 7) * .55;
+        ctx.strokeStyle = index % 4 === 0 ? 'rgba(246, 220, 196, 0.42)' : 'rgba(62, 34, 20, 0.32)';
         ctx.beginPath();
         for (let y = 0; y <= height; y += 8) {
           ctx.lineTo(x + Math.sin(y / 42 + index) * waviness, y);
         }
         ctx.stroke();
       }
+    });
+    const legContactTex = texture(128, 128, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, w * .05, w / 2, h / 2, w * .5);
+      g.addColorStop(0, 'rgba(6, 3, 2, 0.84)');
+      g.addColorStop(.38, 'rgba(8, 4, 2, 0.56)');
+      g.addColorStop(.72, 'rgba(10, 5, 3, 0.18)');
+      g.addColorStop(1, 'rgba(10, 5, 3, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
     });
     const woodBump = texture(256, 512, (ctx, width, height) => {
       ctx.fillStyle = '#888888';
@@ -1398,34 +1574,46 @@
       ctx.stroke();
     });
 
-    const walnut = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#62321d', roughness: .42, envMapIntensity: .84,
-      map: grain, bumpMap: woodBump, bumpScale: .018, roughnessMap: woodRough,
+    const walnut = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#64341e', roughness: .38, clearcoat: .48, clearcoatRoughness: .25, metalness: .02, envMapIntensity: 1.02,
+      map: grain, bumpMap: woodBump, bumpScale: .021, roughnessMap: woodRough,
     }));
-    const edge = applyChairWindowLight(new THREE.MeshStandardMaterial({
-      color: '#795138', roughness: .48, envMapIntensity: .76,
-      map: grain, bumpMap: woodBump, bumpScale: .014, roughnessMap: woodRough,
-    }));
+    const walnutAlt = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#5a2d19', roughness: .42, clearcoat: .42, clearcoatRoughness: .28, metalness: .02, envMapIntensity: .96,
+      map: grain, bumpMap: woodBump, bumpScale: .021, roughnessMap: woodRough,
+    }), 'chair-window-alt');
+    const edge = applyChairWindowLight(new THREE.MeshPhysicalMaterial({
+      color: '#7a5239', roughness: .44, clearcoat: .34, clearcoatRoughness: .30, envMapIntensity: .88,
+      map: grain, bumpMap: woodBump, bumpScale: .016, roughnessMap: woodRough,
+    }), 'chair-edge-phys');
     const wicker = applyChairWindowLight(new THREE.MeshStandardMaterial({
       color: '#d1b18b', roughness: .78, envMapIntensity: .56,
-      map: canvasWeave, bumpMap: weaveBump, bumpScale: .022, side: THREE.DoubleSide,
-    }));
+      map: canvasWeave, bumpMap: weaveBump, bumpScale: .024, side: THREE.DoubleSide,
+    }), 'chair-wicker');
+    const wickerAlt = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#c7a47b', roughness: .80, envMapIntensity: .52,
+      map: canvasWeave, bumpMap: weaveBump, bumpScale: .024, side: THREE.DoubleSide,
+    }), 'chair-wicker-alt');
     const rivetMat = new THREE.MeshStandardMaterial({
-      color: '#9c7852', metalness: .65, roughness: .35, envMapIntensity: .9,
+      color: '#b48b5c', metalness: .72, roughness: .28, envMapIntensity: 1.05,
+    });
+    const legShadowMat = new THREE.MeshBasicMaterial({
+      map: legContactTex, transparent: true, opacity: .88, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
     });
     const front = new THREE.Group();
     scene.add(front);
 
-    // Architectural studio floor: grounded parquet plane with sunlit window gobo, dappled tree shadows, and chair/table contact AO
+    // Architectural studio floor: grounded parquet plane with sunlit window gobo, dappled tree shadows, woodland bounce, and 5-chair/table contact AO
     const floorUniforms = {
       uTime: { value: 0 },
-      uChairs: { value: [new THREE.Vector4(0, 0, 1, 1), new THREE.Vector4(-2, -1, 0, 0), new THREE.Vector4(2, -1, 0, 0)] },
+      uChairs: { value: Array.from({ length: 5 }, (_, i) => new THREE.Vector4(i === 0 ? 0 : -4, i === 0 ? 0 : -4, i === 0 ? 1 : 0, i === 0 ? 1 : 0)) },
       uTableAo: { value: new THREE.Vector2(1, 0) },
-      uRingRadius: { value: 1.70 },
+      uRingRadius: { value: 1.71 },
       uRingOpacity: { value: 0 },
       uSunStrength: { value: 1 },
       uFade: { value: 1 },
       uRoomReveal: { value: 0 },
+      uForestBounce: { value: 0 },
       uMoodTint: { value: new THREE.Vector3(1, 1, 1) },
     };
     const floorMaterial = new THREE.ShaderMaterial({
@@ -1443,13 +1631,14 @@
       fragmentShader: `
         precision highp float;
         uniform float uTime;
-        uniform vec4 uChairs[3];
+        uniform vec4 uChairs[5];
         uniform vec2 uTableAo;
         uniform float uRingRadius;
         uniform float uRingOpacity;
         uniform float uSunStrength;
         uniform float uFade;
         uniform float uRoomReveal;
+        uniform float uForestBounce;
         uniform vec3 uMoodTint;
         varying vec3 vWorld;
 
@@ -1501,6 +1690,8 @@
           float sunMask = paneX * paneZ * mullionX * smoothstep(0.32, 0.68, dapple) * uSunStrength;
 
           vec3 col = woodBase + vec3(0.34, 0.21, 0.11) * sunMask * 0.58 * uMoodTint;
+          float doorSpill = exp(-pow(p.x * 1.15, 2.0)) * smoothstep(-0.35, -2.56, p.y) * uForestBounce;
+          col += vec3(0.14, 0.24, 0.12) * doorSpill * 0.52 + vec3(0.26, 0.24, 0.15) * doorSpill * 0.28;
 
           float ringDist = abs(length(p - vec2(0.0, -0.19)) - uRingRadius);
           float ringGlow = smoothstep(0.45, 0.0, ringDist) * uRingOpacity;
@@ -1508,13 +1699,13 @@
           col += vec3(0.42, 0.27, 0.12) * (ringGlow * 0.48 + centerWell * 0.34);
 
           float ao = 1.0;
-          for (int i = 0; i < 3; i++) {
+          for (int i = 0; i < 5; i++) {
             float vis = uChairs[i].w;
             if (vis > 0.01) {
               vec2 d = (p - uChairs[i].xy) / max(0.35, uChairs[i].z);
               float dist = length(d * vec2(1.0, 1.08));
               float shadow = 1.0 - smoothstep(0.15, 0.85, dist);
-              ao *= mix(1.0, 0.28, shadow * vis * 0.88);
+              ao *= mix(1.0, 0.32, shadow * vis * 0.84);
             }
           }
           if (uTableAo.y > 0.01) {
@@ -1592,19 +1783,31 @@
     }
 
     const rivetGeo = new THREE.SphereGeometry(.016, 10, 8);
-    function chair() {
+    const ferruleGeo = new THREE.CylinderGeometry(.032, .036, .016, 12);
+    const legShadowGeo = new THREE.PlaneGeometry(.24, .24);
+    function chair(variant = 0) {
+      const woodMat = variant % 2 === 1 ? walnutAlt : walnut;
+      const caneMat = variant % 2 === 1 ? wickerAlt : wicker;
       const item = new THREE.Group();
-      const seat = mesh(item, new THREE.CylinderGeometry(.56, .55, .096, 56), walnut, 0, 1, .035);
+      const seat = mesh(item, new THREE.CylinderGeometry(.56, .55, .096, 56), woodMat, 0, 1, .035);
       seat.scale.z = .92;
-      const cushion = mesh(item, new THREE.CircleGeometry(.49, 56), wicker, 0, 1.053, .035);
+      const cushion = mesh(item, new THREE.CircleGeometry(.49, 56), caneMat, 0, 1.053, .035);
       cushion.rotation.x = -Math.PI / 2;
       cushion.scale.y = .91;
       oval(item, 40, t => [.549 * Math.cos(t), 1.044, .035 + .506 * Math.sin(t)], .024, edge);
-      oval(item, 40, t => [.423 * Math.cos(t), .416, .446 * Math.sin(t)], .033, walnut);
+      oval(item, 40, t => [.423 * Math.cos(t), .416, .446 * Math.sin(t)], .033, woodMat);
       for (const sign of [-1, 1]) {
-        tube(item, [[sign * .426, .027, .435], [sign * .405, .45, .405], [sign * .36, 1.004, .36]], .048, walnut);
-        tube(item, [[sign * .465, .027, -.458], [sign * .388, .59, -.353], [sign * .37, 1.02, -.34], [sign * .386, 1.43, -.455], [sign * .434, 1.68, -.518]], .052, walnut);
+        tube(item, [[sign * .426, .012, .435], [sign * .418, .18, .426], [sign * .405, .45, .405], [sign * .36, 1.004, .36]], .048, woodMat);
+        tube(item, [[sign * .465, .012, -.458], [sign * .438, .22, -.418], [sign * .388, .59, -.353], [sign * .37, 1.02, -.34], [sign * .386, 1.43, -.455], [sign * .434, 1.68, -.518]], .052, woodMat);
         tube(item, [[sign * .484, 1.02, .014], [sign * .423, 1.16, -.22], [sign * .403, 1.37, -.40]], .028, edge);
+        // Brushed brass/felt foot ferrules + per-leg contact shadows pinning chair legs physically onto oak parquet
+        for (const [fx, fz] of [[sign * .426, .435], [sign * .465, -.458]]) {
+          mesh(item, ferruleGeo, rivetMat, fx, .009, fz, false);
+          const lShadow = new THREE.Mesh(legShadowGeo, legShadowMat);
+          lShadow.rotation.x = -Math.PI / 2;
+          lShadow.position.set(fx, .0045, fz);
+          item.add(lShadow);
+        }
         // Brass bentwood bracket rivets
         mesh(item, rivetGeo, rivetMat, sign * .405, 1.365, -.382);
         mesh(item, rivetGeo, rivetMat, sign * .426, 1.16, -.198);
@@ -1616,26 +1819,27 @@
       oval(item, 40, t => {
         const y = .483 * Math.sin(t);
         return [.444 * Math.cos(t), backCenter + y, backDepth - bend * y];
-      }, .051, walnut);
+      }, .051, woodMat);
       oval(item, 40, t => {
         const y = .447 * Math.sin(t);
         return [.407 * Math.cos(t), backCenter + y, backDepth - bend * y + .014];
       }, .013, edge);
-      const back = mesh(item, new THREE.CircleGeometry(1, 56), wicker, 0, backCenter, backDepth);
+      const back = mesh(item, new THREE.CircleGeometry(1, 56), caneMat, 0, backCenter, backDepth);
       back.scale.set(.405, .446, 1);
       back.rotation.x = -Math.atan(bend);
       return item;
     }
 
-    const lead = chair();
-    const left = chair();
-    const right = chair();
-    front.add(lead, left, right);
+    // 5-chair therapy circle: hero lead guest chair (slightly pulled out toward viewer) + 4 encircling members
+    const lead = chair(0);
+    const circleMembers = [chair(1), chair(2), chair(3), chair(4)];
+    const allChairs = [lead, ...circleMembers];
+    front.add(...allChairs);
 
     const circleSegments = 128;
-    const circle = mesh(front, new THREE.RingGeometry(1.688, 1.703, circleSegments, 1, -Math.PI / 2, Math.PI * 2), new THREE.MeshBasicMaterial({
+    const circle = mesh(front, new THREE.RingGeometry(1.708, 1.718, circleSegments, 1, -Math.PI / 2, Math.PI * 2), new THREE.MeshBasicMaterial({
       color: '#ffd58f', transparent: true, opacity: 0, depthWrite: false,
-    }), 0, .018, -.19, false);
+    }), 0, .016, -.19, false);
     circle.rotation.x = -Math.PI / 2;
 
     const moteCount = 38;
@@ -2325,6 +2529,11 @@
       uInkWrite: { value: 0 },
       uNoteTex: { value: calligraphy.noteTex },
       uNoteProgTex: { value: calligraphy.progTex },
+      uRightBaseTex: { value: calligraphy.restTex },
+      uRightInkTex: { value: calligraphy.studyScripts[0].tex },
+      uRightProgTex: { value: calligraphy.studyScripts[0].progTex },
+      uRightInkWrite: { value: 0 },
+      uRightUncover: { value: 1 },
     };
 
     function createBookPageMaterial(isRight) {
@@ -2336,7 +2545,7 @@
         envMapIntensity: .32,
       });
       tableFadeMats.push(mat);
-      mat.customProgramCacheKey = () => (isRight ? 'book-page-right-solid' : 'book-page-left-solid');
+      mat.customProgramCacheKey = () => (isRight ? 'book-page-right-interactive' : 'book-page-left-wet');
       mat.onBeforeCompile = shader => {
         shader.uniforms.uChairTime = chairShaderShared.uTime;
         shader.uniforms.uChairSun = chairShaderShared.uSunStrength;
@@ -2344,6 +2553,11 @@
         shader.uniforms.uInkWrite = bookShaderUniforms.uInkWrite;
         shader.uniforms.uNoteTex = bookShaderUniforms.uNoteTex;
         shader.uniforms.uNoteProgTex = bookShaderUniforms.uNoteProgTex;
+        shader.uniforms.uRightBaseTex = bookShaderUniforms.uRightBaseTex;
+        shader.uniforms.uRightInkTex = bookShaderUniforms.uRightInkTex;
+        shader.uniforms.uRightProgTex = bookShaderUniforms.uRightProgTex;
+        shader.uniforms.uRightInkWrite = bookShaderUniforms.uRightInkWrite;
+        shader.uniforms.uRightUncover = bookShaderUniforms.uRightUncover;
 
         shader.vertexShader = 'varying vec2 vBookUv;\nvarying vec3 vChairWorldPos;\n' + shader.vertexShader.replace(
           '#include <project_vertex>',
@@ -2354,10 +2568,17 @@
           ? `
             float spineCrease = smoothstep(0.20, 0.0, vBookUv.x) * 0.28;
             gl_FragColor.rgb *= (1.0 - spineCrease);
-            if (vBookUv.x >= 0.08 && vBookUv.x <= 0.94 && vBookUv.y >= 0.14 && vBookUv.y <= 0.90) {
-              vec2 guideUv = vec2(0.5 + (vBookUv.x - 0.08) / 0.86 * 0.48, (vBookUv.y - 0.14) / 0.76 * 0.42);
-              vec4 guide = texture2D(uNoteTex, guideUv);
-              gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.22, 0.13, 0.08), guide.a * 0.90);
+            vec4 rBase = texture2D(uRightBaseTex, vec2(vBookUv.x, vBookUv.y));
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.24, 0.14, 0.09), rBase.a * 0.88);
+            if (uRightInkWrite > 0.004 && uRightUncover > 0.004) {
+              vec4 rInk = texture2D(uRightInkTex, vec2(vBookUv.x, vBookUv.y));
+              float rTrace = texture2D(uRightProgTex, vec2(vBookUv.x, vBookUv.y)).r;
+              float strokeVis = smoothstep(rTrace - 0.024, rTrace + 0.008, uRightInkWrite) * step(0.01, rTrace);
+              float edgeUncover = smoothstep(1.0 - uRightUncover - 0.06, 1.0 - uRightUncover + 0.02, vBookUv.x);
+              float finalAlpha = rInk.a * strokeVis * edgeUncover;
+              float wet = smoothstep(rTrace + 0.09, rTrace, uRightInkWrite) * step(max(0.01, rTrace - 0.15), uRightInkWrite) * (1.0 - smoothstep(0.95, 1.0, uRightInkWrite));
+              gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.12, 0.06, 0.04), finalAlpha * 0.98);
+              gl_FragColor.rgb += vec3(0.30, 0.19, 0.10) * finalAlpha * wet * 0.65;
             }
           `
           : `
@@ -2366,18 +2587,20 @@
             if (uInkWrite > 0.005) {
               float spineBend = 0.055 * pow(max(0.0, vBookUv.x - 0.55), 1.8);
               float tvB = clamp(vBookUv.y + spineBend, 0.0, 1.0);
-              float texV = mix(0.4336, 1.0, tvB);
-              vec4 ink = texture2D(uNoteTex, vec2(vBookUv.x, texV));
+              vec4 ink = texture2D(uNoteTex, vec2(vBookUv.x, tvB));
               float traceT = texture2D(uNoteProgTex, vec2(vBookUv.x, tvB)).r;
               float strokeReveal = smoothstep(traceT - 0.022, traceT + 0.008, uInkWrite) * step(0.01, traceT);
+              float wet = smoothstep(traceT + 0.09, traceT, uInkWrite) * step(max(0.01, traceT - 0.15), uInkWrite) * (1.0 - smoothstep(0.95, 1.0, uInkWrite));
               gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.12, 0.06, 0.04), ink.a * strokeReveal * 0.98);
+              gl_FragColor.rgb += vec3(0.32, 0.20, 0.11) * ink.a * strokeReveal * wet * 0.68;
             }
           `;
 
         shader.fragmentShader =
           'uniform float uChairTime;\nuniform float uChairSun;\nuniform vec3 uChairMood;\n' +
-          'uniform float uInkWrite;\n' +
+          'uniform float uInkWrite;\nuniform float uRightInkWrite;\nuniform float uRightUncover;\n' +
           'uniform sampler2D uNoteTex;\nuniform sampler2D uNoteProgTex;\n' +
+          'uniform sampler2D uRightBaseTex;\nuniform sampler2D uRightInkTex;\nuniform sampler2D uRightProgTex;\n' +
           'varying vec2 vBookUv;\nvarying vec3 vChairWorldPos;\n' +
           shader.fragmentShader.replace(
             '#include <opaque_fragment>',
@@ -2399,7 +2622,64 @@
     leftPageMesh.receiveShadow = true;
     const rightPageMesh = new THREE.Mesh(buildCurvedPageGeo(true), createBookPageMaterial(true));
     rightPageMesh.receiveShadow = true;
-    notebookGroup.add(leftPageMesh, rightPageMesh);
+
+    // Physical curved turning cotton-paper leaf hinged along spine for interactive 3D page flip
+    const leafSegX = 28, leafSegZ = 12;
+    const leafGeo = new THREE.BufferGeometry();
+    const leafPos = new Float32Array((leafSegX + 1) * (leafSegZ + 1) * 3);
+    const leafUvs = [];
+    const leafIdx = [];
+    for (let iz = 0; iz <= leafSegZ; iz++) {
+      const tv = iz / leafSegZ;
+      for (let ix = 0; ix <= leafSegX; ix++) leafUvs.push(ix / leafSegX, tv);
+    }
+    for (let iz = 0; iz < leafSegZ; iz++) {
+      for (let ix = 0; ix < leafSegX; ix++) {
+        const a = iz * (leafSegX + 1) + ix, b = a + 1, c = a + (leafSegX + 1), d = c + 1;
+        leafIdx.push(a, b, c, b, d, c);
+      }
+    }
+    leafGeo.setAttribute('position', new THREE.BufferAttribute(leafPos, 3));
+    leafGeo.setAttribute('uv', new THREE.Float32BufferAttribute(leafUvs, 2));
+    leafGeo.setIndex(leafIdx);
+    const turningLeafMat = applyChairWindowLight(new THREE.MeshStandardMaterial({
+      color: '#f5ecda', map: paperTex, roughness: .88, metalness: 0, envMapIntensity: .32, side: THREE.DoubleSide,
+    }), 'turning-leaf-solid', true);
+    tableFadeMats.push(turningLeafMat);
+    const turningLeafMesh = new THREE.Mesh(leafGeo, turningLeafMat);
+    turningLeafMesh.castShadow = true;
+    turningLeafMesh.receiveShadow = true;
+    turningLeafMesh.visible = false;
+
+    function updateTurningLeaf(flipT) {
+      const ft = clamp(flipT);
+      turningLeafMesh.visible = ft > .004 && ft < .996;
+      if (!turningLeafMesh.visible) return;
+      const baseAngle = ft * Math.PI;
+      const cornerWave = Math.sin(ft * Math.PI);
+      const arr = leafGeo.attributes.position.array;
+      let ptr = 0;
+      for (let iz = 0; iz <= leafSegZ; iz++) {
+        const tv = iz / leafSegZ;
+        const z = (.5 - tv) * pageH;
+        for (let ix = 0; ix <= leafSegX; ix++) {
+          const tu = ix / leafSegX;
+          const cornerLag = cornerWave * (tv - .35) * .22 * tu;
+          const theta = clampRange(baseAngle - cornerLag, 0, Math.PI);
+          const ca = Math.cos(theta), sa = Math.sin(theta);
+          const radial = tu * pageW;
+          const archH = bookArch(tu);
+          const spineLift = sa * .020 * Math.sin(tu * Math.PI);
+          arr[ptr++] = bookGutter * ca + ca * radial - sa * (archH * .75);
+          arr[ptr++] = pageBedY + sa * radial + Math.abs(ca) * archH + spineLift;
+          arr[ptr++] = z;
+        }
+      }
+      leafGeo.attributes.position.needsUpdate = true;
+      leafGeo.computeVertexNormals();
+    }
+
+    notebookGroup.add(leftPageMesh, rightPageMesh, turningLeafMesh);
 
     // Sculpted 3D Espresso Lacquer & Brushed-Brass Fountain Pen (origin (0,0,0) = exact gold nib tip)
     function createFountainPen() {
@@ -2955,16 +3235,26 @@
       const introZoomOffset = mix(.22, 0, introEase) * introDecay;
       const introHeightOffset = mix(.08, 0, introEase) * introDecay;
 
-      // Exit choreography (06 -> 07): step back behind grounded table -> open oak & brass French doors -> walk physically through solid framuga into razor-sharp forest
-      const pullBack = smoothSmoother(travel / .40);
-      const roomFade = smoothSmoother((travel - .005) / .095);
-      const doorOpen = smoothSmoother((travel - .12) / .40);
-      const walkOut = smoothSmoother((travel - .38) / .58);
+      // 6-stage cinematic exit choreography (06 -> 07):
+      // 0-20% step back | 20-35% aim on doors | 35-55% open doors | 55-70% sunlight + forest floor spill | 70-90% walk through | 90-100% stabilize
+      const stepBack = ease(travel / .20);
+      const aimDoor = smoothSmoother((travel - .18) / .17);
+      const pullBack = Math.max(stepBack * .65, aimDoor);
+      const roomFade = smoothSmoother((travel - .01) / .16);
+      const doorOpen = smoothSmoother((travel - .35) / .20);
+      const sunFlood = smoothSmoother((travel - .54) / .16);
+      const walkThrough = mobile
+        ? smoothSmoother((travel - .50) / .38)
+        : smoothSmoother((travel - .54) / .38);
+      const calDoor = clamp((pose.moodDoorGlow ?? 0) * (pose.moodWeight ?? 0) * (1 - travel));
+      const calWallFade = smoothSmoother(calDoor / .22);
+      const activeRoomFade = Math.max(roomFade, calWallFade);
+      const activeDoorOpen = Math.max(doorOpen, calDoor * .44);
 
       const chairPart = mix(chairPartBase, .04, pullBack);
       const spacing = mix(spacingBase, 1.18, pullBack);
       const chairsFade = Math.max(1 - ease((chairPartBase - .65) / .35), ease((pullBack - .10) / .52));
-      const exitFadeOut = 1 - smoothSmoother((travel - .78) / .20);
+      const exitFadeOut = 1 - smoothSmoother((travel - .80) / .18);
 
       const moodW = pose.moodWeight ?? 0;
       const moodMulR = calendarMood === 'trip' ? .88 : (calendarMood === 'workshop' ? 1.09 : 1.0);
@@ -2973,7 +3263,11 @@
       floorUniforms.uMoodTint.value.set(mix(1, moodMulR, moodW), mix(1, moodMulG, moodW), mix(1, moodMulB, moodW));
       chairShaderShared.uMoodTint.value.copy(floorUniforms.uMoodTint.value);
       chairShaderShared.uTime.value = now * .001;
-      chairShaderShared.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
+      chairShaderShared.uSunStrength.value = mix(.82, 1.16, Math.max(ease(progress + handoff * .4), sunFlood * .9));
+
+      // Shift interior directional sunlight & plaster hue naturally toward crisp outdoor forest light during 55-70%
+      key.color.setRGB(mix(1.0, .99, sunFlood), mix(.93, .97, sunFlood), mix(.83, .92, sunFlood));
+      wallMat.color.setRGB(mix(1.0, 1.12, sunFlood), mix(1.0, 1.16, sunFlood), mix(1.0, 1.04, sunFlood));
 
       // Tightly track shadow frustum onto central round table in macro, then widen smoothly during room exit
       const tightShadow = ease(atelier) * (1 - pullBack);
@@ -2991,15 +3285,18 @@
       renderer.clear();
 
       // Pass 1: native-resolution razor-sharp outdoor forest rendered behind room & doorway (stays dark until walls lock opaque)
-      if (editorialReady && travel > .004) {
+      const calForestLight = smoothSmoother((calDoor - .24) / .45) * .92;
+      const tripForestLight = smoothSmoother((travel - .25) / .09);
+      const activeForestLight = Math.max(tripForestLight, calForestLight);
+      if (editorialReady && (travel > .004 || calDoor > .06)) {
         editorialUniforms.uTime.value = now * .001;
-        editorialUniforms.uForestLight.value = smoothSmoother((travel - .105) / .065);
-        editorialUniforms.uScrimReveal.value = smoothSmoother((travel - .62) / .32);
-        editorialUniforms.uWalk.value = clamp(walkOut * .45 + walk * .55);
+        editorialUniforms.uForestLight.value = activeForestLight;
+        editorialUniforms.uScrimReveal.value = smoothSmoother((travel - .76) / .18);
+        editorialUniforms.uWalk.value = clamp(walkThrough * .45 + walk * .55);
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
 
-        pollenMat.opacity = .36 * ease((travel - .55) / .38);
+        pollenMat.opacity = .40 * Math.max(ease((travel - .54) / .34), calDoor * .28);
         const pAttr = pollenGeo.attributes.position;
         const wt = now * .00075;
         for (let i = 0; i < pollenCount; i++) {
@@ -3013,52 +3310,67 @@
         renderer.clearDepth();
       }
 
-      const render3D = !(editorialReady && travel >= .97 && walkOut >= .995);
+      const render3D = !(editorialReady && (mobile ? (travel >= .92 && walkThrough >= .98) : (travel >= .96 && walkThrough >= .995)));
       if (render3D) {
+        scene.fog.density = mix(.016, .003, activeRoomFade);
         front.rotation.y = mix(pose.orbit * handoff, 0, pullBack) + pointerX * mix(.024, .042, depthWeight) * (mobile ? 0 : 1) + breath * .012 * depthWeight;
 
-        // Act 01 solo chair steps smoothly back into circle perimeter (z -> .91) before Act 02 chairs gather around the grounded center table
+        const qBez = (a, b, c, tVal) => {
+          const mt = 1 - tVal;
+          return mt * mt * a + 2 * mt * tVal * b + tVal * tVal * c;
+        };
+
+        // Welcoming guest chair (solo in 01, pulls slightly outward in circle 03, steps completely clear off exit sightline in 07)
         const leadFade = Math.max(chairsFade * (1 - ease((chairPartBase - .12) / .34)), ease((pullBack - .14) / .52));
         lead.visible = leadFade > .01;
-        const baseLeadX = mix(.13, -.15, leadCircle) + chairPart * .95;
-        const baseLeadZ = mix(0, .91 * spacing, leadCircle) + chairPart * .85;
+        const rLead = (1.72 + .22 * leadCircle) * spacing;
+        const thLead = .30;
+        const seatLeadX = Math.sin(thLead) * rLead;
+        const seatLeadZ = TABLE_Z + Math.cos(thLead) * rLead;
+        const baseLeadX = mix(mobile ? .06 : .14, seatLeadX, leadCircle) + chairPart * .95;
+        const baseLeadZ = mix(0, seatLeadZ, leadCircle) + chairPart * .85;
         lead.position.set(
-          mix(baseLeadX, -1.04, pullBack),
+          mix(baseLeadX, 2.36, pullBack),
           0,
-          mix(baseLeadZ, .46, pullBack)
+          mix(baseLeadZ, .18, pullBack)
         );
+        const leadCircleAim = Math.atan2(-baseLeadX, -baseLeadZ + TABLE_Z) - .24 * leadCircle * (1 - inward * .5);
         lead.rotation.y = mix(
-          mix(mix(-.56, 2.02, turn), Math.atan2(-baseLeadX, -baseLeadZ + TABLE_Z), inward) - chairPart * .28,
+          mix(mix(-.56, 2.02, turn), leadCircleAim, Math.max(inward, leadCircle * .75)) - chairPart * .28,
           Math.atan2(-lead.position.x, -lead.position.z + TABLE_Z),
           pullBack
         );
+        lead.scale.setScalar(mix(mobile ? .78 : .96, .84, leadCircle));
 
-        const sides = [left, right];
-        const sideProgress = [ease(group / .94), ease((group - .05) / .95)];
-        for (let i = 0; i < sides.length; i++) {
-          const sign = i === 0 ? -1 : 1;
-          const item = sides[i];
-          const g = sideProgress[i];
+        // 4 encircling members approach strictly on high rear/right curves so 02 copy stays 100% clear at 1440x900
+        const memberSpecs = [
+          { delay: .04, sx: 3.4, sz: -2.4, mx: 2.6, mz: -.7, th: 1.38, partDx: .38, partDz: -.44, ex: 2.08, ez: -1.16 },
+          { delay: .14, sx: 2.0, sz: -4.8, mx: 2.1, mz: -2.9, th: 2.38, partDx: .26, partDz: -.60, ex: 1.42, ez: -1.68 },
+          { delay: .24, sx: .8, sz: -5.0, mx: -.2, mz: -3.2, th: -2.38, partDx: -.24, partDz: -.62, ex: -1.42, ez: -1.72 },
+          { delay: .34, sx: .3, sz: -4.6, mx: -1.5, mz: -2.5, th: -1.38, partDx: -.36, partDz: -.52, ex: -2.38, ez: -.68 },
+        ];
+        const ringRad = 1.72 * spacing;
+        for (let i = 0; i < circleMembers.length; i++) {
+          const sp = memberSpecs[i];
+          const item = circleMembers[i];
+          const g = ease((group - sp.delay) / (1 - sp.delay));
           item.visible = g > .015 && chairsFade > .01;
-          const baseX = mix(3.8, 1.14 * spacing, g);
-          const partX = i === 0
-            ? mix(baseX, .92, ease(chairPart))
-            : baseX + chairPart * .32;
-          const baseZ = mix(-2.2, -.71 * spacing, g);
-          const partZ = i === 0
-            ? baseZ - chairPart * .62
-            : baseZ - chairPart * .42;
-          item.position.set(mix(sign * partX, i === 0 ? -1.08 : 1.26, pullBack), 0, mix(partZ, i === 0 ? -.76 : -.68, pullBack));
-          item.rotation.y = mix(sign * mix(.25, .92, g), Math.atan2(-item.position.x, -item.position.z + TABLE_Z), inward);
-          item.scale.setScalar(mix(.58, .86, g));
+          const endX = Math.sin(sp.th) * ringRad + sp.partDx * ease(chairPart);
+          const endZ = TABLE_Z + Math.cos(sp.th) * ringRad + sp.partDz * ease(chairPart);
+          const ax = qBez(sp.sx, sp.mx, endX, g);
+          const az = qBez(sp.sz, sp.mz, endZ, g);
+          item.position.set(mix(ax, sp.ex, pullBack), 0, mix(az, sp.ez, pullBack));
+          const aimAngle = Math.atan2(-item.position.x, -item.position.z + TABLE_Z);
+          item.rotation.y = mix(aimAngle * .45, aimAngle, Math.max(inward, ease(g * 1.15)));
+          item.scale.setScalar(mix(.58, .85, g));
         }
 
-        const ringDraw = Math.round(ease((group - .04) / .88) * circleSegments) * 6;
+        const ringDraw = Math.round(ease((group - .06) / .88) * circleSegments) * 6;
         circle.visible = ringDraw > 0 && chairsFade > .01;
         circle.geometry.setDrawRange(0, ringDraw);
         circle.scale.setScalar(spacing);
-        const entryPulse = 1 + Math.sin(Math.PI * tablePresence) * .45 * (1 - group) * (1 - pullBack);
-        const ringAlpha = group * mix(.30, .54, handoff) * Math.max(chairsFade, .45 * (1 - pullBack)) * entryPulse * exitFadeOut;
+        const entryPulse = 1 + Math.sin(Math.PI * tablePresence) * .28 * (1 - group) * (1 - pullBack);
+        const ringAlpha = group * mix(.18, .32, handoff) * Math.max(chairsFade, .35 * (1 - pullBack)) * entryPulse * exitFadeOut;
         circle.material.opacity = ringAlpha;
 
         // Round Thonet Workshop Table stays permanently grounded at y = 0 in the circle center from Act 02 onward
@@ -3087,16 +3399,16 @@
           steamUniforms.uOpacity.value = ease((tablePresence - .52) / .48) * exitFadeOut;
         }
 
-        const wallHazeOpacity = ease(atelier) * (1 - roomFade) * .72;
+        const wallHazeOpacity = ease(atelier) * (1 - activeRoomFade) * .72;
         atelierWallHaze.visible = wallHazeOpacity > .004;
         if (atelierWallHaze.visible) {
           atelierHazeUniforms.uOpacity.value = wallHazeOpacity;
         }
 
         // Studio walls & carved oak framuga remain 100% solid opaque geometry until the camera walks completely past z = -2.58
-        studioRoom.visible = roomFade > .005;
+        studioRoom.visible = activeRoomFade > .005;
         if (studioRoom.visible) {
-          const solidRoom = roomFade >= .992;
+          const solidRoom = activeRoomFade >= .992;
           for (const mat of [wallMat, doorWoodMat, doorBrassMat]) {
             const wantTrans = !solidRoom;
             if (mat.transparent !== wantTrans) {
@@ -3104,38 +3416,75 @@
               mat.needsUpdate = true;
             }
             mat.depthWrite = true;
-            mat.opacity = roomFade;
+            mat.opacity = activeRoomFade;
           }
-          doorGlassMat.opacity = roomFade * .22;
-          leftDoorPivot.rotation.y = doorOpen * 1.56;
-          rightDoorPivot.rotation.y = -doorOpen * 1.56;
+          doorGlassMat.opacity = activeRoomFade * mix(.22, .34, calDoor);
+          leftDoorPivot.rotation.y = activeDoorOpen * 1.56;
+          rightDoorPivot.rotation.y = -activeDoorOpen * 1.56;
         }
 
-        // Fountain pen choreography: resting flush horizontally on walnut -> lift & write ink on curved 3D page -> return & rest flush
+        // Fountain pen (400-500px scroll pace on left page) + interactive right page writing/3D page flip
         const write = clamp((pose.writePhase ?? 0) * handoff);
-        const inkWrite = smoothSmoother((write - .08) / .68);
+        const inkWrite = smoothSmoother((write - .10) / .60);
         bookShaderUniforms.uInkWrite.value = inkWrite;
 
+        let flipT = 0;
+        let rightPenPhase = 1;
+        if (activeStudyIndex >= 0 && calligraphy.studyScripts[activeStudyIndex]) {
+          const st = calligraphy.studyScripts[activeStudyIndex];
+          bookShaderUniforms.uRightInkTex.value = st.tex;
+          bookShaderUniforms.uRightProgTex.value = st.progTex;
+          if (studyAnimMode === 'flip') {
+            flipT = smoothSmoother(studyAnimProgress);
+            bookShaderUniforms.uRightUncover.value = smoothSmoother((flipT - .06) / .88);
+            bookShaderUniforms.uRightInkWrite.value = 1;
+          } else if (studyAnimMode === 'flip-write') {
+            flipT = smoothSmoother(studyAnimProgress / .36);
+            rightPenPhase = clamp((studyAnimProgress - .34) / .64);
+            bookShaderUniforms.uRightUncover.value = smoothSmoother((flipT - .06) / .88);
+            bookShaderUniforms.uRightInkWrite.value = smoothSmoother((rightPenPhase - .08) / .68);
+          } else {
+            rightPenPhase = clamp(studyAnimProgress / .96);
+            bookShaderUniforms.uRightUncover.value = 1;
+            bookShaderUniforms.uRightInkWrite.value = smoothSmoother((rightPenPhase - .08) / .68);
+          }
+        } else {
+          bookShaderUniforms.uRightInkWrite.value = 0;
+          bookShaderUniforms.uRightUncover.value = 0;
+        }
+        updateTurningLeaf(flipT);
+
+        const activeRightWrite = activeStudyIndex >= 0
+          && (studyAnimMode === 'write' || (studyAnimMode === 'flip-write' && studyAnimProgress >= .34))
+          && rightPenPhase < .995 && travel < .04 && atelier > .5;
+
         if (workshopTable.visible) {
-          const nibSample = calligraphy.penSample(inkWrite);
-          tmpNibBook.copy(bookPageLocalPos('left', nibSample.tu, nibSample.tv));
+          const penSide = activeRightWrite ? 'right' : 'left';
+          const penPhase = activeRightWrite ? rightPenPhase : write;
+          const strokeT = activeRightWrite ? smoothSmoother((rightPenPhase - .08) / .68) : inkWrite;
+          const nibSample = activeRightWrite
+            ? calligraphy.studyScripts[activeStudyIndex].samplePen(strokeT)
+            : calligraphy.penSample(strokeT);
+
+          tmpNibBook.copy(bookPageLocalPos(penSide, nibSample.tu, nibSample.tv));
           tmpNibBook.y += .0008 + nibSample.hop;
-          // Transform point from notebookGroup local space to tablePropsGroup local space
           notebookGroup.updateMatrix();
           tmpNibTable.copy(tmpNibBook).applyMatrix4(notebookGroup.matrix);
 
-          if (write <= .005) {
+          const startSettle = activeRightWrite ? .76 : .70;
+          const endSettle = activeRightWrite ? .96 : .90;
+          if (penPhase <= .005) {
             fountainPen.position.copy(restPenPos);
             orientPen(fountainPen, restPenDir, worldUpVec);
-          } else if (write < .08) {
-            const pick = ease((write - .005) / .075);
+          } else if (penPhase < .08) {
+            const pick = ease((penPhase - .005) / .075);
             const arcLift = Math.sin(Math.PI * pick) * .085;
             fountainPen.position.lerpVectors(restPenPos, tmpNibTable, pick);
             fountainPen.position.y += arcLift;
             tmpDir.lerpVectors(restPenDir, writePenDir, pick).normalize();
             tmpRef.lerpVectors(worldUpVec, writeRefUp, pick).normalize();
             orientPen(fountainPen, tmpDir, tmpRef);
-          } else if (inkWrite < 1) {
+          } else if (strokeT < 1) {
             fountainPen.position.copy(tmpNibTable);
             tmpDir.copy(writePenDir);
             tmpDir.x += nibSample.slope * .45;
@@ -3143,7 +3492,7 @@
             tmpDir.normalize();
             orientPen(fountainPen, tmpDir, writeRefUp);
           } else {
-            const settle = smoothSmoother((write - .76) / .22);
+            const settle = smoothSmoother((penPhase - startSettle) / (endSettle - startSettle));
             const arcLift = Math.sin(Math.PI * settle) * .078;
             fountainPen.position.lerpVectors(tmpNibTable, restPenPos, settle);
             fountainPen.position.y += arcLift;
@@ -3154,21 +3503,22 @@
         }
 
         floorUniforms.uTime.value = now * .001;
-        floorUniforms.uRingRadius.value = 1.70 * spacing;
+        floorUniforms.uRingRadius.value = 1.71 * spacing;
         floorUniforms.uRingOpacity.value = ringAlpha;
         floorUniforms.uSunStrength.value = chairShaderShared.uSunStrength.value;
-        floorUniforms.uFade.value = mix(mix(1, .35, ease(atelier)), 1, pullBack);
-        floorUniforms.uRoomReveal.value = roomFade;
-        floorUniforms.uTableAo.value.set(mix(.78, 1, tablePresence), tablePresence * mix(exitFadeOut, 1, roomFade));
-        [lead, left, right].forEach((item, index) => {
+        floorUniforms.uFade.value = mix(mix(1, .35, ease(atelier)), 1, Math.max(pullBack, calWallFade));
+        floorUniforms.uRoomReveal.value = activeRoomFade;
+        floorUniforms.uForestBounce.value = Math.max(sunFlood, calDoor * .55);
+        floorUniforms.uTableAo.value.set(mix(.78, 1, tablePresence), tablePresence * mix(exitFadeOut, 1, activeRoomFade));
+        allChairs.forEach((item, index) => {
           floorUniforms.uChairs.value[index].set(item.position.x, item.position.z, item.scale.x, item.visible ? 1 : 0);
         });
 
         beamUniforms.uTime.value = now * .001;
-        beamUniforms.uOpacity.value = mix(.22, .14, group) * exitFadeOut * (mobile ? .7 : 1);
+        beamUniforms.uOpacity.value = Math.max(mix(.22, .14, group) * exitFadeOut, sunFlood * .26 * (1 - walkThrough)) * (mobile ? .7 : 1);
         sunBeam.visible = beamUniforms.uOpacity.value > .004;
 
-        const moteOpacity = .38 * exitFadeOut * (1 - reading * .25);
+        const moteOpacity = Math.max(.38 * exitFadeOut, .48 * doorOpen * (1 - walkThrough * .4)) * (1 - reading * .25);
         motes.visible = moteOpacity > .01;
         if (motes.visible) {
           moteMaterial.opacity = moteOpacity;
@@ -3186,7 +3536,7 @@
           pos.needsUpdate = true;
         }
 
-        let baseZoom = mix(mix(mobile ? 5.6 : 5.2, mobile ? 6.6 : 6.0, preGroup), pose.zoom, handoff);
+        let baseZoom = mix(mix(mobile ? 6.75 : 5.2, mobile ? 6.9 : 6.1, preGroup), pose.zoom, handoff);
         let heightAt = mix(mix(1.48, gather.height, preGroup), pose.height, handoff);
 
         if (mobile && atelier > .01) {
@@ -3203,8 +3553,8 @@
           const orbitSin = Math.abs(Math.sin(front.rotation.y));
           const orbitCos = Math.cos(front.rotation.y);
           const halfWorld = Math.max(
-            1.71 * spacing,
-            (1.14 * spacing * orbitCos + .71 * spacing * orbitSin) + .58
+            1.78 * spacing,
+            (1.74 * spacing * orbitCos + .72 * spacing * orbitSin) + .58
           );
           const minDist = (halfWorld * (width / (2 * safeHalfPx))) / (tanHalfFov * aspect);
           const targetZoom = Math.sqrt(Math.max(0, minDist * minDist - Math.pow(heightAt - .95, 2)));
@@ -3220,25 +3570,31 @@
         let lookX = mobile ? mix(0, .055, ease(atelier)) : mix(-.08, .03, ease(atelier));
         let lookY = mix(mix(1.11, .96, group), TABLE_Y + .04, ease(atelier + chairPartBase * .5));
         let lookZ = mix(-.08, TABLE_Z + .02, ease(atelier + chairPartBase * .5));
+        if (pose.moodLook && moodW > .01 && atelier < .5) {
+          const calFocusW = moodW * handoff * (1 - ease(atelier * 2));
+          lookX = mix(lookX, pose.moodLook[0], calFocusW);
+          lookY = mix(lookY, pose.moodLook[1], calFocusW);
+          lookZ = mix(lookZ, pose.moodLook[2], calFocusW);
+        }
 
         if (travel > .001) {
-          const roomCamZ = mobile ? 3.55 : 2.95;
-          const roomCamY = mobile ? 2.15 : 1.88;
-          const pbX = mix(camX, mobile ? .28 : .34, pullBack);
+          const roomCamZ = mobile ? 3.45 : 2.98;
+          const roomCamY = mobile ? 2.02 : 1.88;
+          const pbX = mix(camX, mobile ? .06 : .22, pullBack);
           const pbY = mix(camY, roomCamY, pullBack);
           const pbZ = mix(camZ, roomCamZ, pullBack);
 
-          camX = mix(pbX, 0, walkOut) + Math.sin(Math.PI * walkOut) * .16;
-          camY = mix(pbY, 1.48, walkOut);
-          camZ = mix(pbZ, -2.76, walkOut);
+          camX = mix(pbX, 0, walkThrough);
+          camY = mix(pbY, mobile ? 1.54 : 1.48, walkThrough);
+          camZ = mix(pbZ, mobile ? -1.45 : -2.78, walkThrough);
 
           const rLookX = mix(lookX, 0, pullBack);
-          const rLookY = mix(lookY, 1.34, pullBack);
-          const rLookZ = mix(lookZ, -1.65, pullBack);
+          const rLookY = mix(lookY, mix(1.24, 1.38, aimDoor), pullBack);
+          const rLookZ = mix(lookZ, mix(-1.20, -2.10, aimDoor), pullBack);
 
-          lookX = mix(rLookX, 0, walkOut);
-          lookY = mix(rLookY, 1.46, walkOut);
-          lookZ = mix(rLookZ, -5.80, walkOut);
+          lookX = mix(rLookX, 0, walkThrough);
+          lookY = mix(rLookY, 1.46, walkThrough);
+          lookZ = mix(rLookZ, -6.20, walkThrough);
         }
 
         camera.position.set(camX, camY, camZ);
@@ -3251,10 +3607,52 @@
       if (!stageReady) releaseStageCurtain();
     };
 
-    canvas.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
-      renderModel = null;
-      syncMotion();
+    if (!canvas.dataset.boundContext) {
+      canvas.dataset.boundContext = '1';
+      canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        renderModel = null;
+        syncMotion();
+      });
+      canvas.addEventListener('webglcontextrestored', () => {
+        renderModel = null;
+        triedModel = false;
+        touchActivity();
+        syncMotion();
+        schedule(true);
+      });
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      stageVisible = entries[0]?.isIntersecting ?? true;
+      if (stageVisible && active) {
+        touchActivity();
+        schedule(false);
+      }
+    }, { threshold: .01 }).observe(journey);
+  }
+
+  for (const el of studyDetails) {
+    el.addEventListener('toggle', () => {
+      touchActivity();
+      const idx = Number(el.dataset.studyIndex);
+      if (el.open) {
+        for (const sib of studyDetails) {
+          if (sib !== el && sib.open) sib.open = false;
+        }
+        activeStudyIndex = idx;
+        studyAnimStart = performance.now();
+        studyAnimMode = idx === 1 ? 'flip' : (idx === 2 ? 'flip-write' : 'write');
+        studyAnimDur = idx === 0 ? 1650 : (idx === 1 ? 950 : 2100);
+        studyAnimProgress = 0;
+      } else if (activeStudyIndex === idx && !studyDetails.some(d => d.open)) {
+        activeStudyIndex = -1;
+        studyAnimMode = 'none';
+        studyAnimProgress = 1;
+      }
+      schedule(false);
     });
   }
 
@@ -3283,6 +3681,7 @@
   preferences.addEventListener('change', syncMotion);
   window.addEventListener('scroll', () => {
     targetScroll = window.scrollY;
+    touchActivity();
     revealVisibleTargets(targetScroll);
     schedule(false);
   }, { passive: true });
@@ -3290,6 +3689,7 @@
   if (finePointer.matches) {
     window.addEventListener('pointermove', event => {
       if (!active || !layout) return;
+      touchActivity();
       pointerInside = true;
       clientPointerX = event.clientX;
       clientPointerY = event.clientY;

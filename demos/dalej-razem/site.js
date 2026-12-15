@@ -121,7 +121,48 @@ function renderCalendar() {
   }
   hasRendered = true;
   empty.hidden = visible.length > 0;
-  empty.textContent = calendarData ? 'W tym miesiącu nie ma wydarzeń w tej kategorii.' : 'Nie udało się wczytać wydarzeń.';
+  empty.replaceChildren();
+  if (visible.length === 0) {
+    const msg = document.createElement('span');
+    msg.textContent = calendarData ? 'W tym miesiącu nie ma wydarzeń w tej kategorii.' : 'Nie udało się wczytać wydarzeń.';
+    empty.append(msg);
+    if (calendarData && category !== 'all') {
+      let nextMatchMonth = null;
+      for (let offset = 1; offset <= 12; offset++) {
+        const candidate = shiftMonth(month, offset);
+        if (occurrences(calendarData.events, candidate).some(ev => ev.kind === category)) {
+          nextMatchMonth = candidate;
+          break;
+        }
+      }
+      if (!nextMatchMonth) {
+        for (let offset = 1; offset <= 12; offset++) {
+          const candidate = shiftMonth(month, -offset);
+          if (occurrences(calendarData.events, candidate).some(ev => ev.kind === category)) {
+            nextMatchMonth = candidate;
+            break;
+          }
+        }
+      }
+      if (nextMatchMonth) {
+        const jumpLabels = {
+          trip: 'Pokaż najbliższy wyjazd →',
+          workshop: 'Pokaż najbliższe warsztaty →',
+          meeting: 'Pokaż najbliższe spotkanie →',
+        };
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'calendar-jump';
+        jumpBtn.textContent = jumpLabels[category] || 'Pokaż najbliższy termin →';
+        jumpBtn.addEventListener('click', () => {
+          month = nextMatchMonth;
+          updateCalendar();
+          monthLabel.focus?.();
+        });
+        empty.append(jumpBtn);
+      }
+    }
+  }
   calendarStatus.textContent = monthLabel.textContent + '. Liczba wydarzeń: ' + visible.length + '.';
 
   filters.forEach(button => {

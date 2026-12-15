@@ -13,19 +13,30 @@
   <meta property="og:image" content="https://artur6789.github.io/web4biz/demos/dalej-razem/assets/podglad.webp?v=f0400963e664">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js', 'stage-boot');
+      var docEl = document.documentElement;
+      docEl.classList.add('js', 'stage-boot');
+      window.__dalejCurtainTimer = setTimeout(function () {
+        docEl.classList.add('stage-ready');
+      }, 1900);
+      addEventListener('error', function (ev) {
+        var el = ev.target;
+        if (el && el.tagName === 'SCRIPT' && /krag\.js|three-/.test(el.src || '')) {
+          clearTimeout(window.__dalejCurtainTimer);
+          docEl.classList.add('stage-ready');
+        }
+      }, true);
     }
   </script>
   <link rel="preload" href="assets/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=92003836dc02">
+  <link rel="stylesheet" href="style.css?v=bf312cee68cd">
   <script src="calendar.js" defer></script>
   <script src="events.js" defer></script>
-  <script src="site.js?v=10404f15f532" defer></script>
+  <script src="site.js?v=2af9e8436aa5" defer></script>
   <script src="assets/three-0.159.0.min.js" defer></script>
-  <script src="krag.js?v=e1903662a284" defer></script>
+  <script src="krag.js?v=5eef10794632" defer></script>
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
