@@ -33,6 +33,7 @@
 ::view-transition { pointer-events: none; }
 :root.has-motion { scroll-behavior: smooth; }
 *, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 body, h1, h2, h3, p, figure { margin: 0; }
 a { color: inherit; }
 button, summary { cursor: pointer; }
@@ -49,7 +50,7 @@ button, summary { cursor: pointer; }
 :root.stage-boot .studio-loader {
   position: fixed; inset: 0; z-index: 12;
   display: grid; place-items: center;
-  background: radial-gradient(circle at 68% 46%, #2a1d19 0%, #17100e 65%);
+  background: radial-gradient(circle at 68% 46%, #342923 0%, #1d1614 68%);
   color: var(--light);
   clip-path: inset(0 0 0 0);
   opacity: 1;
@@ -147,7 +148,7 @@ header.is-scrolled :is(.nav-island, .nav-capsule) {
 .brand:hover .brand-mark::after { transform: translateX(-1px) scale(1.06); }
 
 .chapter-badge {
-  display: inline-flex; align-items: baseline; gap: 2px;
+  display: inline-flex; align-items: baseline; gap: 2px; flex: none; white-space: nowrap;
   padding-left: 11px; border-left: 1px solid rgb(255 242 223 / .16);
   font-size: .71rem; font-weight: 650; letter-spacing: .09em;
   font-variant-numeric: tabular-nums;
@@ -209,8 +210,8 @@ header.is-scrolled :is(.nav-island, .nav-capsule) {
   50% { transform: scale(.76); opacity: .55; }
 }
 
-:root { scroll-padding-top: calc(var(--nav-height) + 12px); }
-section[id] { scroll-margin-top: calc(var(--nav-height) + 12px); }
+:root { scroll-padding-top: calc(var(--nav-height) + 8px); }
+section[id] { scroll-margin-top: 0; }
 
 /* Editorial split-line reveals & architectural chapter index */
 .line-mask {
@@ -278,8 +279,13 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
 }
 .backdrop::after {
   content: ""; position: absolute; inset: 0; opacity: var(--shade-right, 0);
-  background: linear-gradient(270deg, #21191cc4, transparent 54%);
+  background: linear-gradient(270deg, rgb(18 13 11 / .86) 0%, rgb(18 13 11 / .58) 38%, transparent 66%);
   will-change: opacity;
+}
+.has-journey .closing .story-copy { position: relative; isolation: isolate; }
+.has-journey .closing .story-copy::before {
+  content: ""; position: absolute; inset: -64px -72px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 76% 70% at 46% 52%, rgb(18 13 11 / .74) 0%, rgb(18 13 11 / .38) 44%, transparent 68%);
 }
 .stage-glow { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .stage-glow::before {
@@ -609,7 +615,7 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
   color: var(--light);
 }
 .trips {
-  background: linear-gradient(90deg, #241916 8%, #241916e8 42%, #24191638), url("assets/wyjazd.webp") right center / cover;
+  background: linear-gradient(90deg, rgb(22 17 13 / .88) 8%, rgb(22 17 13 / .74) 44%, rgb(22 17 13 / .14)), url("assets/wyjazd.webp") 62% center / cover;
   color: var(--light);
 }
 .editorial-scene h2 { font-size: clamp(3.1rem, 6.7vw, 6.9rem); line-height: .94; text-wrap: balance; }
@@ -628,6 +634,49 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
   text-shadow: 0 2px 16px rgb(10 7 5 / .88), 0 1px 4px rgb(10 7 5 / .94);
 }
 .trips h2 { filter: drop-shadow(0 6px 26px rgb(8 5 4 / .68)); }
+
+.has-journey .trips .reading { position: relative; isolation: isolate; }
+.has-journey .trips .reading::before {
+  content: "";
+  position: absolute;
+  inset: -72px -84px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 78% 72% at 44% 52%, rgb(16 12 9 / .76) 0%, rgb(16 12 9 / .38) 44%, transparent 66%);
+}
+
+.study-actions { margin-top: 14px; }
+.study-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 213 143 / .28);
+  background: rgb(255 213 143 / .08);
+  color: var(--chapter-accent);
+  font: 550 .82rem/1.2 "DM Sans", system-ui, sans-serif;
+  letter-spacing: .01em;
+  transition: background-color .22s ease, border-color .22s ease, transform .18s var(--ease-soft);
+}
+.study-replay:hover {
+  background: rgb(255 213 143 / .18);
+  border-color: rgb(255 213 143 / .58);
+  transform: translateY(-1px);
+}
+.study-replay:active { transform: translateY(0); }
+.has-journey .calendar { min-height: 520px; }
+.has-journey .events { min-height: 295px; }
+.story-rail .rail-tick {
+  box-shadow: 0 0 0 2px rgb(16 11 9 / .55), 0 1px 4px rgb(0 0 0 / .45);
+}
+.story-rail .rail-label {
+  text-shadow: 0 1px 8px rgb(10 7 5 / .88);
+  background: rgb(18 13 11 / .64);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
 .activities .text-link, .trips .text-link { color: var(--accent); }
 
 .reading details {
@@ -709,6 +758,13 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-color: rgb(255 213 143 / .28);
   box-shadow: 0 12px 30px rgb(0 0 0 / .28);
+}
+.has-journey .journey-footer {
+  background: linear-gradient(180deg, transparent 0%, rgb(16 12 9 / .62) 48%, rgb(14 10 8 / .84) 100%);
+}
+.has-journey .footer-kicker,
+.has-journey .footer-credit {
+  text-shadow: 0 1px 10px rgb(10 7 5 / .92);
 }
 .has-journey .footer-return:hover {
   background: rgb(32 22 19 / .84);
@@ -845,10 +901,10 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
     min-height: max(560px, calc(var(--stage-height) * .94));
   }
   .has-journey .activities.editorial-scene .wrap {
-    min-height: max(760px, calc(var(--stage-height) * 1.15));
+    min-height: max(840px, calc(var(--stage-height) * 1.15));
   }
   .has-journey .trips.editorial-scene .wrap {
-    min-height: max(840px, calc(var(--stage-height) * 1.25));
+    min-height: max(1060px, calc(var(--stage-height) * 1.38));
   }
 }
 
@@ -888,12 +944,12 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
   .trail-view::before {
     inset: 0; height: 100%;
     background:
-      linear-gradient(180deg, #20161480 0%, transparent 24%, transparent 46%, #201614df 74%, #201614 95%),
-      url("assets/wyjazd.webp") center 58% / cover;
+      linear-gradient(180deg, rgb(22 17 13 / .56) 0%, transparent 22%, transparent 46%, rgb(20 15 12 / .84) 74%, #181310 95%),
+      url("assets/wyjazd.webp") 60% 54% / cover;
     transform-origin: 50% 45%;
   }
   .has-motion .closing .story-copy { padding-left: 0; }
-  .chair-poster { height: min(74%, 410px); transform: translate(18%, -4%); }
+  .chair-poster { height: min(72%, 380px); transform: translate(16%, -6%); }
   .story-lede { margin-top: 16px; }
   .stage-glow::after { background: linear-gradient(0deg, #1b1315ec 0%, #1d15179e 45%, #211b1b19 86%); }
   .scene-shade { background: linear-gradient(180deg, transparent 4%, #1b14167c 35%, #1b1416ec 68%, #1b1416f7); }
@@ -903,12 +959,20 @@ h1 em, h2 em { font-style: italic; font-weight: inherit; padding-inline-end: .08
     opacity: var(--top-shade, 0);
   }
   .has-journey .agenda .wrap { padding-block-start: clamp(220px, 36svh, 320px); }
-  .has-journey .calendar { padding: 18px 16px; border-radius: 18px; }
+  .has-journey .calendar { padding: 18px 16px; border-radius: 18px; min-height: 0; }
+  .has-journey .events { min-height: 0; }
   .filters { border-radius: 16px; }
   .events li { grid-template-columns: 1fr; gap: 8px; padding: 16px 8px; margin-inline: -8px; }
   .has-journey .editorial-scene .wrap {
     padding-block: clamp(235px, 41svh, 345px) clamp(54px, 10svh, 96px);
-    min-height: calc(var(--stage-height) * .9);
+    min-height: calc(var(--stage-height) * .94);
+  }
+  .has-journey .activities.editorial-scene .wrap {
+    padding-block-start: clamp(268px, 44svh, 365px);
+    min-height: max(760px, calc(var(--stage-height) * 1.12));
+  }
+  .has-journey .trips.editorial-scene .wrap {
+    min-height: max(880px, calc(var(--stage-height) * 1.30));
   }
   .activities h2 { font-size: clamp(2.45rem, 10.6vw, 4.1rem); }
   .has-journey .editorial-scene .reading {
