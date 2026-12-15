@@ -2,17 +2,26 @@ const {
   kinds, dateFormat, monthFormat, today, shiftMonth, occurrences, toIcs, download,
 } = window.DalejCalendar;
 const calendarData = window.DALEJ_EVENTS;
+const calendarBox = document.querySelector('.calendar');
 const list = document.querySelector('#event-list');
 const monthLabel = document.querySelector('#month-label');
 const empty = document.querySelector('#calendar-empty');
 const calendarStatus = document.querySelector('#calendar-status');
 const filters = [...document.querySelectorAll('[data-category]')];
 const dateNow = today();
+const supportsViewTransition = Boolean(
+  ('startViewTransition' in Element.prototype) || document.startViewTransition
+);
 let month = dateNow.slice(0, 7);
 let category = 'all';
+let hasRendered = false;
 
-function itemElement(event) {
+function itemElement(event, index) {
   const item = document.createElement('li');
+  item.className = 'calendar-item';
+  item.style.setProperty('--i', String(index));
+  item.style.viewTransitionName = 'cal-' + event.key.replace(/[^a-zA-Z0-9_-]/g, '_');
+
   const date = document.createElement('div');
   const start = document.createElement('time');
   start.dateTime = event.date + 'T' + event.time;
@@ -57,24 +66,52 @@ function renderCalendar() {
   const content = window.DALEJ_EVENTS ? occurrences(calendarData.events, month) : [];
   const visible = category === 'all' ? content : content.filter(event => event.kind === category);
   monthLabel.textContent = monthFormat.format(new Date(month + '-01'));
-  list.replaceChildren(...visible.map(itemElement));
+  if (hasRendered && !supportsViewTransition) {
+    monthLabel.classList.add('is-switching');
+    requestAnimationFrame(() => monthLabel.classList.remove('is-switching'));
+  }
+  list.classList.remove('is-updating');
+  list.replaceChildren(...visible.map((event, index) => itemElement(event, index)));
+  if (hasRendered && visible.length > 0 && !supportsViewTransition) {
+    void list.offsetWidth;
+    list.classList.add('is-updating');
+  }
+  hasRendered = true;
   empty.hidden = visible.length > 0;
   empty.textContent = calendarData ? 'W tym miesiącu nie ma wydarzeń w tej kategorii.' : 'Nie udało się wczytać wydarzeń.';
   calendarStatus.textContent = monthLabel.textContent + '. Liczba wydarzeń: ' + visible.length + '.';
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
 }
 
+function updateCalendar() {
+  const motionOn = document.documentElement.classList.contains('has-motion')
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!motionOn) {
+    renderCalendar();
+    return;
+  }
+  if ('startViewTransition' in Element.prototype && calendarBox) {
+    calendarBox.startViewTransition(renderCalendar).ready.catch(() => {});
+    return;
+  }
+  if (document.startViewTransition) {
+    document.startViewTransition(renderCalendar).ready.catch(() => {});
+    return;
+  }
+  renderCalendar();
+}
+
 filters.forEach(button => button.addEventListener('click', () => {
   category = button.dataset.category;
-  renderCalendar();
+  updateCalendar();
 }));
 document.querySelector('#prev-month').addEventListener('click', () => {
   month = shiftMonth(month, -1);
-  renderCalendar();
+  updateCalendar();
 });
 document.querySelector('#next-month').addEventListener('click', () => {
   month = shiftMonth(month, 1);
-  renderCalendar();
+  updateCalendar();
 });
 document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('click', () => {
   category = link.dataset.jump;
@@ -88,7 +125,7 @@ document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('
       }
     }
   }
-  renderCalendar();
+  updateCalendar();
 }));
 if (calendarData?.demo === false) document.querySelector('#calendar-note').hidden = true;
 renderCalendar();
