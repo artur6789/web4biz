@@ -16,9 +16,33 @@ let month = dateNow.slice(0, 7);
 let category = 'all';
 let hasRendered = false;
 
+function calendarIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', '3');
+  rect.setAttribute('y', '4');
+  rect.setAttribute('width', '18');
+  rect.setAttribute('height', '18');
+  rect.setAttribute('rx', '2');
+  const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p1.setAttribute('d', 'M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4');
+  svg.append(rect, p1);
+  return svg;
+}
+
 function itemElement(event, index) {
   const item = document.createElement('li');
   item.className = 'calendar-item';
+  item.dataset.kind = event.kind;
   item.style.setProperty('--i', String(index));
   item.style.viewTransitionName = 'cal-' + event.key.replace(/[^a-zA-Z0-9_-]/g, '_');
 
@@ -54,8 +78,10 @@ function itemElement(event, index) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'calendar-download';
-  button.textContent = 'Dodaj do kalendarza';
   button.setAttribute('aria-label', 'Dodaj do kalendarza: ' + event.title + ', ' + dateFormat.format(new Date(event.date)));
+  const btnText = document.createElement('span');
+  btnText.textContent = 'Dodaj do kalendarza';
+  button.append(calendarIcon(), btnText);
   button.addEventListener('click', () => download(event.key + '.ics', toIcs(event), 'text/calendar;charset=utf-8'));
   content.append(button);
   item.append(date, content);
@@ -64,7 +90,12 @@ function itemElement(event, index) {
 
 function renderCalendar() {
   const content = window.DALEJ_EVENTS ? occurrences(calendarData.events, month) : [];
+  const counts = { all: content.length, meeting: 0, workshop: 0, trip: 0 };
+  for (const event of content) {
+    if (Object.hasOwn(counts, event.kind)) counts[event.kind] += 1;
+  }
   const visible = category === 'all' ? content : content.filter(event => event.kind === category);
+
   monthLabel.textContent = monthFormat.format(new Date(month + '-01'));
   if (hasRendered && !supportsViewTransition) {
     monthLabel.classList.add('is-switching');
@@ -80,7 +111,13 @@ function renderCalendar() {
   empty.hidden = visible.length > 0;
   empty.textContent = calendarData ? 'W tym miesiącu nie ma wydarzeń w tej kategorii.' : 'Nie udało się wczytać wydarzeń.';
   calendarStatus.textContent = monthLabel.textContent + '. Liczba wydarzeń: ' + visible.length + '.';
-  filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+
+  filters.forEach(button => {
+    const key = button.dataset.category;
+    button.setAttribute('aria-pressed', String(key === category));
+    const badge = button.querySelector('.filter-count');
+    if (badge) badge.textContent = String(counts[key] ?? 0);
+  });
 }
 
 function updateCalendar() {

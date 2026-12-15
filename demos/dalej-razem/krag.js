@@ -8,6 +8,7 @@
   const trailView = stage.querySelector('.trail-view');
   const object = stage.querySelector('.story-object');
   const chapters = [...story.querySelectorAll('.story-chapter')];
+  const numberedChapters = [...journey.querySelectorAll('[data-chapter]')];
   const closing = story.querySelector('.closing');
   const closingHeading = closing.querySelector('h2');
   const sections = [...journey.querySelectorAll('[data-scene]')];
@@ -16,8 +17,12 @@
   const trip = journey.querySelector('#wyjazdy');
   const readingContent = journey.querySelector('#materialy .reading');
   const toggle = document.querySelector('.motion-switch');
+  const chapterBadgeNum = header.querySelector('.chapter-badge-num');
+  const railLinks = [...journey.querySelectorAll('.story-rail a')];
+  const studyDetails = [...journey.querySelectorAll('#materialy details[data-study-index]')];
+  const cursorAura = document.querySelector('.cursor-aura');
   const preferences = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(pointer: fine)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const links = [...header.querySelectorAll('nav a')].map(link => [link, document.querySelector(link.hash)]);
   const revealTargets = [
     ...story.querySelectorAll('.story-chapter:not(.opening) .story-copy'),
@@ -39,19 +44,29 @@
   let targetPointerY = 0;
   let pointerX = 0;
   let pointerY = 0;
+  let clientPointerX = -999;
+  let clientPointerY = -999;
+  let auraX = -999;
+  let auraY = -999;
+  let pointerInside = false;
+  let pointerInteractive = false;
+  let targetStudyFocus = 0;
+  let studyFocus = 0;
   let introStart = targetScroll > 40 ? -1 : 0;
-  const introDuration = 1150;
+  const introDuration = 1200;
   let layout = null;
+  let calendarBounds = null;
   let revealObserver = null;
+  let lastChapterCode = '';
 
-  const gather = { orbit: 0, height: 2.98, zoom: 5.9, spacing: 1, x: .735, y: .49, tone: [52, 78, 62] };
-  const workshopView = { orbit: .35, height: 3.55, zoom: 6.45, spacing: 1.18, x: .73, y: .49, tone: [40, 28, 25], atelier: 1 };
-  const readingView = { ...workshopView, tone: [36, 25, 22], study: 1 };
-  const tripView = { ...readingView, tone: [30, 23, 20], travel: 1 };
-  const footerTone = [24, 18, 16];
+  const gather = { orbit: 0, height: 2.94, zoom: 5.95, spacing: 1, x: .735, y: .49, tone: [42, 32, 27] };
+  const workshopView = { orbit: .74, height: 2.08, zoom: 3.65, spacing: 1.72, x: .73, y: .50, tone: [30, 21, 18], atelier: 1 };
+  const readingView = { ...workshopView, tone: [27, 19, 16], study: 1 };
+  const tripView = { ...readingView, tone: [24, 18, 16], travel: 1 };
+  const footerTone = [20, 15, 14];
   const views = {
-    calendar: { orbit: .30, height: 3.95, zoom: 6.1, spacing: 1.04, x: .735, y: .50, tone: [92, 67, 52] },
-    meeting: { orbit: -.18, height: 2.85, zoom: 5.95, spacing: .92, x: .735, y: .52, tone: [94, 68, 54] },
+    calendar: { orbit: .28, height: 3.92, zoom: 6.1, spacing: 1.04, x: .735, y: .50, tone: [72, 52, 41] },
+    meeting: { orbit: -.12, height: 2.88, zoom: 5.8, spacing: .94, x: .735, y: .52, tone: [76, 55, 44] },
     workshop: workshopView,
     reading: readingView,
     trip: tripView,
@@ -67,6 +82,10 @@
     const t = clamp(value);
     return t * t * (3 - 2 * t);
   }
+  function smoothSmoother(value) {
+    const t = clamp(value);
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
 
   function measureLayout() {
     const scrollY = window.scrollY;
@@ -80,6 +99,13 @@
     const closingOffset = closing.offsetTop;
     const tripRect = trip.getBoundingClientRect();
     const readingRect = readingContent.getBoundingClientRect();
+    if (calendarCard) {
+      const cr = calendarCard.getBoundingClientRect();
+      calendarBounds = { left: cr.left, docTop: cr.top + scrollY, width: cr.width, height: cr.height };
+    } else {
+      calendarBounds = null;
+    }
+
     const sectionMetrics = sections.map(section => ({
       el: section,
       scene: section.dataset.scene,
@@ -89,6 +115,11 @@
       copy: chapter.querySelector('.story-copy'),
       docTop: chapter.getBoundingClientRect().top + scrollY,
       height: chapter.offsetHeight,
+    }));
+    const milestoneMetrics = numberedChapters.map(el => ({
+      code: el.dataset.chapter || '01',
+      id: el.id || '',
+      docTop: el.getBoundingClientRect().top + scrollY,
     }));
     const linkTargets = links.map(([link, target]) => [
       link,
@@ -121,6 +152,7 @@
       closingCopyLeft,
       sectionMetrics,
       chapterMetrics,
+      milestoneMetrics,
       linkTargets,
     };
 
@@ -133,7 +165,7 @@
 
   function revealVisibleTargets(scrollY) {
     if (!active || pendingReveals.length === 0) return;
-    const cutoff = scrollY + (layout ? layout.screenHeight : root.clientHeight) * .94;
+    const cutoff = scrollY + (layout ? layout.screenHeight : root.clientHeight) * .95;
     pendingReveals = pendingReveals.filter(el => {
       if (el.classList.contains('is-revealed')) return false;
       if (el.getBoundingClientRect().top + window.scrollY <= cutoff) {
@@ -157,7 +189,7 @@
           revealObserver.unobserve(entry.target);
         }
       }
-    }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: .05 });
 
     root.classList.add('has-reveal');
     for (const el of revealTargets) {
@@ -169,16 +201,26 @@
   function viewAt(scrollY, m) {
     const { screenHeight, headerHeight, scrollMax, sectionMetrics } = m;
     let pose = gather;
-    const focus = headerHeight + (screenHeight - headerHeight) * .30;
-    const transition = Math.min(280, screenHeight * .28);
+    const focus = headerHeight + (screenHeight - headerHeight) * .32;
+    const baseTransition = Math.min(340, screenHeight * .34);
     const remaining = scrollMax - scrollY;
 
     for (const { scene, docTop } of sectionMetrics) {
       if (scene === 'footer') continue;
       const top = docTop - scrollY;
-      const progress = scene === 'trip'
-        ? ease((screenHeight * .78 - top) / (screenHeight * .62))
-        : ease((focus + transition - top) / (transition * 2));
+      let progress = 0;
+      if (scene === 'workshop') {
+        const span = Math.max(540, screenHeight * .95);
+        progress = smoothSmoother((screenHeight * 1.18 - top) / span);
+      } else if (scene === 'reading') {
+        const span = Math.max(420, screenHeight * .72);
+        progress = smoothSmoother((screenHeight * .86 - top) / span);
+      } else if (scene === 'trip') {
+        const span = Math.max(540, screenHeight * .96);
+        progress = smoothSmoother((screenHeight * 1.06 - top) / span);
+      } else {
+        progress = ease((focus + baseTransition - top) / (baseTransition * 2));
+      }
       if (progress === 0) break;
       const next = views[scene];
       pose = {
@@ -204,8 +246,9 @@
   }
 
   function updateNavState(scrollY, m) {
-    const { headerHeight, screenHeight, sectionMetrics, linkTargets } = m;
-    const readingLine = headerHeight + screenHeight * .3;
+    const { headerHeight, screenHeight, sectionMetrics, milestoneMetrics, linkTargets } = m;
+    const readingLine = headerHeight + screenHeight * .32;
+
     let chapter = null;
     for (const item of sectionMetrics) {
       if (item.docTop - scrollY <= readingLine) chapter = item.el;
@@ -223,6 +266,21 @@
     for (const [link] of links) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    }
+
+    let activeMilestone = milestoneMetrics[0];
+    for (const item of milestoneMetrics) {
+      if (item.docTop - scrollY <= readingLine + screenHeight * .08) activeMilestone = item;
+    }
+    if (activeMilestone && activeMilestone.code !== lastChapterCode) {
+      lastChapterCode = activeMilestone.code;
+      if (chapterBadgeNum) chapterBadgeNum.textContent = activeMilestone.code;
+      for (const link of railLinks) {
+        const index = railLinks.indexOf(link);
+        const linkCode = String(index + 1).padStart(2, '0');
+        if (linkCode === lastChapterCode) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      }
     }
   }
 
@@ -245,6 +303,7 @@
       pointerX = 0;
       pointerY = 0;
       root.style.removeProperty('--scroll-progress');
+      header.classList.remove('is-scrolled');
       clearChapterMotion();
       frame = null;
       return;
@@ -259,6 +318,7 @@
       smoothScroll = targetScroll;
       pointerX = targetPointerX;
       pointerY = targetPointerY;
+      studyFocus = targetStudyFocus;
       lastTime = now;
     } else {
       dt = lastTime ? Math.min(.05, (now - lastTime) / 1000) : 1 / 60;
@@ -272,6 +332,22 @@
       pointerY += (targetPointerY - pointerY) * pointerAlpha;
       if (Math.abs(targetPointerX - pointerX) <= .001) pointerX = targetPointerX;
       if (Math.abs(targetPointerY - pointerY) <= .001) pointerY = targetPointerY;
+
+      const studyAlpha = 1 - Math.exp(-5 * dt);
+      studyFocus += (targetStudyFocus - studyFocus) * studyAlpha;
+      if (Math.abs(targetStudyFocus - studyFocus) <= .002) studyFocus = targetStudyFocus;
+
+      if (cursorAura && finePointer.matches && pointerInside) {
+        if (auraX < -500) {
+          auraX = clientPointerX;
+          auraY = clientPointerY;
+        } else {
+          const auraAlpha = 1 - Math.exp(-16 * dt);
+          auraX += (clientPointerX - auraX) * auraAlpha;
+          auraY += (clientPointerY - auraY) * auraAlpha;
+        }
+        cursorAura.style.transform = `translate3d(${auraX.toFixed(1)}px, ${auraY.toFixed(1)}px, 0)`;
+      }
     }
 
     const scrollY = smoothScroll;
@@ -282,6 +358,7 @@
     const mobile = screenWidth <= 760;
 
     root.style.setProperty('--scroll-progress', String(scrollMax > 0 ? clamp(scrollY / scrollMax) : 0));
+    header.classList.toggle('is-scrolled', scrollY > 28);
 
     for (const ch of m.chapterMetrics) {
       if (!ch.copy) continue;
@@ -299,9 +376,9 @@
     const inward = ease((past - closingOffset + screenHeight * .10) / (screenHeight * .37));
     const light = ease(progress / .46);
     const tint = ease((progress - .45) / .40);
-    const room = 1 - ease(progress / .45);
+    const room = 1 - ease(progress / .52);
 
-    const introTone = colorAt(colorAt([53, 36, 32], [141, 87, 54], light), gather.tone, tint);
+    const introTone = colorAt(colorAt([42, 32, 27], [116, 74, 48], light), gather.tone, tint);
     const calendarTop = m.sectionMetrics[0].docTop - scrollY - headerHeight;
     const handoff = renderModel ? ease((stageHeight * .86 - calendarTop) / (stageHeight * .80)) : 0;
     const remaining = scrollMax - scrollY;
@@ -319,7 +396,7 @@
     const atelier = ease((pose.atelier ?? 0) * handoff);
     const study = ease((pose.study ?? 0) * handoff);
     const travel = ease((pose.travel ?? 0) * handoff);
-    const walk = ease(clamp((stageHeight * .22 - (m.tripTopDoc - scrollY) + headerHeight) / Math.max(1, m.tripHeight + stageHeight * .35)));
+    const walk = ease(clamp((stageHeight * .26 - (m.tripTopDoc - scrollY) + headerHeight) / Math.max(1, m.tripHeight + stageHeight * .36)));
     const arc = Math.sin(Math.PI * handoff);
 
     const centreX = stageWidth * (mobile ? .50 : pose.x);
@@ -337,11 +414,11 @@
       : ease(calendarTop / (stageHeight * .6));
 
     stage.style.setProperty('--story-color', rgb(colorAt(introTone, pose.tone, handoff)));
-    stage.style.setProperty('--paper-scene', String(room * .35));
+    stage.style.setProperty('--paper-scene', String(room * .36));
     stage.style.setProperty('--shade-right', String(group * (1 - handoff)));
     stage.style.setProperty('--turn', String(turn));
     stage.style.setProperty('--object-opacity', String(canvasOpacity));
-    stage.style.setProperty('--reading-shade', String(handoff * (1 - ease(atelier * 1.1)) * (mobile ? mix(.69, .96, reading) : .88)));
+    stage.style.setProperty('--reading-shade', String(handoff * (1 - ease(atelier * 1.05)) * (mobile ? mix(.68, .95, reading) : .86)));
 
     if (glow) {
       const lightNormX = mix(.70 - group * .28, mobile ? .50 : pose.x, handoff);
@@ -392,9 +469,10 @@
     const settlingScroll = Math.abs(targetScroll - smoothScroll) > .35;
     const settlingIntro = introProgress < 1;
     const settlingPointer = Math.abs(targetPointerX - pointerX) > .001 || Math.abs(targetPointerY - pointerY) > .001;
-    const liveScene = active && !document.hidden && Boolean(renderModel);
+    const settlingStudy = Math.abs(targetStudyFocus - studyFocus) > .002;
+    const liveScene = active && !document.hidden && (Boolean(renderModel) || (finePointer.matches && pointerInside));
 
-    if (settlingScroll || settlingIntro || settlingPointer || liveScene) {
+    if (settlingScroll || settlingIntro || settlingPointer || settlingStudy || liveScene) {
       frame = requestAnimationFrame(draw);
     } else {
       frame = null;
@@ -452,22 +530,22 @@
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.03;
+    renderer.toneMappingExposure = 1.05;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, .1, 50);
+    const camera = new THREE.PerspectiveCamera(36, 1, .1, 60);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('#2a1c18');
+    envScene.background = new THREE.Color('#271915');
     const winPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(8, 6),
+      new THREE.PlaneGeometry(9, 7),
       new THREE.MeshBasicMaterial({ color: '#ffecd0', side: THREE.DoubleSide })
     );
-    winPanel.position.set(5.5, 3.2, 2.5);
+    winPanel.position.set(5.5, 3.4, 2.5);
     winPanel.lookAt(0, 1, 0);
     const warmBounce = new THREE.Mesh(
-      new THREE.PlaneGeometry(12, 12),
+      new THREE.PlaneGeometry(14, 14),
       new THREE.MeshBasicMaterial({ color: '#7a4b32', side: THREE.DoubleSide })
     );
     warmBounce.position.set(-4, -1.5, -3);
@@ -476,11 +554,11 @@
     scene.environment = pmrem.fromScene(envScene, .04).texture;
     pmrem.dispose();
 
-    const key = new THREE.DirectionalLight('#fff0d8', 2.45);
-    key.position.set(3.2, 5.8, 4.2);
-    const rim = new THREE.DirectionalLight('#ffe9cf', 2.05);
+    const key = new THREE.DirectionalLight('#fff0d8', 2.55);
+    key.position.set(3.6, 5.8, 3.8);
+    const rim = new THREE.DirectionalLight('#ffe7c6', 2.15);
     rim.position.set(-5.2, 3.2, -3);
-    scene.add(new THREE.HemisphereLight('#fff0dd', '#5a3223', 1.35), key, rim);
+    scene.add(new THREE.HemisphereLight('#fff0dd', '#543022', 1.38), key, rim);
 
     function texture(width, height, paint) {
       const surface = document.createElement('canvas');
@@ -520,14 +598,6 @@
         }
       }
     });
-    const shadowMap = texture(128, 128, (ctx, size) => {
-      const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      gradient.addColorStop(0, '#170c08df');
-      gradient.addColorStop(.38, '#1d110a95');
-      gradient.addColorStop(1, '#1d110a00');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, size, size);
-    });
     const moteMap = texture(64, 64, (ctx, size) => {
       const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       gradient.addColorStop(0, '#fff7e6ff');
@@ -552,11 +622,152 @@
       }
     });
 
-    const walnut = new THREE.MeshStandardMaterial({ color: '#62321d', roughness: .42, envMapIntensity: .78, map: grain });
-    const edge = new THREE.MeshStandardMaterial({ color: '#795138', roughness: .48, envMapIntensity: .72, map: grain });
-    const wicker = new THREE.MeshStandardMaterial({ color: '#d1b18b', roughness: .79, envMapIntensity: .55, map: canvasWeave, side: THREE.DoubleSide });
+    const walnut = new THREE.MeshStandardMaterial({ color: '#62321d', roughness: .40, envMapIntensity: .84, map: grain });
+    const edge = new THREE.MeshStandardMaterial({ color: '#795138', roughness: .46, envMapIntensity: .76, map: grain });
+    const wicker = new THREE.MeshStandardMaterial({ color: '#d1b18b', roughness: .77, envMapIntensity: .58, map: canvasWeave, side: THREE.DoubleSide });
     const front = new THREE.Group();
     scene.add(front);
+
+    // Architectural studio floor: grounded parquet plane with sunlit window gobo, dappled tree shadows, and chair contact AO
+    const floorUniforms = {
+      uTime: { value: 0 },
+      uChairs: { value: [new THREE.Vector4(0, 0, 1, 1), new THREE.Vector4(-2, -1, 0, 0), new THREE.Vector4(2, -1, 0, 0)] },
+      uRingRadius: { value: 1.70 },
+      uRingOpacity: { value: 0 },
+      uSunStrength: { value: 1 },
+      uFade: { value: 1 },
+    };
+    const floorMaterial = new THREE.ShaderMaterial({
+      uniforms: floorUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorld;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorld = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform float uTime;
+        uniform vec4 uChairs[3];
+        uniform float uRingRadius;
+        uniform float uRingOpacity;
+        uniform float uSunStrength;
+        uniform float uFade;
+        varying vec3 vWorld;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          for (int i = 0; i < 3; i++) {
+            v += a * noise(p);
+            p *= 2.1;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 p = vWorld.xz;
+          float radial = length(p * vec2(0.88, 1.0));
+          float edgeMask = 1.0 - smoothstep(1.9, 6.2, radial);
+          if (edgeMask <= 0.001) discard;
+
+          // Subtle parquet plank grain
+          float plankBand = floor((p.x + 10.0) * 1.85);
+          float seamX = smoothstep(0.03, 0.0, abs(fract((p.x + 10.0) * 1.85) - 0.5));
+          float plankTone = hash(vec2(plankBand, floor((p.y + 10.0) * 0.45)));
+          vec3 woodBase = mix(vec3(0.068, 0.041, 0.032), vec3(0.105, 0.064, 0.046), plankTone);
+          woodBase *= (1.0 - seamX * 0.25);
+
+          // Projected diagonal window-pane gobo + outside tree leaf dappled shadows
+          vec2 winCoord = vec2(p.x * 0.85 - p.y * 0.42, p.y * 0.88 + p.x * 0.22);
+          float paneX = smoothstep(-2.4, -1.7, winCoord.x) * (1.0 - smoothstep(1.9, 2.7, winCoord.x));
+          float paneZ = smoothstep(-2.2, -1.4, winCoord.y) * (1.0 - smoothstep(1.8, 2.5, winCoord.y));
+          float mullionX = 1.0 - smoothstep(0.09, 0.0, abs(fract((winCoord.x + 1.8) * 0.48) - 0.5)) * 0.45;
+          float leafShift = uTime * 0.18;
+          float dapple = fbm(winCoord * 1.55 + vec2(leafShift, -leafShift * 0.6));
+          float sunMask = paneX * paneZ * mullionX * smoothstep(0.32, 0.68, dapple) * uSunStrength;
+
+          vec3 col = woodBase + vec3(0.34, 0.21, 0.11) * sunMask * 0.58;
+
+          // Warm golden ring floor bounce
+          float ringDist = abs(length(p - vec2(0.0, -0.19)) - uRingRadius);
+          float ringGlow = smoothstep(0.45, 0.0, ringDist) * uRingOpacity;
+          col += vec3(0.38, 0.24, 0.10) * ringGlow * 0.45;
+
+          // Chair contact shadows
+          float ao = 1.0;
+          for (int i = 0; i < 3; i++) {
+            float vis = uChairs[i].w;
+            if (vis > 0.01) {
+              vec2 d = (p - uChairs[i].xy) / max(0.35, uChairs[i].z);
+              float dist = length(d * vec2(1.0, 1.08));
+              float shadow = 1.0 - smoothstep(0.15, 0.85, dist);
+              ao *= mix(1.0, 0.28, shadow * vis * 0.88);
+            }
+          }
+          col *= ao;
+
+          float alpha = edgeMask * clamp(0.46 + sunMask * 0.42 + (1.0 - ao) * 0.48 + ringGlow * 0.3, 0.0, 0.92) * uFade;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+    const studioFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), floorMaterial);
+    studioFloor.rotation.x = -Math.PI / 2;
+    studioFloor.position.y = .002;
+    front.add(studioFloor);
+
+    // Volumetric diagonal sunbeam shaft coming from the upper-right room window
+    const beamUniforms = { uTime: { value: 0 }, uOpacity: { value: .24 } };
+    const beamMat = new THREE.ShaderMaterial({
+      uniforms: beamUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform float uTime;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          float edge = smoothstep(0.0, 0.36, vUv.x) * (1.0 - smoothstep(0.64, 1.0, vUv.x));
+          float vertical = smoothstep(0.02, 0.42, vUv.y) * (1.0 - smoothstep(0.75, 1.0, vUv.y));
+          float shimmer = 0.82 + 0.18 * sin(uTime * 0.55 + vUv.x * 7.0);
+          float a = edge * vertical * shimmer * uOpacity;
+          gl_FragColor = vec4(vec3(1.0, 0.82, 0.54) * a, a);
+        }
+      `,
+    });
+    const sunBeam = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 5.2), beamMat);
+    sunBeam.position.set(1.45, 2.15, -.7);
+    sunBeam.rotation.set(-.18, -.28, .36);
+    front.add(sunBeam);
 
     function tube(group, points, radius, material, closed = false) {
       const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)), closed);
@@ -608,28 +819,23 @@
     }
 
     const lead = chair();
-    const left = lead.clone();
-    const right = lead.clone();
+    const left = chair();
+    const right = chair();
     front.add(lead, left, right);
-    const shadows = [lead, left, right].map(() => {
-      const material = new THREE.MeshBasicMaterial({ map: shadowMap, transparent: true, depthWrite: false, opacity: .8 });
-      const shadow = mesh(front, new THREE.PlaneGeometry(1.94, 1.65), material, 0, .009, 0);
-      shadow.rotation.x = -Math.PI / 2;
-      return shadow;
-    });
+
     const circleSegments = 128;
     const circle = mesh(front, new THREE.RingGeometry(1.688, 1.703, circleSegments, 1, -Math.PI / 2, Math.PI * 2), new THREE.MeshBasicMaterial({
       color: '#ffd58f', transparent: true, opacity: 0, depthWrite: false,
     }), 0, .018, -.19);
     circle.rotation.x = -Math.PI / 2;
 
-    const moteCount = 34;
+    const moteCount = 38;
     const motePositions = new Float32Array(moteCount * 3);
     const moteSeeds = Array.from({ length: moteCount }, (_, i) => {
       const angle = i * 2.39996;
-      const radius = .45 + ((i * 37) % 100) / 100 * 2.1;
+      const radius = .45 + ((i * 37) % 100) / 100 * 2.15;
       const baseX = Math.cos(angle) * radius;
-      const baseY = .35 + ((i * 53) % 100) / 100 * 2.15;
+      const baseY = .35 + ((i * 53) % 100) / 100 * 2.25;
       const baseZ = Math.sin(angle) * radius * .75;
       motePositions[i * 3] = baseX;
       motePositions[i * 3 + 1] = baseY;
@@ -640,9 +846,9 @@
     moteGeometry.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
     const moteMaterial = new THREE.PointsMaterial({
       map: moteMap,
-      size: .068,
+      size: .066,
       transparent: true,
-      opacity: .34,
+      opacity: .36,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
@@ -658,13 +864,13 @@
       uTrailTex: { value: null },
       uTrailDepth: { value: null },
       uResolution: { value: new THREE.Vector2(1, 1) },
-      uPortalCenter: { value: new THREE.Vector2(.72, .50) },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uWorkshopAspect: { value: 16 / 9 },
       uTrailAspect: { value: 16 / 9 },
       uTime: { value: 0 },
       uAtelierReveal: { value: 0 },
       uStudy: { value: 0 },
+      uStudyFocus: { value: 0 },
       uForestReveal: { value: 0 },
       uWalk: { value: 0 },
       uMobile: { value: 0 },
@@ -689,13 +895,13 @@
         uniform sampler2D uTrailTex;
         uniform sampler2D uTrailDepth;
         uniform vec2 uResolution;
-        uniform vec2 uPortalCenter;
         uniform vec2 uPointer;
         uniform float uWorkshopAspect;
         uniform float uTrailAspect;
         uniform float uTime;
         uniform float uAtelierReveal;
         uniform float uStudy;
+        uniform float uStudyFocus;
         uniform float uForestReveal;
         uniform float uWalk;
         uniform float uMobile;
@@ -743,48 +949,62 @@
           vec2 focus = mix(vec2(0.47, 0.48), vec2(0.66, 0.34), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uWorkshopAspect, focus);
           if (uMobile > 0.5) {
-            baseUv.y = clamp((baseUv.y - 0.64) / 0.88 + 0.44, 0.002, 0.998);
+            baseUv.y = clamp((baseUv.y - 0.64) / 0.88 + 0.44, 0.008, 0.992);
           }
 
-          float zoom = 1.0 + uStudy * 0.11;
-          vec2 pivot = mix(vec2(0.56, 0.44), vec2(0.65, 0.42), uMobile);
+          // Smooth overshoot margin + continuous push-in from room into sunlit oak journal
+          float enterGlide = (1.0 - uAtelierReveal) * 0.05;
+          float zoom = 1.055 + uStudy * 0.17 + enterGlide;
+          vec2 pivot = mix(vec2(0.58, 0.43), vec2(0.64, 0.40), uMobile);
           baseUv = (baseUv - pivot) / zoom + pivot;
+          baseUv.x -= enterGlide * 0.32;
 
-          vec4 mapData = texture2D(uWorkshopDepth, clamp(baseUv, 0.001, 0.999));
+          vec4 mapData = texture2D(uWorkshopDepth, clamp(baseUv, 0.006, 0.994));
           float depth = mapData.r;
           float sunMask = mapData.b;
 
-          vec2 parallax = (uPointer * vec2(0.018, 0.012)) * (depth - 0.36);
-          vec2 sampleUv = clamp(baseUv - parallax, 0.002, 0.998);
+          vec2 parallax = (uPointer * vec2(0.017, 0.011)) * (depth - 0.36);
+          vec2 sampleUv = clamp(baseUv - parallax, 0.006, 0.994);
           vec3 col = texture2D(uWorkshopTex, sampleUv).rgb;
 
-          float dappleWave = 0.5 + 0.5 * sin(uTime * 0.65 + sampleUv.x * 7.0 - sampleUv.y * 5.0);
-          col += vec3(0.09, 0.06, 0.025) * sunMask * dappleWave * (0.45 + 0.55 * uStudy);
+          // Alive botanical afternoon dapple + interactive accordion light shift
+          float leafShift = fbm(sampleUv * 4.5 + vec2(uTime * 0.08, -uTime * 0.05));
+          float dappleWave = 0.5 + 0.5 * sin(uTime * 0.65 + sampleUv.x * 7.0 - sampleUv.y * 5.0 + leafShift * 2.2);
+          col += vec3(0.095, 0.064, 0.028) * sunMask * dappleWave * (0.42 + 0.58 * uStudy);
+
+          // Responsive subtle sunlight pool shifting on the open journal pages when accordions expand
+          if (uStudyFocus > 0.02) {
+            float pageOffset = (uStudyFocus - 1.0) * 0.08;
+            vec2 bookSpot = mix(vec2(0.62 + pageOffset * 0.5, 0.38), vec2(0.58, 0.66), uMobile);
+            float bookAura = exp(-dot(vUv - bookSpot, vUv - bookSpot) * 14.0) * uStudy;
+            col += vec3(0.11, 0.075, 0.032) * bookAura;
+          }
 
           float leftVignette = smoothstep(0.56, 0.14, vUv.x) * (1.0 - uMobile);
-          float mobileBottom = smoothstep(0.62, 0.22, vUv.y) * uMobile;
-          float mobileTop = smoothstep(0.80, 0.99, vUv.y) * 0.35 * uMobile;
-          float scrim = max(leftVignette * 0.86, max(mobileBottom * 0.90, mobileTop));
+          float mobileBottom = smoothstep(0.64, 0.20, vUv.y) * uMobile;
+          float mobileTop = smoothstep(0.76, 0.99, vUv.y) * 0.50 * uMobile;
+          float scrim = max(leftVignette * 0.86, max(mobileBottom * 0.92, mobileTop));
           return mix(col, vec3(0.018, 0.011, 0.010), scrim);
         }
 
-        vec3 sampleWoodland(float screenAspect, float scrimGuard) {
+        vec3 sampleWoodland(float screenAspect) {
           vec2 focus = mix(vec2(0.52, 0.48), vec2(0.68, 0.48), uMobile);
           vec2 baseUv = coverUv(vUv, screenAspect, uTrailAspect, focus);
 
-          float walkScale = 1.0 + uWalk * 0.14;
-          vec2 walkPivot = mix(vec2(0.68, 0.46), vec2(0.64, 0.46), uMobile);
+          // 1.06 safety overscan prevents any right/top edge clamp streaks during breeze or horizon walk
+          float walkScale = 1.06 + uWalk * 0.15;
+          vec2 walkPivot = mix(vec2(0.64, 0.46), vec2(0.60, 0.46), uMobile);
           baseUv = (baseUv - walkPivot) / walkScale + walkPivot;
 
-          vec4 mapData = texture2D(uTrailDepth, clamp(baseUv, 0.001, 0.999));
+          vec4 mapData = texture2D(uTrailDepth, clamp(baseUv, 0.008, 0.992));
           float depth = mapData.r;
           float foliage = mapData.g;
 
-          vec2 parallax = (uPointer * vec2(0.022, 0.014)) * (depth - 0.34);
-          vec2 walkExpand = (baseUv - walkPivot) * depth * uWalk * 0.075;
-          float breeze = sin(uTime * 1.15 + baseUv.x * 8.5 + baseUv.y * 3.5) * 0.0046 * foliage;
-          breeze += sin(uTime * 2.05 + baseUv.x * 14.5) * 0.0018 * foliage;
-          vec2 sampleUv = clamp(baseUv - parallax - walkExpand + vec2(breeze, breeze * 0.24), 0.002, 0.998);
+          vec2 parallax = (uPointer * vec2(0.020, 0.014)) * (depth - 0.34);
+          vec2 walkExpand = (baseUv - walkPivot) * depth * uWalk * 0.07;
+          float breeze = sin(uTime * 1.15 + baseUv.x * 8.5 + baseUv.y * 3.5) * 0.0044 * foliage;
+          breeze += sin(uTime * 2.05 + baseUv.x * 14.5) * 0.0016 * foliage;
+          vec2 sampleUv = clamp(baseUv - parallax - walkExpand + vec2(breeze, breeze * 0.24), 0.008, 0.992);
 
           vec3 col = texture2D(uTrailTex, sampleUv).rgb;
 
@@ -792,23 +1012,24 @@
           vec2 toSun = vUv - sunPos;
           float angle = atan(toSun.y, toSun.x);
           float distSun = length(toSun);
-          float ray = pow(0.5 + 0.5 * sin(angle * 4.0 + uTime * 0.22), 2.0) * 0.60
-            + pow(0.5 + 0.5 * sin(angle * 8.0 - uTime * 0.15), 2.6) * 0.40;
+          float w1 = max(0.0001, 0.5 + 0.5 * sin(angle * 4.0 + uTime * 0.22));
+          float w2 = max(0.0001, 0.5 + 0.5 * sin(angle * 8.0 - uTime * 0.15));
+          float ray = pow(w1, 2.0) * 0.60 + pow(w2, 2.6) * 0.40;
           float beamFalloff = smoothstep(1.15, 0.06, distSun) * (1.0 - depth * 0.42);
-          vec3 godRays = vec3(1.0, 0.80, 0.50) * ray * beamFalloff * (0.068 + 0.022 * sin(uTime * 0.45));
+          vec3 godRays = vec3(1.0, 0.80, 0.50) * ray * beamFalloff * (0.072 + 0.022 * sin(uTime * 0.45));
 
           float leftVignette = smoothstep(0.50, 0.08, vUv.x) * (1.0 - uMobile);
-          float mobileBottom = smoothstep(0.62, 0.18, vUv.y) * uMobile;
-          float mobileTop = smoothstep(0.32, 0.96, vUv.y) * mix(0.24, 0.78, uWalk) * uMobile;
-          float scrim = max(leftVignette * 0.68, max(mobileBottom * 0.90, mobileTop));
+          float mobileBottom = smoothstep(0.68, 0.16, vUv.y) * uMobile;
+          float mobileTop = smoothstep(0.36, 0.96, vUv.y) * mix(0.46, 0.84, uWalk) * uMobile;
+          float scrim = max(leftVignette * 0.68, max(mobileBottom * 0.94, mobileTop));
 
-          col += godRays * (1.0 - scrim * 0.85) * scrimGuard;
+          col += godRays * (1.0 - scrim * 0.85);
           return mix(col, vec3(0.018, 0.011, 0.009), scrim);
         }
 
         void main() {
           float screenAspect = uResolution.x / max(1.0, uResolution.y);
-          float n = fbm(vUv * 4.8 + vec2(uTime * 0.032, -uTime * 0.024));
+          float n = fbm(vUv * 3.8 + vec2(uTime * 0.025, -uTime * 0.018));
 
           vec3 color = vec3(0.0);
           float alpha = 1.0;
@@ -817,34 +1038,36 @@
             color = sampleWorkshop(screenAspect);
           }
           if (uForestReveal > 0.001) {
-            vec3 forest = sampleWoodland(screenAspect, 1.0);
+            vec3 forest = sampleWoodland(screenAspect);
             if (uForestReveal >= 0.999) {
               color = forest;
             } else {
-              vec2 forestCenter = mix(vec2(0.68, 0.44), vec2(0.54, 0.48), uMobile);
-              vec2 fd = (vUv - forestCenter) * vec2(screenAspect, 1.0);
-              float fDist = length(fd);
-              float fMax = length(vec2(max(forestCenter.x, 1.0 - forestCenter.x) * screenAspect, max(forestCenter.y, 1.0 - forestCenter.y))) + 0.24;
-              float fRad = uForestReveal * fMax;
-              float fEdge = fDist + (n - 0.5) * 0.18 * smoothstep(0.0, 0.18, uForestReveal) * (1.0 - smoothstep(0.82, 1.0, uForestReveal));
-              float fMix = 1.0 - smoothstep(fRad - 0.14, fRad + 0.02, fEdge);
-              float fRim = smoothstep(fRad - 0.16, fRad - 0.03, fEdge) * (1.0 - smoothstep(fRad - 0.03, fRad + 0.06, fEdge));
-              color = mix(color, forest, fMix) + vec3(1.0, 0.78, 0.44) * fRim * 0.36 * (1.0 - uForestReveal);
+              // Stepped out through golden window light: smooth optical halation portal rather than a circular crop
+              float fSmooth = smoothstep(0.0, 1.0, uForestReveal);
+              vec2 sunOrigin = mix(vec2(0.58, 0.62), vec2(0.52, 0.68), uMobile);
+              float radialDist = length((vUv - sunOrigin) * vec2(screenAspect * 0.65, 1.0));
+              float forestLum = dot(forest, vec3(0.299, 0.587, 0.114));
+              float portalWave = fSmooth * 1.48 - radialDist * 0.55 + (forestLum - 0.35) * 0.34 + (n - 0.5) * 0.20;
+              float fMix = smoothstep(0.05, 0.62, portalWave);
+              float bloomPeak = sin(3.14159 * uForestReveal);
+              float sunBloom = exp(-radialDist * radialDist * 1.65) * bloomPeak * bloomPeak;
+              color = mix(color, forest, fMix) + vec3(0.28, 0.20, 0.10) * sunBloom * 0.68;
             }
           }
 
           if (uAtelierReveal < 0.999) {
-            vec2 ad = (vUv - uPortalCenter) * vec2(screenAspect, 1.0);
-            float aDist = length(ad);
-            float aMax = length(vec2(max(uPortalCenter.x, 1.0 - uPortalCenter.x) * screenAspect, max(uPortalCenter.y, 1.0 - uPortalCenter.y))) + 0.24;
-            float aRad = uAtelierReveal * aMax;
-            float aEdge = aDist + (n - 0.5) * 0.16 * smoothstep(0.0, 0.18, uAtelierReveal) * (1.0 - smoothstep(0.84, 1.0, uAtelierReveal));
-            alpha = 1.0 - smoothstep(aRad - 0.14, aRad + 0.02, aEdge);
-            float aRim = smoothstep(aRad - 0.16, aRad - 0.03, aEdge) * (1.0 - smoothstep(aRad - 0.03, aRad + 0.06, aEdge));
-            color += vec3(1.0, 0.80, 0.46) * aRim * 0.34 * (1.0 - uAtelierReveal);
+            // Architectural diagonal sunlit curtain sweep matching the sunlit right-hand room window
+            float curtainAxis = dot(vUv, normalize(vec2(0.84, 0.42)));
+            float sweep = smoothstep(0.0, 1.0, uAtelierReveal);
+            float sweepPos = mix(1.38, -0.35, sweep);
+            float curtainEdge = curtainAxis - sweepPos + (n - 0.5) * 0.16 * sin(3.14159 * sweep);
+            float deskAlpha = smoothstep(-0.22, 0.34, curtainEdge);
+            float shimmerRim = exp(-curtainEdge * curtainEdge * 22.0) * sin(3.14159 * sweep);
+            alpha = deskAlpha * smoothstep(0.0, 0.32, sweep);
+            color += vec3(0.24, 0.16, 0.075) * shimmerRim * 0.62;
           }
 
-          float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.014;
+          float grain = (hash(vUv * uResolution + fract(uTime * 17.0) * 100.0) - 0.5) * 0.013;
           color = max(vec3(0.0), color + grain);
 
           gl_FragColor = vec4(color, alpha);
@@ -1016,7 +1239,7 @@
 
       const t = now * .00065;
       const breath = !document.hidden ? Math.sin(t) : 0;
-      const depthWeight = (1 - ease(atelier * 1.2)) * (mobile ? 0 : 1);
+      const depthWeight = (1 - ease(atelier * 1.25)) * (mobile ? 0 : 1);
       const spacing = mix(1, pose.spacing, handoff);
       const introDecay = 1 - ease(progress * 4);
       const introLeadTurn = mix(-.26, 0, introEase) * introDecay;
@@ -1041,21 +1264,27 @@
           item.scale.setScalar(mix(.58, .86, g));
         }
 
-        [lead, left, right].forEach((item, index) => {
-          const shadow = shadows[index];
-          shadow.visible = item.visible;
-          shadow.position.x = item.position.x;
-          shadow.position.z = item.position.z;
-          shadow.scale.setScalar(item.scale.x);
-        });
-
         const ringDraw = Math.round(ease((group - .04) / .88) * circleSegments) * 6;
         circle.visible = ringDraw > 0;
         circle.geometry.setDrawRange(0, ringDraw);
         circle.scale.setScalar(spacing);
-        circle.material.opacity = group * mix(.28, .54, handoff);
+        const ringAlpha = group * mix(.30, .54, handoff) * (1 - ease(atelier * 1.35));
+        circle.material.opacity = ringAlpha;
 
-        const moteOpacity = .34 * introEase * (1 - atelier) * (1 - reading * .35);
+        floorUniforms.uTime.value = now * .001;
+        floorUniforms.uRingRadius.value = 1.70 * spacing;
+        floorUniforms.uRingOpacity.value = ringAlpha;
+        floorUniforms.uSunStrength.value = mix(.82, 1.12, ease(progress + handoff * .4));
+        floorUniforms.uFade.value = (1 - ease(atelier * 1.1)) * introEase;
+        [lead, left, right].forEach((item, index) => {
+          floorUniforms.uChairs.value[index].set(item.position.x, item.position.z, item.scale.x, item.visible ? 1 : 0);
+        });
+
+        beamUniforms.uTime.value = now * .001;
+        beamUniforms.uOpacity.value = mix(.22, .12, group) * (1 - ease(atelier * 1.4)) * (mobile ? .7 : 1);
+        sunBeam.visible = beamUniforms.uOpacity.value > .004;
+
+        const moteOpacity = .38 * introEase * (1 - atelier) * (1 - reading * .35);
         motes.visible = moteOpacity > .01;
         if (motes.visible) {
           moteMaterial.opacity = moteOpacity;
@@ -1090,18 +1319,18 @@
           );
           const minDist = (halfWorld * (width / (2 * safeHalfPx))) / (tanHalfFov * aspect);
           const targetZoom = Math.sqrt(Math.max(0, minDist * minDist - Math.pow(heightAt - .95, 2)));
-          baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, group));
+          baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, group * (1 - atelier * .7)));
         }
 
         camera.position.set(
-          pointerX * .045 * depthWeight,
+          pointerX * .045 * depthWeight + mix(0, .55, atelier),
           heightAt + introHeightOffset - pointerY * .032 * depthWeight + breath * .014 * depthWeight,
-          baseZoom + introZoomOffset
+          baseZoom + introZoomOffset - atelier * 1.15
         );
         camera.lookAt(
-          mobile ? 0 : -.08,
-          mix(1.11, .96, group),
-          -.08
+          mobile ? 0 : mix(-.08, .35, atelier),
+          mix(mix(1.11, .96, group), .82, atelier),
+          mix(-.08, -.28, atelier)
         );
         camera.setViewOffset(width, height, -(targetX - width * .5), -(targetY - height * .5), width, height);
 
@@ -1115,13 +1344,13 @@
         editorialUniforms.uTime.value = now * .001;
         editorialUniforms.uAtelierReveal.value = atelier;
         editorialUniforms.uStudy.value = study;
+        editorialUniforms.uStudyFocus.value = studyFocus;
         editorialUniforms.uForestReveal.value = travel;
         editorialUniforms.uWalk.value = walk;
         editorialUniforms.uMobile.value = mobile ? 1 : 0;
         editorialUniforms.uPointer.value.set(pointerX, pointerY);
-        editorialUniforms.uPortalCenter.value.set(mobile ? .50 : .72, mobile ? .70 : .50);
 
-        pollenMat.opacity = .36 * ease((atelier - .20) / .50);
+        pollenMat.opacity = .36 * ease((atelier - .18) / .52);
         const pAttr = pollenGeo.attributes.position;
         const wt = now * .00075;
         for (let i = 0; i < pollenCount; i++) {
@@ -1140,6 +1369,16 @@
       renderModel = null;
       syncMotion();
     });
+  }
+
+  // Track opened accordion in Do poczytania to shift warm sunlight onto open journal
+  function syncStudyFocus() {
+    const openIndex = studyDetails.findIndex(el => el.open);
+    targetStudyFocus = openIndex >= 0 ? openIndex + 1 : 0;
+    schedule(false);
+  }
+  for (const el of studyDetails) {
+    el.addEventListener('toggle', syncStudyFocus);
   }
 
   root.classList.add('js');
@@ -1163,13 +1402,35 @@
   if (finePointer.matches) {
     window.addEventListener('pointermove', event => {
       if (!active || !layout) return;
+      pointerInside = true;
+      clientPointerX = event.clientX;
+      clientPointerY = event.clientY;
       targetPointerX = clampRange((event.clientX / Math.max(1, layout.screenWidth) - .5) * 2, -1, 1);
       targetPointerY = clampRange((event.clientY / Math.max(1, layout.screenHeight) - .5) * 2, -1, 1);
+
+      if (calendarCard && calendarBounds && calendarBounds.width > 0) {
+        const sx = ((event.clientX - calendarBounds.left) / calendarBounds.width) * 100;
+        const sy = ((event.clientY - (calendarBounds.docTop - targetScroll)) / calendarBounds.height) * 100;
+        calendarCard.style.setProperty('--mouse-x', `${sx.toFixed(1)}%`);
+        calendarCard.style.setProperty('--mouse-y', `${sy.toFixed(1)}%`);
+      }
+
+      const isNarrow = layout.screenWidth < 960;
+      const hoverControl = !isNarrow && event.target instanceof Element && Boolean(event.target.closest('a, button, summary'));
+      if (hoverControl !== pointerInteractive) {
+        pointerInteractive = hoverControl;
+        cursorAura?.classList.toggle('is-hovering', hoverControl);
+      }
+      if (isNarrow) cursorAura?.classList.remove('is-visible');
+      else cursorAura?.classList.add('is-visible');
       schedule(false);
     }, { passive: true });
+
     document.addEventListener('pointerleave', () => {
+      pointerInside = false;
       targetPointerX = 0;
       targetPointerY = 0;
+      cursorAura?.classList.remove('is-visible', 'is-hovering');
       if (active) schedule(false);
     });
   }
@@ -1181,22 +1442,25 @@
     }
   });
 
-  const layoutObserver = new ResizeObserver(() => {
-    measureLayout();
-    schedule(true);
-  });
+  let resizeRaf = 0;
+  function handleLayoutResize() {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      measureLayout();
+      schedule(true);
+    });
+  }
+  const layoutObserver = new ResizeObserver(handleLayoutResize);
   layoutObserver.observe(header);
   layoutObserver.observe(journey);
+  if (calendarCard) layoutObserver.observe(calendarCard);
   document.addEventListener('toggle', event => {
     if (event.target instanceof HTMLDetailsElement) {
-      measureLayout();
-      schedule(false);
+      handleLayoutResize();
     }
   }, { capture: true });
-  window.addEventListener('resize', () => {
-    measureLayout();
-    schedule(true);
-  });
+  window.addEventListener('resize', handleLayoutResize);
   document.fonts?.ready.then(() => {
     measureLayout();
     schedule(true);
