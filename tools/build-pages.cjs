@@ -38,30 +38,9 @@ const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&gt;', '>').replaceAll('&lt;', '<');
 const fileName = (id, lang) => seo.path('case-study', lang, id);
 
-function redirectHtml(lang, label, destination, canonical) {
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex">
-  <title>${label} | web4biz.pl</title>
-  <link rel="canonical" href="${esc(canonical)}">
-  <script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0;url=${destination}"></noscript>
-</head>
-<body><a href="${destination}">${label}</a></body>
-</html>
-`;
-}
-
 function legacyCaseRedirect(project, lang) {
   const file = 'case-' + project.id + '-' + lang + '.html';
-  if (process.env.WEB4BIZ_BASE_PATH === '/') {
-    fs.rmSync(path.join(root, file), { force: true });
-    return;
-  }
-  const label = lang === 'pl' ? 'Przejdź do opisu projektu' : 'Open the case study';
-  write(file, redirectHtml(lang, label, fileName(project.id, lang), seo.metadata('case-study', lang, project).url));
+  fs.rmSync(path.join(root, file), { force: true });
 }
 
 function caseRelativePaths(html) {
