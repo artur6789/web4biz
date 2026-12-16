@@ -17,7 +17,7 @@
       docEl.classList.add('js', 'stage-boot');
       window.__dalejCurtainTimer = setTimeout(function () {
         docEl.classList.add('stage-ready');
-      }, 1900);
+      }, 900);
       addEventListener('error', function (ev) {
         var el = ev.target;
         if (el && el.tagName === 'SCRIPT' && /krag\.js|three-/.test(el.src || '')) {
@@ -31,13 +31,13 @@
   <link rel="preload" href="assets/instrument-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=1bb82571dc4e">
+  <link rel="stylesheet" href="style.css?v=e473cb7b5e00">
   <script src="calendar.js" defer></script>
   <script src="events.js" defer></script>
   <script src="site.js?v=2af9e8436aa5" defer></script>
   <script src="assets/three-0.159.0.min.js" defer></script>
   <script src="assets/GLTFLoader.js" defer></script>
-  <script src="krag.js?v=8ec46a1b7ae9" defer></script>
+  <script src="krag.js?v=ba733693893d" defer></script>
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -86,8 +86,8 @@
       <a href="#tresc" data-rail="opening" aria-label="01 Otwarcie"><span class="rail-label">01 Otwarcie</span><span class="rail-tick" aria-hidden="true"></span></a>
       <a href="#pierwsze-spotkanie" data-rail="listen" aria-label="02 Obecność"><span class="rail-label">02 Obecność</span><span class="rail-tick" aria-hidden="true"></span></a>
       <a href="#krag" data-rail="circle" aria-label="03 W kręgu"><span class="rail-label">03 W kręgu</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#spotkania" data-rail="calendar" aria-label="04 Kalendarz"><span class="rail-label">04 Kalendarz</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#zasady" data-rail="meeting" aria-label="05 Zasady"><span class="rail-label">05 Zasady</span><span class="rail-tick" aria-hidden="true"></span></a>
+      <a href="#zasady" data-rail="meeting" aria-label="04 Zasady"><span class="rail-label">04 Zasady</span><span class="rail-tick" aria-hidden="true"></span></a>
+      <a href="#spotkania" data-rail="calendar" aria-label="05 Kalendarz"><span class="rail-label">05 Kalendarz</span><span class="rail-tick" aria-hidden="true"></span></a>
       <a href="#psychoedukacja" data-rail="workshop" aria-label="06 Psychoedukacja"><span class="rail-label">06 Psychoedukacja</span><span class="rail-tick" aria-hidden="true"></span></a>
       <a href="#wyjazdy" data-rail="trip" aria-label="07 Wyjazdy"><span class="rail-label">07 Wyjazdy</span><span class="rail-tick" aria-hidden="true"></span></a>
     </nav>
@@ -115,16 +115,34 @@
             <p class="chapter-index" aria-hidden="true"><span>03 / 07</span><span class="chapter-rule"></span><span>Wspólna przestrzeń</span></p>
             <h2 id="circle-title"><span class="line-mask"><span class="line-inner">Miejsce</span></span><span class="line-mask"><span class="line-inner"><em>w kręgu.</em></span></span></h2>
             <p class="story-lede">Rozmowy w grupie, warsztaty i wspólne wyjazdy.</p>
-            <a class="story-link story-primary" href="#spotkania"><span class="link-text">Zobacz terminy</span><span class="link-arrow" aria-hidden="true">↓</span></a>
+            <a class="story-link story-primary" href="#zasady"><span class="link-text">Zanim dołączysz</span><span class="link-arrow" aria-hidden="true">↓</span></a>
           </div>
         </section>
       </div>
 
       <div class="journey-content">
-        <section class="agenda" data-scene="calendar" data-chapter="04" id="spotkania" aria-labelledby="agenda-title">
+        <section class="first editorial-scene" data-scene="meeting" data-chapter="04" id="zasady" aria-labelledby="about-title">
+          <div class="wrap section">
+            <div class="reading">
+              <p class="chapter-index" aria-hidden="true"><span>04 / 07</span><span class="chapter-rule"></span><span>Bezpieczeństwo</span></p>
+              <h2 id="about-title"><span class="line-mask"><span class="line-inner">Zanim</span></span><span class="line-mask"><span class="line-inner"><em>dołączysz</em></span></span></h2>
+              <details>
+                <summary><span class="summary-num" aria-hidden="true">01</span><span class="summary-title">Dla kogo jest grupa?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="details-body"><p>Dla osób po zakończonej psychoterapii, które chcą porozmawiać o codzienności i o tym, co zostało z terapii.</p></div>
+              </details>
+              <details>
+                <summary><span class="summary-num" aria-hidden="true">02</span><span class="summary-title">Co zostaje w grupie?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="details-body"><p>Umawiamy się, że nie przekazujemy dalej cudzych historii. Każdy sam decyduje, ile chce powiedzieć o sobie.</p></div>
+              </details>
+              <a class="text-link" href="#spotkania"><span class="link-text">Zobacz najbliższe spotkania</span><span class="link-arrow" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="agenda" data-scene="calendar" data-chapter="05" id="spotkania" aria-labelledby="agenda-title">
           <div class="wrap content-grid">
             <div class="agenda-intro">
-              <p class="chapter-index" aria-hidden="true"><span>04 / 07</span><span class="chapter-rule"></span><span>Harmonogram</span></p>
+              <p class="chapter-index" aria-hidden="true"><span>05 / 07</span><span class="chapter-rule"></span><span>Harmonogram</span></p>
               <h2 id="agenda-title"><span class="line-mask"><span class="line-inner">Kiedy się</span></span><span class="line-mask"><span class="line-inner"><em>spotykamy?</em></span></span></h2>
               <p class="section-copy" id="calendar-note">Przegląd nadchodzących spotkań, warsztatów i wspólnych wyjazdów.</p>
             </div>
@@ -145,24 +163,6 @@
               <p id="calendar-empty" class="calendar-empty" hidden></p>
               <ul id="event-list" class="events" aria-labelledby="month-label"></ul>
               <noscript><p>Włącz JavaScript, aby przeglądać kalendarz.</p></noscript>
-            </div>
-          </div>
-        </section>
-
-        <section class="first editorial-scene" data-scene="meeting" data-chapter="05" id="zasady" aria-labelledby="about-title">
-          <div class="wrap section">
-            <div class="reading">
-              <p class="chapter-index" aria-hidden="true"><span>05 / 07</span><span class="chapter-rule"></span><span>Bezpieczeństwo</span></p>
-              <h2 id="about-title"><span class="line-mask"><span class="line-inner">Zanim</span></span><span class="line-mask"><span class="line-inner"><em>dołączysz</em></span></span></h2>
-              <details>
-                <summary><span class="summary-num" aria-hidden="true">01</span><span class="summary-title">Dla kogo jest grupa?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Dla osób po zakończonej psychoterapii, które chcą porozmawiać o codzienności i o tym, co zostało z terapii.</p></div>
-              </details>
-              <details>
-                <summary><span class="summary-num" aria-hidden="true">02</span><span class="summary-title">Co zostaje w grupie?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Umawiamy się, że nie przekazujemy dalej cudzych historii. Każdy sam decyduje, ile chce powiedzieć o sobie.</p></div>
-              </details>
-              <a class="text-link" href="#spotkania"><span class="link-text">Zobacz najbliższe spotkania</span><span class="link-arrow" aria-hidden="true">↑</span></a>
             </div>
           </div>
         </section>
