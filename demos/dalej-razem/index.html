@@ -11,46 +11,20 @@
   <meta property="og:title" content="Dalej, razem — projekt koncepcyjny Web4biz">
   <meta property="og:description" content="Przewiń scenę 3D i sprawdź demonstracyjny kalendarz spotkań.">
   <meta property="og:image" content="https://artur6789.github.io/web4biz/demos/dalej-razem/assets/podglad.webp?v=f0400963e664">
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var docEl = document.documentElement;
-      docEl.classList.add('js', 'stage-boot');
-      window.__dalejCurtainTimer = setTimeout(function () {
-        docEl.classList.add('stage-ready');
-      }, 900);
-      addEventListener('error', function (ev) {
-        var el = ev.target;
-        if (el && el.tagName === 'SCRIPT' && /krag\.js|three-/.test(el.src || '')) {
-          clearTimeout(window.__dalejCurtainTimer);
-          docEl.classList.add('stage-ready');
-        }
-      }, true);
-    }
-  </script>
+  <link rel="icon" href="../../favicon.ico">
   <link rel="preload" href="assets/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=e473cb7b5e00">
+  <link rel="stylesheet" href="style.css?v=bdf7e69fd257">
   <script src="calendar.js" defer></script>
   <script src="events.js" defer></script>
   <script src="site.js?v=2af9e8436aa5" defer></script>
-  <script src="assets/three-0.159.0.min.js" defer></script>
-  <script src="assets/GLTFLoader.js" defer></script>
-  <script src="krag.js?v=ba733693893d" defer></script>
+  <script src="pismo.js?v=58ae9e2a5ca0" defer></script>
+  <script src="story.js?v=a763ef21d21d" defer></script>
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
-  <div class="studio-loader" aria-hidden="true">
-    <div class="loader-center">
-      <svg class="loader-ring" viewBox="0 0 64 64" width="64" height="64" fill="none">
-        <circle class="loader-track" cx="32" cy="32" r="28" stroke-width="1"/>
-        <circle class="loader-arc" cx="32" cy="32" r="28" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <span class="loader-mark"><span class="brand-mark"></span></span>
-      <p class="loader-caption">01 · Dalej, razem</p>
-    </div>
-  </div>
   <div class="story-progress" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
@@ -76,7 +50,6 @@
       <div class="stage-glow"></div>
       <div class="trail-view"></div>
       <div class="story-object">
-        <img class="chair-poster" src="assets/krzeslo.webp" width="660" height="990" alt="" fetchpriority="high">
         <canvas id="chair-model"></canvas>
       </div>
       <div class="scene-shade"></div>
@@ -94,6 +67,7 @@
     <main id="tresc">
       <div class="story">
         <section class="story-chapter opening" data-chapter="01" aria-labelledby="main-title">
+          <div class="still" aria-hidden="true"><img src="assets/sceny/hero.webp" width="1360" height="850" alt="" fetchpriority="high"></div>
           <div class="wrap story-copy">
             <p class="chapter-index" aria-hidden="true"><span>01 / 07</span><span class="chapter-rule"></span><span>Otwarcie</span></p>
             <p class="kicker">Grupa wsparcia po psychoterapii</p>
@@ -103,6 +77,7 @@
           </div>
         </section>
         <section class="story-chapter" id="pierwsze-spotkanie" data-chapter="02" aria-labelledby="first-title">
+          <div class="still" aria-hidden="true"><img src="assets/sceny/listen.webp" width="1360" height="850" alt="" loading="lazy" decoding="async"></div>
           <div class="wrap story-copy">
             <p class="chapter-index" aria-hidden="true"><span>02 / 07</span><span class="chapter-rule"></span><span>Pierwszy raz</span></p>
             <h2 id="first-title"><span class="line-mask"><span class="line-inner">Możesz po prostu</span></span><span class="line-mask"><span class="line-inner"><em>posłuchać.</em></span></span></h2>
@@ -111,6 +86,7 @@
           </div>
         </section>
         <section class="story-chapter closing" id="krag" data-chapter="03" aria-labelledby="circle-title">
+          <div class="still" aria-hidden="true"><img src="assets/sceny/room.webp" width="1360" height="850" alt="" loading="lazy" decoding="async"></div>
           <div class="wrap story-copy">
             <p class="chapter-index" aria-hidden="true"><span>03 / 07</span><span class="chapter-rule"></span><span>Wspólna przestrzeń</span></p>
             <h2 id="circle-title"><span class="line-mask"><span class="line-inner">Miejsce</span></span><span class="line-mask"><span class="line-inner"><em>w kręgu.</em></span></span></h2>
@@ -123,6 +99,7 @@
       <div class="journey-content">
         <section class="first editorial-scene" data-scene="meeting" data-chapter="04" id="zasady" aria-labelledby="about-title">
           <div class="wrap section">
+            <img class="room-detail" src="assets/sceny/stay.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
             <div class="reading">
               <p class="chapter-index" aria-hidden="true"><span>04 / 07</span><span class="chapter-rule"></span><span>Bezpieczeństwo</span></p>
               <h2 id="about-title"><span class="line-mask"><span class="line-inner">Zanim</span></span><span class="line-mask"><span class="line-inner"><em>dołączysz</em></span></span></h2>
@@ -168,6 +145,15 @@
         </section>
 
         <section class="activities editorial-scene" data-scene="workshop" data-chapter="06" id="psychoedukacja" aria-labelledby="workshop-title">
+          <div class="notebook" aria-hidden="true">
+            <div class="sheet">
+              <img src="assets/warsztat.webp" width="1344" height="756" alt="" loading="lazy">
+              <svg viewBox="0 0 1344 756" fill="none" stroke="#38231d" stroke-linecap="round" stroke-linejoin="round">
+                <g class="question" transform="matrix(.19 -.048 .10 .245 594 424)"></g>
+                <g class="answer" transform="matrix(.195 -.04 .124 .24 794 385)"></g>
+              </svg>
+            </div>
+          </div>
           <div class="wrap section">
             <div class="reading">
               <p class="chapter-index" aria-hidden="true"><span>06 / 07</span><span class="chapter-rule"></span><span>Praktyka i refleksja</span></p>
@@ -194,6 +180,7 @@
         </section>
 
         <section class="trips editorial-scene" data-scene="trip" data-chapter="07" id="wyjazdy" aria-labelledby="trip-title">
+          <div class="still" aria-hidden="true"><img src="assets/sceny/las.webp" width="1120" height="630" alt="" loading="lazy" decoding="async"></div>
           <div class="wrap section">
             <div class="reading">
               <p class="chapter-index" aria-hidden="true"><span>07 / 07</span><span class="chapter-rule"></span><span>Poza salą</span></p>

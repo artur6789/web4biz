@@ -1,16 +1,14 @@
 (() => {
+  // Avoid changing chapter positions if the visitor moved on during a slow download.
+  if (window.scrollY > 40 || location.hash) return;
   const root = document.documentElement;
   const header = document.querySelector('header');
-  const navCapsule = header.querySelector('.nav-capsule');
-  const navSlider = header.querySelector('.nav-slider');
   const journey = document.querySelector('.journey');
   const story = journey.querySelector('.story');
   const stage = journey.querySelector('.story-stage');
   const glow = stage.querySelector('.stage-glow');
   const trailView = stage.querySelector('.trail-view');
-  const object = stage.querySelector('.story-object');
   const chapters = [...story.querySelectorAll('.story-chapter')];
-  const numberedChapters = [...journey.querySelectorAll('[data-chapter]')];
   const closing = story.querySelector('.closing');
   const closingHeading = closing.querySelector('h2');
   const sections = [...journey.querySelectorAll('[data-scene]')];
@@ -18,52 +16,15 @@
   const calendarCard = calendar ? calendar.querySelector('.calendar') : null;
   const trip = journey.querySelector('#wyjazdy');
   const readingContent = journey.querySelector('#psychoedukacja .reading');
-  const toggle = document.querySelector('.motion-switch');
-  const toggleState = toggle.querySelector('.motion-state');
-  const chapterBadgeNum = header.querySelector('.chapter-badge-num');
-  const railLinks = [...journey.querySelectorAll('.story-rail a')];
   const studyDetails = [...journey.querySelectorAll('#psychoedukacja details[data-study-index]')];
   const cursorAura = document.querySelector('.cursor-aura');
-  const preferences = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const links = [...header.querySelectorAll('.nav-capsule a')].map(link => [link, document.querySelector(link.hash)]);
-  const revealTargets = [
-    ...story.querySelectorAll('.story-chapter:not(.opening) .story-copy'),
-    ...calendar.querySelectorAll('.content-grid > *'),
-    ...journey.querySelectorAll('.editorial-scene .reading'),
-    journey.querySelector('.journey-footer .footer'),
-  ].filter(Boolean);
-  let pendingReveals = [...revealTargets];
-
-  const bootStarted = performance.now();
-  let stageReady = false;
-  let fontsReadyFlag = false;
-  document.fonts?.ready.then(() => { fontsReadyFlag = true; }).catch(() => { fontsReadyFlag = true; });
-  function releaseStageCurtain() {
-    if (stageReady) return;
-    stageReady = true;
-    clearTimeout(window.__dalejCurtainTimer);
-    const elapsed = performance.now() - bootStarted;
-    const baseWait = targetScroll > 40 ? 0 : Math.max(0, 60 - elapsed);
-    const waitForFonts = fontsReadyFlag || targetScroll > 40 || !document.fonts?.ready
-      ? Promise.resolve()
-      : Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 120))]);
-    waitForFonts.then(() => setTimeout(() => {
-      root.classList.add('stage-ready');
-      if (introStart === 0) introStart = performance.now();
-    }, baseWait));
-  }
-  if (root.classList.contains('stage-boot')) {
-    setTimeout(releaseStageCurtain, 240);
-  } else {
-    stageReady = true;
-  }
 
   let renderModel;
   let triedModel = false;
   let active = false;
   let stageVisible = true;
-  let enabled = true;
+
   let frame = null;
   let idleTimer = 0;
   let lastActivity = performance.now();
@@ -90,6 +51,7 @@
   let studyAnimDur = 1400;
   let studyAnimMode = 'none';
   let studyAnimProgress = 1;
+  let firstLineStarted = false;
   let leftReplayActive = false;
   let leftReplayStart = 0;
   const leftReplayDur = 1950;
@@ -123,11 +85,6 @@
   const introDuration = 950;
   let layout = null;
   let calendarBounds = null;
-  let revealObserver = null;
-  let lastChapterCode = '';
-  let activeNavLink = null;
-  let hoveredNavLink = null;
-
   const gather = { orbit: 0, height: 2.58, zoom: 5.55, spacing: 1, chairPart: 0, tableIn: 1, writePhase: 0, x: .735, y: .49, tone: [56, 44, 36] };
   const workshopView = { orbit: -.02, height: 2.02, zoom: 1.18, spacing: 1.32, chairPart: .92, tableIn: 1, writePhase: 1, x: .72, y: .50, tone: [48, 37, 30], atelier: 1, study: 1 };
   const tripView = { orbit: 0, height: 2.02, zoom: 1.18, spacing: 1.18, chairPart: 1, tableIn: 1, writePhase: 1, x: .68, y: .51, tone: [34, 28, 23], atelier: 1, study: 1, travel: 1 };
@@ -170,18 +127,6 @@
   applyCalendarMood(calendarMood);
   window.addEventListener('dalej:calendar', event => applyCalendarMood(event.detail?.category));
 
-  function updateNavSlider(target) {
-    if (!navCapsule || !navSlider || !layout) return;
-    const item = layout.navMetrics.find(entry => entry.link === target);
-    if (!item || item.width === 0) {
-      navCapsule.classList.remove('has-slider');
-      return;
-    }
-    navSlider.style.transform = `translate3d(${item.left}px, 0, 0)`;
-    navSlider.style.width = `${item.width}px`;
-    navCapsule.classList.add('has-slider');
-  }
-
   function measureLayout() {
     const scrollY = window.scrollY;
     const headerHeight = header.offsetHeight;
@@ -211,21 +156,6 @@
       docTop: chapter.getBoundingClientRect().top + scrollY,
       height: chapter.offsetHeight,
     }));
-    const milestoneMetrics = numberedChapters.map(el => ({
-      code: el.dataset.chapter || '01',
-      id: el.id || '',
-      docTop: el.getBoundingClientRect().top + scrollY,
-    }));
-    const linkTargets = links.map(([link, target]) => [
-      link,
-      target,
-      target ? target.getBoundingClientRect().top + scrollY : 0,
-    ]);
-    const navMetrics = links.map(([link]) => ({
-      link,
-      left: link.offsetLeft,
-      width: link.offsetWidth,
-    }));
     const readingAreas = [...journey.querySelectorAll('.editorial-scene .reading')];
     const maxReadingRight = readingAreas.reduce((max, el) => Math.max(max, el.getBoundingClientRect().right), 0);
     const desktopSafeLeft = Math.max(calendarCard ? calendarCard.getBoundingClientRect().right : 0, maxReadingRight) + 28;
@@ -240,10 +170,6 @@
       scrollMax,
       storyTop,
       closingOffset,
-      objectLeft: object.offsetLeft,
-      objectTop: object.offsetTop,
-      objectWidth: object.clientWidth,
-      objectHeight: object.clientHeight,
       tripTopDoc: tripRect.top + scrollY,
       tripHeight: Math.max(1, trip.offsetHeight),
       readingTopDoc: readingRect.top + scrollY,
@@ -252,52 +178,7 @@
       closingCopyLeft,
       sectionMetrics,
       chapterMetrics,
-      milestoneMetrics,
-      linkTargets,
-      navMetrics,
     };
-
-    const navHeight = headerHeight + 'px';
-    if (root.style.getPropertyValue('--nav-height') !== navHeight) {
-      root.style.setProperty('--nav-height', navHeight);
-    }
-    updateNavSlider(hoveredNavLink || activeNavLink);
-    revealVisibleTargets(scrollY);
-  }
-
-  function revealVisibleTargets(scrollY) {
-    if (!active || pendingReveals.length === 0) return;
-    const cutoff = scrollY + (layout ? layout.screenHeight : root.clientHeight) * .95;
-    pendingReveals = pendingReveals.filter(el => {
-      if (el.classList.contains('is-revealed')) return false;
-      if (el.getBoundingClientRect().top + window.scrollY <= cutoff) {
-        el.classList.add('is-revealed');
-        revealObserver?.unobserve(el);
-        return false;
-      }
-      return true;
-    });
-  }
-
-  function setupReveals() {
-    if (!('IntersectionObserver' in window)) {
-      revealTargets.forEach(el => el.classList.add('is-revealed'));
-      return;
-    }
-    revealObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
-        }
-      }
-    }, { rootMargin: '0px 0px -5% 0px', threshold: .05 });
-
-    root.classList.add('has-reveal');
-    for (const el of revealTargets) {
-      if (!el.classList.contains('is-revealed')) revealObserver.observe(el);
-    }
-    revealVisibleTargets(window.scrollY);
   }
 
   function viewAt(scrollY, m) {
@@ -313,9 +194,9 @@
       let progress = 0;
       let rawProgress = 0;
       if (scene === 'workshop') {
-        const span = Math.max(880, screenHeight * 1.12);
+        const span = screenHeight * 1.12;
         rawProgress = clamp((screenHeight * 1.12 - top) / span);
-        progress = ease(rawProgress);
+        progress = ease(rawProgress / .82);
       } else if (scene === 'trip') {
         const span = Math.max(1160, screenHeight * 1.38);
         rawProgress = clamp((screenHeight * 1.12 - top) / span);
@@ -367,49 +248,6 @@
     return pose;
   }
 
-  function updateNavState(scrollY, m) {
-    const { headerHeight, screenHeight, sectionMetrics, milestoneMetrics, linkTargets } = m;
-    const readingLine = headerHeight + screenHeight * .32;
-
-    let chapter = null;
-    for (const item of sectionMetrics) {
-      if (item.docTop - scrollY <= readingLine) chapter = item.el;
-    }
-    let current = null;
-    if (chapter) {
-      current = linkTargets.find(([, target]) =>
-        target === chapter || (chapter.id === 'zasady' && target?.id === 'pierwsze-spotkanie')
-      )?.[0];
-    } else {
-      for (const [link, target, docTop] of linkTargets) {
-        if (target && docTop - scrollY <= readingLine) current = link;
-      }
-    }
-    if (current !== activeNavLink) {
-      activeNavLink = current;
-      for (const [link] of links) {
-        if (link === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-      if (!hoveredNavLink) updateNavSlider(activeNavLink);
-    }
-
-    let activeMilestone = milestoneMetrics[0];
-    for (const item of milestoneMetrics) {
-      if (item.docTop - scrollY <= readingLine + screenHeight * .08) activeMilestone = item;
-    }
-    if (activeMilestone && activeMilestone.code !== lastChapterCode) {
-      lastChapterCode = activeMilestone.code;
-      if (chapterBadgeNum) chapterBadgeNum.textContent = activeMilestone.code;
-      for (const link of railLinks) {
-        const index = railLinks.indexOf(link);
-        const linkCode = String(index + 1).padStart(2, '0');
-        if (linkCode === lastChapterCode) link.setAttribute('aria-current', 'step');
-        else link.removeAttribute('aria-current');
-      }
-    }
-  }
-
   function clearChapterMotion() {
     for (const ch of chapters) {
       const copy = ch.querySelector('.story-copy');
@@ -422,20 +260,16 @@
     if (!layout) measureLayout();
     const m = layout;
     targetScroll = window.scrollY;
-    updateNavState(targetScroll, m);
-
     if (!active) {
       smoothScroll = targetScroll;
       pointerX = 0;
       pointerY = 0;
-      root.style.removeProperty('--scroll-progress');
-      header.classList.remove('is-scrolled');
       clearChapterMotion();
       frame = null;
       return;
     }
 
-    if (introStart === 0 && stageReady) introStart = now;
+    if (introStart === 0) introStart = now;
     const introProgress = introStart < 0 ? 1 : (introStart === 0 ? 0 : clamp((now - introStart) / introDuration));
     const introEase = easeOutExpo(introProgress);
 
@@ -495,9 +329,6 @@
     } = m;
     const mobile = screenWidth <= 760;
 
-    root.style.setProperty('--scroll-progress', String(scrollMax > 0 ? clamp(scrollY / scrollMax) : 0));
-    header.classList.toggle('is-scrolled', scrollY > 28);
-
     for (const ch of m.chapterMetrics) {
       if (!ch.copy) continue;
       const center = ch.docTop + ch.height * .5 - scrollY - headerHeight;
@@ -518,7 +349,7 @@
 
     const introTone = colorAt(colorAt([56, 44, 36], [122, 86, 60], light), gather.tone, tint);
     const calendarTop = m.sectionMetrics[0].docTop - scrollY - headerHeight;
-    const handoff = renderModel ? ease((stageHeight * .86 - calendarTop) / (stageHeight * .80)) : 0;
+    const handoff = ease((stageHeight * .86 - calendarTop) / (stageHeight * .80));
     const remaining = scrollMax - scrollY;
     const pose = viewAt(scrollY, m);
 
@@ -541,19 +372,17 @@
     const centreY = stageHeight * (mobile ? mix(.245 - reading * .03, .235, atelier) : pose.y);
     const targetX = mobile
       ? stageWidth * .50
-      : mix(stageWidth * mix(.67, .245, group), centreX, handoff);
+      : mix(stageWidth * mix(.67, .276, group), centreX, handoff);
     const targetY = (mobile
       ? mix(stageHeight * mix(.30, .28, group), centreY, handoff)
       : mix(stageHeight * .50, centreY, handoff)) - arc * stageHeight * .07;
 
     const hasEditorial = journey.classList.contains('has-editorial');
-    const canvasOpacity = renderModel
-      ? 1 - reading * handoff * .26 * (1 - atelier)
-      : ease(calendarTop / (stageHeight * .6));
+    const canvasOpacity = 1 - reading * handoff * .26 * (1 - atelier);
 
     const roomTextScrim = 1 - ease((travel - .76) / .20);
     stage.style.setProperty('--story-color', rgb(colorAt(introTone, pose.tone, handoff)));
-    stage.style.setProperty('--paper-scene', String(room * .36));
+    stage.style.setProperty('--paper-scene', String(room * .62));
     stage.style.setProperty('--shade-right', String(group * (1 - handoff)));
     stage.style.setProperty('--turn', String(turn));
     stage.style.setProperty('--object-opacity', String(canvasOpacity));
@@ -568,16 +397,6 @@
       glow.style.setProperty('--light-y', `${((lightNormY - .5) * stageHeight + pointerGlowY).toFixed(1)}px`);
     }
 
-    if (!renderModel) {
-      const startX = mobile ? 0 : -screenWidth * .28 * group;
-      const sceneX = mix(startX, centreX - m.objectLeft - m.objectWidth / 2, handoff);
-      const sceneY = mix(0, centreY - m.objectTop - m.objectHeight / 2, handoff) - arc * stageHeight * .11;
-      const scale = mobile ? mix(.96, .79, reading) : Math.min(1.17, screenWidth / (stageHeight * 1.08));
-      stage.style.setProperty('--object-x', sceneX + 'px');
-      stage.style.setProperty('--object-y', sceneY + 'px');
-      stage.style.setProperty('--object-scale', String(mix(1, scale, handoff)));
-    }
-
     if (mobile) {
       const readingTop = m.readingTopDoc - scrollY;
       const readingBottom = m.readingBottomDoc - scrollY;
@@ -586,14 +405,28 @@
       stage.style.setProperty('--top-shade', String(overlap * .84 * (1 - atelier)));
     }
 
-    if (renderModel) {
+    // Commit the final stroke before deciding whether another frame is needed.
+    if (studyAnimMode !== 'none') {
+      studyAnimProgress = clamp((now - studyAnimStart) / Math.max(1, studyAnimDur));
+    }
+    if (leftReplayActive) {
+      leftReplayProgress = clamp((now - leftReplayStart) / leftReplayDur);
+      if (leftReplayProgress >= 1) leftReplayActive = false;
+    }
+    try {
       renderModel(turn, group, inward, handoff, pose, mobile, atelier, study, travel, walk, targetX, targetY, m, now, introEase, progress, reading);
+    } catch (error) {
+      console.warn('Scena 3D niedostępna.', error);
+      renderModel = null;
+      frame = null;
+      syncMotion();
+      return;
     }
 
-    if ((!renderModel || !hasEditorial) && trailView) {
+    if (!hasEditorial && trailView) {
       const trailReveal = ease((travel - .12) / .55);
       const trailVisible = trailReveal > .001;
-      trailView.style.visibility = trailVisible ? 'visible' : 'hidden';
+      trailView.classList.toggle('is-visible', trailVisible);
       stage.style.setProperty('--trail-opacity', String(ease(trailReveal * 1.15)));
       if (trailVisible) {
         stage.style.setProperty('--trail-x', (mobile ? stageWidth * .5 : stageWidth * .72) + 'px');
@@ -608,20 +441,13 @@
     const settlingScroll = Math.abs(targetScroll - smoothScroll) > .35;
     const settlingIntro = introProgress < 1;
     const settlingPointer = Math.abs(targetPointerX - pointerX) > .001 || Math.abs(targetPointerY - pointerY) > .001;
-    if (studyAnimMode !== 'none') {
-      studyAnimProgress = clamp((now - studyAnimStart) / Math.max(1, studyAnimDur));
-    }
-    if (leftReplayActive) {
-      leftReplayProgress = clamp((now - leftReplayStart) / leftReplayDur);
-      if (leftReplayProgress >= 1) leftReplayActive = false;
-    }
     const settlingStudy = (studyAnimMode !== 'none' && studyAnimProgress < 1) || leftReplayActive;
     const settlingMood = Math.abs(moodOrbit - moodTargetOrbit) > .001
       || Math.abs(moodZoom - moodTargetZoom) > .004
       || Math.abs(moodDoorGlow - moodTargetDoorGlow) > .002
       || Math.abs(moodTone[0] - moodTargetTone[0]) > .15;
     const activeAmbient = stageVisible && active && !document.hidden && Boolean(renderModel)
-      && (now - lastActivity < 6500) && (atelier > .4 || travel > .4 || progress < .12 || (finePointer.matches && pointerInside));
+      && (now - lastActivity < 2200) && (atelier > .4 || travel > .4 || progress < .12 || (finePointer.matches && pointerInside));
 
     frame = null;
     if (settlingScroll || settlingIntro || settlingPointer || settlingStudy || settlingMood) {
@@ -657,19 +483,27 @@
   }
 
   function syncMotion() {
-    active = enabled && !preferences.matches;
-    root.classList.toggle('has-motion', active);
-    toggle.setAttribute('aria-pressed', String(active));
-    if (toggleState) toggleState.textContent = enabled ? 'wł.' : 'wył.';
-    if (active && !triedModel) {
-      triedModel = true;
-      initModel();
+    const requested = root.classList.contains('can-render');
+    if (requested && !active) {
+      const current = studyDetails.find(item => item.open);
+      activeStudyIndex = current ? Number(current.dataset.studyIndex) : -1;
+      hasRightEntry = Boolean(current);
+      studyAnimMode = 'none';
+      studyAnimProgress = 1;
     }
-    if (!active) releaseStageCurtain();
-    const hasModel = active && Boolean(renderModel);
-    journey.classList.toggle('rendered', hasModel);
-    root.classList.toggle('has-journey', hasModel);
+    if (requested && !triedModel) {
+      triedModel = true;
+      try {
+        initModel();
+      } catch (error) {
+        console.warn('Nie udało się uruchomić sceny 3D.', error);
+      }
+    }
+    active = requested && Boolean(renderModel);
+    journey.classList.toggle('rendered', active);
+    root.classList.toggle('has-journey', active);
     if (!active) {
+      cursorAura?.classList.remove('is-visible');
       stage.removeAttribute('style');
       glow?.removeAttribute('style');
       trailView?.removeAttribute('style');
@@ -680,106 +514,7 @@
 
   // Vector Bezier calligraphy curves + stroke-time encoder for authentic fountain pen script
   function buildCalligraphyAssets(renderer) {
-    const glyphs = {
-      'C': { adv: 1.02, strokes: [
-        [[0.90,1.28], [0.64,1.58, 0.22,1.34, 0.14,0.68], [0.06,0.10, 0.36,-0.08, 0.86,0.22]]
-      ]},
-      'c': { adv: 0.64, strokes: [
-        [[0.02,0.14], [0.18,0.44, 0.34,0.86, 0.56,0.90], [0.46,0.96, 0.18,0.92, 0.13,0.42], [0.10,0.02, 0.36,-0.04, 0.66,0.20]]
-      ]},
-      'o': { adv: 0.68, strokes: [
-        [[0.02,0.16], [0.16,0.46, 0.24,0.88, 0.48,0.90], [0.22,0.94, 0.10,0.64, 0.12,0.22], [0.15,-0.05, 0.50,-0.02, 0.55,0.48], [0.58,0.82, 0.38,0.92, 0.29,0.74], [0.35,0.50, 0.56,0.54, 0.70,0.58]]
-      ]},
-      'h': { adv: 0.72, strokes: [
-        [[0.00,0.12], [0.16,0.48, 0.42,1.35, 0.34,1.62], [0.24,1.68, 0.14,1.10, 0.08,0.02], [0.14,0.48, 0.38,0.96, 0.52,0.84], [0.56,0.60, 0.44,0.06, 0.62,0.02], [0.68,0.02, 0.74,0.14, 0.76,0.20]]
-      ]},
-      'e': { adv: 0.62, strokes: [
-        [[0.02,0.14], [0.28,0.34, 0.52,0.58, 0.46,0.86], [0.40,0.98, 0.16,0.86, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.64,0.20]]
-      ]},
-      'ę': { adv: 0.64, strokes: [
-        [[0.02,0.14], [0.28,0.34, 0.52,0.58, 0.46,0.86], [0.40,0.98, 0.16,0.86, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.64,0.20]],
-        [[0.44,0.02], [0.30,-0.16, 0.38,-0.38, 0.56,-0.30]]
-      ]},
-      'z': { adv: 0.66, strokes: [
-        [[0.06,0.66], [0.22,0.94, 0.42,0.92, 0.54,0.86], [0.40,0.52, 0.22,0.18, 0.10,0.02], [0.28,-0.06, 0.48,0.02, 0.68,0.20]]
-      ]},
-      'a': { adv: 0.74, strokes: [
-        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.54,0.46], [0.58,0.72, 0.56,0.92, 0.54,0.88], [0.50,0.50, 0.48,0.04, 0.64,0.02], [0.70,0.02, 0.74,0.14, 0.76,0.20]]
-      ]},
-      'b': { adv: 0.72, strokes: [
-        [[0.02,0.12], [0.20,0.52, 0.44,1.38, 0.34,1.62], [0.24,1.66, 0.14,1.04, 0.12,0.22], [0.14,-0.04, 0.52,-0.02, 0.58,0.44], [0.60,0.78, 0.36,0.88, 0.30,0.68], [0.38,0.46, 0.58,0.50, 0.74,0.56]]
-      ]},
-      'r': { adv: 0.64, strokes: [
-        [[0.02,0.44], [0.14,0.64, 0.20,0.84, 0.22,0.92], [0.34,0.82, 0.46,0.82, 0.54,0.88], [0.44,0.54, 0.38,0.08, 0.52,0.02], [0.60,0.00, 0.66,0.14, 0.68,0.20]]
-      ]},
-      'ć': { adv: 0.66, strokes: [
-        [[0.02,0.12], [0.16,0.42, 0.32,0.88, 0.56,0.92], [0.48,0.98, 0.16,0.94, 0.12,0.42], [0.10,0.02, 0.36,-0.04, 0.66,0.20]],
-        [[0.34,1.22], [0.46,1.34, 0.56,1.46, 0.62,1.52]]
-      ]},
-      's': { adv: 0.62, strokes: [
-        [[0.02,0.14], [0.18,0.42, 0.38,0.78, 0.44,0.90], [0.50,0.72, 0.54,0.30, 0.44,0.06], [0.36,-0.04, 0.18,-0.04, 0.15,0.12], [0.24,0.14, 0.46,0.12, 0.64,0.20]]
-      ]},
-      'ą': { adv: 0.74, strokes: [
-        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.54,0.46], [0.58,0.72, 0.56,0.92, 0.54,0.88], [0.50,0.50, 0.48,0.04, 0.64,0.02], [0.70,0.02, 0.74,0.14, 0.76,0.20]],
-        [[0.56,0.02], [0.44,-0.16, 0.50,-0.38, 0.66,-0.30]]
-      ]},
-      '?': { adv: 0.65, strokes: [
-        [[0.16,1.18], [0.20,1.58, 0.68,1.58, 0.64,1.14], [0.60,0.80, 0.34,0.72, 0.34,0.40]],
-        [[0.33,0.10], [0.34,0.04, 0.35,0.00, 0.36,0.04]]
-      ]},
-      '.': { adv: 0.34, strokes: [
-        [[0.14,0.08], [0.16,0.02, 0.22,0.00, 0.24,0.06]]
-      ]},
-      'M': { adv: 1.24, strokes: [
-        [[0.04,0.04], [0.16,0.68, 0.24,1.22, 0.30,1.50], [0.38,1.02, 0.48,0.62, 0.56,0.34], [0.70,0.74, 0.88,1.22, 0.98,1.50], [1.02,1.04, 1.00,0.36, 1.12,0.04]]
-      ]},
-      'd': { adv: 0.72, strokes: [
-        [[0.48,0.82], [0.34,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.52,0.44], [0.56,0.84, 0.60,1.38, 0.56,1.62], [0.52,1.22, 0.48,0.22, 0.62,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
-      ]},
-      'i': { adv: 0.36, strokes: [
-        [[0.02,0.14], [0.12,0.48, 0.16,0.76, 0.18,0.90], [0.16,0.52, 0.14,0.08, 0.24,0.02], [0.28,0.02, 0.34,0.12, 0.36,0.18]],
-        [[0.18,1.20], [0.20,1.16, 0.24,1.16, 0.24,1.22]]
-      ]},
-      'ś': { adv: 0.62, strokes: [
-        [[0.02,0.14], [0.18,0.42, 0.38,0.78, 0.44,0.90], [0.50,0.72, 0.54,0.30, 0.44,0.06], [0.36,-0.04, 0.18,-0.04, 0.15,0.12], [0.24,0.14, 0.46,0.12, 0.64,0.20]],
-        [[0.34,1.22], [0.46,1.34, 0.56,1.46, 0.62,1.52]]
-      ]},
-      'p': { adv: 0.72, strokes: [
-        [[0.02,0.14], [0.14,0.50, 0.20,0.78, 0.20,0.90], [0.18,0.42, 0.12,-0.16, 0.08,-0.54]],
-        [[0.20,0.68], [0.36,0.94, 0.58,0.88, 0.58,0.44], [0.58,0.06, 0.32,-0.04, 0.20,0.14], [0.36,0.04, 0.56,0.08, 0.72,0.18]]
-      ]},
-      'm': { adv: 1.04, strokes: [
-        [[0.02,0.14], [0.12,0.54, 0.14,0.82, 0.14,0.90], [0.26,0.88, 0.42,0.90, 0.44,0.46], [0.46,0.12, 0.44,0.02, 0.44,0.02], [0.48,0.58, 0.68,0.92, 0.78,0.86], [0.84,0.64, 0.76,0.06, 0.92,0.02], [0.98,0.02, 1.02,0.14, 1.04,0.20]]
-      ]},
-      'g': { adv: 0.72, strokes: [
-        [[0.52,0.82], [0.36,0.98, 0.12,0.86, 0.10,0.38], [0.08,0.00, 0.34,-0.04, 0.52,0.44], [0.56,0.76, 0.54,0.90, 0.52,0.86], [0.52,0.22, 0.48,-0.38, 0.24,-0.54], [0.06,-0.56, 0.08,-0.28, 0.34,-0.08], [0.50,0.04, 0.64,0.12, 0.74,0.18]]
-      ]},
-      'ł': { adv: 0.42, strokes: [
-        [[0.02,0.14], [0.18,0.62, 0.32,1.32, 0.24,1.62], [0.16,1.66, 0.10,0.92, 0.14,0.12], [0.16,-0.02, 0.28,0.04, 0.42,0.18]],
-        [[0.06,0.84], [0.20,0.94, 0.34,1.04, 0.42,1.10]]
-      ]},
-      'ó': { adv: 0.68, strokes: [
-        [[0.02,0.16], [0.16,0.46, 0.24,0.88, 0.48,0.90], [0.22,0.94, 0.10,0.64, 0.12,0.22], [0.15,-0.05, 0.50,-0.02, 0.55,0.48], [0.58,0.82, 0.38,0.92, 0.29,0.74], [0.35,0.50, 0.56,0.54, 0.70,0.58]],
-        [[0.36,1.18], [0.46,1.32, 0.56,1.44, 0.64,1.50]]
-      ]},
-      'w': { adv: 0.94, strokes: [
-        [[0.02,0.68], [0.12,0.88, 0.14,0.42, 0.18,0.08], [0.28,-0.04, 0.44,0.36, 0.48,0.82], [0.52,0.38, 0.60,-0.02, 0.70,0.06], [0.80,0.34, 0.78,0.74, 0.70,0.84], [0.76,0.62, 0.86,0.54, 0.96,0.56]]
-      ]},
-      'n': { adv: 0.70, strokes: [
-        [[0.02,0.14], [0.12,0.52, 0.16,0.82, 0.16,0.90], [0.28,0.88, 0.46,0.92, 0.52,0.82], [0.56,0.54, 0.44,0.06, 0.62,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
-      ]},
-      'y': { adv: 0.68, strokes: [
-        [[0.04,0.68], [0.14,0.88, 0.16,0.36, 0.24,0.08], [0.36,-0.02, 0.48,0.42, 0.54,0.86], [0.52,0.22, 0.46,-0.38, 0.24,-0.54], [0.06,-0.56, 0.08,-0.28, 0.34,-0.08], [0.50,0.04, 0.62,0.12, 0.70,0.18]]
-      ]},
-      'ż': { adv: 0.66, strokes: [
-        [[0.06,0.66], [0.22,0.94, 0.42,0.92, 0.54,0.86], [0.40,0.52, 0.22,0.18, 0.10,0.02], [0.28,-0.06, 0.48,0.02, 0.68,0.20]],
-        [[0.36,1.22], [0.38,1.18, 0.42,1.18, 0.42,1.24]]
-      ]},
-      'u': { adv: 0.70, strokes: [
-        [[0.02,0.66], [0.14,0.86, 0.16,0.36, 0.22,0.06], [0.32,-0.04, 0.48,0.40, 0.54,0.88], [0.54,0.44, 0.48,0.04, 0.64,0.02], [0.68,0.02, 0.72,0.12, 0.74,0.18]]
-      ]},
-      ' ': { adv: 0.42, strokes: [] }
-    };
+    const { glyphs } = window.DalejInk;
 
     function cubicPt(p0, p1, p2, p3, t) {
       const mt = 1 - t;
@@ -950,25 +685,8 @@
       return { tex, progTex, samplePen };
     }
 
-    const mainScript = compileScript([
-      { text: 'Co chcę zabrać', x: 112, y: 214, scale: 72 },
-      { text: 'ze sobą?', x: 244, y: 368, scale: 72 },
-    ], 1024, 580, true);
-
-    const studyScripts = [
-      compileScript([
-        { text: 'Co mi dziś', x: 136, y: 266, scale: 69 },
-        { text: 'pomogło?', x: 192, y: 404, scale: 69 },
-      ], 1024, 580, false),
-      compileScript([
-        { text: 'Mam prawo', x: 138, y: 266, scale: 69 },
-        { text: 'odmówić.', x: 194, y: 404, scale: 69 },
-      ], 1024, 580, false),
-      compileScript([
-        { text: 'Czy możesz mnie', x: 82, y: 260, scale: 59 },
-        { text: 'wysłuchać?', x: 184, y: 398, scale: 67 },
-      ], 1024, 580, false),
-    ];
+    const mainScript = compileScript(window.DalejInk.mainScript, 1024, 580, true);
+    const studyScripts = window.DalejInk.studyScripts.map(lines => compileScript(lines, 1024, 580, false));
 
     // Right page quiet base sheet: header, gentle ruled workbook cues, and botanical eucalyptus sprig
     const restCanvas = document.createElement('canvas');
@@ -1040,20 +758,16 @@
 
   function initModel() {
     const THREE = window.THREE;
-    if (!THREE) {
-      releaseStageCurtain();
-      return;
-    }
+    if (!THREE || !THREE.GLTFLoader) return;
     const canvas = stage.querySelector('#chair-model');
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch {
-      releaseStageCurtain();
       return;
     }
     const mobileGpu = (layout ? layout.screenWidth : root.clientWidth) <= 760 || (navigator.hardwareConcurrency || 8) <= 4;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGpu ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGpu ? 1 : 1.35));
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1101,7 +815,7 @@
     key.position.set(3.5, 5.3, 3.2);
     key.castShadow = true;
     key.shadow.radius = 3.8;
-    const shadowSize = mobileGpu ? 1024 : 2048;
+    const shadowSize = 1024;
     key.shadow.mapSize.set(shadowSize, shadowSize);
     key.shadow.camera.near = 1.0;
     key.shadow.camera.far = 14.0;
@@ -1976,7 +1690,7 @@
     }
 
     function buildThrowBlanketGeo(armX = .49, armTopY = .80, seatTopY = .62) {
-      const segU = 32, segV = 14;
+      const segU = 32, segV = 32;
       const verts = [], uvs = [], idx = [];
       const crossPts = Array.from({ length: segU + 1 }, (_, iu) => {
         const u = iu / segU;
@@ -1994,13 +1708,16 @@
       for (let iv = 0; iv <= segV; iv++) {
         const v = iv / segV;
         const taper = .88 + .18 * Math.sin(v * Math.PI);
-        const z = mix(-.22, .22, v) * taper - .02;
+        const z = mix(-.26, .26, v) * taper - .02;
         for (let iu = 0; iu <= segU; iu++) {
           const u = iu / segU;
           const [bx, by] = crossPts[iu];
-          const fold = Math.sin(v * Math.PI * 6 + u * 2.8) * .010 * (u > .44 ? 1 : .28);
-          const edgeDrop = Math.pow(Math.abs(v - .5) * 2, 2) * .018 * (u > .48 ? 1 : 0);
-          verts.push(bx + fold, by - edgeDrop, z + Math.sin(u * Math.PI * 1.4) * .014);
+          // Keep the drape anchored on the arm, letting the loose hem flare unevenly.
+          const fall = ease((u - .44) / .56);
+          const wave = v * Math.PI * 5.4 + u * 1.6 + Math.sin(v * 8) * .5;
+          const fold = (.026 * Math.sin(wave) + .008 * Math.cos(2 * wave)) * (.18 + fall);
+          const hem = (.09 * (v - .5) + .018 * Math.sin(wave + .4)) * fall;
+          verts.push(bx + fold + fall * .024, by - hem, z * (1 + .21 * fall) + fall * .045);
           uvs.push(u * 1.5, v * 1.5);
         }
       }
@@ -3761,27 +3478,7 @@
       if (!window.THREE?.GLTFLoader || location.protocol === 'file:') return;
       const loader = new THREE.GLTFLoader();
 
-      // Botanical Potted Houseplant (potted_plant_02)
-      loader.load('assets/models/roslina.glb', rGltf => {
-        plantGroup.clear();
-        const rScene = rGltf.scene;
-        rScene.scale.setScalar(1.28);
-        rScene.traverse(n => {
-          if (!n.isMesh) return;
-          n.castShadow = false;
-          n.receiveShadow = true;
-          const rm = n.material.clone();
-          rm.envMapIntensity = .48;
-          n.material = rm;
-          roomFadeMats.push(rm);
-        });
-        const soilMat = new THREE.MeshStandardMaterial({ color: '#3b2e24', roughness: .96, metalness: 0 });
-        roomFadeMats.push(soilMat);
-        mesh(plantGroup, new THREE.CylinderGeometry(.25, .25, .02, 24), soilMat, 0, .35, 0, false);
-        plantGroup.add(rScene);
-        schedule(false);
-      }, undefined, () => {});
-
+      // Keep the instanced plant built with the room. No separate plant model is needed.
       // Fluted Oak Tambour Credenza Sideboard (modern_wooden_cabinet) + Ceramic Stoneware Vase (wazon.glb)
       loader.load('assets/models/komoda.glb', kGltf => {
         credenza.clear();
@@ -3843,14 +3540,15 @@
         coverMat.map = lTex;
         coverMat.needsUpdate = true;
       });
-      window.addEventListener('dalej:load-secondary', loadSecondaryAssets, { once: true });
-      if (targetScroll > 60) {
+      function loadRoomOnDemand() {
+        if (!active || window.scrollY <= 60) return;
+        window.removeEventListener('scroll', loadRoomOnDemand);
+        window.removeEventListener('dalej:motion', loadRoomOnDemand);
         loadSecondaryAssets();
-      } else if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadSecondaryAssets, { timeout: 650 });
-      } else {
-        setTimeout(loadSecondaryAssets, 420);
       }
+      window.addEventListener('scroll', loadRoomOnDemand, { passive: true });
+      window.addEventListener('dalej:motion', loadRoomOnDemand);
+      loadRoomOnDemand();
     }
 
     function loadPolyHavenModels() {
@@ -4219,11 +3917,14 @@
           rightDoorPivot.rotation.y = -activeDoorOpen * 1.62;
         }
 
-        // Fountain pen (417px middle-80% scroll pace on left page) + interactive all-3-questions flip-write ceremony + replay
-        const write = clamp((pose.writePhase ?? 0) * handoff);
-        const inkWrite = leftReplayActive
-          ? ease((leftReplayProgress - .10) / .68)
-          : ease((write - .12) / .68);
+        // Start the first line only once the camera has arrived above the table.
+        const atBook = pose.writePhase >= .83 && handoff > .99 && travel < .04;
+        if (!firstLineStarted && atBook && !document.hidden) {
+          firstLineStarted = true;
+          if (activeStudyIndex < 0) replayFirstLine(now);
+        }
+        const write = leftReplayActive ? leftReplayProgress : Number(firstLineStarted || travel >= .04);
+        const inkWrite = ease((write - .12) / .66);
         bookShaderUniforms.uInkWrite.value = inkWrite;
 
         let flipT = 0;
@@ -4364,7 +4065,7 @@
           pos.needsUpdate = true;
         }
 
-        let baseZoom = mix(mix(mobile ? 6.45 : 5.2, mobile ? 7.05 : 5.75, preGroup), mobile && atelier > .5 ? 1.32 : pose.zoom, handoff);
+        let baseZoom = mix(mix(mobile ? 6.45 : 5.2, mobile ? 7.05 : 5.75, preGroup), mobile ? mix(pose.zoom, 1.45, ease((atelier - .24) / .76)) : pose.zoom, handoff);
         let heightAt = mix(mix(1.38, gather.height, preGroup), pose.height, handoff);
 
         if (mobile && atelier > .01) {
@@ -4384,7 +4085,7 @@
             1.76 * spacing,
             (1.72 * spacing * orbitCos + .72 * spacing * orbitSin) + .54
           );
-          const minDist = (halfWorld * (width / (2 * safeHalfPx))) / (tanHalfFov * aspect);
+          const minDist = (halfWorld * (1 + .14 * (1 - handoff)) * (width / (2 * safeHalfPx))) / (tanHalfFov * aspect);
           const targetZoom = Math.sqrt(Math.max(0, minDist * minDist - Math.pow(heightAt - .68, 2)));
           const fitWeight = group * (1 - ease(chairPart / .72));
           baseZoom = Math.max(baseZoom, mix(baseZoom, targetZoom, fitWeight));
@@ -4450,7 +4151,6 @@
         renderer.render(scene, camera);
       }
 
-      if (!stageReady) releaseStageCurtain();
     };
 
     if (!canvas.dataset.boundContext) {
@@ -4492,9 +4192,17 @@
     };
   }
 
+  function replayFirstLine(now) {
+    firstLineStarted = true;
+    leftReplayActive = true;
+    leftReplayStart = now;
+    leftReplayProgress = 0;
+  }
+
   function startStudyAnimation(idx, forceFlip = false) {
     touchActivity();
     capturePenBlend();
+    firstLineStarted = true;
     leftReplayActive = false;
     prevStudyIndex = hasRightEntry ? activeStudyIndex : -1;
     hasRightEntry = true;
@@ -4512,11 +4220,9 @@
 
   for (const el of studyDetails) {
     el.addEventListener('toggle', () => {
+      if (!active) return;
       const idx = Number(el.dataset.studyIndex);
       if (el.open) {
-        for (const sib of studyDetails) {
-          if (sib !== el && sib.open) sib.open = false;
-        }
         startStudyAnimation(idx, false);
       } else if (activeStudyIndex === idx && !studyDetails.some(d => d.open)) {
         touchActivity();
@@ -4533,6 +4239,7 @@
 
   const studyReplayBtn = journey.querySelector('[data-study-replay]');
   studyReplayBtn?.addEventListener('click', () => {
+    if (!active) return;
     const openDetail = studyDetails.find(d => d.open);
     if (openDetail) {
       startStudyAnimation(Number(openDetail.dataset.studyIndex), true);
@@ -4540,41 +4247,16 @@
       touchActivity();
       capturePenBlend();
       studyAnimMode = 'none';
-      leftReplayActive = true;
-      leftReplayStart = performance.now();
-      leftReplayProgress = 0;
+      replayFirstLine(performance.now());
       schedule(false);
     }
   });
 
-  for (const [link] of links) {
-    link.addEventListener('pointerenter', () => {
-      hoveredNavLink = link;
-      updateNavSlider(link);
-    });
-  }
-  navCapsule?.addEventListener('pointerleave', () => {
-    hoveredNavLink = null;
-    updateNavSlider(activeNavLink);
-  });
-
-  root.classList.add('js');
-  toggle.addEventListener('click', () => {
-    const readingLine = (layout ? layout.headerHeight : header.offsetHeight) + (layout ? layout.screenHeight : root.clientHeight) * .3;
-    const current = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
-    const top = current?.getBoundingClientRect().top;
-    enabled = !enabled;
-    syncMotion();
-    if (current) window.scrollBy(0, current.getBoundingClientRect().top - top);
-    measureLayout();
-    schedule(true);
-  });
-  preferences.addEventListener('change', syncMotion);
+  window.addEventListener('dalej:motion', syncMotion);
   window.addEventListener('scroll', () => {
+    if (!active) return;
     targetScroll = window.scrollY;
     touchActivity();
-    if (targetScroll > 60) window.dispatchEvent(new Event('dalej:load-secondary'));
-    revealVisibleTargets(targetScroll);
     schedule(false);
   }, { passive: true });
 
@@ -4661,5 +4343,4 @@
 
   measureLayout();
   syncMotion();
-  setupReveals();
 })();
