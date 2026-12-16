@@ -460,39 +460,6 @@
           </div>
         </article>
 
-        <article class="project-card" data-reveal x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'dalej-razem')}">
-          <a class="project-art-box preview-link" href="case-studies/dalej-razem/en.html" :href="web4bizSeo.link('case-study.html?project=dalej-razem', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
-             x-html="projectPreview(project.id, lang)"><div class="pv pv-dalej-razem" lang="en" aria-hidden="true">
-      <div class="pv-canvas"><img class="pv-dalej-razem-image" src="assets/dalej-razem-preview.webp?v=c97deb44fd1d" alt="" width="1200" height="630" loading="lazy" decoding="async">
-      <img class="pv-dalej-razem-compact" src="assets/dalej-razem-compact.webp" alt="" width="1000" height="850" loading="lazy" decoding="async"></div>
-    </div></a>
-          <div class="project-body">
-            <div>
-              <dl class="project-facts">
-                <div>
-                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Industry</dt>
-                  <dd x-text="project.industry[lang]">Support and psychoeducation</dd>
-                </div>
-                <div>
-                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technology</dt>
-                  <dd x-text="project.technology[lang]">Three.js · WebGL · JavaScript</dd>
-                </div>
-                <div>
-                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Tool</dt>
-                  <dd x-text="project.tool[lang]">Event calendar and ICS export</dd>
-                </div>
-              </dl>
-              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
-              <h3 x-text="project.cardTitle[lang]">Dalej, razem – support group website</h3>
-              <p x-text="project.cardDesc[lang]">From one armchair to a circle. Scroll to meet the group and find dates for meetings, workshops and trips.</p>
-            </div>
-            <div class="project-footer">
-              <a class="tactile" href="case-studies/dalej-razem/en.html" :href="web4bizSeo.link('case-study.html?project=dalej-razem', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Read case study</span> →</a>
-              <a class="icon-link" href="demos/dalej-razem/index.html" :href="web4bizSeo.link('demos/dalej-razem/index.html', lang)" hreflang="pl"><span x-text="window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Open website</span> ↗</a>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
