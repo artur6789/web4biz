@@ -924,9 +924,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dalej, razem – sito per un gruppo di supporto"
       },
       "cardDesc": {
-        "pl": "Podczas przewijania jedno krzesło zamienia się w krąg. Dalej czeka kalendarz spotkań, warsztatów i wyjazdów.",
-        "en": "As you scroll, a single chair becomes a circle. Next comes a calendar of meetings, workshops and trips.",
-        "it": "Scorrendo la pagina, da una sedia si passa a un cerchio. Segue il calendario di incontri, laboratori e uscite."
+        "pl": "Od jednego fotela do kręgu. Przewiń stronę, żeby poznać grupę i sprawdzić terminy spotkań, warsztatów i wyjazdów.",
+        "en": "From one armchair to a circle. Scroll to meet the group and find dates for meetings, workshops and trips.",
+        "it": "Da una poltrona a un cerchio. Scorri la pagina per conoscere il gruppo e consultare le date di incontri, laboratori e uscite."
       },
       "title": {
         "pl": "Dalej, razem – od sceny 3D do kalendarza spotkań",
@@ -934,9 +934,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dalej, razem – dalla scena 3D al calendario degli incontri"
       },
       "subtitle": {
-        "pl": "Koncepcja strony grupy wsparcia dla osób po psychoterapii. Przewijanie prowadzi od pierwszego krzesła do kręgu, a kalendarz pozwala sprawdzić termin i zapisać go u siebie.",
-        "en": "A concept website for a support group after psychotherapy. Scrolling takes visitors from a single chair to a circle, then the calendar lets them find a date and save it.",
-        "it": "Progetto per un gruppo di supporto rivolto a chi ha concluso la psicoterapia. Scorrendo si passa da una sedia a un cerchio, poi si può trovare una data e salvarla nel proprio calendario."
+        "pl": "Koncepcja strony grupy wsparcia dla osób po psychoterapii. Przewijanie prowadzi od pierwszego fotela do kręgu, a kalendarz pozwala sprawdzić termin i zapisać go u siebie.",
+        "en": "A concept website for a support group after psychotherapy. Scrolling takes visitors from a single armchair to a circle, then the calendar lets them find a date and save it.",
+        "it": "Progetto per un gruppo di supporto rivolto a chi ha concluso la psicoterapia. Scorrendo si passa da una poltrona a un cerchio, poi si può trovare una data e salvarla nel proprio calendario."
       },
       "tag": {
         "pl": "09 · Wsparcie i psychoedukacja",
@@ -952,11 +952,11 @@ window.WEB4BIZ_DATA = {
         "pl": [
           {
             "heading": "Co zobaczę, zanim przyjdę?",
-            "body": "Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Krzesło otwiera opowieść o tym, że można zacząć od słuchania. Link do kalendarza w menu prowadzi prosto do terminów."
+            "body": "Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Pusty fotel zaprasza do zajęcia miejsca. Na pierwszym spotkaniu można po prostu słuchać. Link do kalendarza w menu prowadzi prosto do terminów."
           },
           {
-            "heading": "Od jednego krzesła do kręgu",
-            "body": "Krzesło zbudowałem z geometrii i tekstur generowanych w kodzie. Przewijanie steruje kątem kamery, położeniem modeli i kolorem tła. Do pierwszego krzesła dołączają dwa kolejne i wszystkie obracają się ku środkowi. Kiedy wchodzi kalendarz, scena odsuwa się na bok. Kamera zbliża się do notesu na stoliku warsztatowym. Przewijanie otwiera notes, przewraca kartkę i odsłania mapę. Kadr wchodzi w ścieżkę z mapy, a leśny plener prowadzi do stopki. Scenę można wyłączyć z menu. Przy ograniczonym ruchu lub braku WebGL działa widok z ilustracją."
+            "heading": "Od jednego fotela do kręgu",
+            "body": "Przy przewijaniu widać najpierw fotel z kocem i poduszką, potem stolik i cały krąg. Po wybraniu pytania w sekcji psychoedukacji w notesie pojawia się odręczna odpowiedź. Na telefonach i w Firefoksie kadry z tej samej sceny oraz animacje CSS i SVG pozwalają obejrzeć pokój bez pobierania modeli 3D. Na komputerach z wydajnym WebGL kamera prowadzi przez pokój aż na leśną ścieżkę. Ruch można wyłączyć w menu."
           },
           {
             "heading": "Od terminu do własnego kalendarza",
@@ -966,11 +966,11 @@ window.WEB4BIZ_DATA = {
         "en": [
           {
             "heading": "What can I find out before I come?",
-            "body": "The site answers two questions before a first visit: what taking part looks like and when the group meets. A chair introduces the idea of starting by listening. The navigation also links straight to the calendar."
+            "body": "The site answers two questions before a first visit: what taking part looks like and when the group meets. An empty armchair invites visitors to take a seat. At the first meeting, they can simply listen. The navigation also links straight to the calendar."
           },
           {
-            "heading": "From one chair to a circle",
-            "body": "I built the chair from geometry and textures generated in code. Scrolling controls the camera angle, model positions and the backdrop colour. Two more chairs join and turn to face the centre. The scene moves aside for the calendar. The camera approaches the notebook on the workshop table. Scrolling opens it, turns the page and reveals a map. The scene moves into the woodland path on the map and continues into the footer. Visitors can turn off motion from the menu. A static illustration supports reduced motion and devices without WebGL."
+            "heading": "From one armchair to a circle",
+            "body": "Scrolling reveals an armchair with a blanket and cushion, then a small table and the whole circle. Choosing a question in the psychoeducation section reveals a handwritten answer in the notebook. On phones and in Firefox, stills from the same scene and CSS and SVG animations show the room without downloading 3D models. On computers with fast WebGL rendering, the camera moves through the room and out onto a woodland path. Visitors can turn off motion in the menu."
           },
           {
             "heading": "From finding a date to saving it",
@@ -980,11 +980,11 @@ window.WEB4BIZ_DATA = {
         "it": [
           {
             "heading": "Cosa posso sapere prima di partecipare?",
-            "body": "Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una sedia introduce la possibilità di cominciare ascoltando. Il menu porta direttamente al calendario."
+            "body": "Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una poltrona vuota invita a sedersi. Al primo incontro si può anche solo ascoltare. Il menu porta direttamente al calendario."
           },
           {
-            "heading": "Da una sedia al cerchio",
-            "body": "Ho costruito la sedia con geometrie e texture generate via codice. Lo scorrimento controlla l’angolazione della camera, la posizione dei modelli e il colore dello sfondo. Altre due sedie entrano nella scena e si orientano verso il centro. La scena si sposta per lasciare spazio al calendario. La camera si avvicina al quaderno sul tavolino dei laboratori. Scorrendo, il quaderno si apre e una pagina si volta per mostrare la mappa. L’inquadratura entra nel sentiero nel bosco e lo segue fino al piè di pagina. Il menu permette di disattivare il movimento. Un’illustrazione statica è disponibile con il movimento ridotto o senza WebGL."
+            "heading": "Da una poltrona al cerchio",
+            "body": "Scorrendo la pagina si vedono prima una poltrona con una coperta e un cuscino, poi il tavolino e tutto il cerchio. Scegliendo una domanda nella sezione di psicoeducazione, sul quaderno compare una risposta scritta a mano. Su smartphone e Firefox, le immagini della stessa scena e le animazioni CSS e SVG mostrano la stanza senza scaricare i modelli 3D. Sui computer con buone prestazioni WebGL, la telecamera attraversa la stanza e raggiunge un sentiero nel bosco. Dal menu si possono disattivare le animazioni."
           },
           {
             "heading": "Dal sito al proprio calendario",

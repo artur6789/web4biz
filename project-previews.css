@@ -99,7 +99,13 @@
 .pv-piec-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pv-dalej-razem { --paper: #281c20; }
 .pv-dalej-razem .pv-canvas { width: 100%; height: 100%; padding: 0; }
-.pv-dalej-razem-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pv-dalej-razem-image, .pv-dalej-razem-compact { width: 100%; height: 100%; object-fit: cover; }
+.pv-dalej-razem-compact { display: none; }
+/* Home and archive cards have different widths even at the same viewport. */
+@container (max-aspect-ratio: 8/5) {
+  .pv-dalej-razem-image { display: none; }
+  .pv-dalej-razem-compact { display: block; }
+}
 
 .pv-ckadrem { --paper: #fff; --accent: #c51936; }
 .pv-ckadrem .pv-top { padding-bottom: 1em; border-bottom: 1px solid #d7d6d3; }
