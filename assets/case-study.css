@@ -550,36 +550,12 @@
       cursor: pointer;
       transition: all 130ms ease;
     }
+    .art-route-panel .hero-chip { min-height: 34px; font-size: 12px; }
+    .art-route-panel > :last-child { gap: 8px; line-height: 1.6; flex-wrap: wrap; }
     .hero-chip:hover { border-color: #172019; color: #172019; }
     .hero-chip.is-active {
       background: #d90429;
       border-color: #d90429;
-      color: #ffffff;
-    }
-
-    .fleet-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 3px;
-      background: #f1f2ee;
-      border: 1px solid #dcded8;
-      border-radius: 5px;
-    }
-    .fleet-btn {
-      appearance: none;
-      -webkit-appearance: none;
-      border: 0;
-      padding: 5px 8px;
-      border-radius: 3px;
-      background: transparent;
-      color: #555b53;
-      font: 600 9.5px var(--mono);
-      cursor: pointer;
-      transition: all 130ms ease;
-    }
-    .fleet-btn.is-active {
-      background: #172019;
       color: #ffffff;
     }
 
