@@ -68,9 +68,9 @@ window.WEB4BIZ_DATA = {
         "it": "AD REM T2 – Trasporti, logistica e spedizioni"
       },
       "cardDesc": {
-        "pl": "Klient wybiera kierunek na mapie, sprawdza trasę z Warszawy i przenosi ją do zapytania o przewóz.",
-        "en": "A shipper picks a destination, checks the route from Warsaw and carries it into a freight enquiry.",
-        "it": "Il cliente sceglie una destinazione, verifica la tratta da Varsavia e la allega alla richiesta di trasporto."
+        "pl": "Klient wybiera miasto na mapie, sprawdza odległość drogową z Warszawy i przenosi trasę do formularza wyceny.",
+        "en": "Shippers select a city on the map, check the driving distance from Warsaw and carry the route into a quote request.",
+        "it": "Chi organizza una spedizione sceglie una città sulla mappa, verifica la distanza stradale da Varsavia e ritrova la tratta nella richiesta di preventivo."
       },
       "title": {
         "pl": "Transport, logistyka i spedycja (AD REM T2)",
@@ -78,9 +78,9 @@ window.WEB4BIZ_DATA = {
         "it": "Trasporti, logistica e trasporto merci (AD REM T2)"
       },
       "subtitle": {
-        "pl": "Klient wybiera miasto docelowe i rodzaj pojazdu, sprawdza szacowany czas przejazdu z Warszawy i wysyła dyspozytorowi trasę do wyceny.",
-        "en": "A freight buyer picks a destination and vehicle type, checks the estimated journey from Warsaw, and sends the route to dispatch for a quote.",
-        "it": "Chi deve organizzare un trasporto sceglie destinazione e mezzo, consulta i tempi indicativi da Varsavia e invia la tratta alla centrale operativa per un preventivo."
+        "pl": "Po wybraniu miasta klient widzi dystans drogowy z Warszawy. W formularzu ma już wpisaną trasę i może dodać wymiary, wagę oraz termin załadunku.",
+        "en": "Choosing a destination shows the driving distance from Warsaw and fills in the route on the enquiry form. The customer can then add dimensions, weight and a loading date.",
+        "it": "La mappa mostra la distanza stradale da Varsavia alla città scelta. Il modulo riporta già la tratta e permette di aggiungere dimensioni, peso e data di carico."
       },
       "tag": {
         "pl": "01 · Transport / TSL",
@@ -95,44 +95,44 @@ window.WEB4BIZ_DATA = {
       "sections": {
         "pl": [
           {
-            "heading": "Co dyspozytor musi wiedzieć na początku?",
-            "body": "Samo pytanie o cenę przewozu niewiele mówi dyspozytorowi. Potrzebuje co najmniej informacji, dokąd ma jechać pojazd. Strona wykorzystuje bazę w Warszawie jako stały punkt startowy, a klientowi oddaje pierwszą istotną decyzję: wybór celu."
+            "heading": "Dokąd ma dotrzeć ładunek?",
+            "body": "Klient planujący przewóz do Berlina może zacząć od celu podróży. Na mapie Europy wybiera miasto, a punktem startowym jest baza AD REM T2 w Warszawie."
           },
           {
-            "heading": "Dystans i czas przy wybranym mieście",
-            "body": "Wskazanie miasta na mapie aktualizuje podgląd relacji. Klient może porównać orientacyjny czas przejazdu busem ekspresowym i zestawem ciężarowym. Mapa wektorowa działa w przeglądarce, więc jej wyświetlanie nie wymaga płatnego interfejsu mapowego."
+            "heading": "Co oznacza liczba kilometrów?",
+            "body": "Łuk na mapie wskazuje kierunek. Dystans drogowy do centrum miasta oblicza OSRM. Na stronie wyjaśniam, że dokładna trasa i cena zależą od adresów odbioru i dostawy."
           },
           {
-            "heading": "Od wyboru kierunku do wyceny",
-            "body": "Wybrana relacja trafia do zapytania. Klient może uzupełnić szczegóły ładunku bez ponownego wpisywania trasy, a dyspozytor ma punkt wyjścia do sprawdzenia dostępności i ustalenia ceny."
+            "heading": "Trasa już czeka w formularzu",
+            "body": "Przycisk „Zapytaj o tę trasę” przenosi klienta do wyceny z wpisanym kierunkiem. Klient opisuje ładunek i podaje dane kontaktowe. Dyspozytor dobiera pojazd i potwierdza warunki przewozu."
           }
         ],
         "en": [
           {
-            "heading": "What does dispatch need first?",
-            "body": "A request for a price gives dispatch little to work with until the destination is known. The site uses the Warsaw base as the starting point and asks the buyer to make the first routing decision by picking a destination."
+            "heading": "Where is the shipment going?",
+            "body": "A customer planning a delivery to Berlin can start by selecting the city on a map of Europe. The starting point is the AD REM T2 base in Warsaw."
           },
           {
-            "heading": "Distance and timing alongside the chosen city",
-            "body": "Selecting a city updates the route panel. A buyer can compare indicative travel times for an express van and a full truckload. The vector map runs in the browser without a paid map service."
+            "heading": "What does the distance mean?",
+            "body": "The arc on the map shows the direction of travel. OSRM calculates the driving distance to the city centre. The site explains why the exact route and price depend on the collection and delivery addresses."
           },
           {
-            "heading": "From a destination to a quote request",
-            "body": "The selected route carries into the enquiry. The buyer can add cargo details without typing the route again, and dispatch has a starting point for checking availability and preparing a price."
+            "heading": "From the map to a quote request",
+            "body": "The enquiry button takes the customer to a form with the route already filled in. They describe the load and add contact details. The dispatcher selects a vehicle and confirms the terms of transport."
           }
         ],
         "it": [
           {
-            "heading": "Di cosa ha bisogno per prima la centrale operativa?",
-            "body": "Per valutare una richiesta di prezzo serve innanzitutto la destinazione. Il sito parte dalla base di Varsavia e invita il cliente a scegliere la città di arrivo."
+            "heading": "Dove deve arrivare la merce?",
+            "body": "Per organizzare una consegna a Berlino basta selezionare la città sulla mappa europea. Il punto di partenza è la sede di AD REM T2 a Varsavia."
           },
           {
-            "heading": "Distanza e tempi per la città selezionata",
-            "body": "La scelta della città aggiorna la scheda della tratta. Il cliente può confrontare i tempi indicativi per un furgone express e un camion a carico completo. La mappa vettoriale gira nel browser senza un servizio di mappe a pagamento."
+            "heading": "Che cosa indicano i chilometri?",
+            "body": "L’arco sulla mappa indica la direzione. OSRM calcola la distanza stradale fino al centro della città. Il sito spiega che il percorso preciso e il prezzo dipendono dagli indirizzi di ritiro e consegna."
           },
           {
-            "heading": "Dalla destinazione alla richiesta di preventivo",
-            "body": "La tratta selezionata passa nella richiesta. Il cliente aggiunge i dati della merce senza riscrivere il percorso e la centrale può verificare la disponibilità e preparare un prezzo."
+            "heading": "Dalla mappa al preventivo",
+            "body": "Il pulsante sotto la mappa apre il modulo con la tratta già inserita. Il cliente descrive la merce e lascia i propri recapiti. L’ufficio trasporti sceglie il mezzo e conferma le condizioni del servizio."
           }
         ]
       },
@@ -142,14 +142,14 @@ window.WEB4BIZ_DATA = {
         "it": "Trasporti e logistica"
       },
       "tool": {
-        "pl": "Kalkulator trasy",
-        "en": "Route estimator",
-        "it": "Stima della tratta"
+        "pl": "Mapa i dystans drogowy",
+        "en": "Road distance map",
+        "it": "Mappa e distanze stradali"
       },
       "seoTopic": {
-        "pl": "Wycena transportu",
-        "en": "Freight enquiries",
-        "it": "Richiesta di trasporto"
+        "pl": "Mapa tras i zapytanie o transport",
+        "en": "Road distances and freight enquiries",
+        "it": "Distanze stradali e preventivi di trasporto"
       }
     },
     {
@@ -172,9 +172,9 @@ window.WEB4BIZ_DATA = {
         "it": "CK Ad Rem – Studio contabile"
       },
       "cardDesc": {
-        "pl": "Osobne ścieżki dla firm i organizacji społecznych prowadzą od rodzaju działalności do właściwej usługi księgowej.",
-        "en": "Separate routes for businesses and non-profits lead visitors from their type of organisation to the accounting service they need.",
-        "it": "Percorsi distinti per aziende ed enti non profit aiutano a trovare rapidamente il servizio contabile pertinente."
+        "pl": "Klient porównuje zakres usług i stawki. Gdy wybiera ofertę w cenniku, formularz od razu zaznacza właściwy temat zapytania.",
+        "en": "Visitors compare services and starting fees. Selecting a pricing option sets the subject of the enquiry form.",
+        "it": "Il cliente confronta servizi e tariffe di partenza. La scelta nel listino imposta automaticamente l’oggetto della richiesta."
       },
       "title": {
         "pl": "Ad Rem Centrum Księgowe",
@@ -182,9 +182,9 @@ window.WEB4BIZ_DATA = {
         "it": "CK Ad Rem – Studio contabile"
       },
       "subtitle": {
-        "pl": "Właściciel firmy lub członek zarządu fundacji wybiera typ organizacji, znajduje potrzebną usługę księgową i może skontaktować się z biurem bezpośrednio przy jej opisie.",
-        "en": "Business owners and non-profit teams choose their organisation type, find the accounting task they need help with, and contact the practice from that service description.",
-        "it": "Aziende ed enti non profit scelgono il tipo di organizzazione, trovano il servizio contabile adatto e contattano lo studio dalla scheda del servizio."
+        "pl": "Dwujęzyczna strona rodzinnego biura rachunkowego na Saskiej Kępie. Klient poznaje zespół, sprawdza stawki i pyta o wybraną usługę.",
+        "en": "A Polish and English website for a family accounting practice in Warsaw. Visitors meet the team, compare fees and enquire about a specific service.",
+        "it": "Il sito in polacco e inglese di uno studio contabile a conduzione familiare di Varsavia presenta il team, le tariffe e un modulo per chiedere un preventivo."
       },
       "tag": {
         "pl": "02 · Finanse / Usługi B2B",
@@ -199,44 +199,44 @@ window.WEB4BIZ_DATA = {
       "sections": {
         "pl": [
           {
-            "heading": "Firma i fundacja szukają innych odpowiedzi",
-            "body": "Przedsiębiorca może potrzebować obsługi płac albo prowadzenia księgi przychodów i rozchodów. Fundacja musi też ustalić, czy biuro zajmie się rozliczeniem dotacji. Jedna długa lista usług utrudnia obu osobom sprawdzenie, czy trafiły pod dobry adres."
+            "heading": "Kto poprowadzi moje księgi?",
+            "body": "Na pierwszym ekranie obok zaproszenia na konsultację umieściłem film z biura. Dalej klient poznaje zespół i widzi, jak wygląda przejęcie ksiąg, od pierwszej rozmowy po comiesięczne przekazywanie dokumentów."
           },
           {
-            "heading": "Oferta według rodzaju organizacji",
-            "body": "Strona rozdziela ofertę dla biznesu i NGO. W każdej ścieżce wymienia zadania, które można przekazać biuru: od kadr i ZUS po sprawozdawczość fundacji. Klient może przejrzeć tylko te tematy, które dotyczą jego działalności."
+            "heading": "Sześć usług w jednym miejscu",
+            "body": "Biuro prowadzi księgę przychodów i rozchodów (KPiR), pełną księgowość oraz kadry i płace. Osobne opisy dotyczą najmu, rejestracji firmy i obsługi fundacji oraz stowarzyszeń. Całą ofertę można przeczytać po polsku i angielsku."
           },
           {
-            "heading": "Kontakt w momencie wyboru",
-            "body": "Wezwania do kontaktu znajdują się przy opisach usług. Osoba zainteresowana obsługą konkretnego zadania może od razu przejść do konsultacji i nazwać temat rozmowy językiem, którego właśnie użyło biuro."
+            "heading": "Z cennika prosto do zapytania",
+            "body": "Przy każdej z czterech pozycji cennika jest przycisk „Zapytaj o szczegóły”. Jeśli klient wybierze KPiR, formularz od razu zaznaczy tę usługę. Klient może od razu opisać swoją sytuację, na przykład podać liczbę dokumentów w miesiącu."
           }
         ],
         "en": [
           {
-            "heading": "Two audiences arrive with different questions",
-            "body": "A business owner may need payroll or a revenue and expense ledger. A foundation board may first need to know whether the practice handles grant reporting. A single undifferentiated service list makes both answers hard to find."
+            "heading": "Who will look after my accounts?",
+            "body": "A short video introduces the practice alongside the invitation to book a consultation. Visitors can then meet the team and see how a handover works, from the first conversation to the monthly exchange of documents."
           },
           {
-            "heading": "Organising services by client type",
-            "body": "The site gives companies and non-profits their own routes. Each names the work the practice can take on, from payroll and social insurance filings to foundation reporting. Visitors can read the responsibilities relevant to their organisation."
+            "heading": "Six services in one place",
+            "body": "Business owners can read about revenue and expense ledgers, full accounting and payroll. Separate entries cover rental income, business registration and support for foundations and associations. All six descriptions are available in Polish and English."
           },
           {
-            "heading": "Enquiries at the point of decision",
-            "body": "Contact links sit beside service descriptions. Once a visitor finds an appropriate service, they can reach the practice and use the same terms to explain what they want to discuss."
+            "heading": "From fees to a specific question",
+            "body": "Each of the four pricing options links to the enquiry form. Choosing the revenue and expense ledger option, for example, preselects it in the form. The customer can go straight to details such as the number of documents they process each month."
           }
         ],
         "it": [
           {
-            "heading": "Due pubblici con domande diverse",
-            "body": "Un imprenditore può cercare un servizio paghe o la tenuta del registro di entrate e uscite. Una fondazione può aver bisogno di sapere se lo studio si occupa di rendicontare i contributi. Un solo elenco indistinto rende entrambe le risposte difficili da trovare."
+            "heading": "Chi seguirà la mia contabilità?",
+            "body": "Accanto all’invito a fissare una consulenza ho inserito un breve video dello studio. Il cliente può poi conoscere il team e capire come avviene il passaggio delle consegne, dal primo colloquio all’invio mensile dei documenti."
           },
           {
-            "heading": "Organizzare i servizi per tipo di cliente",
-            "body": "Aziende ed enti non profit hanno percorsi dedicati. Ogni percorso elenca gli incarichi pertinenti, dalle paghe e dagli adempimenti previdenziali alla rendicontazione delle fondazioni."
+            "heading": "Sei servizi in un’unica pagina",
+            "body": "Le imprese trovano informazioni sul registro delle entrate e delle uscite, sulla contabilità ordinaria e sulle paghe. Altre tre voci riguardano le locazioni, l’avvio di un’impresa e i servizi per fondazioni e associazioni. L’offerta è disponibile in polacco e inglese."
           },
           {
-            "heading": "Contattare lo studio quando si sceglie il servizio",
-            "body": "I link di contatto sono accanto alle descrizioni. Quando il visitatore trova il servizio pertinente, può scrivere allo studio usando gli stessi termini per spiegare di cosa ha bisogno."
+            "heading": "Dal listino alla richiesta",
+            "body": "Ciascuna delle quattro voci del listino rimanda al modulo di contatto. Se si sceglie il registro delle entrate e delle uscite, il modulo riporta già il servizio. Il cliente può aggiungere subito dettagli come il numero di documenti da gestire ogni mese."
           }
         ]
       },
@@ -246,14 +246,19 @@ window.WEB4BIZ_DATA = {
         "it": "Contabilità"
       },
       "tool": {
-        "pl": "Dobór usług księgowych",
-        "en": "Accounting service guide",
-        "it": "Guida al servizio contabile"
+        "pl": "Cennik połączony z formularzem",
+        "en": "Enquiry form linked to pricing",
+        "it": "Tariffe collegate al modulo di contatto"
       },
       "seoTopic": {
-        "pl": "Oferta księgowa B2B i NGO",
-        "en": "Accounting for businesses and NGOs",
-        "it": "Contabilità per aziende ed enti non profit"
+        "pl": "Strona biura rachunkowego w Warszawie",
+        "en": "Website for a Warsaw accounting practice",
+        "it": "Sito per uno studio contabile di Varsavia"
+      },
+      "shareImage": {
+        "pl": "assets/ckadrem-share.webp",
+        "en": "assets/ckadrem-share-en.webp",
+        "it": "assets/ckadrem-share.webp"
       }
     },
     {
@@ -273,24 +278,24 @@ window.WEB4BIZ_DATA = {
         "it": "KUBATURA"
       },
       "cardTitle": {
-        "pl": "KUBATURA - Relokacje Biur i Archiwów",
-        "en": "KUBATURA - Corporate Office Relocation",
-        "it": "KUBATURA – Traslochi aziendali"
+        "pl": "KUBATURA – przeprowadzki biur i archiwów",
+        "en": "KUBATURA – office and archive moves",
+        "it": "KUBATURA – traslochi di uffici e archivi"
       },
       "cardDesc": {
-        "pl": "Kalkulator sprawdza objętość i masę wyposażenia biura, szacuje liczbę kursów i przygotowuje listę do wyceny.",
-        "en": "A load planner checks office inventory against volume and weight limits, estimates trips and prepares an itemised quote brief.",
-        "it": "Il calcolatore verifica volume e peso dell’inventario, stima i viaggi e prepara una richiesta con l’elenco delle attrezzature."
+        "pl": "Kalkulator przelicza listę wyposażenia na objętość i masę ładunku. Szacuje liczbę kursów, wielkość ekipy i koszt przeprowadzki.",
+        "en": "The calculator uses the inventory to estimate load volume, weight, trips, crew size and the cost of the move.",
+        "it": "Dall’elenco degli arredi il calcolatore ricava volume e peso del carico e stima il numero di viaggi, gli addetti necessari e il costo del trasloco."
       },
       "title": {
-        "pl": "KUBATURA - Relokacje Biur i Archiwów Bez Przestoju",
-        "en": "KUBATURA - Zero-Downtime Corporate Office Relocation",
-        "it": "KUBATURA – Traslochi aziendali senza fermo operativo"
+        "pl": "KUBATURA – kalkulator przeprowadzki biura",
+        "en": "KUBATURA – office move calculator",
+        "it": "KUBATURA – calcolatore per traslochi aziendali"
       },
       "subtitle": {
-        "pl": "Osoba planująca przeprowadzkę biura wpisuje liczbę mebli i sprzętu, sprawdza objętość oraz masę ładunku i dołącza listę do zapytania o wycenę.",
-        "en": "An office manager enters the furniture and equipment quantities, checks load volume and weight, and includes the itemised list in a request for a quote.",
-        "it": "Chi organizza il trasloco inserisce le quantità di arredi e attrezzature, controlla il volume e il peso e allega l’elenco al preventivo."
+        "pl": "Ile kursów zajmie przeprowadzka biura? Po wpisaniu liczby stanowisk, szaf i innych sprzętów można przenieść wynik i spis wyposażenia do zapytania o wizję lokalną.",
+        "en": "How many trips will an office move take? Enter quantities of desks, cabinets and other equipment, then add the estimate and inventory to a site survey request.",
+        "it": "Quanti viaggi servono per trasferire un ufficio? Inserendo il numero di postazioni, armadi e altre attrezzature si ottengono una stima e un inventario da inserire nella richiesta di sopralluogo."
       },
       "tag": {
         "pl": "03 · Logistyka B2B / Kalkulator Floty",
@@ -309,12 +314,12 @@ window.WEB4BIZ_DATA = {
             "body": "Biurka szybko zajmują przestrzeń, a pełne szafy aktowe mogą wyczerpać limit masy, zanim auto będzie pełne. Przy samej liczbie stanowisk trudno ocenić skalę relokacji albo przygotować pytania na wizję lokalną."
           },
           {
-            "heading": "Dwa pomiary przy każdej zmianie listy",
-            "body": "Po zmianie liczby przedmiotów kalkulator przelicza metry sześcienne, kilogramy i orientacyjną liczbę kursów. Przekrój skrzyni ładunkowej pokazuje, co oznacza kolejna szafa lub sejf. Gotowe zestawy wyposażenia ułatwiają rozpoczęcie obliczeń."
+            "heading": "Jak piętro i winda wpływają na koszt",
+            "body": "Po każdej zmianie listy kalkulator przelicza masę, objętość i liczbę kursów. Dla tego samego biura można sprawdzić, jak brak windy towarowej na piętrze zmieni wielkość ekipy i szacowany koszt."
           },
           {
-            "heading": "Konkretna lista na wizję lokalną",
-            "body": "Zestawienie można przenieść do zapytania. Klient i ekipa zaczynają rozmowę od listy wyposażenia, masy i objętości. Podczas wizji mogą skupić się na szczegółach budynku, takich jak winda i dostęp do załadunku."
+            "heading": "Lista do omówienia na miejscu",
+            "body": "Do formularza można przenieść spis wyposażenia, masę, objętość, liczbę kursów i orientacyjny koszt. Po uzupełnieniu danych i terminu formularz otwiera szkic wiadomości w programie pocztowym."
           }
         ],
         "en": [
@@ -323,12 +328,12 @@ window.WEB4BIZ_DATA = {
             "body": "Desks take up space quickly. Loaded filing cabinets can use up the weight allowance while there is still room in the vehicle. A desk count alone gives a facilities manager little basis for planning a move or a site survey."
           },
           {
-            "heading": "Recalculating weight and volume together",
-            "body": "Changing item quantities recalculates cubic metres, kilograms and estimated trips. A cargo-bay illustration gives each added cabinet or safe a visible consequence. Inventory presets give the planner a place to start."
+            "heading": "What changes when there is no goods lift?",
+            "body": "Every inventory change updates the weight, volume and trip count. For the same load on an upper floor, switching off goods lift access shows how many extra movers might be needed and how the estimate changes."
           },
           {
-            "heading": "An inventory for the survey",
-            "body": "The inventory carries into the enquiry with its weight and volume estimates. The client and moving team can review the same list, then use the survey to investigate building-specific issues such as lift access and loading space."
+            "heading": "An inventory for the site survey",
+            "body": "The form can import the inventory, weight, volume, trip count and estimated cost. Once the customer adds contact details and a date, it opens a draft in their email app."
           }
         ],
         "it": [
@@ -337,12 +342,12 @@ window.WEB4BIZ_DATA = {
             "body": "Le scrivanie occupano rapidamente spazio. Gli armadi pieni possono esaurire la portata anche quando nel mezzo c’è ancora spazio. Il solo numero di scrivanie dice poco a chi deve organizzare il trasloco o il sopralluogo."
           },
           {
-            "heading": "Ricalcolare peso e volume insieme",
-            "body": "Ogni modifica all’inventario aggiorna metri cubi, chilogrammi e viaggi stimati. L’illustrazione del vano mostra l’effetto dell’aggiunta di un armadio o di una cassaforte. Gli inventari preimpostati offrono un punto di partenza."
+            "heading": "Quanto incide l’assenza del montacarichi?",
+            "body": "A ogni modifica dell’elenco si aggiornano peso, volume e numero di viaggi. A parità di carico, per un ufficio ai piani superiori si può vedere come cambia la stima degli addetti e dei costi se manca il montacarichi."
           },
           {
-            "heading": "Un inventario condiviso per il sopralluogo",
-            "body": "La richiesta include l’inventario e le stime di peso e volume. Il cliente e la squadra di trasloco leggono lo stesso elenco e al sopralluogo possono verificare accesso all’ascensore, area di carico e altri vincoli del sito."
+            "heading": "Un elenco per il sopralluogo",
+            "body": "Il modulo può importare inventario, peso, volume, numero di viaggi e costo stimato. Dopo aver inserito i recapiti e la data, il cliente può aprire una bozza nel proprio programma di posta."
           }
         ]
       },
@@ -383,9 +388,9 @@ window.WEB4BIZ_DATA = {
         "it": "玄 GEMBA – Strumenti Lean e Six Sigma"
       },
       "cardDesc": {
-        "pl": "Zespół opisuje problem własnymi słowami, poznaje sugerowaną metodę Lean i otwiera plan pracy nad usprawnieniem.",
-        "en": "A team describes a problem in its own words, reviews a suggested Lean method and opens a plan for working through it.",
-        "it": "Il team descrive il problema con parole proprie, consulta il metodo Lean suggerito e apre un piano di lavoro."
+        "pl": "Wystarczy opisać problem z pracy. GEMBA proponuje metodę Lean lub Six Sigma i rozpisuje działania na pięć etapów.",
+        "en": "Describe a problem at work. GEMBA suggests a Lean or Six Sigma method and breaks it down into a five-step plan.",
+        "it": "Partendo dalla descrizione di un problema, GEMBA suggerisce un metodo Lean o Six Sigma e propone un piano in cinque fasi."
       },
       "title": {
         "pl": "玄 GEMBA - Diagnostyka Lean, TPS & Six Sigma",
@@ -393,9 +398,9 @@ window.WEB4BIZ_DATA = {
         "it": "玄 GEMBA – Diagnosi Lean, TPS e Six Sigma"
       },
       "subtitle": {
-        "pl": "Zespół opisuje problem i miejsce jego występowania, a aplikacja proponuje metodę Lean i pokazuje kolejne kroki pracy nad usprawnieniem.",
-        "en": "An operations team describes a problem and where it happens, then reviews a suggested Lean method and a step-by-step plan for tackling it.",
-        "it": "Il team descrive un problema operativo e il luogo in cui si verifica, consulta il metodo Lean suggerito e apre un piano per affrontarlo passo dopo passo."
+        "pl": "Anglojęzyczna aplikacja dobiera metodę usprawnienia na podstawie opisu problemu. Analiza odbywa się w przeglądarce, a plan pracy można uzupełniać własnymi notatkami.",
+        "en": "GEMBA analyses a description of a workplace problem in the browser. It recommends a method and creates a five-step plan with room for notes at each step.",
+        "it": "L’applicazione in inglese analizza nel browser la descrizione di un problema di lavoro. Suggerisce un metodo e propone un piano in cinque fasi con spazio per le note."
       },
       "tag": {
         "pl": "04 · Dodatkowe narzędzia / Lean & Six Sigma",
@@ -411,15 +416,15 @@ window.WEB4BIZ_DATA = {
         "pl": [
           {
             "heading": "Punktem wyjścia jest obserwacja",
-            "body": "Osoba, która widzi długi przestój przy przezbrojeniu maszyny, potrafi opisać objaw. Może jednak nie znać nazwy metody usprawnienia. Pierwszy ekran prosi o opis zdarzenia i pozwala dopisać, gdzie ono występuje."
+            "body": "Operator wie, ile trwa przezbrojenie maszyny. Żeby zacząć, wystarczy, że opisze problem własnymi słowami. Pierwszy ekran prosi o opis zdarzenia i pozwala dopisać, gdzie ono występuje."
           },
           {
-            "heading": "Od opisu do metody",
-            "body": "Przykładowe problemy pokazują, jak szczegółowy opis wystarczy na początek. Aplikacja łączy objaw z możliwym rodzajem straty i proponuje metodę. Zespół może otworzyć jej instrukcję lub sprawdzić nieznane pojęcie w słowniku."
+            "heading": "Dwa problemy, dwie różne metody",
+            "body": "Gdy przezbrojenie maszyny zajmuje całe popołudnie, GEMBA proponuje SMED, czyli metodę skracania przezbrojeń. Dla wady powracającej podczas kontroli końcowej wskazuje poka-yoke, czyli zabezpieczenie procesu przed pomyłką."
           },
           {
-            "heading": "Co zrobić po otrzymaniu wskazówki?",
-            "body": "Plan pracy dzieli usprawnienie na etapy, od obserwacji i zebrania danych po sprawdzenie wprowadzonej zmiany. Dzięki temu zespół może zweryfikować sugestię na miejscu i zdecydować, czy rozwiązanie warto utrzymać."
+            "heading": "Pięć kroków do sprawdzenia na miejscu",
+            "body": "Plan SMED zaczyna się od nagrania jednego przezbrojenia z widocznym zegarem. Zespół rozdziela czynności wymagające postoju od tych, które można wykonać wcześniej. Przy każdym kroku może zapisać pomiary i zaznaczyć postęp."
           }
         ],
         "en": [
@@ -428,12 +433,12 @@ window.WEB4BIZ_DATA = {
             "body": "Someone who sees a long stoppage during a changeover can describe what happened, even if they have never heard of SMED. The opening screen asks for that observation and provides an optional field for where it occurs."
           },
           {
-            "heading": "Connect the symptom to a method",
-            "body": "Example problems show how much detail is enough to begin. The app links the symptom to a possible source of waste and suggests a method. The team can read its instructions or look up an unfamiliar term in the glossary."
+            "heading": "Two problems, two methods",
+            "body": "For a machine changeover that takes all afternoon, GEMBA suggests SMED to reduce setup time. For a defect that keeps returning at final inspection, it recommends mistake-proofing the process with poka-yoke."
           },
           {
-            "heading": "Give the recommendation a next step",
-            "body": "The workspace breaks improvement into stages, from observation and data collection through checking the change. The team can test the suggestion in its own workplace and decide whether the new approach is worth keeping."
+            "heading": "Five steps to test on the shop floor",
+            "body": "The SMED plan starts by filming one changeover with a clock in view. The team separates tasks that require a stopped machine from those it can do in advance. Each step has space to record measurements and mark work as complete."
           }
         ],
         "it": [
@@ -442,12 +447,12 @@ window.WEB4BIZ_DATA = {
             "body": "Chi vede un fermo prolungato durante un cambio di produzione può descrivere l’accaduto anche senza conoscere lo SMED. La prima schermata chiede di raccontare l’osservazione e offre un campo facoltativo per dire dove si verifica."
           },
           {
-            "heading": "Collegare il sintomo a un metodo",
-            "body": "Gli esempi mostrano il livello di dettaglio sufficiente per iniziare. L’app collega il sintomo a una possibile fonte di spreco e propone un metodo. Il team può seguire le istruzioni o cercare un termine nel glossario."
+            "heading": "Due problemi, due metodi",
+            "body": "Se il cambio di produzione occupa tutto il pomeriggio, GEMBA propone il metodo SMED per ridurre i tempi di attrezzaggio. Per un difetto che si ripresenta al controllo finale suggerisce il poka-yoke, un sistema per prevenire gli errori."
           },
           {
-            "heading": "Dalla raccomandazione alla prova sul campo",
-            "body": "Lo spazio di lavoro struttura il miglioramento per fasi, dall’osservazione e dalla raccolta dei dati alla verifica del cambiamento. Il team può provare il metodo nel proprio contesto e decidere se adottarlo."
+            "heading": "Cinque fasi da verificare sul campo",
+            "body": "Il piano SMED inizia con la registrazione di un cambio di produzione con un orologio visibile. Il team distingue le attività che richiedono il fermo macchina da quelle che può anticipare. Per ogni fase può annotare le misurazioni e segnare il lavoro svolto."
           }
         ]
       },
@@ -457,9 +462,9 @@ window.WEB4BIZ_DATA = {
         "it": "Miglioramento dei processi"
       },
       "tool": {
-        "pl": "Dobór metody Lean",
-        "en": "Lean method finder",
-        "it": "Selezione del metodo Lean"
+        "pl": "Dobór metody Lean lub Six Sigma",
+        "en": "Lean and Six Sigma method finder",
+        "it": "Scelta del metodo Lean o Six Sigma"
       },
       "seoTopic": {
         "pl": "Dobór metody Lean",
@@ -498,9 +503,9 @@ window.WEB4BIZ_DATA = {
         "it": "Superagents – formazione per call center"
       },
       "subtitle": {
-        "pl": "Koncepcja strony szkoleniowej dla call center. Zespół może przejść przez trzy przykładowe sytuacje, wybrać programy i przygotować zapytanie o warsztat.",
-        "en": "A call centre training site concept. Teams can explore three example situations, choose programmes and draft a workshop enquiry.",
-        "it": "Un sito dimostrativo per la formazione dei call center. I team possono esplorare tre situazioni di esempio, scegliere i corsi e preparare una richiesta."
+        "pl": "Trzy scenki z rozmów telefonicznych prowadzą do odpowiednich szkoleń. Lider może połączyć kilka programów w jednym zapytaniu o warsztat.",
+        "en": "Three short call scenarios lead to relevant courses. A team leader can combine several programmes in one workshop enquiry.",
+        "it": "Tre brevi scene di conversazioni telefoniche portano ai relativi corsi. Chi guida il team può riunire più programmi in una sola richiesta di formazione."
       },
       "tag": {
         "pl": "05 · Contact center / B2B",
@@ -515,8 +520,8 @@ window.WEB4BIZ_DATA = {
       "sections": {
         "pl": [
           {
-            "heading": "Rozmowy z codziennej pracy",
-            "body": "Kierownik zespołu może zacząć od sytuacji, którą zna z pracy. Klient dzwoni trzeci raz w sprawie zwrotu, pyta o cenę przed prezentacją albo konsultant omawia z liderem trudną rozmowę. Każdy temat ma trzy osobne kadry i wskazówkę do przećwiczenia."
+            "heading": "Trzeci telefon w sprawie zwrotu",
+            "body": "Klient czeka na zwrot i po raz trzeci dzwoni na infolinię. W komiksie konsultant odnajduje poprzednie zgłoszenia i podaje konkretną godzinę odpowiedzi. Pod scenką jest wskazówka do ćwiczenia i link do odpowiedniego szkolenia."
           },
           {
             "heading": "Wybór tematów dla zespołu",
@@ -529,8 +534,8 @@ window.WEB4BIZ_DATA = {
         ],
         "en": [
           {
-            "heading": "Start with a call your team recognises",
-            "body": "A customer calls for the third time about a refund, asks about the price before a demo, or an adviser discusses a difficult call with their team leader. Each training scenario has three illustrations and a technique to practise."
+            "heading": "A third call about a refund",
+            "body": "A customer calls for the third time about a refund. In the comic, the agent finds the previous reports and commits to a specific time for an update. A practice tip and a link to the relevant course follow the exchange."
           },
           {
             "heading": "Build a training brief",
@@ -543,8 +548,8 @@ window.WEB4BIZ_DATA = {
         ],
         "it": [
           {
-            "heading": "Tre situazioni che il team riconosce",
-            "body": "Un cliente chiama per la terza volta per un rimborso, chiede il prezzo prima di una demo oppure un operatore rivede una chiamata difficile con il responsabile. Ogni scenario ha tre illustrazioni e una tecnica su cui fare pratica."
+            "heading": "La terza telefonata per un rimborso",
+            "body": "Un cliente chiama per la terza volta per un rimborso. Nel fumetto l’operatore ritrova le segnalazioni precedenti e indica un orario preciso per la risposta. Seguono un suggerimento per l’esercitazione e il link al corso pertinente."
           },
           {
             "heading": "Scegliere i temi per il team",
@@ -604,9 +609,9 @@ window.WEB4BIZ_DATA = {
         "it": "HAUHAUS – Centro diurno per cani, giardino e assistenza"
       },
       "subtitle": {
-        "pl": "Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.",
-        "en": "A dog owner enters their dog’s needs, diet and visit frequency, chooses a daycare plan, and carries the profile into the introductory visit form.",
-        "it": "Chi ha un cane indica esigenze, dieta e frequenza delle visite, sceglie un piano e trasferisce il profilo nel modulo per la prima visita."
+        "pl": "Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.",
+        "en": "Owners can see which group would suit their dog and what daycare would cost. They can reuse the profile in the introductory visit form.",
+        "it": "Il proprietario può vedere quale gruppo sarebbe adatto al cane e quanto costerebbe la frequenza. Può poi usare il profilo nel modulo per la giornata di inserimento."
       },
       "tag": {
         "pl": "06 · Marka lokalna / Warszawa",
@@ -625,12 +630,12 @@ window.WEB4BIZ_DATA = {
             "body": "Przed zapisaniem psa opiekun chce wiedzieć, jak wygląda dzień, kiedy pies odpoczywa i jak zostaną uwzględnione jego potrzeby. Dlatego prezentacja usługi prowadzi przez rozkład dnia i strefy opieki, zanim prosi o dane do kontaktu."
           },
           {
-            "heading": "Plan pobytu dla konkretnego psa",
-            "body": "Planer uwzględnia m.in. wielkość psa, częstotliwość pobytu i dietę. Zmiana ustawień aktualizuje profil. Właściciel może porównać warianty i zobaczyć, jakie informacje przydadzą się przy pierwszej rozmowie z opiekunami."
+            "heading": "Dobór grupy i posiłków",
+            "body": "W planerze wielkość psa, temperament i częstotliwość wizyt pomagają dobrać grupę i sprawdzić stawkę. W sekcji kuchni można ustawić wagę psa i wykluczenia żywieniowe, a następnie zobaczyć przykładowy jadłospis."
           },
           {
-            "heading": "Profil gotowy do pierwszego spotkania",
-            "body": "Jednym przyciskiem można przenieść grupę, wagę, dietę i tryb pobytu do formularza adaptacyjnego. W wersji demonstracyjnej właściciel może uzupełnić preferowany dzień i przejść całą ścieżkę przygotowania zgłoszenia."
+            "heading": "Profil w formularzu wizyty",
+            "body": "Jednym kliknięciem opiekun przenosi do formularza grupę, wielkość i wagę psa, tryb pobytu oraz sposób żywienia. Może dopisać preferowany dzień. Formularz symuluje przyjęcie zgłoszenia bez rezerwowania terminu."
           }
         ],
         "en": [
@@ -639,12 +644,12 @@ window.WEB4BIZ_DATA = {
             "body": "Before arranging a visit, an owner needs to picture a typical day, including rest and how individual needs are handled. The site introduces the routine and care zones before asking the owner for contact details."
           },
           {
-            "heading": "Planning around an individual dog",
-            "body": "The planner takes the dog’s size, attendance frequency and diet into account. Changing an option updates the profile, so an owner can compare plans and see which details will matter in a first conversation with the carers."
+            "heading": "Choosing a group and planning meals",
+            "body": "The planner uses the dog’s size, temperament and visit frequency to suggest a group and show the rate. In the kitchen section, owners can set weight and dietary restrictions to see a sample menu."
           },
           {
-            "heading": "Reusing the profile for the first visit",
-            "body": "One action transfers the group, weight, diet and attendance plan into the introductory visit form. In the demo, the owner can add a preferred day and go through the complete enquiry flow."
+            "heading": "The profile in the visit form",
+            "body": "One click transfers the group, size, weight, attendance plan and feeding arrangements to the form. Owners can add a preferred day. The demo simulates confirmation without booking a visit."
           }
         ],
         "it": [
@@ -653,12 +658,12 @@ window.WEB4BIZ_DATA = {
             "body": "Prima di prenotare, il proprietario vuole immaginare la giornata tipo, capire come si organizzano il riposo e l’attenzione alle esigenze individuali. Il sito presenta attività e spazi prima di chiedere i contatti."
           },
           {
-            "heading": "Un piano per le esigenze del singolo cane",
-            "body": "Il configuratore considera taglia, frequenza e alimentazione. Ogni cambio aggiorna il profilo, così il proprietario può confrontare i piani e capire quali informazioni saranno utili nella prima conversazione con lo staff."
+            "heading": "La scelta del gruppo e dei pasti",
+            "body": "Il configuratore usa taglia, temperamento e frequenza per suggerire un gruppo e indicare la tariffa. Nella sezione dedicata alla cucina si possono impostare il peso e le esclusioni alimentari per vedere un menù di esempio."
           },
           {
-            "heading": "Riutilizzare il profilo per organizzare la visita",
-            "body": "Con un’azione si trasferiscono gruppo, peso, dieta e frequenza nel modulo. Nella demo si può aggiungere un giorno preferito e completare tutto il percorso di richiesta."
+            "heading": "Il profilo nel modulo di visita",
+            "body": "Con un clic il proprietario trasferisce gruppo, taglia, peso, frequenza e alimentazione nel modulo. Può aggiungere il giorno preferito. La demo simula la conferma senza prenotare una visita."
           }
         ]
       },
@@ -699,9 +704,9 @@ window.WEB4BIZ_DATA = {
         "it": "PIEC® – Pane a lievitazione naturale"
       },
       "cardDesc": {
-        "pl": "Strona koncepcyjnej piekarni na zakwasie. Cztery wypieki mają własne karty, a katalog i FAQ ułatwiają wybór.",
-        "en": "A concept site for an artisan sourdough bakery. Four bakes have their own pages, with a catalogue and FAQ to help visitors choose.",
-        "it": "Sito per un forno artigianale di finzione. Quattro prodotti hanno una scheda dedicata, con un catalogo e risposte alle domande più comuni."
+        "pl": "Cztery wypieki, każdy z własną stroną. Z katalogu można przejść do zdjęć i opisów, a z karty produktu do pytań o składniki i zakwas.",
+        "en": "Four bakes, each with its own page. Visitors can open a photo and description from the menu, then follow a link to questions about ingredients and sourdough.",
+        "it": "Quattro prodotti, ciascuno con una pagina dedicata. Dal catalogo si accede a foto e descrizioni e da ogni scheda alle domande su ingredienti e lievito madre."
       },
       "title": {
         "pl": "PIEC® – strona piekarni i katalog wypieków",
@@ -709,9 +714,9 @@ window.WEB4BIZ_DATA = {
         "it": "PIEC® – sito del forno e catalogo dei prodotti"
       },
       "subtitle": {
-        "pl": "Projekt koncepcyjnej piekarni na zakwasie. Osiem stron łączy wyrazistą identyfikację marki z prostą ścieżką od pierwszego wrażenia do wyboru wypieku.",
-        "en": "A concept for an artisan sourdough bakery. Eight pages combine a distinct brand identity with a clear path from the first impression to choosing a bake.",
-        "it": "Una proposta per un forno artigianale a lievitazione naturale. Otto pagine uniscono un’identità visiva riconoscibile a un percorso semplice per scegliere cosa assaggiare."
+        "pl": "Strona piekarni prowadzi od wypieku chleba na zakwasie do katalogu czterech produktów. Każdy ma własną kartę ze zdjęciem i odsyłaczem do FAQ.",
+        "en": "The bakery site follows the sourdough process and presents four bakes. Each has a dedicated page with a photograph and a link to the FAQ.",
+        "it": "Il sito racconta la lavorazione del pane a lievitazione naturale e presenta quattro prodotti. Ogni scheda contiene una foto e un link alle domande frequenti."
       },
       "tag": {
         "pl": "07 · Marka / Żywność",
@@ -730,8 +735,8 @@ window.WEB4BIZ_DATA = {
             "body": "Hasło „Niegrzeczny chleb” otwiera stronę. Czerwony sygnet pieca i mocna typografia nadają marce charakter, a zbliżenie bochenka pokazuje jego skórkę. Delikatna para sugeruje świeży wypiek. Odwiedzający może ją wstrzymać."
           },
           {
-            "heading": "Od nazwy do konkretnego wypieku",
-            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby i Bagietki Rebel mają po jednej karcie z nazwą, kategorią i opisem. Całą kartę można kliknąć, a przycisk pokazuje, dokąd prowadzi. Każdy wypiek ma osobną podstronę. Katalog i FAQ domykają ścieżkę od pierwszego wrażenia do wyboru."
+            "heading": "Od bochenka do całej oferty",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby i Bagietki Rebel mają osobne strony. Na każdej, pod zdjęciem i opisem wybranego wypieku, pokazuję pozostałe trzy. Można je porównać bez wracania do katalogu."
           },
           {
             "heading": "Animacje pokazują etapy i liczby",
@@ -748,8 +753,8 @@ window.WEB4BIZ_DATA = {
             "body": "The Polish headline “Niegrzeczny chleb” opens the site. A red oven emblem and bold type give the bakery its character, while a close-up shows the loaf’s crust. A light plume of steam suggests a fresh bake. Visitors can pause it."
           },
           {
-            "heading": "From a product name to a clear choice",
-            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby and Bagietki Rebel each have a card with a name, category and description. The whole card links to its product page, and the visible button makes that action clear. The catalogue and FAQ help visitors decide what to try."
+            "heading": "From a single loaf to the full range",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby and Bagietki Rebel each have their own page. Below the main image and description, visitors can explore the other three bakes without returning to the menu."
           },
           {
             "heading": "Motion follows the baking process",
@@ -766,8 +771,8 @@ window.WEB4BIZ_DATA = {
             "body": "Il titolo polacco «Niegrzeczny chleb» apre il sito. Il simbolo rosso del forno e la tipografia marcata danno carattere al marchio, mentre un primo piano mostra la crosta della pagnotta. Un filo di vapore evoca il pane appena sfornato e si può mettere in pausa."
           },
           {
-            "heading": "Dal nome alla scelta del prodotto",
-            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby e Bagietki Rebel hanno ciascuno una scheda con nome, categoria e descrizione. L’intera scheda porta alla pagina del prodotto e il pulsante rende esplicita l’azione. Il catalogo e le domande frequenti aiutano a scegliere."
+            "heading": "Da un pane all’intero assortimento",
+            "body": "Chleb Buntownik, Croissant Chaos, Brioche Baby e Bagietki Rebel hanno pagine dedicate. Sotto la foto e la descrizione di ciascun prodotto si trovano gli altri tre, da confrontare senza tornare al catalogo."
           },
           {
             "heading": "Il movimento segue le fasi della lavorazione",
@@ -817,9 +822,9 @@ window.WEB4BIZ_DATA = {
         "it": "More Dough – Pizzeria e teglia interattiva"
       },
       "cardDesc": {
-        "pl": "Strona fikcyjnego okienka z pizzą. Wybierasz kawałki, widzisz cenę całej blachy i wysyłasz swój skład ekipie.",
-        "en": "A concept site for a street pizza counter. Pick your slices, see the tray total and send your combination to friends.",
-        "it": "Un sito concettuale per una pizzeria al taglio. Scegli i tranci, controlla il totale e manda la tua combinazione agli amici."
+        "pl": "Kreator sumuje ceny maksymalnie czterech kawałków. Skopiowany link otwiera tę samą blachę u znajomych, także gdy zostały na niej wolne miejsca.",
+        "en": "The tray builder adds up the price of up to four slices. Friends opening the shared link see the same layout, including any empty spaces.",
+        "it": "Il configuratore somma i prezzi di un massimo di quattro tranci. Aprendo il link condiviso, gli amici ritrovano la stessa teglia, compresi gli spazi liberi."
       },
       "title": {
         "pl": "More Dough - strona pizzerii i kreator blachy",
@@ -827,9 +832,9 @@ window.WEB4BIZ_DATA = {
         "it": "More Dough – Sito per pizzeria con configuratore della teglia"
       },
       "subtitle": {
-        "pl": "Dla fikcyjnej pizzerii zaprojektowałem menu i kreator, w którym ekipa układa cztery kawałki na jednej blasze i udostępnia swój wybór linkiem.",
-        "en": "For a fictional pizza counter, I designed a menu and a tray builder that lets friends arrange four slices and share their selection with a link.",
-        "it": "Per una pizzeria immaginaria ho progettato un menù e un configuratore con cui scegliere quattro tranci e condividere la teglia con un link."
+        "pl": "Znajomi wybierają spośród trzech smaków, układają kawałki na wspólnej blasze i sprawdzają łączną cenę. Swój wybór mogą przesłać w jednym linku.",
+        "en": "Friends choose from three flavours, fill a shared pizza tray and check the total. A single link lets everyone see the selection.",
+        "it": "Un gruppo di amici può scegliere fra tre gusti, comporre una teglia, controllare il totale e condividere la scelta con un link."
       },
       "tag": {
         "pl": "08 · Gastronomia / Projekt koncepcyjny",
@@ -848,12 +853,12 @@ window.WEB4BIZ_DATA = {
             "body": "Kto wpada tylko sprawdzić ofertę, od razu widzi trzy smaki, skład i cenę za kawałek. Kreator jest tuż pod menu. Pomaga ekipie ustalić wspólny wybór: można dodać do czterech kawałków, powtórzyć smak i od razu zobaczyć łączną cenę."
           },
           {
-            "heading": "Blacha z perspektywy klienta",
-            "body": "Pierwsza wersja miała cztery pola i zdjęcia z kart menu. Na blasze wyglądały jak osobne kafelki. Zmieniłem kadr na widok znad lady i przygotowałem osobne ujęcia smaków pod tym samym kątem. Kawałki wypełniają formę, wolne miejsca odsłaniają pergamin, a kliknięcie kawałka pozwala go zdjąć."
+            "heading": "Co trafiło na blachę?",
+            "body": "Blachę i kawałki widać z góry. W przykładowym zestawie są dwa kawałki z pomidorem, jeden z pepperoni i jeden z ziemniakami. Kliknięcie jednego kawałka zdejmuje go z blachy i od razu zmienia sumę."
           },
           {
-            "heading": "Gotowy skład w jednym linku",
-            "body": "Astro generuje statyczne menu i karty smaków. Skrypt w przeglądarce przelicza cenę i zapisuje pozycje kawałków w adresie. Po otwarciu linku druga osoba widzi tę samą blachę, łącznie z pustymi miejscami. Demo działa bez konta i serwera aplikacji."
+            "heading": "Ten sam układ po otwarciu linku",
+            "body": "Skrypt zapisuje w adresie smak i pozycję każdego kawałka. Przycisk kopiuje link, który można wkleić do rozmowy ze znajomymi. Odbiorcy widzą tę samą blachę i mogą zmienić skład. Wersja demonstracyjna służy do wspólnego wyboru, bez składania zamówienia."
           }
         ],
         "en": [
@@ -862,12 +867,12 @@ window.WEB4BIZ_DATA = {
             "body": "Anyone checking the menu can find all three flavours, ingredients and prices at a glance. The builder sits just below it. Friends can put up to four slices on a tray, repeat a flavour and see the total as they go."
           },
           {
-            "heading": "A customer’s view of the tray",
-            "body": "The first version had four outlined slots and reused the menu photos. The slices felt like separate tiles. I reframed the tray from above the counter and created a matching view for each flavour. The slices fill the pan, unused spaces show the parchment, and clicking a slice removes it."
+            "heading": "What is on the tray?",
+            "body": "The tray and slices share the same overhead view. Two tomato slices, one pepperoni and one potato fill all four places. Clicking a slice removes it and updates the total."
           },
           {
-            "heading": "One link carries the whole tray",
-            "body": "Astro generates the static menu and flavour pages. A browser script updates the total and stores each slice position in the URL. Opening the link restores the same layout, including any empty spaces. The demo runs without an account or application server."
+            "heading": "One link preserves the layout",
+            "body": "The script saves each slice’s flavour and position in the URL. The customer copies a link into a group chat. Friends can open the same tray and change their selection. The demo has no checkout."
           }
         ],
         "it": [
@@ -876,12 +881,12 @@ window.WEB4BIZ_DATA = {
             "body": "Nel menù si vedono subito tutti e tre i gusti, gli ingredienti e i prezzi. Subito sotto, il configuratore permette di mettere fino a quattro tranci in teglia, ripetere un gusto e controllare il totale."
           },
           {
-            "heading": "La teglia vista da chi ordina",
-            "body": "Nella prima versione c’erano quattro sagome e le stesse foto del menù. I tranci sembravano tessere separate. Ho inquadrato la teglia dall’alto e creato immagini con la stessa prospettiva per ogni gusto. I tranci riempiono la teglia, la carta appare negli spazi vuoti e basta toccare un trancio per rimuoverlo."
+            "heading": "Che cosa c’è nella teglia?",
+            "body": "Ogni trancio si vede dall’alto, nella stessa prospettiva della teglia. Due tranci al pomodoro, uno al salame e uno alle patate occupano tutti i posti. Un clic rimuove un trancio e aggiorna il totale."
           },
           {
-            "heading": "Un link conserva l’intera teglia",
-            "body": "Astro genera il menù e le pagine statiche dei gusti. Uno script aggiorna il totale e memorizza le posizioni dei tranci nell’URL. Riaprendo il link si ritrova la stessa disposizione, compresi gli spazi vuoti. La demo funziona senza account o server applicativo."
+            "heading": "La stessa disposizione tramite link",
+            "body": "Lo script salva il gusto e la posizione di ogni trancio nell’indirizzo. Il cliente copia il link nella chat di gruppo e gli amici possono aprire la stessa teglia e cambiare la scelta. La demo non prevede l’invio di ordini."
           }
         ]
       },
@@ -934,9 +939,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dalej, razem – dalla scena 3D al calendario degli incontri"
       },
       "subtitle": {
-        "pl": "Koncepcja strony grupy wsparcia dla osób po psychoterapii. Przewijanie prowadzi od pierwszego fotela do kręgu, a kalendarz pozwala sprawdzić termin i zapisać go u siebie.",
-        "en": "A concept website for a support group after psychotherapy. Scrolling takes visitors from a single armchair to a circle, then the calendar lets them find a date and save it.",
-        "it": "Progetto per un gruppo di supporto rivolto a chi ha concluso la psicoterapia. Scorrendo si passa da una poltrona a un cerchio, poi si può trovare una data e salvarla nel proprio calendario."
+        "pl": "Strona grupy wsparcia po psychoterapii. Przed pierwszym spotkaniem można poznać zasady grupy, przejrzeć ćwiczenia i zapisać wybrany termin w kalendarzu.",
+        "en": "A website for a support group after psychotherapy. Visitors can read the group guidelines, explore short exercises and save a meeting to their calendar.",
+        "it": "Un sito per un gruppo di supporto dopo la psicoterapia. Prima del primo incontro si possono leggere le regole del gruppo, esplorare gli esercizi e salvare una data in calendario."
       },
       "tag": {
         "pl": "09 · Wsparcie i psychoedukacja",
@@ -955,12 +960,12 @@ window.WEB4BIZ_DATA = {
             "body": "Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Pusty fotel zaprasza do zajęcia miejsca. Na pierwszym spotkaniu można po prostu słuchać. Link do kalendarza w menu prowadzi prosto do terminów."
           },
           {
-            "heading": "Od jednego fotela do kręgu",
-            "body": "Przy przewijaniu widać najpierw fotel z kocem i poduszką, potem stolik i cały krąg. Po wybraniu pytania w sekcji psychoedukacji w notesie pojawia się odręczna odpowiedź. Na telefonach i w Firefoksie kadry z tej samej sceny oraz animacje CSS i SVG pozwalają obejrzeć pokój bez pobierania modeli 3D. Na komputerach z wydajnym WebGL kamera prowadzi przez pokój aż na leśną ścieżkę. Ruch można wyłączyć w menu."
+            "heading": "Od kręgu foteli do notesu",
+            "body": "Przewijanie prowadzi przez salę spotkań do ćwiczeń. Gdy ktoś otworzy pytanie o granice, w notesie pojawia się zdanie „Mam prawo odmówić”. Na telefonach tę samą historię opowiadają kadry z animacjami CSS i SVG. Na komputerach z obsługą WebGL kamera porusza się po scenie 3D."
           },
           {
-            "heading": "Od terminu do własnego kalendarza",
-            "body": "Spotkania, warsztaty i wyjazdy można filtrować. Wybrany termin eksportuje się jako plik ICS ze strefą Europe/Warsaw. Edytor pozwala organizatorowi dodać cykl i przełożyć lub odwołać pojedyncze spotkanie. Zmiany publikuje się przez podmianę jednego pliku z wydarzeniami. Terminy w demie są przykładowe."
+            "heading": "Termin we własnym kalendarzu",
+            "body": "Wydarzenia można filtrować według rodzaju i miesiąca. „Dodaj do kalendarza” pobiera plik ICS z godziną w polskiej strefie czasowej. Pobranie pliku nie rezerwuje miejsca w grupie. W osobnym edytorze organizator może dodać cykl spotkań i przełożyć pojedynczy termin. Daty w demie są przykładowe."
           }
         ],
         "en": [
@@ -969,12 +974,12 @@ window.WEB4BIZ_DATA = {
             "body": "The site answers two questions before a first visit: what taking part looks like and when the group meets. An empty armchair invites visitors to take a seat. At the first meeting, they can simply listen. The navigation also links straight to the calendar."
           },
           {
-            "heading": "From one armchair to a circle",
-            "body": "Scrolling reveals an armchair with a blanket and cushion, then a small table and the whole circle. Choosing a question in the psychoeducation section reveals a handwritten answer in the notebook. On phones and in Firefox, stills from the same scene and CSS and SVG animations show the room without downloading 3D models. On computers with fast WebGL rendering, the camera moves through the room and out onto a woodland path. Visitors can turn off motion in the menu."
+            "heading": "From a circle of chairs to a notebook",
+            "body": "Scrolling takes visitors through the meeting room to the exercises. Opening the question about boundaries adds a handwritten reminder to the notebook that it is okay to say no. Phones use stills with CSS and SVG animation. On supported desktops, a WebGL camera moves through the 3D scene."
           },
           {
-            "heading": "From finding a date to saving it",
-            "body": "Visitors can filter meetings, workshops and trips, then export a date as an ICS file in the Europe/Warsaw time zone. The calendar editor lets organisers add a recurring series and move or cancel a single occurrence. Changes go live when the organiser replaces one event file. The demo uses sample dates."
+            "heading": "Saving an event",
+            "body": "Visitors filter events by month and type. Adding a date downloads an ICS file in the Europe/Warsaw time zone without reserving a place. A separate editor lets organisers create a series and reschedule individual meetings. All dates in the demo are examples."
           }
         ],
         "it": [
@@ -983,12 +988,12 @@ window.WEB4BIZ_DATA = {
             "body": "Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una poltrona vuota invita a sedersi. Al primo incontro si può anche solo ascoltare. Il menu porta direttamente al calendario."
           },
           {
-            "heading": "Da una poltrona al cerchio",
-            "body": "Scorrendo la pagina si vedono prima una poltrona con una coperta e un cuscino, poi il tavolino e tutto il cerchio. Scegliendo una domanda nella sezione di psicoeducazione, sul quaderno compare una risposta scritta a mano. Su smartphone e Firefox, le immagini della stessa scena e le animazioni CSS e SVG mostrano la stanza senza scaricare i modelli 3D. Sui computer con buone prestazioni WebGL, la telecamera attraversa la stanza e raggiunge un sentiero nel bosco. Dal menu si possono disattivare le animazioni."
+            "heading": "Dal cerchio di poltrone al quaderno",
+            "body": "Scorrendo la pagina si passa dalla sala agli esercizi. Aprendo la domanda sui limiti personali, nel quaderno appare un promemoria scritto a mano sul diritto di dire di no. Sui telefoni la storia usa immagini e animazioni CSS e SVG. Sui computer compatibili con WebGL la camera si muove nella scena 3D."
           },
           {
-            "heading": "Dal sito al proprio calendario",
-            "body": "Si possono filtrare incontri, laboratori e uscite, poi esportare una data in un file ICS con il fuso Europe/Warsaw. L’editor permette di aggiungere una serie e di spostare o annullare una singola occorrenza. Per pubblicare le modifiche basta sostituire il file degli eventi. Le date della demo sono di esempio."
+            "heading": "Salvare un evento",
+            "body": "Gli eventi si filtrano per mese e tipo. Il pulsante scarica un file ICS con il fuso orario di Varsavia senza prenotare un posto. Un editor separato permette di creare una serie e spostare un singolo incontro. Le date della demo sono indicative."
           }
         ]
       },

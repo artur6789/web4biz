@@ -47,16 +47,30 @@ function caseRelativePaths(html) {
   return html.replace(/(\s(?:href|src)=")(?![a-z]+:|\/|#)([^"]+)"/gi, '$1../../$2"');
 }
 
+// A case can be opened from its URL or selected in the in-page switcher.
+const caseImages = Object.fromEntries(locales.map(lang => {
+  const images = { default: {
+    url: lang === 'it' ? italianShareImage : shareImage,
+    alt: { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]
+  } };
+  for (const project of projects) {
+    const file = typeof project.shareImage === 'string' ? project.shareImage : project.shareImage?.[lang];
+    if (file) images[project.id] = { url: versionedShareImage(file), alt: project.shortName[lang] };
+  }
+  return [lang, images];
+}));
+
 function head(html, page, lang, project) {
   const data = seo.metadata(page, lang, project);
-  const image = project?.shareImage ? versionedShareImage(project.shareImage) : lang === 'it' ? italianShareImage : shareImage;
+  const images = caseImages[lang];
+  const { url: image, alt } = images[project?.id] || images.default;
   const tags = [
     ['property', 'og:site_name', 'web4biz.pl'], ['property', 'og:type', project ? 'article' : 'website'],
     ['name', 'description', data.description], ['property', 'og:title', data.title],
     ['property', 'og:description', data.description], ['property', 'og:url', data.url],
     ['property', 'og:locale', data.locale], ['property', 'og:image', image],
     ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', project?.shareImage ? project.shortName[lang] : { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]],
+    ['property', 'og:image:alt', alt],
     ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', image],
     ['name', 'twitter:title', data.title], ['name', 'twitter:description', data.description]
   ];
@@ -70,6 +84,9 @@ function head(html, page, lang, project) {
     .replace(/^\s*<meta (?:property="og:[^"]+"|name="(?:description|twitter:[^"]+)")[^>]*>/gm, '')
     .replace(/^\s*<link rel="(?:canonical|alternate)"[^>]*>/gm, '')
     .replace(/<title[^>]*>[\s\S]*?<\/title>/, () => replacement);
+  if (project) {
+    html = html.replace('<html ', '<html data-case-images="' + esc(JSON.stringify(images)) + '" ');
+  }
   if (project || page === 'projects') {
     const graph = project ? seo.caseSchema(project, lang) : {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: data.title,

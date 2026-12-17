@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" :lang="lang" x-data="caseStudyApp()" :data-theme="direction" class="scroll-smooth">
+<html data-case-images="{&quot;default&quot;:{&quot;url&quot;:&quot;https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a&quot;,&quot;alt&quot;:&quot;web4biz.pl – strony i narzędzia dla firm B2B&quot;},&quot;ckadrem&quot;:{&quot;url&quot;:&quot;https://artur6789.github.io/web4biz/assets/ckadrem-share.webp?v=1c719f12a007&quot;,&quot;alt&quot;:&quot;CK Ad Rem&quot;},&quot;superagents&quot;:{&quot;url&quot;:&quot;https://artur6789.github.io/web4biz/assets/superagents-preview.webp?v=45961ca7fc80&quot;,&quot;alt&quot;:&quot;Superagents&quot;},&quot;dalej-razem&quot;:{&quot;url&quot;:&quot;https://artur6789.github.io/web4biz/assets/dalej-razem-preview.webp?v=c97deb44fd1d&quot;,&quot;alt&quot;:&quot;Dalej, razem&quot;}}" lang="pl" :lang="lang" x-data="caseStudyApp()" :data-theme="direction" class="scroll-smooth">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -27,9 +27,9 @@
   <link rel="alternate" hreflang="x-default" href="https://www.web4biz.pl/case-studies/hauhaus/pl.html">
   <meta property="og:site_name" content="web4biz.pl">
   <meta property="og:type" content="article">
-  <meta name="description" content="Projekt koncepcyjny. Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.">
+  <meta name="description" content="Projekt koncepcyjny. Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.">
   <meta property="og:title" content="HAUHAUS - Planer opieki nad psem | web4biz.pl">
-  <meta property="og:description" content="Projekt koncepcyjny. Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.">
+  <meta property="og:description" content="Projekt koncepcyjny. Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.">
   <meta property="og:url" content="https://www.web4biz.pl/case-studies/hauhaus/pl.html">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a">
@@ -39,7 +39,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a">
   <meta name="twitter:title" content="HAUHAUS - Planer opieki nad psem | web4biz.pl">
-  <meta name="twitter:description" content="Projekt koncepcyjny. Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.">
+  <meta name="twitter:description" content="Projekt koncepcyjny. Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.">
 
   <meta name="robots" content="index, follow"/>
 
@@ -58,7 +58,7 @@
     {
       "@type": "Article",
       "headline": "HAUHAUS - psiedszkole, ogród i opieka nad psami",
-      "description": "Projekt koncepcyjny. Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.",
+      "description": "Projekt koncepcyjny. Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.",
       "inLanguage": "pl",
       "mainEntityOfPage": "https://www.web4biz.pl/case-studies/hauhaus/pl.html",
       "author": {
@@ -102,13 +102,13 @@
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
   <!-- Wspólne źródło danych projektów + Alpine.js -->
-  <script src="../../projects-data.js?v=f4e220f267c2"></script>
+  <script src="../../projects-data.js?v=02bc3fc18585"></script>
   <script defer src="../../vendor/alpine-3.17.5.min.js"></script>
 
-  <link rel="stylesheet" href="../../assets/case-study.css?v=ecf0cd5a5d11">
-  <link rel="stylesheet" href="../../project-previews.css?v=c2c388f597bc"/>
+  <link rel="stylesheet" href="../../assets/case-study.css?v=3f9ce0e5f980">
+  <link rel="stylesheet" href="../../project-previews.css?v=5cf2c2f738de"/>
   <link rel="stylesheet" href="../../portfolio-layout.css?v=6a64b5a5349a"/>
-  <script src="../../project-previews.js?v=76c6f80564f2"></script>
+  <script src="../../project-previews.js?v=28087e41a02f"></script>
   <script src="../../seo.js?v=c7ddd166410a"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="../../assets/site-navigation.css?v=3cad60e0c836">
@@ -239,14 +239,14 @@
         <div><dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technologia</dt><dd x-text="currentCase.technology[lang]">HTML · CSS · Alpine.js</dd></div>
         <div><dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Narzędzie</dt><dd x-text="currentCase.tool[lang]">Planer opieki</dd></div>
       </dl>
-      <p class="case-subtitle" x-text="currentCase.subtitle[lang]">Opiekun podaje potrzeby psa, dietę i częstotliwość pobytu, wybiera plan opieki i przenosi profil psa do formularza wizyty adaptacyjnej.</p>
+      <p class="case-subtitle" x-text="currentCase.subtitle[lang]">Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.</p>
 
       <div class="case-preview-stage">
         <div class="case-preview" role="img" :aria-label="currentCase.cardTitle[lang]" x-html="projectPreview(projectId, lang)"><div class="pv pv-hauhaus" lang="pl" aria-hidden="true">
       <div class="pv-canvas"><div class="pv-top"><span>Hauhaus</span><span>Warszawa</span></div>
       <div class="pv-hau-copy"><small>Psiedszkole z ogrodem</small>
         <strong>Spokojna głowa.<br><em>Szczęśliwy pies.</em></strong></div>
-      <div class="pv-top"><span>Ogród · 800 m²</span><span>Podgląd na żywo</span></div></div>
+      <div class="pv-top"><span>Ogród · 800 m²</span><span>Podgląd stref</span></div></div>
     </div></div>
       </div>
       <a class="case-tool-link" x-show="projectId === 'more-dough' || currentCase.demoLanguage" x-cloak
@@ -255,7 +255,7 @@
         <span x-text="currentCase.liveLabel?.[lang] || window.WEB4BIZ_DATA.websiteLinkLabel[lang]">Otwórz stronę</span>
       </a>
       <details class="case-demo" x-ref="demo" x-show="['adremt2','kubatura','gemba'].includes(projectId)" x-cloak>
-        <summary x-text="lang === 'it' ? &quot;Prova lo strumento&quot; : lang === 'pl' ? 'Sprawdź narzędzie' : 'Try the tool'">Sprawdź narzędzie</summary>
+        <summary x-text="lang === 'it' ? &quot;Prova la versione semplificata&quot; : lang === 'pl' ? 'Wypróbuj uproszczoną wersję' : 'Try the simplified version'">Wypróbuj uproszczoną wersję</summary>
         <div class="case-hero-art"><div class="case-art-frame">
           <div x-show="projectId === 'adremt2'" x-cloak class="art-route-split">
             <div class="art-route-map-box">
@@ -297,11 +297,11 @@
 
                 <g class="map-hub-group" :class="selectedCityIdx === 0 ? 'is-selected' : ''" @click="selectedCityIdx = 0" @mouseenter="selectedCityIdx = 0">
                   <circle class="map-hub-dot" cx="295" cy="235" r="7"/>
-                  <text class="map-hub-name" x="283" y="223" text-anchor="end">Rotterdam</text>
+                  <text class="map-hub-name" x="283" y="223" text-anchor="end">Amsterdam</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 1 ? 'is-selected' : ''" @click="selectedCityIdx = 1" @mouseenter="selectedCityIdx = 1">
                   <circle class="map-hub-dot" cx="418" cy="222" r="7"/>
-                  <text class="map-hub-name" x="418" y="207" text-anchor="middle">Berlin</text>
+                  <text class="map-hub-name" x="418" y="207" text-anchor="middle" x-text="heroCities[1].name[lang]">Berlin</text>
                 </g>
                 <g class="map-hub-group" :class="selectedCityIdx === 2 ? 'is-selected' : ''" @click="selectedCityIdx = 2" @mouseenter="selectedCityIdx = 2">
                   <circle class="map-hub-dot" cx="375" cy="365" r="7"/>
@@ -330,7 +330,7 @@
 
                 <g :transform="`translate(${(534 + activeCity.x) / 2}, ${(235 + activeCity.y) / 2 - 10})`" style="pointer-events:none;">
                   <rect x="-42" y="-12" width="84" height="22" rx="4" fill="#172019" stroke="#ffffff" stroke-width="1.5"/>
-                  <text x="0" y="3" text-anchor="middle" fill="#d8fa52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x-text="activeCity.km + ' km'">1 180 km</text>
+                  <text x="0" y="3" text-anchor="middle" fill="#d8fa52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x-text="activeCity.km + ' km'">571 km</text>
                 </g>
 
                 <circle class="map-pulse-ring" cx="534" cy="235" r="10"/>
@@ -342,21 +342,15 @@
             <div class="art-route-panel">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <span style="font:600 10px var(--mono); color:#d90429;" x-text="lang === 'it' ? &quot;↳ CALCOLATORE DI TRATTE E MEZZI&quot; : lang === 'pl' ? '↳ KALKULATOR TRASY I FLOTY' : '↳ ROUTE &amp; FLEET CALCULATOR'">↳ KALKULATOR TRASY I FLOTY</span>
-                  <span style="font:600 9.5px var(--mono); color:#555b53;" x-text="activeCity.country.split(' · ')[0] + ' · ' + new Intl.DisplayNames([lang], {type: 'region'}).of(activeCity.country.slice(0,2))">NL · Holandia</span>
+                  <span style="font:600 10px var(--mono); color:#d90429;" x-text="lang === 'it' ? &quot;↳ DISTANZA STRADALE&quot; : lang === 'pl' ? '↳ DYSTANS DROGOWY' : '↳ ROAD DISTANCE'">↳ DYSTANS DROGOWY</span>
+                  <span style="font:600 9.5px var(--mono); color:#555b53;" x-text="activeCity.country + ' · ' + new Intl.DisplayNames([lang], {type: 'region'}).of(activeCity.country)">DE · Niemcy</span>
                 </div>
                 <h3 style="margin:0 0 8px; font:700 22px/1.05 var(--display); color:#172019;" x-text="lang === 'it' ? &quot;Qual è la destinazione?&quot; : lang === 'pl' ? 'Dokąd jedziemy?' : 'Where to next?'">Dokąd jedziemy?</h3>
-
-                <div class="fleet-switch" style="margin-bottom:10px;">
-                  <button type="button" class="fleet-btn" :class="fleetType === 'bus' ? 'is-active' : ''" @click="fleetType = 'bus'"
-                    x-text="lang === 'it' ? &quot;FURGONE EXPRESS (1,5 t)&quot; : lang === 'pl' ? 'BUS EXPRESS (1.5t)' : 'EXPRESS VAN (1.5t)'">BUS EXPRESS (1.5t)</button>
-                  <button type="button" class="fleet-btn" :class="fleetType === 'ftl' ? 'is-active' : ''" @click="fleetType = 'ftl'"
-                    x-text="lang === 'it' ? &quot;AUTOARTICOLATO FTL (24 t)&quot; : lang === 'pl' ? 'NACZEPA FTL (24t)' : 'FTL SEMI-TRUCK (24t)'">NACZEPA FTL (24t)</button>
-                </div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:4px;">
                   <template x-for="(city, cIdx) in heroCities" :key="city.id">
                     <button type="button" class="hero-chip"
+                      :aria-pressed="selectedCityIdx === cIdx"
                       :class="selectedCityIdx === cIdx ? 'is-active' : ''"
                       @click="selectedCityIdx = cIdx"
                       x-text="city.name[lang]"></button>
@@ -364,28 +358,29 @@
                 </div>
               </div>
 
-              <div class="tabular" style="padding:10px 12px; background:#f8f9f7; border:1px solid #e1e4de; border-radius:5px; font:600 11.5px/1.45 var(--mono); color:#172019;">
+              <div class="tabular" aria-live="polite" aria-atomic="true" style="padding:10px 12px; background:#f8f9f7; border:1px solid #e1e4de; border-radius:5px; font:600 11.5px/1.45 var(--mono); color:#172019;">
                 <div style="display:flex; justify-content:space-between; color:#555b53; font-size:9.5px; margin-bottom:3px;">
-                  <span x-text="lang === 'it' ? &quot;TRATTA SELEZIONATA:&quot; : lang === 'pl' ? 'WYBRANA RELACJA:' : 'SELECTED CORRIDOR:'">WYBRANA RELACJA:</span>
-                  <span x-text="fleetType === 'bus' ? 'DOOR-TO-DOOR EXPRESS' : 'FTL 13.6M STANDARD'">DOOR-TO-DOOR EXPRESS</span>
+                  <span x-text="lang === 'it' ? &quot;TRATTA SELEZIONATA&quot; : lang === 'pl' ? 'WYBRANA TRASA' : 'SELECTED ROUTE'">WYBRANA TRASA</span>
                 </div>
                 <div style="font-size:13px; font-weight:700;">
-                  <span x-text="(lang === 'it' ? &quot;Varsavia → &quot; : lang === 'pl' ? 'Warszawa → ' : 'Warsaw → ') + activeCity.name[lang]">Warszawa → Rotterdam</span>
+                  <span x-text="(lang === 'it' ? &quot;Varsavia → &quot; : lang === 'pl' ? 'Warszawa → ' : 'Warsaw → ') + activeCity.name[lang]">Warszawa → Berlin</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; margin-top:4px; padding-top:4px; border-top:1px dashed #d5d8d2;">
-                  <span><b style="color:#d90429;" x-text="activeCity.km + ' km'">1 180 km</b> <small style="color:#555b53;" x-text="'(' + activeCity.highway + ')'">(A2 · A1)</small></span>
-                  <span style="color:#172019;" x-text="(lang === 'it' ? &quot;ARRIVO STIMATO: &quot; : lang === 'pl' ? 'Czas: ' : 'ETA: ') + (fleetType === 'bus' ? activeCity.busTime : activeCity.ftlTime).replace('prom', lang === 'it' ? &quot;traghetto&quot; : lang === 'pl' ? 'prom' : 'ferry').replace('2 kier.', lang === 'it' ? &quot;2 autisti&quot; : lang === 'pl' ? '2 kier.' : '2 drivers')">Czas: 12h 30m</span>
+                  <b style="color:#d90429;" x-text="activeCity.km + ' km'">571 km</b>
+                  <span x-text="lang === 'it' ? 'fino al centro città' : lang === 'pl' ? 'do centrum miasta' : 'to the city centre'">do centrum miasta</span>
                 </div>
               </div>
 
               <div style="display:flex; justify-content:space-between; align-items:center; font:600 10px var(--mono); color:#5a5a5a;">
-                <span x-text="lang === 'it' ? &quot;◷ Centrale operativa 24/7 · API 0 EUR&quot; : lang === 'pl' ? '◷ Dyspozytor 24/7 · 0 PLN API' : '◷ 24/7 Dispatcher · 0 EUR API'">◷ Dyspozytor 24/7 · 0 PLN API</span>
-                <a href="https://adremt2.pl/index.html" target="_blank" rel="noopener noreferrer" class="icon-link" style="color:#d90429; text-decoration:underline;"><span x-text="lang === 'it' ? &quot;Mappa completa&quot; : lang === 'pl' ? 'Pełna mapa' : 'Full map'">Pełna mapa</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+                <span><span x-text="lang === 'it' ? 'Distanze indicative' : lang === 'pl' ? 'Przykładowe odległości' : 'Sample distances'">Przykładowe odległości</span><br>
+                  OSRM · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">© OpenStreetMap</a>
+                </span>
+                <a href="https://adremt2.pl/index.html#routes" target="_blank" rel="noopener noreferrer" class="icon-link" style="color:#d90429; text-decoration:underline;"><span x-text="lang === 'it' ? &quot;Mappa completa&quot; : lang === 'pl' ? 'Pełna mapa' : 'Full map'">Pełna mapa</span><svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
               </div>
             </div>
           </div>
 
-          <!-- Artwork 2: CK AD REM Accounting -->
+          <!-- KUBATURA: three sample inventory items -->
           <div x-show="projectId === 'kubatura'" x-cloak class="kubatura-split">
 
             <!-- Lewa scena: Pełnowymiarowy przekrój ciężarówki 24 m³ -->
@@ -499,8 +494,8 @@
 
                 <!-- 3 szybkie presety -->
                 <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
-                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'small' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('small')" x-text="lang === 'it' ? &quot;15 scrivanie&quot; : lang === 'pl' ? 'Biuro 15 os.' : '15 Desks'">Biuro 15 os.</button>
-                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'corp' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('corp')" x-text="lang === 'it' ? &quot;50 scrivanie&quot; : lang === 'pl' ? 'Piętro 50 os.' : '50 Desks'">Piętro 50 os.</button>
+                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'small' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('small')" x-text="lang === 'it' ? &quot;6 postazioni&quot; : lang === 'pl' ? '6 stanowisk' : '6 desks'">6 stanowisk</button>
+                  <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'corp' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('corp')" x-text="lang === 'it' ? &quot;8 postazioni&quot; : lang === 'pl' ? '8 stanowisk' : '8 desks'">8 stanowisk</button>
                   <button type="button" class="hero-chip" style="padding:3px 8px; font-size:9.5px;" :style="kubaturaPreset === 'archive' ? 'background:#ea580c; border-color:#ea580c; color:#fff;' : ''" @click="applyKubaturaPreset('archive')" x-text="lang === 'it' ? &quot;Archivio GDPR&quot; : lang === 'pl' ? 'Archiwum RODO' : 'GDPR Archive'">Archiwum RODO</button>
                 </div>
               </div>
@@ -529,7 +524,7 @@
                 <div>
                   <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
                     <span style="color:#5a606e;" x-text="lang === 'it' ? 'VOLUME:' : lang === 'pl' ? 'KUBATURA:' : 'VOLUME:'">KUBATURA:</span>
-                    <strong style="color:#ea580c;" x-text="kubaturaTotalM3.toFixed(1) + ' m³ (' + kubaturaVolPct + '%)'">19.7 m³ (82%)</strong>
+                    <strong style="color:#ea580c;" x-text="kubaturaTotalM3.toFixed(1) + ' m³ (' + kubaturaVolPct + '%)'">18.5 m³ (77%)</strong>
                   </div>
                   <div style="height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden;">
                     <div :style="`width:${Math.min(100, kubaturaVolPct)}%; height:100%; background:#ea580c; transition:width 200ms ease;`"></div>
@@ -538,8 +533,8 @@
 
                 <div>
                   <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-                    <span style="color:#5a606e;" x-text="lang === 'it' ? &quot;CARICO UTILE (3,5 t):&quot; : lang === 'pl' ? 'MASA (3.5t DMC):' : 'PAYLOAD (3.5t):'">MASA (3.5t DMC):</span>
-                    <strong :style="kubaturaOverload ? 'color:#dc2626;' : 'color:#059669;'" x-text="kubaturaTotalKg.toLocaleString('pl-PL') + ' kg (' + kubaturaKgPct + '%)'">1885 kg (54%)</strong>
+                    <span style="color:#5a606e;" x-text="lang === 'it' ? &quot;CARICO UTILE (3,5 t):&quot; : lang === 'pl' ? 'MASA (3,5 t):' : 'PAYLOAD (3.5t):'">MASA (3,5 t):</span>
+                    <strong :style="kubaturaOverload ? 'color:#dc2626;' : 'color:#059669;'" x-text="kubaturaTotalKg.toLocaleString('pl-PL') + ' kg (' + kubaturaKgPct + '%)'">2085 kg (60%)</strong>
                   </div>
                   <div style="height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden;">
                     <div :style="`width:${Math.min(100, kubaturaKgPct)}%; height:100%; background:${kubaturaOverload ? '#dc2626' : '#059669'}; transition:width 200ms ease;`"></div>
@@ -549,7 +544,7 @@
             </div>
           </div>
 
-          <!-- Artwork 5: 玄 GEMBA - Authentic App UI -->
+          <!-- GEMBA: two sample diagnoses -->
           <div x-show="projectId === 'gemba'" x-cloak style="height:100%; position:relative; background-color:#f9f8f3; background-image:linear-gradient(#ebe8df 1px, transparent 1px), linear-gradient(90deg, #ebe8df 1px, transparent 1px); background-size:44px 44px; color:#161e21; overflow:hidden;">
 
             <div class="gemba-case-grid" style="height:calc(100% - 42px); display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; padding:24px 32px 18px; align-items:center;">
@@ -563,7 +558,7 @@
                 <div style="margin:6px 0;">
                   <div style="font:700 clamp(1.9rem, 3.6vw, 3.1rem)/0.96 var(--display); letter-spacing:-0.05em; color:#161e21;">
                     <span x-text="lang === 'it' ? &quot;Descrivi il problema.&quot; : lang === 'pl' ? 'Opisz problem.' : 'Describe the problem.'">Opisz problem.</span><br/>
-                    <span style="color:#b8432e;" x-text="lang === 'it' ? &quot;Trova il metodo.&quot; : lang === 'pl' ? 'Otrzymaj metodę.' : 'Get the method.'">Otrzymaj metodę.</span>
+                    <span style="color:#b8432e;" x-text="lang === 'it' ? &quot;Trova il metodo.&quot; : lang === 'pl' ? 'Znajdź metodę.' : 'Get the method.'">Znajdź metodę.</span>
                   </div>
                   <p style="margin:10px 0 0; font:400 12px/1.5 var(--sans); color:#5b6568; max-width:410px;"
                     x-text="lang === 'it' ? &quot;Descrivi cosa non funziona nel lavoro quotidiano. GEMBA individua lo spreco, suggerisce lo strumento Lean o Six Sigma più adatto e ti guida nei passaggi successivi.&quot; : lang === 'pl' ? 'Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.' : 'Write down what is going wrong at work. Gemba names the waste behind it, chooses the Lean or Six Sigma tool that fits, and walks you through the steps.'">Zapisz, co szwankuje w pracy. Gemba nazywa stojące za tym marnotrawstwo, dobiera narzędzie Lean lub Six Sigma i prowadzi Cię krok po kroku.</p>
@@ -590,7 +585,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; font:600 9.5px var(--mono); letter-spacing:0.1em; color:#5b6568;">
                   <span x-text="lang === 'it' ? &quot;DESCRIVI IL PROBLEMA / PROVA UN ESEMPIO&quot; : lang === 'pl' ? 'OPISZ PROBLEM / KLIKNIJ OBJAW' : 'DESCRIBE THE PROBLEM / TRY ONE'">OPISZ PROBLEM / KLIKNIJ OBJAW</span>
                   <div style="display:flex; align-items:center; gap:10px;">
-                    <span style="padding:3px 7px; border:1px solid #dfdcd2; color:#161e21;">VOICE INPUT</span>
+                    <span style="padding:3px 7px; border:1px solid #dfdcd2; color:#161e21;" x-text="lang === 'it' ? 'IN LOCALE' : lang === 'pl' ? 'LOKALNIE' : 'LOCAL'">LOKALNIE</span>
                     <span style="color:#b8432e; font-weight:700;">01</span>
                   </div>
                 </div>
@@ -654,8 +649,8 @@
 
         <!-- Main Prose Column -->
         <div class="case-prose"><noscript><section id="case-section-1"><h2>Co właściciel chce wiedzieć przed wizytą?</h2><p>Przed zapisaniem psa opiekun chce wiedzieć, jak wygląda dzień, kiedy pies odpoczywa i jak zostaną uwzględnione jego potrzeby. Dlatego prezentacja usługi prowadzi przez rozkład dnia i strefy opieki, zanim prosi o dane do kontaktu.</p></section>
-<section id="case-section-2"><h2>Plan pobytu dla konkretnego psa</h2><p>Planer uwzględnia m.in. wielkość psa, częstotliwość pobytu i dietę. Zmiana ustawień aktualizuje profil. Właściciel może porównać warianty i zobaczyć, jakie informacje przydadzą się przy pierwszej rozmowie z opiekunami.</p></section>
-<section id="case-section-3"><h2>Profil gotowy do pierwszego spotkania</h2><p>Jednym przyciskiem można przenieść grupę, wagę, dietę i tryb pobytu do formularza adaptacyjnego. W wersji demonstracyjnej właściciel może uzupełnić preferowany dzień i przejść całą ścieżkę przygotowania zgłoszenia.</p></section></noscript>
+<section id="case-section-2"><h2>Dobór grupy i posiłków</h2><p>W planerze wielkość psa, temperament i częstotliwość wizyt pomagają dobrać grupę i sprawdzić stawkę. W sekcji kuchni można ustawić wagę psa i wykluczenia żywieniowe, a następnie zobaczyć przykładowy jadłospis.</p></section>
+<section id="case-section-3"><h2>Profil w formularzu wizyty</h2><p>Jednym kliknięciem opiekun przenosi do formularza grupę, wielkość i wagę psa, tryb pobytu oraz sposób żywienia. Może dopisać preferowany dzień. Formularz symuluje przyjęcie zgłoszenia bez rezerwowania terminu.</p></section></noscript>
           <template x-for="(sec, idx) in currentCase.sections[lang]" :key="sec.heading">
             <section :id="'case-section-' + (idx + 1)">
               <span class="case-section-number" x-text="'0' + (idx + 1)"></span>
@@ -673,7 +668,7 @@
 
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding-top:8px;">
             <a href="../../demos/hauhaus/index.html" :href="web4bizSeo.link(currentCase.url, lang)"
-               :hreflang="currentCase.demoLanguage || (projectId === 'more-dough' ? 'pl' : null)"
+               :hreflang="currentCase.demoLanguage || (projectId === 'more-dough' ? (lang === 'it' ? 'it' : 'pl') : null)"
                :target="currentCase.url.startsWith('http') ? '_blank' : '_self'"
                :rel="currentCase.url.startsWith('http') ? 'noopener noreferrer' : ''"
                class="btn-live tactile">
@@ -716,6 +711,6 @@
     </div>
   </footer>
 
-  <script src="../../assets/case-study.js?v=98c2e6f8ff01"></script>
+  <script src="../../assets/case-study.js?v=aff17a5fe68b"></script>
 </body>
 </html>

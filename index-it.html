@@ -90,13 +90,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js (bez zbędnego GSAP) -->
-  <script src="projects-data.js?v=f4e220f267c2"></script>
+  <script src="projects-data.js?v=02bc3fc18585"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/index.css?v=c095f81d377b">
-  <link rel="stylesheet" href="project-previews.css?v=c2c388f597bc"/>
+  <link rel="stylesheet" href="project-previews.css?v=5cf2c2f738de"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
-  <script src="project-previews.js?v=76c6f80564f2"></script>
+  <script src="project-previews.js?v=28087e41a02f"></script>
   <script src="seo.js?v=c7ddd166410a"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
@@ -283,7 +283,7 @@
     <div class="pv-route-copy">
       <small>Anteprima del percorso</small>
       <strong>Dove?</strong>
-      <p>Scegli una destinazione sulla mappa per vedere il percorso da Varsavia.</p>
+      <p>Scegli una città per vedere la distanza stradale da Varsavia.</p>
       <small class="pv-highlight">Dispatch disponibile 24 ore su 24</small>
     </div></div>
     </div></a>
@@ -300,12 +300,12 @@
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
-                  <dd x-text="project.tool[lang]">Stima della tratta</dd>
+                  <dd x-text="project.tool[lang]">Mappa e distanze stradali</dd>
                 </div>
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h3 x-text="project.cardTitle[lang]">AD REM T2 – Trasporti, logistica e spedizioni</h3>
-              <p x-text="project.cardDesc[lang]">Il cliente sceglie una destinazione, verifica la tratta da Varsavia e la allega alla richiesta di trasporto.</p>
+              <p x-text="project.cardDesc[lang]">Chi organizza una spedizione sceglie una città sulla mappa, verifica la distanza stradale da Varsavia e ritrova la tratta nella richiesta di preventivo.</p>
             </div>
             <div class="project-footer">
               <a class="tactile" href="case-studies/adremt2/it.html" :href="web4bizSeo.link('case-study.html?project=adremt2', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
@@ -353,7 +353,7 @@
                 <circle cx="384" cy="95" r="12" fill="#181a1f" stroke="#ffffff" stroke-width="2.5"/>
                 <circle cx="384" cy="95" r="4.5" fill="#94a3b8"/>
               </svg>
-        <div class="pv-top"><span>Carico · 19.8 m³ (83%)</span><span>Peso · 1,980 kg</span></div>
+        <div class="pv-top"><span>Carico · 18.5 m³ (77%)</span><span>Peso · 2,085 kg</span></div>
       </div></div>
     </div></a>
           <div class="project-body">
@@ -373,8 +373,8 @@
                 </div>
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
-              <h3 x-text="project.cardTitle[lang]">KUBATURA – Traslochi aziendali</h3>
-              <p x-text="project.cardDesc[lang]">Il calcolatore verifica volume e peso dell’inventario, stima i viaggi e prepara una richiesta con l’elenco delle attrezzature.</p>
+              <h3 x-text="project.cardTitle[lang]">KUBATURA – traslochi di uffici e archivi</h3>
+              <p x-text="project.cardDesc[lang]">Dall’elenco degli arredi il calcolatore ricava volume e peso del carico e stima il numero di viaggi, gli addetti necessari e il costo del trasloco.</p>
             </div>
             <div class="project-footer">
               <a class="tactile" href="case-studies/kubatura/it.html" :href="web4bizSeo.link('case-study.html?project=kubatura', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
@@ -394,9 +394,9 @@
       <div class="pv-gemba-stats"><div><b>47</b><small>Metodi</small></div><div><b>70+</b><small>Termini</small></div><div><b>5</b><small>Passi</small></div></div>
     </div>
     <div class="pv-gemba-form">
-      <div class="pv-top"><span>Descrivi il problema</span><span>Detta</span></div>
+      <div class="pv-top"><span>Descrivi il problema</span><span>In locale</span></div>
       <div class="pv-gemba-input"><span>Cosa sta succedendo al lavoro?</span><span>Dove succede? (opzionale)</span></div>
-      <div class="pv-gemba-options"><small>Prova uno.</small><div><span>Si ferma su ogni turno</span><span>Gli ordini ci vogliono settimane per spedire</span><span>Lo stesso difetto continua a tornare</span></div></div>
+      <div class="pv-gemba-options"><small>Prova un esempio</small><div><span>Fermi a ogni turno</span><span>Ordini in attesa per settimane</span><span>Lo stesso difetto continua a tornare</span></div></div>
       <div class="pv-gemba-submit"><span>Usa le tue parole.</span><b>Trova il mio metodo</b></div>
     </div></div>
     </div></a>
@@ -413,12 +413,12 @@
                 </div>
                 <div>
                   <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Strumento</dt>
-                  <dd x-text="project.tool[lang]">Selezione del metodo Lean</dd>
+                  <dd x-text="project.tool[lang]">Scelta del metodo Lean o Six Sigma</dd>
                 </div>
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''"></span>
               <h3 x-text="project.cardTitle[lang]">玄 GEMBA – Strumenti Lean e Six Sigma</h3>
-              <p x-text="project.cardDesc[lang]">Il team descrive il problema con parole proprie, consulta il metodo Lean suggerito e apre un piano di lavoro.</p>
+              <p x-text="project.cardDesc[lang]">Partendo dalla descrizione di un problema, GEMBA suggerisce un metodo Lean o Six Sigma e propone un piano in cinque fasi.</p>
             </div>
             <div class="project-footer">
               <a class="tactile" href="case-studies/gemba/it.html" :href="web4bizSeo.link('case-study.html?project=gemba', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>
@@ -451,7 +451,7 @@
               </dl>
               <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Progetto concettuale</span>
               <h3 x-text="project.cardTitle[lang]">PIEC® – Pane a lievitazione naturale</h3>
-              <p x-text="project.cardDesc[lang]">Sito per un forno artigianale di finzione. Quattro prodotti hanno una scheda dedicata, con un catalogo e risposte alle domande più comuni.</p>
+              <p x-text="project.cardDesc[lang]">Quattro prodotti, ciascuno con una pagina dedicata. Dal catalogo si accede a foto e descrizioni e da ogni scheda alle domande su ingredienti e lievito madre.</p>
             </div>
             <div class="project-footer">
               <a class="tactile" href="case-studies/piec/it.html" :href="web4bizSeo.link('case-study.html?project=piec', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Leggi il caso studio</span> →</a>

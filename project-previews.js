@@ -34,7 +34,7 @@
     <div class="pv-route-copy">
       <small>${t('Podgląd trasy', 'Route preview', "Anteprima del percorso")}</small>
       <strong>${t('Dokąd jedziemy?', 'Where to?', "Dove?")}</strong>
-      <p>${t('Wybierz miasto docelowe na mapie i sprawdź trasę z Warszawy.', 'Choose a destination on the map to see the route from Warsaw.', "Scegli una destinazione sulla mappa per vedere il percorso da Varsavia.")}</p>
+      <p>${t('Wybierz miasto na mapie i sprawdź dystans drogowy z Warszawy.', 'Choose a destination to see the driving distance from Warsaw.', "Scegli una città per vedere la distanza stradale da Varsavia.")}</p>
       <small class="pv-highlight">${t('Dyspozytor 24/7', 'Dispatch available 24/7', "Dispatch disponibile 24 ore su 24")}</small>
     </div>`;
   }
@@ -75,14 +75,14 @@
                 <circle cx="384" cy="95" r="12" fill="#181a1f" stroke="#ffffff" stroke-width="2.5"/>
                 <circle cx="384" cy="95" r="4.5" fill="#94a3b8"/>
               </svg>
-        ${row(t('Ładunek', 'Load', "Carico") + ' · ' + t('19,8 m³ (83%)', '19.8 m³ (83%)', "19.8 m³ (83%)"), t('Masa · 1 980 kg', 'Weight · 1,980 kg', "Peso · 1,980 kg"))}
+        ${row(t('Ładunek', 'Load', "Carico") + ' · ' + t('18,5 m³ (77%)', '18.5 m³ (77%)', "18.5 m³ (77%)"), t('Masa · 2 085 kg', 'Weight · 2,085 kg', "Peso · 2,085 kg"))}
       </div>`;
   }
 
   function gemba(t) {
     const situations = [
-      t('Przestoje na każdej zmianie', 'Stops on every shift', "Si ferma su ogni turno"),
-      t('Zamówienia czekają tygodniami', 'Orders take weeks to ship', "Gli ordini ci vogliono settimane per spedire"),
+      t('Przestoje na każdej zmianie', 'Stops on every shift', "Fermi a ogni turno"),
+      t('Zamówienia czekają tygodniami', 'Orders take weeks to ship', "Ordini in attesa per settimane"),
       t('Ten sam defekt wraca', 'The same defect keeps returning', "Lo stesso difetto continua a tornare")
     ];
     return `<div class="pv-gemba-story">
@@ -92,9 +92,9 @@
       <div class="pv-gemba-stats">${pairs([['47',t('Metod','Methods', "Metodi")],['70+',t('Pojęć','Terms', "Termini")],['5',t('Etapów','Steps', "Passi")]])}</div>
     </div>
     <div class="pv-gemba-form">
-      ${row(t('Opisz problem', 'Describe the problem', "Descrivi il problema"), t('Dyktuj', 'Dictate', "Detta"))}
+      ${row(t('Opisz problem', 'Describe the problem', "Descrivi il problema"), t('Lokalnie', 'Local', 'In locale'))}
       <div class="pv-gemba-input"><span>${t('Co nie działa w pracy?', 'What is going wrong at work?', "Cosa sta succedendo al lavoro?")}</span><span>${t('Gdzie to się dzieje? (opcjonalnie)', 'Where does it happen? (optional)', "Dove succede? (opzionale)")}</span></div>
-      <div class="pv-gemba-options"><small>${t('Wybierz przykład', 'Try one', "Prova uno.")}</small><div>${situations.map(s => `<span>${s}</span>`).join('')}</div></div>
+      <div class="pv-gemba-options"><small>${t('Wybierz przykład', 'Try one', "Prova un esempio")}</small><div>${situations.map(s => `<span>${s}</span>`).join('')}</div></div>
       <div class="pv-gemba-submit"><span>${t('Pisz własnymi słowami.', 'Use your own words.', "Usa le tue parole.")}</span><b>${t('Dobierz metodę', 'Find my method', "Trova il mio metodo")}</b></div>
     </div>`;
   }
@@ -104,11 +104,11 @@
   }
 
   function accounting(t) {
-    return `${row('Ad Rem · ' + t('Centrum księgowe', 'Accounting centre', "Centro di contabilità"), t('Warszawa', 'Warsaw', "Varsavia"))}
-      <div class="pv-ck-copy"><small>B2B &amp; NGO</small>
-      <strong>${t('Księgowość, która pozwala Ci', 'Accounting that lets you', "Contabilità che ti permette di")} <em>${t('spać spokojnie.', 'sleep soundly.', "dormire sonni tranquilli.")}</em></strong>
-      <p>${t('Obsługa przedsiębiorców, spółek, fundacji i stowarzyszeń.', 'Bookkeeping for sole traders, companies, foundations and associations.', "Contabilità per commercianti, aziende, fondazioni e associazioni.")}</p></div>
-      <div class="pv-ck-actions"><b>${t('Umów konsultację', 'Book a consultation', "Prenota una consultazione")}</b><span>${t('Oferta dla NGO', 'For non-profits', "Per no-profit")}</span></div>`;
+    // The practice publishes Polish and English versions of its site.
+    const lang = t('pl', 'en', 'pl');
+    const src = assetRoot + 'assets/ckadrem-' + lang;
+    return `<img class="pv-ck-wide" src="${src}.webp" width="${lang === 'pl' ? 1340 : 1280}" height="${lang === 'pl' ? 724 : 692}" alt="" loading="lazy" decoding="async">
+      <img class="pv-ck-compact" src="${src}-compact.webp" width="1024" height="894" alt="" loading="lazy" decoding="async">`;
   }
 
   function superagents(t) {
@@ -124,7 +124,7 @@
     return `${row('Hauhaus', t('Warszawa', 'Warsaw', "Varsavia"))}
       <div class="pv-hau-copy"><small>${t('Psiedszkole z ogrodem', 'Dog daycare with a garden', "Centro diurno per cani con giardino")}</small>
         <strong>${t('Spokojna głowa.', 'Peace of mind.', "Più serenità.")}<br><em>${t('Szczęśliwy pies.', 'Happy dog.', "Un cane più felice.")}</em></strong></div>
-      ${row(t('Ogród · 800 m²', 'Garden · 800 m²', "Giardino · 800 m2"), t('Podgląd na żywo', 'Live camera', "In diretta"))}`;
+      ${row(t('Ogród · 800 m²', 'Garden · 800 m²', "Giardino · 800 m2"), t('Podgląd stref', 'Daycare spaces', 'Aree del centro'))}`;
   }
 
   function moreDough(t) {

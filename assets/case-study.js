@@ -2,6 +2,7 @@ function caseStudyApp() {
       const shared = window.WEB4BIZ_DATA || {};
       const sharedProjects = shared.projects;
 
+      const images = JSON.parse(document.documentElement.dataset.caseImages || '{}');
       const casesMap = {};
       const projectOrder = [];
       sharedProjects.forEach((p) => {
@@ -21,18 +22,18 @@ function caseStudyApp() {
         projectOrder: projectOrder,
         cases: casesMap,
 
-        // 8 Interaktywnych Hubów Europejskich dla mapy AD REM T2
-        selectedCityIdx: 0,
-        fleetType: 'bus',
+        // Snapshot of eight example road distances from the AD REM T2 map.
+        // The live site calculates the current city-centre distances with OSRM.
+        selectedCityIdx: 1,
         heroCities: [
-          { id: 'rtm', x: 295, y: 235, km: '1 180', busTime: '12h 30m', ftlTime: '16h 00m', highway: 'A2 · A1',     country: 'NL · HOLANDIA', name: { pl: 'Rotterdam', en: 'Rotterdam', it: 'Rotterdam' } },
-          { id: 'ber', x: 418, y: 222, km: '570',   busTime: '6h 15m',  ftlTime: '8h 00m',  highway: 'A2 · A12',    country: 'DE · NIEMCY',   name: { pl: 'Berlin',    en: 'Berlin', it: "Berlino" } },
-          { id: 'mil', x: 375, y: 365, km: '1 340', busTime: '14h 00m', ftlTime: '18h 30m', highway: 'A1 · A2 · A4',country: 'IT · WŁOCHY',   name: { pl: 'Mediolan',  en: 'Milan', it: "Milano" } },
-          { id: 'par', x: 245, y: 285, km: '1 590', busTime: '16h 30m', ftlTime: '21h 00m', highway: 'A2 · A4',     country: 'FR · FRANCJA',  name: { pl: 'Paryż',     en: 'Paris', it: "Parigi" } },
-          { id: 'vie', x: 468, y: 318, km: '670',   busTime: '7h 15m',  ftlTime: '9h 30m',  highway: 'S8 · A1 · D1',country: 'AT · AUSTRIA',  name: { pl: 'Wiedeń',    en: 'Vienna', it: 'Vienna' } },
-          { id: 'prg', x: 438, y: 270, km: '680',   busTime: '7h 30m',  ftlTime: '9h 45m',  highway: 'S8 · D11',    country: 'CZ · CZECHY',   name: { pl: 'Praga',     en: 'Prague', it: "Praga" } },
-          { id: 'sto', x: 485, y: 120, km: '1 290', busTime: '15h (prom)', ftlTime: '18h (prom)', highway: 'S7 · E4', country: 'SE · SZWECJA',  name: { pl: 'Sztokholm', en: 'Stockholm', it: "Stoccolma" } },
-          { id: 'mad', x: 155, y: 395, km: '2 860', busTime: '28h (2 kier.)', ftlTime: '42h 00m', highway: 'A2 · A10 · AP-1', country: 'ES · HISZPANIA', name: { pl: 'Madryt', en: 'Madrid', it: 'Madrid' } }
+          { id: 'ams', x: 295, y: 235, km: 1197, country: 'NL', name: { pl: 'Amsterdam', en: 'Amsterdam', it: 'Amsterdam' } },
+          { id: 'ber', x: 418, y: 222, km: 571, country: 'DE', name: { pl: 'Berlin', en: 'Berlin', it: 'Berlino' } },
+          { id: 'mil', x: 375, y: 365, km: 1497, country: 'IT', name: { pl: 'Mediolan', en: 'Milan', it: 'Milano' } },
+          { id: 'par', x: 245, y: 285, km: 1590, country: 'FR', name: { pl: 'Paryż', en: 'Paris', it: 'Parigi' } },
+          { id: 'vie', x: 468, y: 318, km: 663, country: 'AT', name: { pl: 'Wiedeń', en: 'Vienna', it: 'Vienna' } },
+          { id: 'prg', x: 438, y: 270, km: 741, country: 'CZ', name: { pl: 'Praga', en: 'Prague', it: 'Praga' } },
+          { id: 'sto', x: 485, y: 120, km: 1939, country: 'SE', name: { pl: 'Sztokholm', en: 'Stockholm', it: 'Stoccolma' } },
+          { id: 'mad', x: 155, y: 395, km: 2859, country: 'ES', name: { pl: 'Madryt', en: 'Madrid', it: 'Madrid' } },
         ],
 
         // Interaktywne demo diagnostyki dla 玄 GEMBA
@@ -52,20 +53,20 @@ function caseStudyApp() {
             id: 'defect',
             symptom: {
               pl: '„Ten sam defekt wraca na kontroli końcowej”',
-              en: '“The same defect keeps coming back at inspection”',
+              en: '“The same defect keeps coming back at final inspection”',
               it: "“Lo stesso difetto continua a tornare all’ispezione”"
             },
             waste: { pl: 'Strata: Defekty (Muda)', en: 'Waste: Defects (Muda)', it: "Spreco: difetti (muda)" },
-            method: {pl:'5 × dlaczego + poka-yoke', en:'5 Whys + poka-yoke', it: "5 Perché + poka-yoke"}
+            method: { pl: 'Poka-yoke', en: 'Poka-yoke', it: 'Poka-yoke' }
           }
         ],
 
         // Interaktywny symulator ładunku KUBATURA B2B
         kubaturaPreset: 'corp',
         kubaturaItems: [
-          { id: 'desk', name: { pl: 'Stanowisko IT (Biurko + 2 Monitory)', en: 'IT Workstation (Desk + Dual Monitors)', it: "Postazione informatica (scrivania e due monitor)" }, m3: 1.4, kg: 65, qty: 8 },
+          { id: 'desk', name: { pl: 'Stanowisko z fotelem i 2 monitorami', en: 'Desk, chair and two monitors', it: "Scrivania, sedia e due monitor" }, m3: 1.4, kg: 65, qty: 8 },
           { id: 'cab',  name: { pl: 'Szafa aktowa RODO (pełna)', en: 'Loaded GDPR Filing Cabinet', it: "Armadio pieno per documenti riservati (GDPR)" }, m3: 1.1, kg: 145, qty: 5 },
-          { id: 'safe', name: { pl: 'Szafa RACK / Sejf ognioodporny', en: 'Server RACK / Fireproof Safe', it: "Armadio rack / Cassaforte ignifuga" }, m3: 1.5, kg: 320, qty: 2 }
+          { id: 'safe', name: { pl: 'Sejf ognioodporny', en: 'Fireproof safe', it: "Cassaforte ignifuga" }, m3: 0.9, kg: 420, qty: 2 }
         ],
 
         get projectsCount() {
@@ -118,21 +119,21 @@ function caseStudyApp() {
           const level = this.kubaturaActiveSlots === targetIdx ? targetIdx - 1 : targetIdx;
           const exactLoad = [
             [0, 0, 0], // 0 slots
-            [0, 0, 1], // 1 slot
-            [0, 3, 0], // 2 slots
-            [0, 3, 1], // 3 slots
+            [1, 0, 0], // 1 slot
+            [1, 0, 1], // 2 slots
+            [2, 1, 1], // 3 slots
             [3, 2, 0], // 4 slots
-            [1, 6, 0], // 5 slots
-            [0, 6, 2], // 6 slots
-            [3, 5, 1], // 7 slots
-            [1, 9, 1], // 8 slots
-            [4, 8, 0], // 9 slots
-            [3, 8, 2], // 10 slots
-            [2, 8, 4], // 11 slots
-            [5, 7, 3], // 12 slots
-            [8, 6, 2], // 13 slots
-            [7, 6, 4], // 14 slots
-            [9, 9, 1]  // 15 slots
+            [5, 0, 1], // 5 slots
+            [4, 2, 2], // 6 slots
+            [5, 3, 1], // 7 slots
+            [6, 4, 0], // 8 slots
+            [5, 5, 2], // 9 slots
+            [7, 4, 2], // 10 slots
+            [8, 5, 1], // 11 slots
+            [7, 6, 3], // 12 slots
+            [9, 5, 3], // 13 slots
+            [10, 6, 2], // 14 slots
+            [9, 7, 4], // 15 slots
           ][Math.max(0, Math.min(15, level))];
           this.kubaturaItems[0].qty = exactLoad[0];
           this.kubaturaItems[1].qty = exactLoad[1];
@@ -155,6 +156,11 @@ function caseStudyApp() {
 
         updateDocumentTitle() {
           web4bizSeo.apply('case-study', this.lang, this.currentCase);
+          const image = images[this.projectId] || images.default;
+          if (!image) return;
+          document.querySelector('meta[property="og:image"]').content = image.url;
+          document.querySelector('meta[property="og:image:alt"]').content = image.alt;
+          document.querySelector('meta[name="twitter:image"]').content = image.url;
         },
 
         selectProject(id, pushHistory = true) {
