@@ -103,6 +103,21 @@
     return `<img class="pv-piec-image" src="${assetRoot}assets/piec-homepage.webp" alt="" width="1440" height="814" loading="lazy" decoding="async">`;
   }
 
+  function accountingCard(t) {
+    return `<div class="ck-bar">
+      <img src="${assetRoot}assets/ckadrem-logo.png" alt="" width="664" height="298" loading="lazy">
+      <span>${t('O firmie','About','Chi siamo')}</span><span>${t('Usługi','Services','Servizi')}</span><span>${t('Cennik','Pricing','Tariffe')}</span>
+      <b>${t('Umów konsultację','Book a consultation','Prenota una consulenza')}</b>
+    </div>
+    <div class="ck-main">
+      <div class="ck-title">
+        <span>${t('Od 2004 r.', 'Since 2004', 'Dal 2004')}</span>
+        <strong>${t('Księgowość,<br>która pozwala Ci<br><em>spać spokojnie.</em>', 'Accounting that<br>lets you <em>sleep<br>peacefully.</em>', 'Contabilità per<br><em>dormire sonni<br>tranquilli.</em>')}</strong>
+      </div>
+      <div class="ck-film"><img src="${assetRoot}assets/ckadrem-film.jpg" alt="" width="1280" height="720" loading="lazy"><i></i></div>
+    </div>`;
+  }
+
   function accounting(t) {
     // The practice publishes Polish and English versions of its site.
     const lang = t('pl', 'en', 'pl');
@@ -154,8 +169,8 @@
     ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough]
   ]);
 
-  window.projectPreview = function projectPreview(id, language = 'pl') {
-    const draw = render.get(id);
+  window.projectPreview = function projectPreview(id, language = 'pl', variant) {
+    const draw = id === 'ckadrem' && variant === 'card' ? accountingCard : render.get(id);
     if (!draw) return '';
     const lang = ['pl', 'en', 'it'].includes(language) ? language : 'pl';
     const translate = (pl, en, it) => lang === 'it' ? it ?? en : lang === 'en' ? en : pl;

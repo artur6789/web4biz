@@ -145,3 +145,28 @@
 .pv-dough-piece:nth-child(3) { left: 70.9%; top: 29.5%; transform: translate(-50%, -50%) scaleX(-1); }
 .pv-dough-piece:nth-child(4) { left: 28.8%; top: 71.1%; }
 .pv-dough-piece:nth-child(5) { left: 70.9%; top: 71.1%; transform: translate(-50%, -50%) scaleX(-1); }
+
+/* The archive uses a responsive detail of the homepage. Case studies retain the full screenshot. */
+.pv-ckadrem .ck-bar, .pv-ckadrem .ck-main {
+  display:flex; align-items:center; background:white; color:#111431;
+  font-family:'DM Sans',Arial,sans-serif;
+}
+.ck-bar { white-space:nowrap; flex:0 0 27%; padding:0 5cqw; gap:3cqw; position:relative; font-size:min(1.95cqw,4.4cqh); font-weight:600; }
+.ck-bar::after { content:''; position:absolute; inset:auto 0 0; height:max(1px,.33cqw); background:linear-gradient(90deg,#282577 66%,#ed1522 66%); }
+.pv-ckadrem .ck-bar img { width:min(21cqw,47cqh); height:auto; margin-right:auto; }
+.ck-bar b { font-size:.96em; color:white; background:#cf1019; border-radius:4em; padding:.78em 1.28em; white-space:nowrap; }
+.pv-ckadrem .ck-main { flex:1; min-height:0; justify-content:space-between; padding:0 5cqw; background:linear-gradient(120deg,#fff,#f8f9ff 60%,#fff5f5); }
+.ck-title { font-size:min(5.35cqw,10.6cqh); }
+.ck-title span { display:block; font-size:.36em; font-weight:700; color:#282577; text-transform:uppercase; letter-spacing:.11em; margin-bottom:.95em; }
+.ck-title span::before { content:''; display:inline-block; width:.6em; height:.6em; margin-right:.6em; border-radius:50%; background:#ed1522; vertical-align:.1em; }
+.pv-ckadrem .ck-title strong { font:750 1em/1.09 'DM Sans',Arial,sans-serif; letter-spacing:-.055em; }
+.ck-title em { color:#df101a; font-style:normal; }
+.ck-film { position:relative; width:45%; height:min(50cqh,29cqw); overflow:hidden; border-radius:1.55cqw; box-shadow:0 1.2cqw 3cqw #11143128; background:#211e49; }
+.pv-ckadrem .ck-film img { object-fit:cover; object-position:center; display:block; opacity:.87; }
+.ck-film i { position:absolute; inset:0; margin:auto; width:8cqw; height:8cqw; border-radius:50%; background:#dc101aec; display:grid; place-items:center; }
+.ck-film i::before { content:''; border:1.5cqw solid transparent; border-right:0; border-left:2.4cqw solid white; margin-left:.55cqw; }
+@container (max-aspect-ratio: 1.42) {
+  .ck-bar {font-size:2.1cqw;gap:2.1cqw}
+  .pv-ckadrem .ck-bar img {width:25cqw}
+  .ck-film {height:43cqh}
+}
