@@ -3,207 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e1514">
-  <title>Dalej, razem — projekt koncepcyjny Web4biz</title>
+  <meta name="theme-color" content="#2a1715">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Projekt Web4biz łączący opowieść 3D sterowaną przewijaniem z interaktywnym kalendarzem grupy wsparcia.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Dalej, razem — projekt koncepcyjny Web4biz">
-  <meta property="og:description" content="Przewiń scenę 3D i sprawdź demonstracyjny kalendarz spotkań.">
-  <meta property="og:image" content="https://artur6789.github.io/web4biz/demos/dalej-razem/assets/podglad.webp?v=a41353fa874e">
-  <link rel="icon" href="../../favicon.ico">
-  <link rel="preload" href="assets/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/instrument-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/instrument-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Dalej, razem — grupa wsparcia po psychoterapii</title>
+  <meta name="description" content="Jak wygląda pierwsze spotkanie grupy wsparcia po psychoterapii? Poznaj zasady, sprawdź terminy i wybierz ćwiczenie dla siebie.">
+  <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/dalej-razem-preview.webp?v=6d5f9da9de94">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css?v=bdf7e69fd257">
-  <script src="calendar.js" defer></script>
-  <script src="events.js" defer></script>
-  <script src="site.js?v=2af9e8436aa5" defer></script>
-  <script src="pismo.js?v=58ae9e2a5ca0" defer></script>
-  <script src="story.js?v=a763ef21d21d" defer></script>
+  <link rel="stylesheet" href="style.css?v=lite1">
+  <script defer src="calendar.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="site.js?v=lite1"></script>
 </head>
-<body>
+<body id="poczatek">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 64 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <path d="M17 29a15 15 0 0 1 30 0M3 30c8-4 16-3 29 1s21 5 29 1M9 37c7-3 14-2 23 1s16 4 22 2M21 43l10 2"/>
+        <path d="M32 2v7M21 5l2.5 6M12 12l5 4M6 21l6 1M43 5l-2.5 6M52 12l-5 4M58 21l-6 1"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h.2M12 14h.2M16 14h.2M8 17.5h.2M12 17.5h.2"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
   <a class="skip" href="#tresc">Przejdź do treści</a>
-  <div class="story-progress" aria-hidden="true"></div>
-  <header>
-    <div class="wrap nav">
-      <div class="nav-island brand-cluster">
-        <a class="brand" href="#" aria-label="Dalej, razem — strona główna"><span class="brand-mark" aria-hidden="true"></span>Dalej, razem</a>
-        <span class="chapter-badge" aria-hidden="true"><span class="chapter-badge-num">01</span><span class="chapter-badge-total">/ 07</span></span>
-      </div>
-      <nav class="nav-capsule" aria-label="Menu główne">
-        <span class="nav-slider" aria-hidden="true"></span>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="logo" href="#poczatek"><svg aria-hidden="true"><use href="#sun"/></svg><span>Dalej, <i>razem</i></span></a>
+      <nav id="menu" aria-label="Nawigacja główna">
         <a href="#pierwsze-spotkanie">O grupie</a>
-        <a href="#spotkania">Kalendarz</a>
-        <a href="#psychoedukacja">Psychoedukacja</a>
+        <a href="#psychoedukacja">Warsztaty</a>
+        <a href="#cwiczenia">Ćwiczenia</a>
         <a href="#wyjazdy">Wyjazdy</a>
       </nav>
-      <button type="button" class="nav-island motion-switch" aria-pressed="true" aria-label="Ruch na stronie">
-        <span class="motion-dot" aria-hidden="true"></span>Ruch <span class="motion-state" aria-hidden="true">wł.</span>
-      </button>
+      <a class="schedule" href="#spotkania" data-jump="all"><svg class="icon" aria-hidden="true"><use href="#cal"/></svg>Kalendarz</a>
+      <button id="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
     </div>
   </header>
-  <div class="journey">
-    <div class="story-stage" aria-hidden="true">
-      <div class="backdrop"></div>
-      <div class="stage-glow"></div>
-      <div class="trail-view"></div>
-      <div class="story-object">
-        <canvas id="chair-model"></canvas>
+  <main id="tresc">
+    <section class="intro" aria-labelledby="nazwa">
+      <img class="room" src="assets/pokoj.webp" width="1536" height="1024" fetchpriority="high" alt="Drewniane krzesła ustawione w kręgu w nasłonecznionym pokoju.">
+      <div class="wrap">
+        <p class="label">Grupa wsparcia po psychoterapii</p>
+        <h1 id="nazwa">Dalej, <em>razem.</em></h1>
+        <p class="intro-text">Rozmawiamy o tym, co zmienia się po terapii. Na pierwszym spotkaniu możesz po prostu posłuchać.</p>
+        <a class="pill" href="#pierwsze-spotkanie">Jak wygląda spotkanie?<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="scene-shade"></div>
-      <div class="stage-frame"></div>
-    </div>
-    <nav class="story-rail" aria-label="Rozdziały opowieści">
-      <a href="#tresc" data-rail="opening" aria-label="01 Otwarcie"><span class="rail-label">01 Otwarcie</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#pierwsze-spotkanie" data-rail="listen" aria-label="02 Obecność"><span class="rail-label">02 Obecność</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#krag" data-rail="circle" aria-label="03 W kręgu"><span class="rail-label">03 W kręgu</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#zasady" data-rail="meeting" aria-label="04 Zasady"><span class="rail-label">04 Zasady</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#spotkania" data-rail="calendar" aria-label="05 Kalendarz"><span class="rail-label">05 Kalendarz</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#psychoedukacja" data-rail="workshop" aria-label="06 Psychoedukacja"><span class="rail-label">06 Psychoedukacja</span><span class="rail-tick" aria-hidden="true"></span></a>
-      <a href="#wyjazdy" data-rail="trip" aria-label="07 Wyjazdy"><span class="rail-label">07 Wyjazdy</span><span class="rail-tick" aria-hidden="true"></span></a>
-    </nav>
-    <main id="tresc">
-      <div class="story">
-        <section class="story-chapter opening" data-chapter="01" aria-labelledby="main-title">
-          <div class="still" aria-hidden="true"><img src="assets/sceny/hero.webp" width="1360" height="850" alt="" fetchpriority="high"></div>
-          <div class="wrap story-copy">
-            <p class="chapter-index" aria-hidden="true"><span>01 / 07</span><span class="chapter-rule"></span><span>Otwarcie</span></p>
-            <p class="kicker">Grupa wsparcia po psychoterapii</p>
-            <h1 id="main-title"><span class="line-mask"><span class="line-inner">Dalej,</span></span><span class="line-mask"><span class="line-inner"><em>razem.</em></span></span></h1>
-            <p class="story-lede">Spotykamy się, żeby porozmawiać o tym, co z terapii zabieramy w codzienne życie.</p>
-            <a class="story-link" href="#pierwsze-spotkanie"><span class="link-text">Jak wygląda spotkanie</span><span class="link-arrow" aria-hidden="true">↓</span></a>
-          </div>
-        </section>
-        <section class="story-chapter" id="pierwsze-spotkanie" data-chapter="02" aria-labelledby="first-title">
-          <div class="still" aria-hidden="true"><img src="assets/sceny/listen.webp" width="1360" height="850" alt="" loading="lazy" decoding="async"></div>
-          <div class="wrap story-copy">
-            <p class="chapter-index" aria-hidden="true"><span>02 / 07</span><span class="chapter-rule"></span><span>Pierwszy raz</span></p>
-            <h2 id="first-title"><span class="line-mask"><span class="line-inner">Możesz po prostu</span></span><span class="line-mask"><span class="line-inner"><em>posłuchać.</em></span></span></h2>
-            <p class="story-lede">Na pierwszym spotkaniu samodzielnie decydujesz, ile chcesz powiedzieć o sobie. Możesz zostać przy słuchaniu.</p>
-            <a class="story-link" href="#zasady"><span class="link-text">Dla kogo jest grupa</span><span class="link-arrow" aria-hidden="true">↓</span></a>
-          </div>
-        </section>
-        <section class="story-chapter closing" id="krag" data-chapter="03" aria-labelledby="circle-title">
-          <div class="still" aria-hidden="true"><img src="assets/sceny/room.webp" width="1360" height="850" alt="" loading="lazy" decoding="async"></div>
-          <div class="wrap story-copy">
-            <p class="chapter-index" aria-hidden="true"><span>03 / 07</span><span class="chapter-rule"></span><span>Wspólna przestrzeń</span></p>
-            <h2 id="circle-title"><span class="line-mask"><span class="line-inner">Miejsce</span></span><span class="line-mask"><span class="line-inner"><em>w kręgu.</em></span></span></h2>
-            <p class="story-lede">Rozmowy w grupie, warsztaty i wspólne wyjazdy.</p>
-            <a class="story-link story-primary" href="#zasady"><span class="link-text">Zanim dołączysz</span><span class="link-arrow" aria-hidden="true">↓</span></a>
-          </div>
-        </section>
-      </div>
-
-      <div class="journey-content">
-        <section class="first editorial-scene" data-scene="meeting" data-chapter="04" id="zasady" aria-labelledby="about-title">
-          <div class="wrap section">
-            <img class="room-detail" src="assets/sceny/stay.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
-            <div class="reading">
-              <p class="chapter-index" aria-hidden="true"><span>04 / 07</span><span class="chapter-rule"></span><span>Bezpieczeństwo</span></p>
-              <h2 id="about-title"><span class="line-mask"><span class="line-inner">Zanim</span></span><span class="line-mask"><span class="line-inner"><em>dołączysz</em></span></span></h2>
-              <details>
-                <summary><span class="summary-num" aria-hidden="true">01</span><span class="summary-title">Dla kogo jest grupa?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Dla osób po zakończonej psychoterapii, które chcą porozmawiać o codzienności i o tym, co zostało z terapii.</p></div>
-              </details>
-              <details>
-                <summary><span class="summary-num" aria-hidden="true">02</span><span class="summary-title">Co zostaje w grupie?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Umawiamy się, że nie przekazujemy dalej cudzych historii. Każdy sam decyduje, ile chce powiedzieć o sobie.</p></div>
-              </details>
-              <a class="text-link" href="#spotkania"><span class="link-text">Zobacz najbliższe spotkania</span><span class="link-arrow" aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-        </section>
-
-        <section class="agenda" data-scene="calendar" data-chapter="05" id="spotkania" aria-labelledby="agenda-title">
-          <div class="wrap content-grid">
-            <div class="agenda-intro">
-              <p class="chapter-index" aria-hidden="true"><span>05 / 07</span><span class="chapter-rule"></span><span>Harmonogram</span></p>
-              <h2 id="agenda-title"><span class="line-mask"><span class="line-inner">Kiedy się</span></span><span class="line-mask"><span class="line-inner"><em>spotykamy?</em></span></span></h2>
-              <p class="section-copy" id="calendar-note">Przegląd nadchodzących spotkań, warsztatów i wspólnych wyjazdów.</p>
-            </div>
-            <div class="calendar" data-spotlight>
-              <div class="filters" role="group" aria-label="Rodzaj wydarzenia">
-                <span class="filter-slider" aria-hidden="true"></span>
-                <button type="button" data-category="all" aria-pressed="true"><span class="filter-label">Wszystkie</span><span class="filter-count" aria-hidden="true"></span></button>
-                <button type="button" data-category="meeting" aria-pressed="false"><span class="filter-label">Spotkania</span><span class="filter-count" aria-hidden="true"></span></button>
-                <button type="button" data-category="workshop" aria-pressed="false"><span class="filter-label">Warsztaty</span><span class="filter-count" aria-hidden="true"></span></button>
-                <button type="button" data-category="trip" aria-pressed="false"><span class="filter-label">Wyjazdy</span><span class="filter-count" aria-hidden="true"></span></button>
-              </div>
-              <div class="month-nav">
-                <button type="button" id="prev-month" aria-label="Poprzedni miesiąc">←</button>
-                <h3 id="month-label"></h3>
-                <button type="button" id="next-month" aria-label="Następny miesiąc">→</button>
-              </div>
-              <p id="calendar-status" class="sr-only" role="status"></p>
-              <p id="calendar-empty" class="calendar-empty" hidden></p>
-              <ul id="event-list" class="events" aria-labelledby="month-label"></ul>
-              <noscript><p>Włącz JavaScript, aby przeglądać kalendarz.</p></noscript>
-            </div>
-          </div>
-        </section>
-
-        <section class="activities editorial-scene" data-scene="workshop" data-chapter="06" id="psychoedukacja" aria-labelledby="workshop-title">
-          <div class="notebook" aria-hidden="true">
-            <div class="sheet">
-              <img src="assets/warsztat.webp" width="1344" height="756" alt="" loading="lazy">
-              <svg viewBox="0 0 1344 756" fill="none" stroke="#38231d" stroke-linecap="round" stroke-linejoin="round">
-                <g class="question" transform="matrix(.19 -.048 .10 .245 594 424)"></g>
-                <g class="answer" transform="matrix(.195 -.04 .124 .24 794 385)"></g>
-              </svg>
-            </div>
-          </div>
-          <div class="wrap section">
-            <div class="reading">
-              <p class="chapter-index" aria-hidden="true"><span>06 / 07</span><span class="chapter-rule"></span><span>Praktyka i refleksja</span></p>
-              <h2 id="workshop-title"><span class="line-mask"><span class="line-inner"><em>Psychoedukacja</em></span></span></h2>
-              <p>Warsztaty i materiały między spotkaniami. Pracujemy nad jednym tematem — na przykład jak nazwać własną granicę albo poprosić o wsparcie.</p>
-              <details data-study-index="0">
-                <summary><span class="summary-num" aria-hidden="true">01</span><span class="summary-title">Co mi pomaga po zakończeniu terapii?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Wróć do jednej konkretnej sytuacji z ostatniego tygodnia. Co zrobiłeś lub zrobiłaś inaczej niż dawniej? Co ci w tym pomogło? Zapisz jedno zdanie, do którego możesz wrócić w podobnej chwili.</p></div>
-              </details>
-              <details data-study-index="1">
-                <summary><span class="summary-num" aria-hidden="true">02</span><span class="summary-title">Jak mówić o granicach?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Wybierz jedną codzienną sytuację i nazwij, na co masz przestrzeń. Możesz zacząć od prostego zdania „Dziś mogę rozmawiać przez kwadrans”. Zobacz, jak się czujesz, gdy mówisz to na głos.</p></div>
-              </details>
-              <details data-study-index="2">
-                <summary><span class="summary-num" aria-hidden="true">03</span><span class="summary-title">Jak poprosić o wsparcie?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-                <div class="details-body"><p>Zastanów się, jakiej pomocy teraz potrzebujesz. Czasem wystarczy wysłuchanie. Możesz powiedzieć „Czy masz dziś dziesięć minut, żeby mnie posłuchać?”. Konkretna prośba ułatwia drugiej osobie odpowiedź.</p></div>
-              </details>
-              <div class="study-actions">
-                <button class="study-replay" type="button" data-study-replay>Odtwórz pismo w notesie <span aria-hidden="true">↻</span></button>
-              </div>
-              <a class="text-link" href="#spotkania" data-jump="workshop"><span class="link-text">Zobacz terminy warsztatów</span><span class="link-arrow" aria-hidden="true">↑</span></a>
-            </div>
-          </div>
-        </section>
-
-        <section class="trips editorial-scene" data-scene="trip" data-chapter="07" id="wyjazdy" aria-labelledby="trip-title">
-          <div class="still" aria-hidden="true"><img src="assets/sceny/las.webp" width="1120" height="630" alt="" loading="lazy" decoding="async"></div>
-          <div class="wrap section">
-            <div class="reading">
-              <p class="chapter-index" aria-hidden="true"><span>07 / 07</span><span class="chapter-rule"></span><span>Poza salą</span></p>
-              <h2 id="trip-title"><span class="line-mask"><span class="line-inner"><em>Wyjazdy</em></span></span></h2>
-              <p>Wspólne zajęcia i spacery poza salą spotkań. Informacje o miejscu i planie są przy terminie wyjazdu.</p>
-              <a class="text-link" href="#spotkania" data-jump="trip"><span class="link-text">Zobacz terminy wyjazdów</span><span class="link-arrow" aria-hidden="true">↑</span></a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-    <footer class="journey-footer" data-scene="footer">
-      <div class="wrap footer">
-        <div class="footer-brand-row">
-          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Dalej, razem</a>
-          <span class="footer-kicker">Po psychoterapii · Spotkania, warsztaty i wyjazdy</span>
+    </section>
+    <div class="upnext" hidden id="next">
+      <div class="wrap next-row">
+        <div class="next-title">
+          <svg class="icon" aria-hidden="true"><use href="#cal"/></svg>
+          <div><h2>Najbliższe spotkanie</h2><p data-example>Termin przykładowy</p></div>
         </div>
-        <a class="footer-return" href="#tresc"><span class="brand-mark" aria-hidden="true"></span><span>Wróć na początek kręgu</span><span class="link-arrow" aria-hidden="true">↑</span></a>
-        <p class="footer-credit">Projekt koncepcyjny <a href="https://web4biz.pl/">Web4biz</a></p>
+        <div class="datetime"><time id="near-date"></time><span id="near-hour"></span></div>
+        <a class="link" href="#spotkania" data-jump="all">Wszystkie terminy<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-    </footer>
-  </div>
-  <div class="cursor-aura" aria-hidden="true"></div>
-
+    </div>
+    <section class="wrap split group" id="pierwsze-spotkanie" aria-labelledby="group-title">
+      <div id="krag">
+        <p class="label">O grupie</p>
+        <h2 id="group-title">Pierwszy raz <em>w kręgu.</em></h2>
+        <p>Po ostatniej sesji mogą zostać pytania. W grupie rozmawiamy o tym, co już sprawdza się w codziennym życiu, a co nadal bywa trudne.</p>
+      </div>
+      <div class="faqs" id="zasady">
+        <details open>
+          <summary>Jak wygląda spotkanie?</summary>
+          <p>Siadamy w kręgu. Możesz opowiedzieć o jednej sytuacji z ostatnich dni albo posłuchać innych. Ty decydujesz, kiedy zabrać głos i ile powiedzieć o sobie.</p>
+        </details>
+        <details>
+          <summary>Dla kogo jest grupa?</summary>
+          <p>Dla osób po zakończonej psychoterapii, które chcą dzielić się doświadczeniami z innymi. Spotkania służą wzajemnemu wsparciu i nie zastępują terapii.</p>
+        </details>
+        <details>
+          <summary>Co zostaje w grupie?</summary>
+          <p>Umawiamy się, że nie przekazujemy dalej cudzych historii ani informacji o tym, kto przyszedł na spotkanie.</p>
+        </details>
+      </div>
+    </section>
+    <section class="agenda" id="spotkania" aria-labelledby="agenda-title">
+      <div class="wrap">
+        <div class="heading">
+          <div>
+            <p class="label">Kalendarz</p>
+            <h2 id="agenda-title">Kiedy się <em>spotykamy?</em></h2>
+          </div>
+          <div class="month-nav" hidden>
+            <button type="button" id="prev" aria-label="Poprzedni miesiąc"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <h3 id="month"></h3>
+            <button type="button" id="following" aria-label="Następny miesiąc"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <noscript>Włącz JavaScript, aby sprawdzić terminy w kalendarzu.</noscript>
+        <div id="calendar" hidden>
+          <div class="filters" role="group" aria-label="Rodzaj wydarzenia">
+            <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+            <button type="button" data-filter="meeting" aria-pressed="false">Spotkania</button>
+            <button type="button" data-filter="workshop" aria-pressed="false">Warsztaty</button>
+            <button type="button" data-filter="trip" aria-pressed="false">Wyjazdy</button>
+          </div>
+          <p role="status" id="status" class="sr"></p>
+          <ul id="events" aria-labelledby="month"></ul>
+          <div id="empty" hidden><p>W tym miesiącu nie ma już takich wydarzeń.</p><button class="link" type="button" hidden id="find">Pokaż najbliższy termin →</button></div>
+          <p class="info"><span data-example>Terminy są przykładowe. </span>Podajemy czas polski. Otwórz pobrany plik .ics, żeby dodać termin do kalendarza. Zapisanie daty nie rezerwuje miejsca w grupie.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap practice" id="psychoedukacja" aria-labelledby="practice-title">
+      <div class="paper"><img src="assets/warsztat.webp" width="1344" height="756" alt="Otwarty notes i kubek herbaty na stole przy oknie." loading="lazy" decoding="async"></div>
+      <div class="read">
+        <p class="label">Warsztaty i psychoedukacja</p>
+        <h2 id="practice-title">Między <em>spotkaniami.</em></h2>
+        <p>Na warsztatach pracujemy nad jedną sytuacją, na przykład odmową, kiedy brakuje nam sił. Tu znajdziesz trzy krótkie ćwiczenia do wypróbowania we własnym tempie.</p>
+        <div class="faqs" id="cwiczenia">
+          <details><summary>Co pomaga mi po terapii?</summary><p>Wróć do jednej sytuacji z ostatniego tygodnia. Co tym razem udało Ci się zrobić inaczej? Co w tym pomogło? Zapisz jedno zdanie, do którego możesz wrócić w podobnej chwili.</p></details>
+          <details><summary>Jak mówić o granicach?</summary><p>Pomyśl o rozmowie, na którą masz mało czasu. Powiedz na głos „Mogę dziś porozmawiać przez kwadrans”. Jak się z tym czujesz? Spróbuj wyrazić tę samą granicę własnymi słowami.</p></details>
+          <details><summary>Jak poprosić o wsparcie?</summary><p>Zastanów się, jakiej pomocy teraz potrzebujesz. Jeśli chcesz, żeby ktoś Cię wysłuchał, możesz zapytać „Masz dziesięć minut, żeby mnie posłuchać?”.</p></details>
+        </div>
+        <a class="link" href="#spotkania" data-jump="workshop">Terminy warsztatów<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section id="wyjazdy" class="trips" aria-labelledby="out-title">
+      <img src="assets/las.webp" width="1120" height="630" loading="lazy" decoding="async" alt="Leśna ścieżka w popołudniowym słońcu.">
+      <div class="wrap">
+        <p class="label">Wspólne wyjazdy</p>
+        <h2 id="out-title">Poza <em>salą.</em></h2>
+        <p>Na wyjazdach jest czas na wspólny spacer, zajęcia i chwilę dla siebie. Sprawdź najbliższy termin i plan wyjazdu.</p>
+        <a class="pill" href="#spotkania" data-jump="trip">Terminy wyjazdów<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#poczatek"><svg aria-hidden="true"><use href="#sun"/></svg><span>Dalej, <i>razem</i></span></a>
+      <p>Projekt koncepcyjny <a href="https://web4biz.pl/">Web4biz</a></p>
+      <a class="top" href="#poczatek">Wróć na górę<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>

@@ -144,8 +144,8 @@
   }
 
   function dalejRazem() {
-    return `<img class="pv-dalej-razem-image" src="${assetRoot}assets/dalej-razem-preview.webp?v=c97deb44fd1d" alt="" width="1200" height="630" loading="lazy" decoding="async">
-      <img class="pv-dalej-razem-compact" src="${assetRoot}assets/dalej-razem-compact.webp" alt="" width="1000" height="850" loading="lazy" decoding="async">`;
+    return `<img class="pv-dalej-razem-image" src="${assetRoot}assets/dalej-razem-preview.webp?v=6d5f9da9de94" alt="" width="1200" height="630" loading="lazy" decoding="async">
+      <img class="pv-dalej-razem-compact" src="${assetRoot}assets/dalej-razem-compact.webp?v=0d0264392f7f" alt="" width="1000" height="850" loading="lazy" decoding="async">`;
   }
 
   const render = new Map([

@@ -1,0 +1,30 @@
+.editor{padding:48px 0 90px}
+.editor h1{font-size:clamp(54px,7vw,98px);margin:36px 0 24px;line-height:1}
+.editor h2{font-size:40px;margin-bottom:26px;line-height:1.15}
+.editor h3{font-size:20px;overflow-wrap:anywhere}
+.editor p{max-width:70ch;font-size:16px}
+.editor .text-link,.editor-status,.editor-error{color:var(--copper)}
+.editor-status,.editor-error{font-size:16px;font-weight:600;margin-bottom:18px}
+.editor-toolbar,.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.editor-toolbar{margin:28px 0 14px}
+.editor button,.editor input,.editor select,.editor textarea{font-size:16px;padding:10px 14px;border:1px solid #aa8f78;border-radius:6px;max-width:100%;min-height:44px}
+.editor button{font-weight:550}
+.editor button:hover,.editor button[type=submit],.editor #export{background:var(--ink);color:var(--paper)}
+.editor button:focus-visible{outline-color:var(--ink)}
+.editor .inline input{width:20px;height:20px;min-height:auto;accent-color:var(--copper);margin:0}
+.editor-item{border-top:1px solid var(--rule);padding:20px 0}
+.editor-item button{margin:10px 10px 0 0}
+.editor-item p{margin:6px 0;color:var(--muted)}
+.editor-grid,.form-pair{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;margin-top:44px}
+.editor-grid>*{min-width:0}
+.editor-form label{display:block;margin-bottom:17px;font-size:16px;font-weight:550}
+.editor-form label.inline{display:flex}
+.editor-form :is(input:not([type=checkbox]),textarea,select){margin-top:5px;width:100%;display:block;background:white;font-weight:400}
+.editor-form small{display:block;color:var(--muted)}
+.form-pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:14px}
+.form-pair label{min-width:0}
+.change-form{margin-top:38px;border-top:1px solid var(--rule);padding-top:30px}
+#change-list{margin-top:20px;list-style:none;padding:0}
+#change-list button{margin:8px}
+@media(max-width:850px){.editor-grid{grid-template-columns:1fr}.editor-grid>div{order:2}}
+@media(max-width:570px){.form-pair{grid-template-columns:1fr;gap:0}.editor-toolbar{align-items:flex-start}}

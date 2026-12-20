@@ -1,238 +1,155 @@
-const {
-  kinds, dateFormat, monthFormat, today, shiftMonth, occurrences, toIcs, download,
-} = window.DalejCalendar;
-const calendarData = window.DALEJ_EVENTS;
-const calendarBox = document.querySelector('.calendar');
-const filtersBox = calendarBox.querySelector('.filters');
-const filterSlider = filtersBox.querySelector('.filter-slider');
-const list = document.querySelector('#event-list');
-const monthLabel = document.querySelector('#month-label');
-const empty = document.querySelector('#calendar-empty');
-const calendarStatus = document.querySelector('#calendar-status');
-const filters = [...document.querySelectorAll('[data-category]')];
-const dateNow = today();
-const supportsViewTransition = Boolean(
-  ('startViewTransition' in Element.prototype) || document.startViewTransition
-);
-let month = dateNow.slice(0, 7);
-let category = 'all';
-let hasRendered = false;
-
-function calendarIcon() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('width', '14');
-  svg.setAttribute('height', '14');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-  rect.setAttribute('x', '3');
-  rect.setAttribute('y', '4');
-  rect.setAttribute('width', '18');
-  rect.setAttribute('height', '18');
-  rect.setAttribute('rx', '2');
-  const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p1.setAttribute('d', 'M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4');
-  svg.append(rect, p1);
-  return svg;
-}
-
-function syncFilterSlider() {
-  if (!filterSlider) return;
-  const activeButton = filters.find(btn => btn.dataset.category === category);
-  if (!activeButton || activeButton.offsetWidth === 0) return;
-  filterSlider.style.transform = `translate3d(${activeButton.offsetLeft}px, ${activeButton.offsetTop}px, 0)`;
-  filterSlider.style.width = `${activeButton.offsetWidth}px`;
-  filterSlider.style.height = `${activeButton.offsetHeight}px`;
-  filtersBox.classList.add('has-slider');
-}
-
-function itemElement(event, index) {
-  const item = document.createElement('li');
-  item.className = 'calendar-item';
-  item.dataset.kind = event.kind;
-  item.style.setProperty('--i', String(index));
-  item.style.viewTransitionName = 'cal-' + event.key.replace(/[^a-zA-Z0-9_-]/g, '_');
-
-  const date = document.createElement('div');
-  const start = document.createElement('time');
-  start.dateTime = event.date + 'T' + event.time;
-  start.className = 'event-date';
-  start.textContent = dateFormat.format(new Date(event.date));
-  date.append(start);
-  const when = document.createElement('p');
-  if (event.days) {
-    start.textContent += ' – ' + dateFormat.format(new Date(event.endDate));
-    when.textContent = 'od ' + event.time + ' do ' + event.end;
-  } else {
-    when.textContent = event.time + '–' + event.end;
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const mobile = matchMedia('(max-width:800px)');
+  const menu = $('#menu');
+  const toggle = $('#toggle');
+  function setMenu(open = false) {
+    toggle.hidden = !mobile.matches;
+    menu.hidden = mobile.matches && !open;
+    toggle.setAttribute('aria-expanded', String(mobile.matches && open));
   }
-  date.append(when);
-
-  const content = document.createElement('div');
-  const kind = document.createElement('p');
-  kind.className = 'event-kind';
-  kind.textContent = kinds[event.kind];
-  const title = document.createElement('h3');
-  title.textContent = event.title;
-  content.append(kind, title);
-  for (const value of [event.description, event.place]) {
-    if (!value) continue;
-    const desc = document.createElement('p');
-    desc.className = 'event-description';
-    desc.textContent = value;
-    content.append(desc);
-  }
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'calendar-download';
-  button.setAttribute('aria-label', 'Dodaj do kalendarza: ' + event.title + ', ' + dateFormat.format(new Date(event.date)));
-  const btnText = document.createElement('span');
-  btnText.textContent = 'Dodaj do kalendarza';
-  button.append(calendarIcon(), btnText);
-  button.addEventListener('click', () => download(event.key + '.ics', toIcs(event), 'text/calendar;charset=utf-8'));
-  content.append(button);
-  item.append(date, content);
-  return item;
-}
-
-function renderCalendar() {
-  const content = window.DALEJ_EVENTS ? occurrences(calendarData.events, month) : [];
-  const counts = { all: content.length, meeting: 0, workshop: 0, trip: 0 };
-  for (const event of content) {
-    if (Object.hasOwn(counts, event.kind)) counts[event.kind] += 1;
-  }
-  const visible = category === 'all' ? content : content.filter(event => event.kind === category);
-
-  monthLabel.textContent = monthFormat.format(new Date(month + '-01'));
-  if (hasRendered && !supportsViewTransition) {
-    monthLabel.classList.add('is-switching');
-    requestAnimationFrame(() => monthLabel.classList.remove('is-switching'));
-  }
-  list.classList.remove('is-updating');
-  list.replaceChildren(...visible.map((event, index) => itemElement(event, index)));
-  if (hasRendered && visible.length > 0 && !supportsViewTransition) {
-    void list.offsetWidth;
-    list.classList.add('is-updating');
-  }
-  hasRendered = true;
-  empty.hidden = visible.length > 0;
-  empty.replaceChildren();
-  if (visible.length === 0) {
-    const msg = document.createElement('span');
-    msg.textContent = calendarData ? 'W tym miesiącu nie ma wydarzeń w tej kategorii.' : 'Nie udało się wczytać wydarzeń.';
-    empty.append(msg);
-    if (calendarData && category !== 'all') {
-      let nextMatchMonth = null;
-      for (let offset = 1; offset <= 12; offset++) {
-        const candidate = shiftMonth(month, offset);
-        if (occurrences(calendarData.events, candidate).some(ev => ev.kind === category)) {
-          nextMatchMonth = candidate;
-          break;
-        }
-      }
-      if (!nextMatchMonth) {
-        for (let offset = 1; offset <= 12; offset++) {
-          const candidate = shiftMonth(month, -offset);
-          if (occurrences(calendarData.events, candidate).some(ev => ev.kind === category)) {
-            nextMatchMonth = candidate;
-            break;
-          }
-        }
-      }
-      if (nextMatchMonth) {
-        const jumpLabels = {
-          trip: 'Pokaż najbliższy wyjazd →',
-          workshop: 'Pokaż najbliższe warsztaty →',
-          meeting: 'Pokaż najbliższe spotkanie →',
-        };
-        const jumpBtn = document.createElement('button');
-        jumpBtn.type = 'button';
-        jumpBtn.className = 'calendar-jump';
-        jumpBtn.textContent = jumpLabels[category] || 'Pokaż najbliższy termin →';
-        jumpBtn.addEventListener('click', () => {
-          month = nextMatchMonth;
-          updateCalendar();
-          monthLabel.focus?.();
-        });
-        empty.append(jumpBtn);
-      }
-    }
-  }
-  calendarStatus.textContent = monthLabel.textContent + '. Liczba wydarzeń: ' + visible.length + '.';
-
-  filters.forEach(button => {
-    const key = button.dataset.category;
-    button.setAttribute('aria-pressed', String(key === category));
-    const badge = button.querySelector('.filter-count');
-    if (badge) badge.textContent = String(counts[key] ?? 0);
+  setMenu();
+  mobile.addEventListener('change', () => setMenu());
+  toggle.addEventListener('click', () => {
+    setMenu(menu.hidden);
+    if (!menu.hidden) menu.querySelector('a').focus({preventScroll:true});
   });
-  document.documentElement.dataset.calendarKind = category;
-  window.dispatchEvent(new CustomEvent('dalej:calendar', { detail: { category } }));
-  requestAnimationFrame(syncFilterSlider);
-}
+  document.addEventListener('click', e => {
+    if (!menu.hidden && mobile.matches && !toggle.contains(e.target)) setMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobile.matches && !menu.hidden) {
+      setMenu();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('focusin', e => {
+    if (mobile.matches && !menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu();
+  });
 
-function updateCalendar() {
-  const motionOn = document.documentElement.classList.contains('has-motion')
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!motionOn) {
-    renderCalendar();
+  const dataset = window.DALEJ_EVENTS;
+  const calendar = window.DalejCalendar;
+  if (!dataset || !calendar) {
+    $('#calendar').hidden = false;
+    $('#calendar').textContent = 'Kalendarz jest chwilowo niedostępny. Spróbuj ponownie później.';
     return;
   }
-  if ('startViewTransition' in Element.prototype && calendarBox) {
-    const t = calendarBox.startViewTransition(renderCalendar);
-    t.ready.catch(() => {});
-    t.finished.then(syncFilterSlider).catch(() => {});
-    return;
-  }
-  if (document.startViewTransition) {
-    const t = document.startViewTransition(renderCalendar);
-    t.ready.catch(() => {});
-    t.finished.then(syncFilterSlider).catch(() => {});
-    return;
-  }
-  renderCalendar();
-}
+  const { today, shiftMonth, monthFormat, occurrences, toIcs, download } = calendar;
+  const dates = options => new Intl.DateTimeFormat('pl-PL', {timeZone:'UTC', ...options});
+  const dayMonth = dates({day:'numeric', month:'long'});
+  const label = dates({weekday:'long'});
+  const dayShort = dates({day:'numeric', month:'short'});
+  const clock = new Intl.DateTimeFormat('pl-PL', {timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const now = () => today() + 'T' + clock.format(new Date());
+  const currentMonth = () => today().slice(0,7);
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  let filter = 'all';
+  let month = currentMonth();
 
-filters.forEach(button => button.addEventListener('click', () => {
-  category = button.dataset.category;
-  updateCalendar();
-}));
-document.querySelector('#prev-month').addEventListener('click', () => {
-  month = shiftMonth(month, -1);
-  updateCalendar();
-});
-document.querySelector('#next-month').addEventListener('click', () => {
-  month = shiftMonth(month, 1);
-  updateCalendar();
-});
-document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('click', () => {
-  category = link.dataset.jump;
-  month = dateNow.slice(0, 7);
-  if (calendarData) {
-    for (let offset = 0; offset < 12; offset++) {
-      const candidate = shiftMonth(month, offset);
-      if (occurrences(calendarData.events, candidate).some(event => event.kind === category && event.endDate >= dateNow)) {
-        month = candidate;
-        break;
-      }
+  function future(which, kind) {
+    const time = now();
+    return occurrences(dataset.events, which).filter(event =>
+      (kind === 'all' || event.kind === kind) && event.endDate + 'T' + event.end > time);
+  }
+  function nextEvent(kind, startMonth = currentMonth()) {
+    for(let i=0; i<24; i++) {
+      const match = future(shiftMonth(startMonth, i), kind)[0];
+      if (match) return match;
     }
   }
-  updateCalendar();
-}));
-if ('ResizeObserver' in window && filtersBox) {
-  let rf = 0;
-  new ResizeObserver(() => {
-    if (rf) return;
-    rf = requestAnimationFrame(() => {
-      rf = 0;
-      syncFilterSlider();
-    });
-  }).observe(filtersBox);
-}
-if (calendarData?.demo === false) document.querySelector('#calendar-note').hidden = true;
-renderCalendar();
+  function range(event, format) {
+    if (event.date === event.endDate) return format.format(new Date(event.date));
+    const first = event.date.slice(0,7) === event.endDate.slice(0,7)
+      ? Number(event.date.slice(8)) : format.format(new Date(event.date));
+    return first + '–' + format.format(new Date(event.endDate));
+  }
+  function timeText(event) {
+    return event.date === event.endDate ? event.time + '–' + event.end
+      : 'od ' + event.time + ' do ' + event.end + ' ostatniego dnia';
+  }
+  function introduction() {
+    const first = nextEvent('meeting');
+    $('#next').hidden = !first;
+    if (!first) return;
+    const weekday = label.format(new Date(first.date));
+    const near = $('#near-date');
+    near.dateTime = first.date+'T'+first.time;
+    near.textContent = weekday[0].toUpperCase()+weekday.slice(1)+', '+range(first,dayMonth);
+    $('#near-hour').textContent = timeText(first);
+  }
+  function create(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function icon(id) {
+    const item = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    item.setAttribute('aria-hidden','true');
+    item.setAttribute('class','icon');
+    const use = document.createElementNS(item.namespaceURI,'use');
+    use.setAttribute('href','#'+id);
+    item.append(use);
+    return item;
+  }
+  function entry(event) {
+    const row = create('li');
+    const date = create('time', '', 'date-block');
+    date.dateTime = event.date+'T'+event.time;
+    const weekday = label.format(new Date(event.date));
+    date.append(create('b',range(event,dayShort)),create('span',weekday));
+    const copy = create('div','','event-copy');
+    const time = create('div',timeText(event),'when');
+    time.prepend(icon('clock'));
+    copy.append(time,create('h3',event.title));
+    if(event.place) copy.append(create('p',event.place));
+    if(event.description) copy.append(create('p',event.description));
+    const save = create('button','Dodaj do kalendarza','save');
+    save.type = 'button';
+    save.prepend(icon('cal'));
+    save.setAttribute('aria-label','Dodaj do kalendarza — '+event.title+', '+range(event,dayMonth));
+    save.addEventListener('click', () => download('dalej-razem-'+event.date+'.ics',toIcs(event),'text/calendar;charset=utf-8'));
+    row.append(date,copy,save);
+    return row;
+  }
+  function render() {
+    const entries = future(month,filter);
+    $('#month').textContent = monthFormat.format(new Date(month+'-01'));
+    $('#prev').disabled = month <= currentMonth();
+    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(filter === btn.dataset.filter)));
+    $('#events').replaceChildren(...entries.map(entry));
+    $('#status').textContent = $('#month').textContent+'. Liczba wydarzeń w tym miesiącu wynosi '+entries.length+'.';
+    $('#empty').hidden = !!entries.length;
+    if(!entries.length) {
+      const next = nextEvent(filter, shiftMonth(month,1));
+      $('#find').hidden = !next;
+      $('#find').onclick = () => {
+        month=next.date.slice(0,7);
+        render();
+        $('#following').focus({preventScroll:true});
+      };
+    }
+  }
+  function jumpTo(kind) {
+    const target = nextEvent(kind);
+    month = target ? target.date.slice(0,7) : currentMonth();
+    if (month < currentMonth()) month=currentMonth();
+    filter = kind;
+    render();
+  }
+  document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click',()=>jumpTo(a.dataset.jump)));
+  filters.forEach(btn=>btn.addEventListener('click',()=>{ filter = btn.dataset.filter; render(); }));
+  $('#prev').addEventListener('click',()=>{month=shiftMonth(month,-1); render();});
+  $('#following').addEventListener('click',()=>{month=shiftMonth(month,1); render();});
+  document.querySelectorAll('[data-example]').forEach(el => el.hidden=!dataset.demo);
+  $('#calendar').hidden=false;
+  $('.month-nav').hidden=false;
+  introduction();
+  jumpTo('all');
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) return;
+    if(month<currentMonth()) month=currentMonth();
+    introduction();
+    render();
+  });
+})();

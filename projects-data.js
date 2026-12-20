@@ -929,14 +929,14 @@ window.WEB4BIZ_DATA = {
         "it": "Dalej, razem – sito per un gruppo di supporto"
       },
       "cardDesc": {
-        "pl": "Od jednego fotela do kręgu. Przewiń stronę, żeby poznać grupę i sprawdzić terminy spotkań, warsztatów i wyjazdów.",
-        "en": "From one armchair to a circle. Scroll to meet the group and find dates for meetings, workshops and trips.",
-        "it": "Da una poltrona a un cerchio. Scorri la pagina per conoscere il gruppo e consultare le date di incontri, laboratori e uscite."
+        "pl": "Najbliższy termin widać tuż pod zdjęciem sali. W kalendarzu można wybrać spotkanie, warsztat lub wyjazd i pobrać termin na telefon.",
+        "en": "The next meeting date appears just below the room photo. Visitors can choose a meeting, workshop or trip and save it to their phone.",
+        "it": "La data del prossimo incontro compare sotto la foto della sala. Dal calendario si può scegliere un incontro, un laboratorio o un’uscita e salvare la data sul telefono."
       },
       "title": {
-        "pl": "Dalej, razem – od sceny 3D do kalendarza spotkań",
-        "en": "Dalej, razem – from a 3D scene to a meeting calendar",
-        "it": "Dalej, razem – dalla scena 3D al calendario degli incontri"
+        "pl": "Dalej, razem – kalendarz grupy wsparcia",
+        "en": "Dalej, razem – a calendar for a support group",
+        "it": "Dalej, razem – il calendario di un gruppo di supporto"
       },
       "subtitle": {
         "pl": "Strona grupy wsparcia po psychoterapii. Przed pierwszym spotkaniem można poznać zasady grupy, przejrzeć ćwiczenia i zapisać wybrany termin w kalendarzu.",
@@ -949,19 +949,19 @@ window.WEB4BIZ_DATA = {
         "it": "09 · Supporto e psicoeducazione"
       },
       "technology": {
-        "pl": "Three.js · WebGL · JavaScript",
-        "en": "Three.js · WebGL · JavaScript",
-        "it": "Three.js · WebGL · JavaScript"
+        "pl": "HTML · CSS · JavaScript",
+        "en": "HTML · CSS · JavaScript",
+        "it": "HTML · CSS · JavaScript"
       },
       "sections": {
         "pl": [
           {
             "heading": "Co zobaczę, zanim przyjdę?",
-            "body": "Pierwsza wizyta na stronie ma odpowiedzieć na dwa pytania: jak wygląda udział w grupie i kiedy odbywa się spotkanie. Pusty fotel zaprasza do zajęcia miejsca. Na pierwszym spotkaniu można po prostu słuchać. Link do kalendarza w menu prowadzi prosto do terminów."
+            "body": "Przed pierwszym spotkaniem można sprawdzić, kiedy grupa się zbiera i jak wygląda rozmowa. Pod zdjęciem sali widać datę i godzinę, a w sekcji o grupie można przeczytać o poufności i prawie do słuchania bez zabierania głosu."
           },
           {
-            "heading": "Od kręgu foteli do notesu",
-            "body": "Przewijanie prowadzi przez salę spotkań do ćwiczeń. Gdy ktoś otworzy pytanie o granice, w notesie pojawia się zdanie „Mam prawo odmówić”. Na telefonach tę samą historię opowiadają kadry z animacjami CSS i SVG. Na komputerach z obsługą WebGL kamera porusza się po scenie 3D."
+            "heading": "Ćwiczenia między spotkaniami",
+            "body": "Zdjęcia sali, notesu i lasu prowadzą przez stronę. Tekst można czytać od razu. W części warsztatowej wystarczy rozwinąć jedno z trzech pytań, żeby zobaczyć ćwiczenie dotyczące granic, wsparcia lub codzienności po terapii."
           },
           {
             "heading": "Termin we własnym kalendarzu",
@@ -971,11 +971,11 @@ window.WEB4BIZ_DATA = {
         "en": [
           {
             "heading": "What can I find out before I come?",
-            "body": "The site answers two questions before a first visit: what taking part looks like and when the group meets. An empty armchair invites visitors to take a seat. At the first meeting, they can simply listen. The navigation also links straight to the calendar."
+            "body": "Before attending, visitors can check when the group meets and what to expect. The date and time appear below the room photo. The group section explains confidentiality and makes it clear that people can simply listen."
           },
           {
-            "heading": "From a circle of chairs to a notebook",
-            "body": "Scrolling takes visitors through the meeting room to the exercises. Opening the question about boundaries adds a handwritten reminder to the notebook that it is okay to say no. Phones use stills with CSS and SVG animation. On supported desktops, a WebGL camera moves through the 3D scene."
+            "heading": "Exercises between meetings",
+            "body": "Photos of the room, a notebook and a woodland path guide visitors through the page. Text is available immediately. Each of three questions opens a short exercise about boundaries, asking for support or daily life after therapy."
           },
           {
             "heading": "Saving an event",
@@ -985,11 +985,11 @@ window.WEB4BIZ_DATA = {
         "it": [
           {
             "heading": "Cosa posso sapere prima di partecipare?",
-            "body": "Il sito risponde a due domande: come si svolge un incontro e quando si riunisce il gruppo. Una poltrona vuota invita a sedersi. Al primo incontro si può anche solo ascoltare. Il menu porta direttamente al calendario."
+            "body": "Prima di partecipare si può verificare quando si riunisce il gruppo e come si svolge un incontro. Data e ora compaiono sotto la foto della sala. La sezione dedicata al gruppo spiega le regole di riservatezza e chiarisce che si può anche solo ascoltare."
           },
           {
-            "heading": "Dal cerchio di poltrone al quaderno",
-            "body": "Scorrendo la pagina si passa dalla sala agli esercizi. Aprendo la domanda sui limiti personali, nel quaderno appare un promemoria scritto a mano sul diritto di dire di no. Sui telefoni la storia usa immagini e animazioni CSS e SVG. Sui computer compatibili con WebGL la camera si muove nella scena 3D."
+            "heading": "Esercizi tra un incontro e l’altro",
+            "body": "Le foto della sala, di un quaderno e di un sentiero nel bosco accompagnano la lettura. I testi sono subito visibili. Ciascuna delle tre domande apre un breve esercizio sui limiti personali, sulla richiesta di aiuto o sulla vita quotidiana dopo la terapia."
           },
           {
             "heading": "Salvare un evento",

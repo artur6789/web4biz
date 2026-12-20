@@ -305,7 +305,7 @@ for (const demo of ['hauhaus', 'kubatura']) {
 
 const groupDemo = 'demos/dalej-razem/index.html';
 write(groupDemo, read(groupDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
-  '$1' + esc(versionedShareImage('demos/dalej-razem/assets/podglad.webp')) + '$2'));
+  '$1' + esc(versionedShareImage('assets/dalej-razem-preview.webp')) + '$2'));
 
 const pizzaTitles = {
   'index.html': 'More Dough | Pizza alta al taglio',
