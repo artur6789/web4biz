@@ -136,10 +136,25 @@
   }
 
   function daycare(t) {
-    return `${row('Hauhaus', t('Warszawa', 'Warsaw', "Varsavia"))}
-      <div class="pv-hau-copy"><small>${t('Psiedszkole z ogrodem', 'Dog daycare with a garden', "Centro diurno per cani con giardino")}</small>
-        <strong>${t('Spokojna głowa.', 'Peace of mind.', "Più serenità.")}<br><em>${t('Szczęśliwy pies.', 'Happy dog.', "Un cane più felice.")}</em></strong></div>
-      ${row(t('Ogród · 800 m²', 'Garden · 800 m²', "Giardino · 800 m2"), t('Podgląd stref', 'Daycare spaces', 'Aree del centro'))}`;
+    return `<div class="pv-hau-copy">
+      <div class="pv-hau-brand">
+        <svg viewBox="0 0 42 39" fill="currentColor" aria-hidden="true">
+          <ellipse cx="6" cy="17" rx="4.3" ry="6.3" transform="rotate(-25 6 17)"/>
+          <ellipse cx="15.3" cy="8" rx="4.5" ry="6.8" transform="rotate(-12 15.3 8)"/>
+          <ellipse cx="26.7" cy="8" rx="4.5" ry="6.8" transform="rotate(12 26.7 8)"/>
+          <ellipse cx="36" cy="17" rx="4.3" ry="6.3" transform="rotate(25 36 17)"/>
+          <path d="M21 17c5.4 0 7 4.7 10.4 8.3 6.4 6.5 2.3 13-4 11.6-2.7-.6-4.1-1.6-6.4-1.6s-3.7 1-6.4 1.6c-6.3 1.4-10.4-5.1-4-11.6C14 21.7 15.6 17 21 17Z"/>
+        </svg>HAUHAUS
+      </div>
+      <svg class="pv-hau-title" viewBox="0 0 410 167" aria-hidden="true">
+        <text x="0" y="65" textLength="${t(399, 367, 285)}" lengthAdjust="spacingAndGlyphs">${t('Spokojna głowa.', 'Peace of mind.', 'Più serenità.')}</text>
+        <text x="0" y="145" textLength="${t(386, 354, 401)}" lengthAdjust="spacingAndGlyphs">${t('Szczęśliwy pies.', 'A happier dog.', 'Un cane più felice.')}</text>
+      </svg>
+      <div class="pv-hau-place">${t('Warszawa', 'Warsaw', 'Varsavia')} · Wilanów</div>
+    </div>
+    <div class="pv-hau-photo">
+      <img src="${assetRoot}assets/hauhaus-vet.webp" width="1600" height="1195" alt="" loading="lazy" decoding="async">
+    </div>`;
   }
 
   function moreDough(t) {

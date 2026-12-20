@@ -681,6 +681,11 @@ window.WEB4BIZ_DATA = {
         "pl": "Planer opieki nad psem",
         "en": "Dog daycare planner",
         "it": "Configuratore del centro diurno"
+      },
+      "shareImage": {
+        "pl": "assets/hauhaus-share-pl.webp",
+        "en": "assets/hauhaus-share-en.webp",
+        "it": "assets/hauhaus-share-it.webp"
       }
     },
     {

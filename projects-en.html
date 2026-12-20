@@ -142,13 +142,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=09597c95ce00"></script>
+  <script src="projects-data.js?v=54cca9431bf9"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/projects.css?v=1283abf97be9">
-  <link rel="stylesheet" href="project-previews.css?v=a9eff5dd94d6"/>
+  <link rel="stylesheet" href="project-previews.css?v=af01a8beaaec"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=6a64b5a5349a"/>
-  <script src="project-previews.js?v=bdd649b99f19"></script>
+  <script src="project-previews.js?v=d0a79347763e"></script>
   <script src="seo.js?v=c7ddd166410a"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
@@ -545,10 +545,25 @@
         <article class="project-row-card" x-show="matchesFilter('hauhaus')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'hauhaus')}">
           <a class="row-art-box preview-link" href="case-studies/hauhaus/en.html" :href="web4bizSeo.link('case-study.html?project=hauhaus', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
              x-html="projectPreview(project.id, lang)"><div class="pv pv-hauhaus" lang="en" aria-hidden="true">
-      <div class="pv-canvas"><div class="pv-top"><span>Hauhaus</span><span>Warsaw</span></div>
-      <div class="pv-hau-copy"><small>Dog daycare with a garden</small>
-        <strong>Peace of mind.<br><em>Happy dog.</em></strong></div>
-      <div class="pv-top"><span>Garden · 800 m²</span><span>Daycare spaces</span></div></div>
+      <div class="pv-canvas"><div class="pv-hau-copy">
+      <div class="pv-hau-brand">
+        <svg viewBox="0 0 42 39" fill="currentColor" aria-hidden="true">
+          <ellipse cx="6" cy="17" rx="4.3" ry="6.3" transform="rotate(-25 6 17)"/>
+          <ellipse cx="15.3" cy="8" rx="4.5" ry="6.8" transform="rotate(-12 15.3 8)"/>
+          <ellipse cx="26.7" cy="8" rx="4.5" ry="6.8" transform="rotate(12 26.7 8)"/>
+          <ellipse cx="36" cy="17" rx="4.3" ry="6.3" transform="rotate(25 36 17)"/>
+          <path d="M21 17c5.4 0 7 4.7 10.4 8.3 6.4 6.5 2.3 13-4 11.6-2.7-.6-4.1-1.6-6.4-1.6s-3.7 1-6.4 1.6c-6.3 1.4-10.4-5.1-4-11.6C14 21.7 15.6 17 21 17Z"/>
+        </svg>HAUHAUS
+      </div>
+      <svg class="pv-hau-title" viewBox="0 0 410 167" aria-hidden="true">
+        <text x="0" y="65" textLength="367" lengthAdjust="spacingAndGlyphs">Peace of mind.</text>
+        <text x="0" y="145" textLength="354" lengthAdjust="spacingAndGlyphs">A happier dog.</text>
+      </svg>
+      <div class="pv-hau-place">Warsaw · Wilanów</div>
+    </div>
+    <div class="pv-hau-photo">
+      <img src="assets/hauhaus-vet.webp" width="1600" height="1195" alt="" loading="lazy" decoding="async">
+    </div></div>
     </div></a>
           <div class="row-body">
             <div>

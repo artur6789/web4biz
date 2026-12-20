@@ -125,10 +125,51 @@
 .pv-superagents-copy strong { margin-block: .2em .25em; font-size: 4.8em; line-height: .96; font-style: italic; }
 .pv-superagents-copy p { font-size: 1.7em; }
 .pv-superagents-art { display: block; width: 100%; height: auto; aspect-ratio: 1.21; object-fit: cover; object-position: 51% 42%; transform: rotate(-2deg); border: .3em solid var(--type); box-shadow: .6em .6em var(--type); }
-.pv-hauhaus { --paper: #102c26; --type: #f5f1e6; --accent: #f6a55c; }
-.pv-hau-copy strong { margin-top: .15em; font-size: 6.9em; line-height: 1.03; }
-.pv-hauhaus .pv-top:last-child { border-top: 1px solid currentColor; padding-top: 1em; }
-
+.pv-hauhaus {
+  --paper: #f7f4ee;
+  --type: #1f1b18;
+  --accent: #ad502e;
+  --hau-serif: 'Instrument Serif', Georgia, serif;
+}
+.pv-hauhaus .pv-canvas {
+  position: relative; width: 100%; height: 100%; padding: 0;
+  overflow: hidden; color: var(--type);
+}
+.pv-hau-copy {
+  position: absolute; inset: 12% auto 13% 5.7%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  white-space: nowrap;
+}
+.pv-hau-brand {
+  display: flex; align-items: center; gap: .32em;
+  font: 400 min(3.55cqw, 7.7cqh)/1 var(--hau-serif);
+  letter-spacing: .04em;
+}
+.pv-hau-brand svg { width: .89em; height: .85em; transform: rotate(-15deg); color: var(--accent); }
+.pv-hau-title {
+  width: min(41cqw, 88cqh); overflow: visible;
+  font: 400 77px var(--hau-serif); fill: currentColor;
+  letter-spacing: -.03em;
+}
+.pv-hau-title text:last-child { fill: var(--accent); font-style: italic; }
+.pv-hauhaus[lang="it"] .pv-hau-title { font-size: 70px; }
+.pv-hau-place {
+  display: flex; gap: .95em; align-items: center; color: #3b5242;
+  font: 700 min(1.48cqw, 3.4cqh)/1.4 'Plus Jakarta Sans', Arial, sans-serif;
+  text-transform: uppercase; letter-spacing: .14em;
+}
+.pv-hau-place::before { content:''; width: 2.6em; height: 1px; background: currentColor; }
+.pv-hau-photo { position: absolute; inset: 0 0 0 50%; overflow: hidden; border-radius: 48% 0 0 0; }
+.pv-hau-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 54% 37%; }
+@container (max-width: 580px) {
+  .pv-hau-brand { font-size: 4.35cqw; }
+  .pv-hau-place { font-size: 2.2cqw; letter-spacing: .1em; }
+  .pv-hau-place::before { width: 1.65em; }
+}
+@container (max-aspect-ratio: 1.32) {
+  .pv-hau-copy { inset-block: 16%; }
+  .pv-hau-photo { border-top-left-radius: 48% 31%; }
+}
 .pv-more-dough { --paper: #1825ae; --type: #fffaf0; }
 .pv-more-dough .pv-canvas { display: grid; grid-template-columns: minmax(0, 1fr) 46em; gap: 4.1em; align-items: center; }
 .pv-dough-copy > small { font-size: 1.58em; font-weight: 750; }
