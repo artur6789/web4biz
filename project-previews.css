@@ -136,6 +136,23 @@
 .pv-piec { --paper: #171211; }
 .pv-piec .pv-canvas { padding: 0; }
 .pv-piec-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pv-forma { --paper: #e9ddce; }
+.pv-forma .pv-canvas { width: 100%; height: 100%; padding: 0; overflow: hidden; }
+.pv-forma-wide, .pv-forma-compact { width: 100%; height: 100%; object-fit: cover; }
+.pv-forma-compact { display: none; object-position: center 88%; }
+@container (max-aspect-ratio: 7/4) {
+  .pv-forma-wide { display: none; }
+  .pv-forma-compact { display: block; }
+}
+
+@container (max-aspect-ratio: 5/4) {
+  .pv-forma .pv-canvas::before {
+    content: "FORMA"; position: absolute; top: 8cqw; left: 8.5cqw; padding-left: 6.1cqw;
+    font: 700 5cqw/1 Arial, sans-serif; letter-spacing: -.05em; color: #211e18;
+    background: url("demos/forma/znak.svg") no-repeat left center / 5cqw;
+  }
+}
+
 .pv-dalej-razem { --paper: #281c20; }
 .pv-dalej-razem .pv-canvas { width: 100%; height: 100%; padding: 0; }
 .pv-dalej-razem-image, .pv-dalej-razem-compact { width: 100%; height: 100%; object-fit: cover; }

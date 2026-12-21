@@ -1049,6 +1049,119 @@ window.WEB4BIZ_DATA = {
         "it": "Sito per un gruppo di supporto con calendario"
       },
       "shareImage": "assets/dalej-razem-preview.webp"
+    },
+    {
+      "id": "forma",
+      "concept": true,
+      "num": "10",
+      "year": "2026",
+      "categories": [
+        "brand",
+        "tools",
+        "react"
+      ],
+      "url": "demos/forma/index.html",
+      "external": false,
+      "demoLanguage": "pl",
+      "shortName": {
+        "pl": "FORMA",
+        "en": "FORMA",
+        "it": "FORMA"
+      },
+      "cardTitle": {
+        "pl": "FORMA – konfigurator mebli",
+        "en": "FORMA – furniture configurator",
+        "it": "FORMA – configuratore di mobili"
+      },
+      "cardDesc": {
+        "pl": "Klient wybiera komodę lub stół, dopasowuje wymiary i sprawdza detale na rysunku. Gotowy projekt może zapisać jako PDF lub wysłać do wyceny.",
+        "en": "Customers choose a sideboard or table, adjust the dimensions and check the drawing. They can save the design as a PDF or request a quote by email.",
+        "it": "Chi sceglie una madia o un tavolo può modificare le misure e controllare il disegno. Poi può salvare il progetto in PDF o chiedere un preventivo via email."
+      },
+      "title": {
+        "pl": "FORMA – od wyboru mebla do wyceny",
+        "en": "FORMA – from choosing furniture to requesting a quote",
+        "it": "FORMA – dalla scelta del mobile al preventivo"
+      },
+      "subtitle": {
+        "pl": "Czy stół zmieści się w jadalni? Jak będzie wyglądać komoda z czterema szufladami? Konfigurator pokazuje, jak każda zmiana wpływa na proporcje mebla.",
+        "en": "Will the table fit in the dining room? How would the sideboard look with four drawers? The configurator shows how each choice changes the proportions of the piece.",
+        "it": "Il tavolo entrerà in sala da pranzo? Come sarà la madia con quattro cassetti? Il configuratore mostra come ogni scelta modifica le proporzioni del mobile."
+      },
+      "tag": {
+        "pl": "10 · Meble na wymiar",
+        "en": "10 · Custom furniture",
+        "it": "10 · Mobili su misura"
+      },
+      "technology": {
+        "pl": "Astro · React · Tailwind CSS · GSAP",
+        "en": "Astro · React · Tailwind CSS · GSAP",
+        "it": "Astro · React · Tailwind CSS · GSAP"
+      },
+      "sections": {
+        "pl": [
+          {
+            "heading": "Dwa modele, trzy wykończenia",
+            "body": "Na początku można porównać komodę Linea i stół Onda w trzech wykończeniach drewna. Podczas przewijania model rozkłada się na części. Strzałki pozwalają zatrzymać się przy szufladach lub sprawdzić, jak blat łączy się z podstawami."
+          },
+          {
+            "heading": "Jak zmieni się kształt mebla?",
+            "body": "Przesunięcie suwaka od razu zmienia rysunek. W komodzie można dobrać liczbę szuflad i uchwyty, a w stole grubość blatu i wykończenie kolumn. Przy przełączaniu modeli każdy zachowuje własne ustawienia."
+          },
+          {
+            "heading": "Jeden projekt dla klienta i pracowni",
+            "body": "Link odtwarza wybrany wariant na innym urządzeniu. Karta PDF zawiera rysunek, wymiary i kod projektu. Przycisk wyceny otwiera w programie pocztowym szkic wiadomości ze specyfikacją. Klient sam decyduje, kiedy ją wysłać."
+          }
+        ],
+        "en": [
+          {
+            "heading": "Two designs, three finishes",
+            "body": "Visitors can compare the Linea sideboard and Onda table in three wood finishes. Scrolling separates each piece into its parts. Arrow controls let visitors inspect the drawers or see how the tabletop attaches to its bases."
+          },
+          {
+            "heading": "Checking the proportions",
+            "body": "The drawing updates as the customer moves a slider. They can choose the number of drawers and handles for the sideboard or the thickness of the top and the finish of the table legs. Each model keeps its settings when they switch between the two."
+          },
+          {
+            "heading": "Sharing the design with the workshop",
+            "body": "A link restores the design on another device. The PDF includes a drawing, measurements and a project code. Requesting a quote opens an email draft with the specifications so the customer can review it before sending."
+          }
+        ],
+        "it": [
+          {
+            "heading": "Due modelli, tre finiture",
+            "body": "Si possono confrontare la madia Linea e il tavolo Onda in tre finiture di legno. Scorrendo la pagina, i componenti si separano. Le frecce permettono di soffermarsi sui cassetti o di vedere come il piano si fissa alle basi."
+          },
+          {
+            "heading": "Controllare le proporzioni",
+            "body": "Il disegno si aggiorna mentre si regolano le misure. Per la madia si scelgono il numero di cassetti e le maniglie, per il tavolo lo spessore del piano e la finitura delle colonne. Ogni modello mantiene le proprie impostazioni quando si passa da uno all’altro."
+          },
+          {
+            "heading": "Condividere il progetto con la falegnameria",
+            "body": "Un link riapre la configurazione su un altro dispositivo. La scheda PDF contiene disegno, misure e codice del progetto. La richiesta di preventivo apre una bozza nel programma di posta con tutti i dettagli da controllare prima dell’invio."
+          }
+        ]
+      },
+      "industry": {
+        "pl": "Meble na wymiar",
+        "en": "Custom furniture",
+        "it": "Mobili su misura"
+      },
+      "tool": {
+        "pl": "Konfigurator z kartą PDF",
+        "en": "Configurator with PDF export",
+        "it": "Configuratore con esportazione PDF"
+      },
+      "seoTopic": {
+        "pl": "Konfigurator mebli na wymiar z kartą PDF",
+        "en": "Custom furniture configurator with PDF export",
+        "it": "Configuratore di mobili su misura con scheda PDF"
+      },
+      "shareImage": {
+        "pl": "assets/forma-pl.webp",
+        "en": "assets/forma-en.webp",
+        "it": "assets/forma-it.webp"
+      }
     }
   ]
 };

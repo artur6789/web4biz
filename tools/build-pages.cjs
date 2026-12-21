@@ -315,6 +315,10 @@ const groupDemo = 'demos/dalej-razem/index.html';
 write(groupDemo, read(groupDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
   '$1' + esc(versionedShareImage('assets/dalej-razem-preview.webp')) + '$2'));
 
+const furnitureDemo = 'demos/forma/index.html';
+write(furnitureDemo, read(furnitureDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
+  '$1' + esc(caseImages.pl.forma.url) + '$2'));
+
 const pizzaTitles = {
   'index.html': 'More Dough | Pizza alta al taglio',
   'menu/pepperoni-po-uszy/index.html': 'Pepperoni a volontà | More Dough',
