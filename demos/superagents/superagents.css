@@ -154,6 +154,7 @@ html { scroll-padding-top: 85px; }
 .superagents .scene { background: #f6dfbd; }
 .comic-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px 22px; margin-bottom: 24px; }
 .comic-heading .scene-tabs { flex-shrink: 0; }
+.comic-strip[data-waiting][data-scene] { --comic-image: none; }
 .comic-strip { --comic-image: url("reklamacja.webp"); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; margin: 0; padding: 0; list-style: none; }
 .comic-strip[data-scene="sales"] { --comic-image: url("sprzedaz.webp"); }
 .comic-strip[data-scene="leaders"] { --comic-image: url("coaching.webp"); }

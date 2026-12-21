@@ -100,12 +100,12 @@
   }
 
   function piec() {
-    return `<img class="pv-piec-image" src="${assetRoot}assets/piec-homepage.webp" alt="" width="1440" height="814" loading="lazy" decoding="async">`;
+    return `<img class="pv-piec-image" src="${assetRoot}assets/piec-homepage.webp" srcset="${assetRoot}assets/piec-homepage-768.webp 768w, ${assetRoot}assets/piec-homepage.webp 1440w" sizes="(max-width: 960px) 92vw, 56vw" alt="" width="1440" height="814" loading="lazy" decoding="async">`;
   }
 
   function accountingCard(t) {
     return `<div class="ck-bar">
-      <img src="${assetRoot}assets/ckadrem-logo.png" alt="" width="664" height="298" loading="lazy">
+      <img src="${assetRoot}assets/ckadrem-logo.png" srcset="${assetRoot}assets/ckadrem-logo-344.webp 344w, ${assetRoot}assets/ckadrem-logo.png 664w" sizes="(max-width: 960px) 24vw, 14vw" alt="" width="664" height="298" loading="lazy">
       <span>${t('O firmie','About','Chi siamo')}</span><span>${t('Usługi','Services','Servizi')}</span><span>${t('Cennik','Pricing','Tariffe')}</span>
       <b>${t('Umów konsultację','Book a consultation','Prenota una consulenza')}</b>
     </div>
@@ -114,7 +114,7 @@
         <span>${t('Od 2004 r.', 'Since 2004', 'Dal 2004')}</span>
         <strong>${t('Księgowość,<br>która pozwala Ci<br><em>spać spokojnie.</em>', 'Accounting that<br>lets you <em>sleep<br>peacefully.</em>', 'Contabilità per<br><em>dormire sonni<br>tranquilli.</em>')}</strong>
       </div>
-      <div class="ck-film"><img src="${assetRoot}assets/ckadrem-film.jpg" alt="" width="1280" height="720" loading="lazy"><i></i></div>
+      <div class="ck-film"><img src="${assetRoot}assets/ckadrem-film.webp" srcset="${assetRoot}assets/ckadrem-film-480.webp 480w, ${assetRoot}assets/ckadrem-film.webp 1280w" sizes="(max-width: 960px) 42vw, 26vw" alt="" width="1280" height="720" loading="lazy"><i></i></div>
     </div>`;
   }
 
@@ -132,7 +132,7 @@
       <strong>${t('Trudne rozmowy.', 'Tough calls.', 'Chiamate difficili.')}<br>${t('Mocny zespół.', 'Strong teams.', 'Squadre forti.')}</strong>
       <p>${t('Szkolenia dla call center', 'Call centre training', 'Formazione per call center')}</p>
     </div>
-    <img class="pv-superagents-art" src="${assetRoot}assets/superagents-preview.webp" alt="" width="1200" height="630" loading="lazy">`;
+    <img class="pv-superagents-art" src="${assetRoot}assets/superagents-preview.webp" srcset="${assetRoot}assets/superagents-preview-640.webp 640w, ${assetRoot}assets/superagents-preview.webp 1200w" sizes="(max-width: 960px) 74vw, 48vw" alt="" width="1200" height="630" loading="lazy">`;
   }
 
   function daycare(t) {
@@ -153,7 +153,7 @@
       <div class="pv-hau-place">${t('Warszawa', 'Warsaw', 'Varsavia')} · Wilanów</div>
     </div>
     <div class="pv-hau-photo">
-      <img src="${assetRoot}assets/hauhaus-vet.webp" width="1600" height="1195" alt="" loading="lazy" decoding="async">
+      <img src="${assetRoot}assets/hauhaus-vet.webp" srcset="${assetRoot}assets/hauhaus-vet-800.webp 800w, ${assetRoot}assets/hauhaus-vet.webp 1600w" sizes="(max-width: 960px) 54vw, 43vw" width="1600" height="1195" alt="" loading="lazy" decoding="async">
     </div>`;
   }
 
@@ -168,8 +168,8 @@
           `<div><span>${name}</span><b>${[14, 18, 16][index]} zł</b></div>`).join('')}</div>
       </div>
       <div class="pv-dough-tray">
-        <img src="${asset}okienko-720.webp" alt="" width="720" height="720" loading="lazy">
-        ${pieces.map((name) => `<img class="pv-dough-piece" src="${asset}${name}-384.webp" alt="" width="384" height="384" loading="lazy">`).join('')}
+        <img src="${asset}okienko-720.webp" srcset="${asset}okienko-360.webp 360w, ${asset}okienko-720.webp 720w" sizes="(max-width: 960px) 44vw, 28vw" alt="" width="720" height="720" loading="lazy">
+        ${pieces.map((name) => `<img class="pv-dough-piece" src="${asset}${name}-384.webp" srcset="${asset}${name}-160.webp 160w, ${asset}${name}-384.webp 384w" sizes="(max-width: 960px) 19vw, 12vw" alt="" width="384" height="384" loading="lazy">`).join('')}
       </div>`;
   }
 

@@ -1,6 +1,5 @@
 (() => {
   const scriptUrl = document.currentScript.src;
-  const hideFooterSettings = document.currentScript.hasAttribute('data-hide-footer-settings');
   const containerId = 'GTM-56S9Q3HK';
   const analyticsId = 'G-PPEEPWZS3P';
   const storageKey = 'web4biz.analytics-consent.v1';
@@ -96,7 +95,20 @@
   footerSettings.setAttribute('aria-controls', banner.id);
   document.body.append(banner);
 
-  const footer = hideFooterSettings ? null : document.querySelector('footer');
+  const footer = document.querySelector('footer');
+  const contact = document.querySelector('#contact');
+  if (contact && footer) {
+    // At the contact form, place the prompt in the page so it cannot cover fields.
+    footer.before(banner);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        banner.classList.toggle('at-contact', entry.isIntersecting);
+      }, { rootMargin: '0px 0px 100px' });
+      observer.observe(contact);
+    } else {
+      banner.classList.add('at-contact');
+    }
+  }
   if (footer) {
     const topLink = footer.querySelector('a[href="#top"]');
     if (topLink) topLink.before(footerSettings);
@@ -140,6 +152,7 @@
     settingsOpener = footerSettings;
     toggle(true);
     decline.focus();
+    if (getComputedStyle(banner).position !== 'fixed') banner.scrollIntoView({block: 'center'});
   });
   decline.addEventListener('click', () => choose('denied'));
   accept.addEventListener('click', () => choose('granted'));

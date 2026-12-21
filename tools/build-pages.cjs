@@ -44,7 +44,9 @@ function legacyCaseRedirect(project, lang) {
 }
 
 function caseRelativePaths(html) {
-  return html.replace(/(\s(?:href|src)=")(?![a-z]+:|\/|#)([^"]+)"/gi, '$1../../$2"');
+  return html.replace(/srcset="([^"]+)"/g, (_, list) =>
+    'srcset="' + list.replace(/(^|,\s*)(?=assets\/|demos\/)/g, '$1../../') + '"')
+    .replace(/(\s(?:href|src)=")(?![a-z]+:|\/|#)([^"]+)"/gi, '$1../../$2"');
 }
 
 // A case can be opened from its URL or selected in the in-page switcher.
@@ -187,6 +189,8 @@ function caseFallback(html, project, lang) {
     .replace('<div class="case-prose">', '<div class="case-prose"><noscript>' + sections + '</noscript>')
     .replace('<a :href="web4bizSeo.link(currentCase.url, lang)"',
       '<a href="' + esc(seo.link(project.url, lang)) + '" :href="web4bizSeo.link(currentCase.url, lang)"')
+    .replace(/<a (:href="[^"]+" class="btn-case-secondary tactile")/, (_, binding) =>
+      '<a href="' + esc(seo.link('index.html?inquiry=' + project.id + '#contact-form', lang)) + '" ' + binding)
     .replace(/(<a )(:href="[^"]*nextProjectId[^"]*")/, (_, start, bind) => {
       const i = projects.indexOf(project);
       return start + 'href="' + fileName(projects[(i + 1) % projects.length].id, lang) + '" ' + bind;
@@ -300,8 +304,12 @@ for (const demo of ['hauhaus', 'kubatura']) {
     .replace(/\s*<link rel="alternate" hreflang="it"[^>]*>/, '')
     .replace('<link rel="alternate" hreflang="x-default"', '<link rel="alternate" hreflang="it" href="' + seo.metadata(demo, 'it').url + '">\n  <link rel="alternate" hreflang="x-default"')
     .replace(/(src="\.\.\/\.\.\/seo\.js)(?:\?v=[a-f0-9]+)?"/, '$1?v=' + sharedAssetVersions['seo.js'] + '"')
-    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(shareImage) + '$2'));
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]+(")/g, '$1' + esc(caseImages.pl[demo].url) + '$2'));
 }
+
+const trainingDemo = 'demos/superagents/index.html';
+write(trainingDemo, read(trainingDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
+  '$1' + esc(caseImages.pl.superagents.url) + '$2'));
 
 const groupDemo = 'demos/dalej-razem/index.html';
 write(groupDemo, read(groupDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,

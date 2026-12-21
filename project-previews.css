@@ -63,7 +63,7 @@
   background-size: 4.8em 4.8em;
 }
 .pv-kubatura .pv-canvas { justify-content: center; gap: 2.5em; }
-.pv-kubatura .pv-top b { background: #d9520e; border-radius: .35em; color: #fff; padding: .4em .65em; }
+.pv-kubatura .pv-top b { background: #c34609; border-radius: .35em; color: #fff; padding: .4em .65em; }
 .pv .pv-truck-title { font-size: 4.65em; line-height: 1.03; }
 .pv-truck-panel { background: #fff; border: 1px solid #d5d8db; box-shadow: 0 1em 2em rgb(20 23 27 / 7%); border-radius: .9em; padding: 1.3em 2em; }
 .pv-truck-panel svg { display: block; width: 100%; height: 17em; }
@@ -129,7 +129,7 @@
   --paper: #f7f4ee;
   --type: #1f1b18;
   --accent: #ad502e;
-  --hau-serif: 'Instrument Serif', Georgia, serif;
+  --hau-serif: 'Hauhaus Card', 'Instrument Serif', Georgia, serif;
 }
 .pv-hauhaus .pv-canvas {
   position: relative; width: 100%; height: 100%; padding: 0;
@@ -155,7 +155,7 @@
 .pv-hauhaus[lang="it"] .pv-hau-title { font-size: 70px; }
 .pv-hau-place {
   display: flex; gap: .95em; align-items: center; color: #3b5242;
-  font: 700 min(1.48cqw, 3.4cqh)/1.4 'Plus Jakarta Sans', Arial, sans-serif;
+  font: 700 min(1.48cqw, 3.4cqh)/1.4 'DM Sans', Arial, sans-serif;
   text-transform: uppercase; letter-spacing: .14em;
 }
 .pv-hau-place::before { content:''; width: 2.6em; height: 1px; background: currentColor; }
@@ -204,10 +204,44 @@
 .ck-title em { color:#df101a; font-style:normal; }
 .ck-film { position:relative; width:45%; height:min(50cqh,29cqw); overflow:hidden; border-radius:1.55cqw; box-shadow:0 1.2cqw 3cqw #11143128; background:#211e49; }
 .pv-ckadrem .ck-film img { object-fit:cover; object-position:center; display:block; opacity:.87; }
-.ck-film i { position:absolute; inset:0; margin:auto; width:8cqw; height:8cqw; border-radius:50%; background:#dc101aec; display:grid; place-items:center; }
+.ck-film i { font-style:normal; position:absolute; inset:0; margin:auto; width:8cqw; height:8cqw; border-radius:50%; background:#dc101aec; display:grid; place-items:center; }
 .ck-film i::before { content:''; border:1.5cqw solid transparent; border-right:0; border-left:2.4cqw solid white; margin-left:.55cqw; }
 @container (max-aspect-ratio: 1.42) {
   .ck-bar {font-size:2.1cqw;gap:2.1cqw}
   .pv-ckadrem .ck-bar img {width:25cqw}
   .ck-film {height:43cqh}
+}
+
+/* HAUHAUS preview lettering. The full family is available as fallback. */
+@font-face {
+  font-family: 'Hauhaus Card';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/hauhaus-latin-normal.woff2) format('woff2');
+  unicode-range: U+0020,U+002E,U+0041,U+0048,U+0050,U+0053,U+0055,U+0061,U+0063,U+0064,U+0065,U+0066,U+0067,U+0069,U+006A,U+006B,U+006D,U+006E,U+006F,U+0070,U+0072,U+0073,U+0074,U+0077,U+00E0,U+00F9;
+}
+@font-face {
+  font-family: 'Hauhaus Card';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/hauhaus-latin-ext-normal.woff2) format('woff2');
+  unicode-range: U+0020,U+0041,U+0142;
+}
+@font-face {
+  font-family: 'Hauhaus Card';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/hauhaus-latin-italic.woff2) format('woff2');
+  unicode-range: U+0020,U+002E,U+0041,U+0053,U+0055,U+0061,U+0063,U+0064,U+0065,U+0066,U+0067,U+0068,U+0069,U+006C,U+006E,U+006F,U+0070,U+0072,U+0073,U+0077,U+0079,U+007A,U+00F9;
+}
+@font-face {
+  font-family: 'Hauhaus Card';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/hauhaus-latin-ext-italic.woff2) format('woff2');
+  unicode-range: U+0020,U+0041,U+0119,U+015B;
 }

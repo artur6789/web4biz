@@ -16,12 +16,12 @@
   <meta property="og:description" content="Poznaj plan dnia, ogród i opiekę w warszawskim psim przedszkolu HAUHAUS. Sprawdź warunki pobytu i przygotuj wizytę adaptacyjną.">
   <meta property="og:url" content="https://www.web4biz.pl/demos/hauhaus/index.html">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a">
+  <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/hauhaus-share-pl.webp?v=1b6ee785d16e">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="web4biz.pl – strony i narzędzia dla firm B2B">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://artur6789.github.io/web4biz/assets/share-web4biz.png?v=6172e2a6749a">
+  <meta name="twitter:image" content="https://artur6789.github.io/web4biz/assets/hauhaus-share-pl.webp?v=1b6ee785d16e">
   <link rel="icon" href="../../favicon.ico" sizes="32x32 48x48">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
@@ -1051,7 +1051,7 @@
 
         <!-- Wide Rounded Editorial Hero Photograph + Subtle Floating Glass Pills -->
         <div class="hero-media">
-          <img src="../../assets/hauhaus-hero.webp" alt="Minimalistyczna, słoneczna sala dzienna psiedszkola HAUHAUS z dwoma spokojnymi psami na lnianych poduszkach"/>
+          <img src="../../assets/hauhaus-hero.webp" srcset="../../assets/hauhaus-hero-960.webp 960w, ../../assets/hauhaus-hero.webp 1600w" sizes="(max-width: 900px) 94vw, 54vw" fetchpriority="high" alt="Minimalistyczna, słoneczna sala dzienna psiedszkola HAUHAUS z dwoma spokojnymi psami na lnianych poduszkach"/>
 
           <div class="hero-float-bar">
             <div class="hero-float-group">
@@ -1115,7 +1115,8 @@
         <div class="cam-layout">
           <!-- Photo Live Feed Stage -->
           <div class="cam-stage-card">
-            <img :src="activeCam.img" :alt="activeCam.title[lang]"/>
+            <img loading="lazy" decoding="async" sizes="(max-width: 900px) 100vw, 60vw"
+                 :srcset="activeCam.mobile + ', ' + activeCam.img + ' 1600w'" :src="activeCam.img" :alt="activeCam.title[lang]"/>
 
             <div class="cam-overlay-top tabular">
               <span class="cam-badge-dark">
@@ -1175,7 +1176,7 @@
       <div class="wrap">
         <div class="care-grid">
           <div class="care-photo-wrap">
-            <img src="../../assets/hauhaus-vet.webp" alt="Lekarz weterynarii HAUHAUS podczas spokojnego badania psa w słonecznym gabinecie"/>
+            <img src="../../assets/hauhaus-vet.webp" srcset="../../assets/hauhaus-vet-800.webp 800w, ../../assets/hauhaus-vet.webp 1600w" sizes="(max-width: 900px) 92vw, 44vw" loading="lazy" decoding="async" alt="Lekarz weterynarii HAUHAUS podczas spokojnego badania psa w słonecznym gabinecie"/>
             <span class="care-caption-pill" x-text="lang === 'it' ? &quot;Dr. Zofia Kowalczyk, DVM · Clinica in loco 08:00-18:00&quot; : lang === 'pl' ? 'lek. wet. Zofia Kowalczyk · Gabinet na miejscu 08:00–18:00' : 'Dr. Zofia Kowalczyk, DVM · On-site clinic 08:00–18:00'">lek. wet. Zofia Kowalczyk · Gabinet na miejscu 08:00–18:00</span>
           </div>
 
@@ -1250,7 +1251,7 @@
           <!-- Editorial Bowl Photograph -->
           <div class="kitchen-photo-card">
             <div class="kitchen-photo-box">
-              <img src="../../assets/hauhaus-kitchen.webp" alt="Ceramiczna miska z ciepłym posiłkiem z indyka, dyni i cukinii z Kuchni HAUHAUS"/>
+              <img src="../../assets/hauhaus-kitchen.webp" srcset="../../assets/hauhaus-kitchen-800.webp 800w, ../../assets/hauhaus-kitchen.webp 1600w" sizes="(max-width: 900px) 92vw, 44vw" loading="lazy" decoding="async" alt="Ceramiczna miska z ciepłym posiłkiem z indyka, dyni i cukinii z Kuchni HAUHAUS"/>
             </div>
             <div class="kitchen-summary-foot tabular">
               <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
@@ -1538,6 +1539,7 @@
             id: 'garden',
             code: 'OGRÓD 01', codeIt: 'GIARDINO 01',
             img: '../../assets/hauhaus-garden.webp',
+            mobile: '../../assets/hauhaus-garden-1024.webp 1024w',
             tab: { pl: 'Ogródek 800 m²', en: '800 m² Garden', it: "800 m2 Giardino" },
             sub: { pl: 'Ścieżka sensoryczna i dębowa weranda', en: 'Sensory path & shaded oak veranda', it: "Sentiero sensoriale e veranda in rovere ombreggiato" },
             title: { pl: 'Prywatny Ogród i Ścieżka Sensoryczna', en: 'Private Garden & Sensory Pathway', it: "Giardino privato e percorso sensoriale" },
@@ -1549,6 +1551,7 @@
             id: 'nosework',
             code: 'NOSEWORK 02', codeIt: 'GIOCHI OLFATTIVI 02',
             img: '../../assets/hauhaus-nosework.webp',
+            mobile: '../../assets/hauhaus-nosework-1024.webp 1024w',
             tab: { pl: 'Sala Nosework', en: 'Nosework Studio', it: "Sala dei giochi olfattivi" },
             sub: { pl: 'Praca węchowa na drewnianych skrzynkach', en: 'Scent boxes & linen snuffle mats', it: "Scatole olfattive e tappetini in lino" },
             title: { pl: 'Sala Pracy Węchowej i Mat Lnianych', en: 'Scent Enrichment & Nosework Room', it: "Arricchimento del profumo e sala di lavoro" },
@@ -1560,6 +1563,7 @@
             id: 'lounge',
             code: 'STREFA CISZY 03', codeIt: 'ZONA TRANQUILLA 03',
             img: '../../assets/hauhaus-hero.webp',
+            mobile: '../../assets/hauhaus-hero-960.webp 960w',
             tab: { pl: 'Strefa Ciszy', en: 'Quiet Lounge', it: "Sala tranquilla" },
             sub: { pl: 'Lniane legowiska i popołudniowa drzemka', en: 'Linen floor beds & restorative rest', it: "Letti da terra in lino e riposo ristoratore" },
             title: { pl: 'Słoneczny Pawilon i Strefa Regeneracji', en: 'Sunlit Pavilion & Quiet Rest Area', it: "Padiglione illuminato e zona tranquilla di riposo" },

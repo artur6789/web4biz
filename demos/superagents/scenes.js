@@ -127,6 +127,14 @@ for (const tab of topics) {
 }
 
 if ("IntersectionObserver" in window) {
+  const loadArt = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    comic.removeAttribute('data-waiting');
+    observer.disconnect();
+  }, {rootMargin: "240px"});
+  comic.setAttribute('data-waiting', '');
+  loadArt.observe(comic);
+
   const appearance = new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) {
       entry.target.classList.add("is-visible");

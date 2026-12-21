@@ -19,8 +19,14 @@ function navHtml(page, lang, count, prefix, project) {
   const utility = ['about', 'polityka-prywatnosci', '404'].includes(page);
   const utilityScope = utility ? ` x-data="web4bizUtilityNav('${lang}')"` : '';
   const localePage = page === 'case-study' && !project ? 'index' : page;
+  // Keep the static link for crawlers and update it when a case changes in place.
+  const languageBinding = code => {
+    if (localePage === 'case-study') return ` :href="web4bizSeo.link('case-study.html?project=' + projectId, '${code}')"`;
+    if (localePage === 'index') return ` :href="inquiryLanguageLink('${code}')"`;
+    return '';
+  };
   const localeLinks = [['pl', 'Polski'], ['en', 'English'], ['it', 'Italiano']].map(([code, name]) =>
-    `<a href="${prefix + (localePage === 'index' && code === 'pl' ? 'index.html' : seo.path(localePage, code, project))}" hreflang="${code}" lang="${code}"${lang === code ? ' aria-current="page"' : ''}>${name}</a>`
+    `<a href="${prefix + (localePage === 'index' && code === 'pl' ? 'index.html' : seo.path(localePage, code, project))}"${languageBinding(code)} hreflang="${code}" lang="${code}"${lang === code ? ' aria-current="page"' : ''}>${name}</a>`
   ).join('');
   const links = [
     { page: 'projects', url: prefix + seo.path('projects', lang), copy: `${localize('Projekty', 'Projects', 'Progetti')} (${count})` },
@@ -105,6 +111,7 @@ function navHtml(page, lang, count, prefix, project) {
           <button type="button" class="mobile-menu-btn tactile" aria-controls="portfolio-mobile-menu"
             @click="mobileMenuOpen = !mobileMenuOpen"
             :aria-expanded="mobileMenuOpen"
+            :aria-label="mobileMenuOpen ? '${localize('Zamknij menu', 'Close menu', 'Chiudi menu')}' : '${localize('Otwórz menu', 'Open menu', 'Apri menu')}'"
             aria-label="${localize('Otwórz menu nawigacji', 'Toggle navigation menu', 'Apri o chiudi il menu')}">
             <svg x-show="!mobileMenuOpen" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
@@ -139,16 +146,15 @@ module.exports = function withSiteNavigation(html, page, lang, { count, project 
   const contact = page === 'index'
     ? `\n  <link rel="stylesheet" href="${contactStyle}">\n  <script defer src="${contactScript}"></script>`
     : '';
-  const analyticsFooter = page === 'index' ? ' data-hide-footer-settings' : '';
   return html
-    .replace(/href="\/?assets\/(about|utility-pages)\.css(?:\?v=[a-f0-9]+)?"/,
+    .replace(/href="\/?assets\/(about|utility-pages|fonts\/fonts)\.css(?:\?v=[a-f0-9]+)?"/,
       (_, name) => 'href="' + versionedAsset(name + '.css') + '"')
     .replace(/src="assets\/about-effects\.js(?:\?v=[a-f0-9]+)?"/,
       () => 'src="' + versionedAsset('about-effects.js') + '"')
     .replace(/<!-- w4 nav:start -->[\s\S]*?<!-- w4 nav:end -->/,
       '<!-- w4 nav:start -->\n' + navHtml(page, lang, count, prefix, project) + '\n  <!-- w4 nav:end -->')
     .replace(/<!-- w4 nav assets:start -->[\s\S]*?<!-- w4 nav assets:end -->/,
-      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <link rel="stylesheet" href="${analyticsStyle}">\n  <script defer src="${analyticsScript}"${analyticsFooter}></script>\n  <!-- w4 nav assets:end -->`)
+      `<!-- w4 nav assets:start -->\n  <link rel="stylesheet" href="${style}">\n  <script src="${script}"></script>${alpine}${contact}\n  <link rel="stylesheet" href="${analyticsStyle}">\n  <script defer src="${analyticsScript}"></script>\n  <!-- w4 nav assets:end -->`)
     .replace(/href="(?=projects\.html"|#contact"|")/g, match => page === '404' ? match + prefix : match)
     .replace(/(href|src)="\/?((?:assets\/[^"]+)|favicon\.ico|apple-touch-icon\.png|(?:polityka-prywatnosci|privacy-policy)\.html)"/g,
       (_, attr, url) => `${attr}="${prefix}${url}"`);

@@ -24,11 +24,32 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsCount: projectsCount,
 
         form: { name: '', email: '', message: '', honey: '' },
+        inquiryId: '',
+        init() {
+          const id = new URLSearchParams(location.search).get('inquiry');
+          if (sharedProjects.some(project => project.id === id)) this.inquiryId = id;
+        },
+        get inquiryName() {
+          return sharedProjects.find(project => project.id === this.inquiryId)?.shortName[this.lang] || '';
+        },
+        inquiryLanguageLink(code) {
+          const suffix = this.inquiryId ? '?inquiry=' + this.inquiryId + '#contact-form' : '';
+          return web4bizNavHref('index', code, suffix);
+        },
+        clearInquiry() {
+          if (!this.inquiryId) return;
+          this.inquiryId = '';
+          const url = new URL(location.href);
+          url.searchParams.delete('inquiry');
+          history.replaceState(history.state, '', url);
+        },
         formStatus: 'idle',
         formFeedback: '',
 
         copy: {
           pl: {
+            inquiryLabel: 'Podobny projekt',
+            removeInquiry: 'Usuń wybrany projekt',
             enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
             process: {
               kicker: "02 / TEMPO PRACY",
@@ -65,6 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Cztery projekty. Różne branże i wyzwania. Każdy z nich łączy czytelny projekt z konkretnym celem biznesowym.'
           },
           en: {
+            inquiryLabel: 'Similar project',
+            removeInquiry: 'Remove selected project',
             enquirySubject: "New project enquiry – web4biz.pl",
             process: {
               kicker: "02 / HOW WE WORK",
@@ -101,6 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
             workSub: 'Four projects across different industries and challenges. Each pairs a clear experience with a specific business goal.'
           },
           it: {
+            inquiryLabel: 'Progetto simile',
+            removeInquiry: 'Rimuovi il progetto selezionato',
             enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
             process: {
               kicker: "02 / COME LAVORIAMO",
@@ -180,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
               },
               body: JSON.stringify({
                 _subject: this.t.enquirySubject,
+                ...(this.inquiryName ? { Projekt: this.inquiryName } : {}),
                 Imię: name,
                 Email: email,
                 Wiadomość: msg,
@@ -194,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
               this.formFeedback = this.lang === 'it' ? "Grazie! Il tuo messaggio è arrivato nella mia casella di posta." : this.lang === 'pl'
                 ? 'Dziękuję! Wiadomość została wysłana bezpośrednio na moją skrzynkę. Odezwę się wkrótce.'
                 : 'Thank you! Your message has been sent directly to my inbox.';
+              this.clearInquiry();
               this.form.name = '';
               this.form.email = '';
               this.form.message = '';

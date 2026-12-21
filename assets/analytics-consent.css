@@ -12,6 +12,13 @@
   box-shadow: 0 8px 32px rgb(0 0 0 / 15%);
   font: 400 .875rem/1.45 'DM Sans', Arial, sans-serif;
 }
+@media (max-width: 1060px), (max-height: 530px) {
+  .w4-analytics-consent.at-contact {
+    position: static;
+    margin: 16px auto;
+    box-shadow: none;
+  }
+}
 .w4-analytics-consent[hidden] { display: none; }
 .w4-analytics-consent h2 {
   margin: 0 0 5px;

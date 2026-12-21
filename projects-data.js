@@ -12,6 +12,11 @@ window.WEB4BIZ_DATA = {
     "en": "Open website",
     "it": "Apri il sito"
   },
+  websiteLabel(project, lang) {
+    const label = project.liveLabel?.[lang] || this.websiteLinkLabel[lang];
+    const demo = project.id === 'more-dough' && lang !== 'it' ? 'pl' : project.demoLanguage;
+    return demo && demo !== lang ? label + ' (' + demo.toUpperCase() + ')' : label;
+  },
   "filters": [
     {
       "id": "b2b",
@@ -49,6 +54,11 @@ window.WEB4BIZ_DATA = {
   "projects": [
     {
       "id": "adremt2",
+      "shareImage": {
+        "pl": "assets/adremt2-social-pl.webp",
+        "en": "assets/adremt2-social-en.webp",
+        "it": "assets/adremt2-social-it.webp"
+      },
       "num": "01",
       "year": "2026",
       "categories": [
@@ -258,11 +268,16 @@ window.WEB4BIZ_DATA = {
       "shareImage": {
         "pl": "assets/ckadrem-share.webp",
         "en": "assets/ckadrem-share-en.webp",
-        "it": "assets/ckadrem-share.webp"
+        "it": "assets/ckadrem-social-it.webp"
       }
     },
     {
       "id": "kubatura",
+      "shareImage": {
+        "pl": "assets/kubatura-social-pl.webp",
+        "en": "assets/kubatura-social-en.webp",
+        "it": "assets/kubatura-social-it.webp"
+      },
       "concept": true,
       "num": "03",
       "year": "2026",
@@ -369,6 +384,11 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "gemba",
+      "shareImage": {
+        "pl": "assets/gemba-social-pl.webp",
+        "en": "assets/gemba-social-en.webp",
+        "it": "assets/gemba-social-it.webp"
+      },
       "num": "04",
       "year": "2026",
       "categories": [
@@ -474,6 +494,11 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "superagents",
+      "shareImage": {
+        "pl": "assets/superagents-social-pl.webp",
+        "en": "assets/superagents-social-en.webp",
+        "it": "assets/superagents-social-it.webp"
+      },
       "concept": true,
       "num": "05",
       "year": "2026",
@@ -575,8 +600,7 @@ window.WEB4BIZ_DATA = {
         "pl": "Szkolenia dla call center",
         "en": "Call centre training",
         "it": "Formazione per call center"
-      },
-      "shareImage": "assets/superagents-preview.webp"
+      }
     },
     {
       "id": "hauhaus",
@@ -690,6 +714,8 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "piec",
+      "shareImage": "assets/piec-social-pl.webp",
+      "demoLanguage": "pl",
       "concept": true,
       "num": "07",
       "year": "2026",
@@ -807,6 +833,11 @@ window.WEB4BIZ_DATA = {
     },
     {
       "id": "more-dough",
+      "shareImage": {
+        "pl": "assets/more-dough-social-pl.webp",
+        "en": "assets/more-dough-social-en.webp",
+        "it": "assets/more-dough-social-it.webp"
+      },
       "concept": true,
       "num": "08",
       "year": "2026",
