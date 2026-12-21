@@ -87,7 +87,7 @@
     return `<img class="pv-piec-image" src="${assetRoot}assets/piec-homepage.webp" srcset="${assetRoot}assets/piec-homepage-768.webp 768w, ${assetRoot}assets/piec-homepage.webp 1440w" sizes="(max-width: 960px) 92vw, 56vw" alt="" width="1440" height="814" loading="lazy" decoding="async">`;
   }
 
-  function accountingCard(t) {
+  function accounting(t) {
     return `<div class="ck-bar">
       <img src="${assetRoot}assets/ckadrem-logo.png" srcset="${assetRoot}assets/ckadrem-logo-344.webp 344w, ${assetRoot}assets/ckadrem-logo.png 664w" sizes="(max-width: 960px) 24vw, 14vw" alt="" width="664" height="298" loading="lazy">
       <span>${t('O firmie','About','Chi siamo')}</span><span>${t('Usługi','Services','Servizi')}</span><span>${t('Cennik','Pricing','Tariffe')}</span>
@@ -98,16 +98,8 @@
         <span>${t('Od 2004 r.', 'Since 2004', 'Dal 2004')}</span>
         <strong>${t('Księgowość,<br>która pozwala Ci<br><em>spać spokojnie.</em>', 'Accounting that<br>lets you <em>sleep<br>peacefully.</em>', 'Contabilità per<br><em>dormire sonni<br>tranquilli.</em>')}</strong>
       </div>
-      <div class="ck-film"><img src="${assetRoot}assets/ckadrem-film.webp" srcset="${assetRoot}assets/ckadrem-film-480.webp 480w, ${assetRoot}assets/ckadrem-film.webp 1280w" sizes="(max-width: 960px) 42vw, 26vw" alt="" width="1280" height="720" loading="lazy"><i></i></div>
+      <div class="ck-film"><img src="${assetRoot}assets/ckadrem-film.webp" srcset="${assetRoot}assets/ckadrem-film-480.webp 480w, ${assetRoot}assets/ckadrem-film.webp 1280w" sizes="(max-width: 960px) 42vw, 26vw" alt="" width="1280" height="720" loading="lazy"></div>
     </div>`;
-  }
-
-  function accounting(t) {
-    // The practice publishes Polish and English versions of its site.
-    const lang = t('pl', 'en', 'pl');
-    const src = assetRoot + 'assets/ckadrem-' + lang;
-    return `<img class="pv-ck-wide" src="${src}.webp" width="${lang === 'pl' ? 1340 : 1280}" height="${lang === 'pl' ? 724 : 692}" alt="" loading="lazy" decoding="async">
-      <img class="pv-ck-compact" src="${src}-compact.webp" width="1024" height="894" alt="" loading="lazy" decoding="async">`;
   }
 
   function superagents(t) {
@@ -130,10 +122,10 @@
           <path d="M21 17c5.4 0 7 4.7 10.4 8.3 6.4 6.5 2.3 13-4 11.6-2.7-.6-4.1-1.6-6.4-1.6s-3.7 1-6.4 1.6c-6.3 1.4-10.4-5.1-4-11.6C14 21.7 15.6 17 21 17Z"/>
         </svg>HAUHAUS
       </div>
-      <svg class="pv-hau-title" viewBox="0 0 410 167" aria-hidden="true">
-        <text x="0" y="65" textLength="${t(399, 367, 285)}" lengthAdjust="spacingAndGlyphs">${t('Spokojna głowa.', 'Peace of mind.', 'Più serenità.')}</text>
-        <text x="0" y="145" textLength="${t(386, 354, 401)}" lengthAdjust="spacingAndGlyphs">${t('Szczęśliwy pies.', 'A happier dog.', 'Un cane più felice.')}</text>
-      </svg>
+      <div class="pv-hau-title">
+        <span>${t('Spokojna głowa.', 'Peace of mind.', 'Più serenità.')}</span>
+        <span>${t('Szczęśliwy pies.', 'A happier dog.', 'Un cane più felice.')}</span>
+      </div>
       <div class="pv-hau-place">${t('Warszawa', 'Warsaw', 'Varsavia')} · Wilanów</div>
     </div>
     <div class="pv-hau-photo">
@@ -168,8 +160,8 @@
     ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough]
   ]);
 
-  window.projectPreview = function projectPreview(id, language = 'pl', variant) {
-    const draw = id === 'ckadrem' && variant === 'card' ? accountingCard : render.get(id);
+  window.projectPreview = function projectPreview(id, language = 'pl') {
+    const draw = render.get(id);
     if (!draw) return '';
     const lang = ['pl', 'en', 'it'].includes(language) ? language : 'pl';
     const translate = (pl, en, it) => lang === 'it' ? it ?? en : lang === 'en' ? en : pl;

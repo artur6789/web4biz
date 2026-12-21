@@ -163,8 +163,8 @@ function fill(html, page, lang, scope) {
     const match = block.match(/item\.id === '([\w-]+)'/);
     if (!match) return block;
     scope.project = projects.find(p => p.id === match[1]);
-    const filled = textBindings(block).replace(/(x-html="projectPreview\(project.id, lang(?:, '(card)')?\)">)[\s\S]*?<\/a>/,
-      (_, opening, variant) => opening + dataContext.window.projectPreview(scope.project.id, lang, variant) + '</a>');
+    const filled = textBindings(block).replace(/(x-html="projectPreview\(project.id, lang\)">)[\s\S]*?<\/a>/,
+      (_, opening) => opening + dataContext.window.projectPreview(scope.project.id, lang) + '</a>');
     delete scope.project;
     return filled;
   });
