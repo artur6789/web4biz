@@ -8,35 +8,19 @@
   ).join('');
 
   function route(t) {
-    const hub = t('Warszawa / baza', 'Warsaw / hub', "Varsavia / hub").toUpperCase();
-    return `<div class="pv-route-map">
-      ${row(t('Europa / kierunki', 'Europe / routes', "Europa / percorsi"), hub)}
-      <svg viewBox="0 0 760 490" aria-hidden="true">
-                  <path class="pv-map-land" d="m101 76 41-25 34 8 24-23 39 12 28 31 34-8 30 18 27-9 30 21 41-12 30 22 43-5 24 23 43-2 23 29 40 14 13 32-19 25-35 7-5 30-28 15-12 34-34 12-15 32-39 6-20 27-37-4-20-26-31-5-18-24-36-2-19-24-31-4-13-24-32-14-10-25-32-13-15-28-35-9-9-28-31-6-12-24 20-26Z"/>
-                  <path class="pv-map-land pv-map-land-secondary" d="m73 256 38 7 28 27-10 34-33 20-30-21-9-34Zm209 172 31-22 35 9 8 22-27 21-34-7Zm286 24 32-18 25 10-12 25-31 8Zm-75-436 34-13 30 15-13 25-32-4Z"/>
-                  <g class="pv-map-borders">
-                    <path d="m199 79 21 48 39 22 25-19 34 26-9 47 28 26-10 37-31 17 2 41-32 19-17 42"/>
-                    <path d="m263 79 20 52 38 25 37-12 26 29-8 37 34 22-9 34-36 17 1 43-28 22"/>
-                    <path d="m344 91 11 42 39 23 19 39-22 30 27 25-7 39 28 26-17 39"/>
-                    <path d="m419 103 20 39 34 16 15 38-18 33 25 27-6 39 31 18"/>
-                    <path d="m493 105 18 46 36 13 15 40-20 26 26 27-12 40 26 20"/>
-                    <path d="m568 126 23 37 36 11 15 31-16 33 27 31-16 37"/>
-                  </g>
-                  <path class="pv-map-poland" d="m480 193 30-14 34 8 18 25 31 7 7 33-17 25 5 31-26 20-31-8-20 13-27-15-17-25-24-8-5-27 18-20Z"/>
-                  <g class="pv-map-cities">
-                    <circle cx="534" cy="235" r="7"/><circle cx="367" cy="252" r="6"/><circle cx="284" cy="287" r="6"/>
-                    <circle cx="412" cy="353" r="6"/><circle cx="225" cy="226" r="6"/><circle cx="319" cy="238" r="6"/>
-                  </g>
-                  <circle class="pv-map-start" cx="534" cy="235" r="10"/>
-                  <text class="pv-map-label" x="550" y="240">${hub}</text>
-                </svg>
-    </div>
-    <div class="pv-route-copy">
-      <small>${t('Podgląd trasy', 'Route preview', "Anteprima del percorso")}</small>
-      <strong>${t('Dokąd jedziemy?', 'Where to?', "Dove?")}</strong>
-      <p>${t('Wybierz miasto na mapie i sprawdź dystans drogowy z Warszawy.', 'Choose a destination to see the driving distance from Warsaw.', "Scegli una città per vedere la distanza stradale da Varsavia.")}</p>
-      <small class="pv-highlight">${t('Dyspozytor 24/7', 'Dispatch available 24/7', "Dispatch disponibile 24 ore su 24")}</small>
-    </div>`;
+    const lang = t('pl', 'en', 'it');
+    return `<img class="pv-route-screen" src="${assetRoot}assets/adremt2-routes-${lang}.webp" alt="" width="1800" height="972" loading="lazy" decoding="async">
+      <div class="pv-route-compact">
+        <div class="pv-route-bar">
+          <span>${t('Zapytaj o transport', 'Request transport', 'Richiedi un trasporto')}</span>
+        </div>
+        <div class="pv-route-detail">
+          <strong>${t('Wybierz kierunek', 'Choose a destination', 'Scegli la destinazione')}</strong>
+          <div class="pv-route-map">
+            <span>${t('Warszawa', 'Warsaw', 'Varsavia')}</span>
+          </div>
+        </div>
+      </div>`;
   }
 
   function kubatura(t) {
