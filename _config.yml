@@ -1,0 +1,3 @@
+# Publish the generated site only. Astro source files also start with ---.
+exclude:
+  - tools/
