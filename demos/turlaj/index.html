@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turlaj! — W co dziś gramy?</title>
+    <meta name="theme-color" content="#fcf7e9" />
+    <meta
+      name="description"
+      content="Dobierz planszówkę, karciankę, grę figurkową lub RPG do liczby osób, czasu i nastroju."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='40' height='40' x='1' y='1' rx='11' fill='%23f36546'/%3E%3Cg fill='%23223129'%3E%3Ccircle cx='11' cy='11' r='4'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Ccircle cx='20.5' cy='20.5' r='4'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="bric.woff" as="font" type="font/woff" crossorigin />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 21S2 14.5 2 8.5a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 22 8.5C22 14.5 12 21 12 21Z" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" /></symbol>
+        <symbol id="filter" viewBox="0 0 24 24">
+          <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+          <circle cx="8.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="people" viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="3.6" />
+          <path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6" />
+        </symbol>
+        <symbol id="level" viewBox="0 0 24 24">
+          <path d="M4 20v-5h3v5Zm6.5 0V10h3v10Zm6.5 0V4h3v16Z" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" /></symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <path d="M8 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3" />
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 40 40">
+          <g transform="rotate(-13 20 20)">
+            <rect x="7" y="9" width="27" height="27" rx="6" fill="#db7247" />
+            <rect x="5" y="5" width="27" height="27" rx="6" fill="#fffbed" />
+            <path d="M13 14a5.8 5.8 0 1 1 8 5q-3 1-3 3m0 4v.4" stroke-width="3.1" />
+          </g>
+        </symbol>
+        <symbol id="board" viewBox="0 0 40 40">
+          <path fill="#87c998" d="M3 14 19 7l18 7v11l-17 8-17-8Z" />
+          <path d="M3 14l17 8 17-8M20 22v11M12 10l17 8M12 18l16-8M3 20l17 8 17-8" fill="#fcf7e9" />
+          <path d="M11 24c0-5 5-6 5-11a5 5 0 1 1 8 0c0 5 5 6 5 11q-9 5-18 0Z" fill="#f3714d" />
+        </symbol>
+        <symbol id="cards" viewBox="0 0 40 40">
+          <rect transform="rotate(-16 16 21)" x="6" y="7" width="19" height="27" rx="3" fill="#f48461" />
+          <g transform="rotate(12 25 19)">
+            <rect x="14" y="5" width="20" height="28" rx="3" fill="#fffdf3" />
+            <path d="m24 13 5 6-5 6-5-6Z" fill="#fa6346" />
+          </g>
+        </symbol>
+        <symbol id="party" viewBox="0 0 40 40">
+          <path fill="#ffc54e" d="m5 35 6-22 16 15Z" />
+          <path d="m9 21 10 9M7 28l5 5M18 15Q22 8 16 6m6 13q4-8 10-7m-6 11q6-5 9 0" />
+          <circle cx="27" cy="5" r="2" fill="#ed6040" />
+          <path d="M6 8H2m34 21-2 5m-6-4-2 5" />
+        </symbol>
+        <symbol id="fig" viewBox="0 0 40 40">
+          <path fill="#f17051" d="M17 7C15-1 38 1 35 13L30 10L32 16L26 14Q27 8 21 10Z" />
+          <path fill="#85c2cf" d="M6 19Q7 6 19 7Q32 8 31 19L28 29L33 33L17 37L9 32V21Z" />
+          <path d="m7 18 11 4 15-6v10l-15 6L6 27Z" fill="#fce2a4" />
+          <path d="m6 18 12 4 15-6-1 4-14 6-12-4Z" fill="#25382f" />
+          <path d="M12 25v3m5-2v3m5-3v2" />
+        </symbol>
+        <symbol id="role" viewBox="0 0 40 40">
+          <path d="m20 2 16 9v18l-16 9-16-9V11Z" fill="#aa91e8" />
+          <path
+            d="m20 2-9 13-7-4 4 15 3-11h18L20 2M8 26l12 4-9-15h18l-9 15 12-4-3-11 7-4M20 30v8"
+            fill="#d2c2f6"
+          />
+        </symbol>
+
+        <path id="star" d="M0 -16Q2 -2 14 0Q2 2 0 16Q-2 2 -14 0Q-2 -2 0 -16Z" />
+        <path
+          id="man"
+          d="M-23 -37C-24 -44 -33 -52 -32 -66C-31 -103 32 -104 33 -66C34 -51 24 -44 24 -37C37 -34 64 -26 76 -16C91 -5 83 11 67 11L43 11L69 63Q74 73 62 73H22Q16 73 13 67L0 41L-14 67Q-17 73 -23 73H-62Q-74 73 -69 63L-43 11H-68C-84 11 -90 -6 -76 -16C-64 -26 -37 -34 -23 -37Z"
+        />
+        <g id="pawn">
+          <use href="#man" transform="translate(15 -6)" fill="var(--deep,#b4372a)" />
+          <path d="M62 73L79 66Q90 65 84 54L62 11H43L60 57Z" fill="var(--deep,#b4372a)" />
+          <path d="M28 -37L44 -41L54 -35L46 -25Z" fill="var(--deep,#b4372a)" stroke="none" />
+          <use href="#man" fill="var(--tone,#f56040)" />
+          <path
+            d="M-24 -64C-24 -75 -15 -86 -3 -86M-70 -9Q-57 -20 -27 -26M-56 59L-42 30"
+            stroke="#fff3cd"
+            opacity=".8"
+            stroke-width="4.3"
+          />
+          <path
+            d="M16 -81Q35 -64 13 -37L18 -24L31 -20M55 -13L69 -9M39 26L56 61"
+            stroke="var(--deep,#b4372a)"
+            opacity=".75"
+            stroke-width="4.5"
+          />
+        </g>
+        <g id="dice">
+          <path
+            d="M-89 -38Q-89 -53 -74 -58L-12 -84Q-1 -89 13 -83L80 -54Q92 -48 92 -35V37Q92 51 77 58L14 85Q1 91 -12 85L-76 57Q-89 51 -89 37Z"
+            fill="#ffb132"
+          />
+          <path d="M2 3L88 -37L89 38Q89 50 76 56L14 82Q7 85 2 85Z" fill="#e98626" stroke="none" />
+          <path
+            d="M-87 -47Q-83 -53 -73 -57L-11 -83Q1 -87 13 -82L77 -54Q92 -47 87 -41L7 -5Q2 -3 -8 -7Z"
+            fill="#ffdc68"
+            stroke="none"
+          />
+          <path d="M-86 -45L-9 -9Q1 -4 12 -9L88 -43M1 -3V83" />
+          <path
+            d="M-80 -32V33Q-80 46 -70 50M-65 -52L-15 -74M-55 -25L-12 -5"
+            stroke="#fff6c9"
+            stroke-width="5"
+          />
+          <path d="M12 -1L77 -30" stroke="#ffb538" stroke-width="5" />
+          <g stroke="none" fill="#1b2926">
+            <ellipse cx="0" cy="-64" rx="12" ry="6" />
+            <ellipse cx="-40" cy="-46" rx="12" ry="6" />
+            <ellipse cy="-45" rx="12" ry="6" />
+            <ellipse cx="40" cy="-45" rx="12" ry="6" />
+            <ellipse cy="-27" rx="12" ry="6" />
+            <g transform="skewY(23)">
+              <ellipse cx="-62" cy="12" rx="9" ry="11" />
+              <ellipse cx="-44" cy="35" rx="9" ry="11" />
+              <ellipse cx="-24" cy="58" rx="9" ry="11" />
+            </g>
+            <g transform="skewY(-23)"><ellipse cx="46" cy="34" rx="12" ry="14" /></g>
+          </g>
+        </g>
+        <g id="poly">
+          <path d="M-68 -38L-5 -73L64 -43L69 33L8 76L-60 45Z" fill="#ac93ee" />
+          <path d="M-68 -38L-37 -24L-60 45Z" fill="#dacaff" />
+          <path d="M-5 -73L-37 -24L38 -29Z" fill="#cab5ff" />
+          <path d="M-5 -73L38 -29L64 -43Z" fill="#ede2ff" />
+          <path d="M38 -29L69 33L64 -43Z" fill="#8267cc" />
+          <path d="M-60 45L5 42L8 76L69 33L5 42Z" fill="#8267cc" />
+          <path d="M-37 -24L5 42L38 -29Z" fill="#d9c7ff" />
+          <path d="M5 42L69 33L38 -29M-37 -24L-68 -38M-60 45L5 42L8 76" fill="none" />
+          <g stroke-width="4.6" transform="rotate(-4)">
+            <path d="M-14 -7C-14 -14 -2 -15 -2 -8C-2 -4 -9 0 -14 5H-2" />
+            <ellipse cx="10" cy="-4" rx="6" ry="9" />
+          </g>
+        </g>
+        <g id="card">
+          <rect x="-71" y="-99" width="147" height="205" rx="13" fill="#bba888" />
+          <rect x="-74" y="-104" width="147" height="204" rx="13" fill="#fffbeb" />
+          <rect x="-62" y="-91" width="122" height="178" rx="7" fill="#94cddd" stroke-width="2.6" />
+          <circle cx="18" cy="-48" r="26" fill="#ffcd49" stroke-width="2.4" />
+          <path d="M-61 -25L-32 -54L-10 -25L13 -12L36 -38L60 -7V61H-61Z" fill="#f3a198" stroke-width="2.5" />
+          <path d="M-60 4L-9 -56L49 11L59 18V58H-61Z" fill="#f9f4e3" stroke-width="2.5" />
+          <path
+            d="M-60 5L-28 -31L-22 -15L-6 -26L-4 -13L12 -24L18 -10L33 -9L59 23V64H-60Z"
+            fill="#478c76"
+            stroke-width="2.5"
+          />
+          <path
+            d="M-61 16Q-30 6 -4 27L59 -3V80Q59 86 53 86H-54Q-61 86 -61 80Z"
+            fill="#2b5b4e"
+            stroke-width="2.5"
+          />
+          <path d="M-49 -66h22M-23 -78h27M27 -14h22" stroke="#fffbeb" stroke-width="4" />
+          <use href="#star" transform="translate(-41 -78) scale(.45)" fill="#fffbeb" stroke-width="3" />
+        </g>
+        <g id="sword">
+          <path d="M-7 12L-11 -39L0 -60L11 -39L7 12Z" fill="#fffdf3" />
+          <path d="M1 -52L2 7" stroke-width="2" />
+          <path d="M-5 12V44H5V12Z" fill="#bf654a" />
+          <rect x="-23" y="7" rx="4" width="46" height="10" fill="#ffce55" />
+          <circle cy="43" r="7" fill="#ffce55" />
+        </g>
+        <g id="redcard">
+          <rect x="-71" y="-99" width="147" height="205" rx="13" fill="#bba888" />
+          <rect x="-74" y="-104" width="147" height="204" rx="13" fill="#fffbeb" />
+          <rect x="-62" y="-91" width="122" height="178" rx="7" fill="#ed7253" stroke-width="2.6" />
+          <circle r="50" fill="#e35a3c" stroke="#ffd28c" stroke-width="2" />
+          <use href="#sword" transform="rotate(-28) scale(1.09)" />
+          <use href="#star" transform="translate(-43 -62) scale(.55)" fill="#fffbeb" stroke-width="4" />
+          <use href="#star" transform="translate(39 52) scale(.55)" fill="#fffbeb" stroke-width="4" />
+        </g>
+        <pattern
+          id="dot"
+          width="5.6"
+          height="5.6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(-20)"
+        >
+          <circle r="1.1" cx="2" cy="2" fill="#1b2926" stroke="none" />
+        </pattern>
+      </defs>
+    </svg>
+    <a href="#main" class="skip">Przejdź do treści</a>
+    <header>
+      <div class="wrap top">
+        <button class="logo" data-view="home" aria-label="Turlaj! Strona główna">
+          <svg width="46" height="46" viewBox="0 0 54 54" aria-hidden="true">
+            <use
+              href="#dice"
+              transform="translate(27 27) scale(.24) rotate(-13)"
+              stroke="#1b2926"
+              stroke-width="8"
+              stroke-linejoin="round"
+            /></svg
+          >Turlaj!
+        </button>
+        <nav id="nav" aria-label="Nawigacja">
+          <button data-view="home" aria-current="page">Dobierz grę</button>
+          <button data-view="all">Katalog gier</button>
+          <button data-help>Jak to działa?</button>
+        </nav>
+        <div class="right">
+          <button class="saved" data-view="saved">
+            <svg class="icon"><use href="#heart" /></svg><span>Zapisane</span><b id="savedN">0</b>
+          </button>
+          <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <section id="home" aria-label="Dobierz grę">
+        <div class="hero">
+          <div class="intro">
+            <h1>
+              W co dziś<br /><span
+                >gramy?<svg viewBox="0 0 400 30" aria-hidden="true">
+                  <path d="M6 19Q153 -5 389 14Q394 17 386 20Q152 11 10 27Q1 25 6 19" fill="#f8b32e" /></svg
+              ></span>
+            </h1>
+            <p>Podajcie liczbę osób i czas. Podpowiemy, co wyciągnąć na stół.</p>
+          </div>
+          <div class="artbox">
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              class="art"
+              viewBox="0 0 680 373"
+              fill="none"
+              stroke="#1b2926"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g id="land">
+                <path
+                  d="M38 178C-6 125 64 77 90 104C124 142 30 157 85 87Q126 43 199 59M512 112C606 119 617 179 586 184C549 188 591 125 653 157"
+                  stroke-width="2.4"
+                  stroke-dasharray="6 10"
+                />
+                <use href="#star" transform="translate(70 238) scale(.85)" fill="#ffbf3b" />
+                <use href="#star" transform="translate(353 55) scale(.74)" fill="#ffbf3b" />
+                <use href="#star" transform="translate(628 212) scale(1.08)" fill="#ffbf3b" />
+                <use href="#star" transform="translate(578 67) scale(.62)" fill="#fff" />
+                <path
+                  d="M107 293L171 270L575 245L623 280L363 357L97 304Z"
+                  fill="url(#dot)"
+                  stroke="none"
+                  opacity=".46"
+                />
+                <g transform="translate(0 6)">
+                  <path d="M99 235L343 158L600 219V239L362 338L99 254Z" fill="#327a60" />
+                  <path d="M99 235L337 147L600 219L361 317Z" fill="#fff4d6" />
+                  <path
+                    d="M102 235L160 214L224 232L165 254ZM218 191L277 170L340 187L282 209ZM283 209L347 227L289 251L224 232ZM406 205L469 223L411 247L347 227ZM470 224L532 198L595 218L533 243ZM165 255L223 232L289 251L230 275ZM289 251L351 271L294 293L230 275ZM412 247L476 267L418 291L352 271ZM476 267L533 244L469 224L412 247ZM294 293L351 271L417 292L361 314Z"
+                    fill="#88c59a"
+                    stroke="none"
+                  />
+                  <path
+                    d="M160 214L418 293M218 191L478 267M277 170L537 244M165 255L406 166M230 276L470 183M294 296L536 202"
+                    stroke-width="2.2"
+                  />
+                  <path d="M361 317L361 337L599 239L599 220Z" fill="#1c493d" />
+                  <path d="M111 245L349 318" stroke="#7abf98" stroke-width="2.7" />
+                </g>
+                <g class="fan">
+                  <use href="#redcard" transform="translate(208 153) rotate(-23) scale(.93)" />
+                  <use href="#card" transform="translate(300 136) rotate(-9) scale(.98)" />
+                </g>
+                <g stroke="none" fill="#1b2926" opacity=".28">
+                  <ellipse cx="416" cy="241" rx="103" ry="27" />
+                  <ellipse cx="243" cy="275" rx="92" ry="20" />
+                  <ellipse cx="535" cy="291" rx="72" ry="18" />
+                </g>
+                <g class="cube"><use href="#dice" transform="translate(435 144) rotate(12) scale(1.12)" /></g>
+                <g class="buddy">
+                  <use href="#pawn" transform="translate(238 204) rotate(-8) scale(1.02)" />
+                </g>
+                <g class="violet">
+                  <use href="#poly" transform="translate(526 241) rotate(11) scale(.86)" />
+                </g>
+                <g stroke-width="4.4">
+                  <path
+                    d="M529 47L542 24M542 61L561 49M510 42L513 29M96 165L74 154M92 181L77 182M111 149L102 138"
+                  />
+                </g>
+                <path d="M114 325l19 -10m-3 15 14 -11m452 -42 32 9m-34 2 18 9" stroke-width="3.5" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <form id="choose" aria-label="Warunki gry" class="paper" novalidate>
+          <div class="setup">
+            <div class="players">
+              <label class="label" for="peopleInput"><b>1</b>Ile osób gra?</label>
+              <div class="stepper">
+                <button type="button" aria-label="Odejmij gracza" data-delta="-1">
+                  <svg class="icon"><path d="M5 12h14" /></svg>
+                </button>
+                <input
+                  id="peopleInput"
+                  type="number"
+                  step="1"
+                  min="1"
+                  max="30"
+                  value="4"
+                  inputmode="numeric"
+                  required
+                  aria-describedby="warn"
+                />
+                <button type="button" aria-label="Dodaj gracza" data-delta="1">
+                  <svg class="icon"><path d="M5 12h14M12 5v14" /></svg>
+                </button>
+              </div>
+              <small id="warn" role="alert"></small>
+            </div>
+            <div class="time">
+              <div class="label" id="timeLabel"><b>2</b>Ile macie czasu?</div>
+              <div class="picks" id="times" role="group" aria-labelledby="timeLabel"></div>
+            </div>
+          </div>
+          <div class="label" id="catLabel"><b>3</b>Jaki rodzaj gry?</div>
+          <div class="picks" id="cats" role="group" aria-labelledby="catLabel"></div>
+          <div id="extra"></div>
+          <div id="active"></div>
+          <div class="form-bottom">
+            <button class="more" type="button" id="openMore" aria-haspopup="dialog" aria-controls="filters">
+              <svg class="icon"><use href="#filter" /></svg>Więcej filtrów<span id="filtersN"></span>
+            </button>
+            <span id="matches" role="status"></span
+            ><button class="primary" type="submit" id="submit">
+              <span>Dobierz grę</span><svg class="icon"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+      <section id="results" hidden></section>
+      <section id="list" hidden></section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footNav">
+          <button data-view="all">Katalog gier <span id="total"></span></button>
+          <button data-view="saved">Zapisane</button>
+          <button data-help>Jak dobieramy gry?</button>
+          <button id="toTop" aria-label="Wróć na górę">
+            <span>Na górę</span><svg class="icon"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div class="endBoard">
+          <div class="word" aria-label="Turlaj!">
+            Turlaj!<svg
+              aria-hidden="true"
+              viewBox="0 0 170 150"
+              fill="none"
+              stroke="#131e1a"
+              stroke-width="5"
+              stroke-linejoin="round"
+            >
+              <use href="#pawn" transform="translate(74 79) rotate(13) scale(.8)" />
+            </svg>
+          </div>
+          <div class="starter">
+            <svg
+              viewBox="0 0 260 260"
+              stroke="var(--ink)"
+              stroke-width="5.6"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <ellipse cx="145" cy="224" rx="88" ry="15" fill="url(#dot)" stroke="none" />
+              <g id="shaker"><use href="#dice" transform="translate(134 133) rotate(-17) scale(.97)" /></g>
+              <path d="M75 41 63 18m0 38L37 39m54-6-4-21M223 195l21 8m-31 6 13 12" stroke="#fffae9" />
+              <use href="#star" fill="#fffae9" stroke="none" transform="translate(211 39)" />
+            </svg>
+            <div>
+              <h2 id="rollLabel" aria-live="polite">Kto zaczyna?</h2>
+              <button id="roll">Losuj gracza</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <dialog id="filters" aria-labelledby="filterTitle">
+      <form id="tune">
+        <div class="dialogTop">
+          <h2 id="filterTitle">Więcej filtrów</h2>
+          <button class="close" type="button" aria-label="Anuluj zmiany">
+            <svg class="icon"><use href="#x" /></svg>
+          </button>
+        </div>
+        <div id="more"></div>
+        <div class="dialogBottom">
+          <button id="resetFilters" class="reset" data-reset type="button">Wyczyść</button
+          ><span role="status" id="draftCount"></span
+          ><button type="submit" class="primary mini" id="apply">Zastosuj</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <button class="close" aria-label="Zamknij okno" autofocus>
+        <svg class="icon"><use href="#x" /></svg>
+      </button>
+      <div id="body"></div>
+    </dialog>
+    <noscript>Włącz JavaScript, aby dobierać gry i korzystać z katalogu.</noscript>
+    <div id="message" role="status" aria-live="polite"></div>
+    <script src="games.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
