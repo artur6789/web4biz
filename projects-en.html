@@ -138,6 +138,12 @@
         "position": 10,
         "name": "FORMA – furniture configurator",
         "url": "https://www.web4biz.pl/case-studies/forma/en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Turlaj! – what shall we play?",
+        "url": "https://www.web4biz.pl/case-studies/turlaj/en.html"
       }
     ]
   }
@@ -148,13 +154,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=8d1db0cc5016">
 
   <!-- Wspólne dane projektów + Alpine.js -->
-  <script src="projects-data.js?v=e6e6a09424f6"></script>
+  <script src="projects-data.js?v=55cb7c7a6bd0"></script>
   <script defer src="vendor/alpine-3.17.5.min.js"></script>
 
   <link rel="stylesheet" href="assets/projects.css?v=1283abf97be9">
-  <link rel="stylesheet" href="project-previews.css?v=c6772165e196"/>
+  <link rel="stylesheet" href="project-previews.css?v=24c10b30eab8"/>
   <link rel="stylesheet" href="portfolio-layout.css?v=eaa2490b17e7"/>
-  <script src="project-previews.js?v=61a7f735433c"></script>
+  <script src="project-previews.js?v=60bc4ee2c5a1"></script>
   <script src="seo.js?v=c7ddd166410a"></script>
   <!-- w4 nav assets:start -->
   <link rel="stylesheet" href="assets/site-navigation.css?v=3cad60e0c836">
@@ -174,7 +180,7 @@
           <span class="wordmark-sub">by archie.</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (10)</span></a><a href="index-en.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>How I work</span></a><a href="about.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
+          <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (11)</span></a><a href="index-en.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>How I work</span></a><a href="about.html" :href="web4bizNavHref('about', lang, '')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
         </nav>
         <div class="nav-actions">
           <details class="locale-picker" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
@@ -241,7 +247,7 @@
       <nav id="portfolio-mobile-menu" class="mobile-drawer" x-show="mobileMenuOpen" x-cloak
         @click.outside="if (!$event.target.closest('.mobile-menu-btn')) mobileMenuOpen = false"
         aria-label="Mobile navigation">
-        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (10)</span></a><a href="index-en.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>How I work</span></a><a href="about.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
+        <div class="fluid-tabs"><span class="fluid-pill" aria-hidden="true"></span><a href="projects-en.html" :href="web4bizNavHref('projects', lang, '')" aria-current="page" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><span>Projects (11)</span></a><a href="index-en.html#jak-pracuje" :href="web4bizNavHref('index', lang, '#jak-pracuje')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v13m5-12h8m-8 6h8m-8 6h8"/><circle cx="6" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/></svg><span>How I work</span></a><a href="about.html" :href="web4bizNavHref('about', lang, '')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h16M5 19V5l12-2v16M9 8h1m3 0h1m-5 4h1m3 0h1m-4 7v-3h4v3"/></svg><span>About</span></a><a href="index-en.html#contact" :href="web4bizNavHref('index', lang, '#contact')" @click="mobileMenuOpen = false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="m3 6 8 6 8-6"/></svg><span>Contact</span></a></div>
         <a href="index-en.html#contact-form" :href="web4bizNavHref('index', lang, '#contact-form')" class="mobile-drawer-cta tactile" @click="mobileMenuOpen = false">
           <span>Get a quote</span>
           <svg class="ico-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v8m-3-3 3 3 3-3"/></svg>
@@ -289,7 +295,7 @@
               x-text="f.label[lang]"></button>
           </template>
         </div>
-        <span class="results-meta tabular" x-text="resultsCounterLabel">PORTFOLIO PROJECTS: 10</span>
+        <span class="results-meta tabular" x-text="resultsCounterLabel">PORTFOLIO PROJECTS: 11</span>
       </div>
 
       <!-- Stos projektów - jednakowe rozmiary, jeden pod drugim -->
@@ -717,6 +723,39 @@
             <div class="row-actions">
               <a class="btn-card-primary tactile" href="case-studies/forma/en.html" :href="web4bizSeo.link('case-study.html?project=forma', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Read case study</span> →</a>
               <a class="btn-card-secondary tactile" href="demos/forma/index.html" :href="web4bizSeo.link('demos/forma/index.html', lang)" hreflang="pl"><span x-text="window.WEB4BIZ_DATA.websiteLabel(project, lang)">Open website (PL)</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row-card" x-show="matchesFilter('turlaj')" x-data="{project: WEB4BIZ_DATA.projects.find(item => item.id === 'turlaj')}">
+          <a class="row-art-box preview-link" href="case-studies/turlaj/en.html" :href="web4bizSeo.link('case-study.html?project=turlaj', lang)" :aria-label="project.cardTitle[lang] + ' - case study'"
+             x-html="projectPreview(project.id, lang)"><div class="pv pv-turlaj" lang="en" aria-hidden="true">
+      <div class="pv-canvas"><img class="pv-turlaj-wide" src="assets/turlaj-preview.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
+      <img class="pv-turlaj-compact" src="assets/turlaj-compact.webp" width="960" height="960" alt="" loading="lazy" decoding="async"></div>
+    </div></a>
+          <div class="row-body">
+            <div>
+              <dl class="project-facts">
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Settore&quot; : lang === 'pl' ? 'Branża' : 'Industry'">Industry</dt>
+                  <dd x-text="project.industry[lang]">Tabletop games</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Tecnologia&quot; : lang === 'pl' ? 'Technologia' : 'Technology'">Technology</dt>
+                  <dd x-text="project.technology[lang]">HTML · CSS · JavaScript · SVG</dd>
+                </div>
+                <div>
+                  <dt x-text="lang === 'it' ? &quot;Strumento&quot; : lang === 'pl' ? 'Narzędzie' : 'Tool'">Tool</dt>
+                  <dd x-text="project.tool[lang]">Game finder and scorekeeper</dd>
+                </div>
+              </dl>
+              <span class="project-concept" x-text="project.concept ? (lang === 'it' ? &quot;Progetto concettuale&quot; : lang === 'pl' ? 'Projekt koncepcyjny' : 'Concept project') : ''">Concept project</span>
+              <h2 x-text="project.cardTitle[lang]">Turlaj! – what shall we play?</h2>
+              <p x-text="project.cardDesc[lang]">Players choose their group size, time limit and mood. They can pin a favourite, deal new games into the other slots and share all three picks with friends.</p>
+            </div>
+            <div class="row-actions">
+              <a class="btn-card-primary tactile" href="case-studies/turlaj/en.html" :href="web4bizSeo.link('case-study.html?project=turlaj', lang)"><span x-text="lang === 'it' ? &quot;Leggi il caso studio&quot; : lang === 'pl' ? 'Zobacz case study' : 'Read case study'">Read case study</span> →</a>
+              <a class="btn-card-secondary tactile" href="demos/turlaj/index.html" :href="web4bizSeo.link('demos/turlaj/index.html', lang)" hreflang="pl"><span x-text="window.WEB4BIZ_DATA.websiteLabel(project, lang)">Open app (PL)</span> ↗</a>
             </div>
           </div>
         </article>

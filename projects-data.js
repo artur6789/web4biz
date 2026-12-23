@@ -1162,6 +1162,119 @@ window.WEB4BIZ_DATA = {
         "en": "assets/forma-en.webp",
         "it": "assets/forma-it.webp"
       }
+    },
+    {
+      "id": "turlaj",
+      "concept": true,
+      "num": "11",
+      "year": "2026",
+      "categories": [
+        "tools",
+        "react"
+      ],
+      "url": "demos/turlaj/index.html",
+      "external": false,
+      "demoLanguage": "pl",
+      "liveLabel": {
+        "pl": "Otwórz aplikację",
+        "en": "Open app",
+        "it": "Apri l’app"
+      },
+      "shortName": {
+        "pl": "Turlaj!",
+        "en": "Turlaj!",
+        "it": "Turlaj!"
+      },
+      "cardTitle": {
+        "pl": "Turlaj! – w co dziś gramy?",
+        "en": "Turlaj! – what shall we play?",
+        "it": "Turlaj! – a cosa giochiamo?"
+      },
+      "cardDesc": {
+        "pl": "Gracze podają liczbę osób, czas i nastrój. Mogą przypiąć jedną z trzech propozycji, wymienić pozostałe i wysłać znajomym link do całego zestawu.",
+        "en": "Players choose their group size, time limit and mood. They can pin a favourite, deal new games into the other slots and share all three picks with friends.",
+        "it": "I giocatori indicano in quanti sono, quanto tempo hanno e di cosa hanno voglia. Possono tenere una proposta, cambiare le altre due e condividere la selezione con un link."
+      },
+      "title": {
+        "pl": "Turlaj! – jak wybrać grę na wspólny wieczór",
+        "en": "Turlaj! – picking a game for game night",
+        "it": "Turlaj! – come scegliere un gioco per la serata"
+      },
+      "subtitle": {
+        "pl": "Cztery osoby, godzina do końca wieczoru. W co zdążymy zagrać? Turlaj! dobiera gry do składu grupy i pomaga porównać trzy tytuły naraz.",
+        "en": "Four friends have an hour left. Which games can they finish in time? Turlaj! narrows the choices and lets the group compare three titles at a time.",
+        "it": "Quattro amici e un’ora a disposizione. A cosa si fa in tempo a giocare? Turlaj! propone giochi adatti al gruppo e permette di confrontare tre titoli alla volta."
+      },
+      "tag": {
+        "pl": "11 · Gry planszowe",
+        "en": "11 · Tabletop games",
+        "it": "11 · Giochi da tavolo"
+      },
+      "technology": {
+        "pl": "HTML · CSS · JavaScript · SVG",
+        "en": "HTML · CSS · JavaScript · SVG",
+        "it": "HTML · CSS · JavaScript · SVG"
+      },
+      "sections": {
+        "pl": [
+          {
+            "heading": "Co zmienia dodatkowe pół godziny?",
+            "body": "Zacząłem od dwóch pytań, które padają przy stole. Ile osób gra i ile mamy czasu? Gdy cztery osoby mają pół godziny, z 60 gier w katalogu zostaje 21. Aplikacja od razu podpowiada, że dodatkowe 30 minut daje do wyboru jeszcze 11 tytułów."
+          },
+          {
+            "heading": "Jedna gra zostaje, szukamy dalej",
+            "body": "Grupa może mieć ochotę na współpracę albo na odrobinę rywalizacji. Po wyborze nastroju gracze widzą do trzech równorzędnych kart. Na każdej w tym samym miejscu umieściłem liczbę osób, czas i trudność zasad. Pinezka zatrzymuje wybrany tytuł, a kolejne rozdanie wymienia pozostałe."
+          },
+          {
+            "heading": "Kto zaczyna?",
+            "body": "Po kliknięciu „Gramy!” otwiera się panel „Przy stole”. Można wylosować pierwszego gracza, podzielić grupę na drużyny, rzucić kostką i zapisywać punkty. Stoper działa także po zwinięciu panelu. Wyniki zostają w tej samej karcie przeglądarki po odświeżeniu strony."
+          }
+        ],
+        "en": [
+          {
+            "heading": "What does another half hour buy us?",
+            "body": "I started with two questions. How many people are playing, and how much time do they have? Of the 60 games in the catalogue, 21 fit a group of four with half an hour to spare. Allowing an hour adds 11 more. Players see that difference before changing the time limit."
+          },
+          {
+            "heading": "Keep one game and deal again",
+            "body": "Some groups want to work together. Others are in the mood for a little competition. Once they choose a mood, players see up to three equally sized cards. I put the player count, playing time and rules complexity in the same place on each card. Pinning a favourite keeps it in place while the other picks change."
+          },
+          {
+            "heading": "Who goes first?",
+            "body": "Choosing “Gramy!” opens the “Przy stole” panel. The group can pick a starting player at random, split into teams, roll dice and keep score. The stopwatch keeps running when the panel is closed. Scores survive a refresh in the same browser tab."
+          }
+        ],
+        "it": [
+          {
+            "heading": "Cosa cambia con mezz’ora in più?",
+            "body": "Sono partito da due domande. In quanti giochiamo e quanto tempo abbiamo? Dei 60 giochi in catalogo, 21 sono adatti a quattro persone con mezz’ora a disposizione. Con un’ora se ne aggiungono altri 11. Il gruppo vede la differenza prima di cambiare il limite di tempo."
+          },
+          {
+            "heading": "Teniamo questo e cambiamo gli altri",
+            "body": "C’è chi ha voglia di collaborare e chi preferisce un po’ di competizione. Dopo la scelta, compaiono fino a tre schede di pari dimensioni. Ho messo il numero di giocatori, la durata e la difficoltà delle regole sempre nella stessa posizione. La puntina permette di tenere un titolo e sostituire gli altri."
+          },
+          {
+            "heading": "Chi comincia?",
+            "body": "Con il pulsante “Gramy!” si apre il pannello “Przy stole”. Il gruppo può sorteggiare chi comincia, formare le squadre, tirare i dadi e segnare i punti. Il cronometro continua a scorrere anche quando il pannello è chiuso. I punteggi restano disponibili se si ricarica la pagina nella stessa scheda del browser."
+          }
+        ]
+      },
+      "industry": {
+        "pl": "Gry planszowe",
+        "en": "Tabletop games",
+        "it": "Giochi da tavolo"
+      },
+      "tool": {
+        "pl": "Dobór gier i licznik punktów",
+        "en": "Game finder and scorekeeper",
+        "it": "Scelta del gioco e segnapunti"
+      },
+      "seoTopic": {
+        "pl": "Aplikacja do wyboru gier planszowych",
+        "en": "Tabletop game finder and scorekeeper",
+        "it": "App per scegliere i giochi da tavolo"
+      },
+      "shareImage": "assets/turlaj-preview.webp"
     }
   ]
 };

@@ -160,10 +160,15 @@
       <img class="pv-forma-compact" src="${assetRoot}assets/forma-${lang}-compact.webp" width="960" height="990" alt="" loading="lazy" decoding="async">`;
   }
 
+  function turlaj() {
+    return `<img class="pv-turlaj-wide" src="${assetRoot}assets/turlaj-preview.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
+      <img class="pv-turlaj-compact" src="${assetRoot}assets/turlaj-compact.webp" width="960" height="960" alt="" loading="lazy" decoding="async">`;
+  }
+
   const render = new Map([
     ['adremt2', route], ['ckadrem', accounting],
     ['kubatura', kubatura], ['gemba', gemba], ['superagents', superagents],
-    ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough], ['forma', forma]
+    ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough], ['forma', forma], ['turlaj', turlaj]
   ]);
 
   window.projectPreview = function projectPreview(id, language = 'pl') {
