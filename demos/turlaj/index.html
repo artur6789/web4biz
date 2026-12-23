@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        if (localStorage.getItem("turlaj.theme") === "night")
+          document.documentElement.dataset.theme = "night";
+      } catch {}
+    </script>
     <title>Turlaj! — W co dziś gramy?</title>
     <meta name="theme-color" content="#fcf7e9" />
     <meta
@@ -14,7 +20,7 @@
       href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%3E%3Cg%20transform%3D%22rotate%28-11%2020%2020%29%22%3E%3Cpath%20d%3D%22M17.8%203Q20%202%2022.2%203L34%208.5Q36.5%209.7%2036.5%2012.5V27Q36.5%2029.5%2034%2030.75L22%2036.8Q20%2037.85%2018%2036.8L6%2030.75Q3.5%2029.5%203.5%2027V12.5Q3.5%209.7%206%208.5Z%22%20fill%3D%22%23ffbe36%22%2F%3E%3Cpath%20d%3D%22M4.6%209.7%206%208.5%2017.8%203Q20%202%2022.2%203L34%208.5%2035.4%209.7%2020%2017.5Z%22%20fill%3D%22%23ffe17b%22%2F%3E%3Cpath%20d%3D%22M20%2017.5%2035.4%209.7Q36.5%2011%2036.5%2012.5V27Q36.5%2029.5%2034%2030.75L22%2036.8Q21%2037.3%2020%2037.3Z%22%20fill%3D%22%23f28a2b%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231b2926%22%20stroke-width%3D%222.15%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17.8%203Q20%202%2022.2%203L34%208.5Q36.5%209.7%2036.5%2012.5V27Q36.5%2029.5%2034%2030.75L22%2036.8Q20%2037.85%2018%2036.8L6%2030.75Q3.5%2029.5%203.5%2027V12.5Q3.5%209.7%206%208.5Z%22%2F%3E%3Cpath%20d%3D%22M4.7%2010%2020%2017.5%2035.3%2010M20%2017.5V37%22%20stroke-width%3D%221.85%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%231b2926%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2210%22%20rx%3D%223.6%22%20ry%3D%222.1%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2218%22%20rx%3D%221.95%22%20ry%3D%222.35%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2228.4%22%20rx%3D%221.95%22%20ry%3D%222.35%22%2F%3E%3Cellipse%20cx%3D%2231.7%22%20cy%3D%2217.4%22%20rx%3D%221.7%22%20ry%3D%222.15%22%2F%3E%3Cellipse%20cx%3D%2228.3%22%20cy%3D%2223.2%22%20rx%3D%221.7%22%20ry%3D%222.15%22%2F%3E%3Cellipse%20cx%3D%2224.9%22%20cy%3D%2229%22%20rx%3D%221.7%22%20ry%3D%222.15%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"
     />
     <link rel="preload" href="bric.woff" as="font" type="font/woff" crossorigin />
-    <link href="style.css?v=4" rel="stylesheet" />
+    <link href="style.css?v=5" rel="stylesheet" />
   </head>
   <body>
     <svg
@@ -256,9 +262,22 @@
         <nav id="nav" aria-label="Nawigacja">
           <button data-view="home" aria-current="page">Dobierz grę</button>
           <button data-view="all">Katalog gier</button>
+          <button data-table="" aria-haspopup="dialog">
+            <svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><use href="#toss" /></svg> Przy
+            stole
+          </button>
           <button data-help>Jak to działa?</button>
         </nav>
         <div class="right">
+          <button id="theme" title="Tryb wieczoru" aria-label="Tryb wieczoru" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path class="moon" d="M21 13A9.2 9.2 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+              <g class="sun">
+                <circle r="4" cx="12" cy="12" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+              </g>
+            </svg>
+          </button>
           <button class="saved" data-view="saved">
             <svg class="icon" aria-hidden="true"><use href="#heart" /></svg><span>Zapisane</span
             ><b id="savedN">0</b>
@@ -359,6 +378,7 @@
             <div class="players">
               <label class="label" for="peopleInput"><b>1</b>Ile osób gra?</label>
               <div class="stepper">
+                <span id="rollingPeople" aria-hidden="true"></span>
                 <button type="button" aria-label="Odejmij gracza" data-delta="-1">
                   <svg class="icon" aria-hidden="true"><path d="M5 12h14" /></svg>
                 </button>
@@ -388,16 +408,33 @@
           <div class="picks" id="cats" role="group" aria-labelledby="catLabel"></div>
           <div id="extra"></div>
           <div id="active"></div>
+          <div id="advice" hidden></div>
           <div class="form-bottom">
-            <button class="more" type="button" id="openMore" aria-haspopup="dialog" aria-controls="filters">
-              <svg class="icon" aria-hidden="true"><use href="#filter" /></svg>Więcej filtrów<span
-                id="filtersN"
-              ></span>
-            </button>
-            <span id="matches" role="status"></span
-            ><button class="primary" type="submit" id="submit">
-              <span>Dobierz grę</span><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-            </button>
+            <div class="filter-links">
+              <button
+                type="button"
+                class="more"
+                id="openMood"
+                aria-haspopup="dialog"
+                aria-controls="moodDialog"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8 14q4 5 8 0M9 10v-1m6 1v-1" /></svg
+                >Nastrój
+              </button>
+              <button class="more" type="button" id="openMore" aria-haspopup="dialog" aria-controls="filters">
+                <svg class="icon" aria-hidden="true"><use href="#filter" /></svg>Więcej filtrów<span
+                  id="filtersN"
+                ></span>
+              </button>
+            </div>
+            <div class="submit-group">
+              <span id="matches" role="status"></span
+              ><button class="primary" type="submit" id="submit">
+                <span>Dobierz grę</span><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
           </div>
         </form>
       </section>
@@ -450,6 +487,17 @@
         </div>
       </div>
     </footer>
+    <dialog id="moodDialog" aria-labelledby="moodTitle">
+      <div class="dialogTop">
+        <h2 id="moodTitle">Na co macie ochotę?</h2>
+        <button class="close" type="button" aria-label="Zamknij wybór nastroju">
+          <svg class="icon" aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </div>
+      <div id="moodOptions"></div>
+      <button type="button" data-mood="" class="clear-mood">Bez ograniczeń</button>
+    </dialog>
+    <dialog id="table" aria-labelledby="tableTitle"></dialog>
     <dialog id="filters" aria-labelledby="filterTitle">
       <form id="tune">
         <div class="dialogTop">
@@ -474,7 +522,9 @@
     </dialog>
     <noscript>Włącz JavaScript, aby dobierać gry i korzystać z katalogu.</noscript>
     <div id="message" role="status" aria-live="polite"></div>
-    <script src="games.js?v=4"></script>
-    <script src="app.js?v=4"></script>
+    <script src="games.js?v=5"></script>
+    <script src="app.js?v=5"></script>
+    <script src="ux.js?v=5"></script>
+    <script src="table.js?v=5"></script>
   </body>
 </html>

@@ -67,6 +67,7 @@ const initial = {
   scale: "",
   setting: "",
   age: "",
+  mood: "",
 };
 let state = { ...initial },
   current = "home",
@@ -102,6 +103,7 @@ function fits(g, s) {
   return (
     (!s.shelf || saved.has(g.id)) &&
     support(g, s.people) &&
+    (!s.mood || suitsMood(g, s.mood, s.people)) &&
     (!s.time || g.end <= s.time) &&
     (s.kind === "a" || g.kind.includes(s.kind)) &&
     (!s.weight || g.weight === s.weight) &&
@@ -177,6 +179,7 @@ function visibleKeys() {
 function updateDraft() {
   const hits = games.filter((g) => fits(g, draft)).length;
   $("#draftCount").textContent = matchesN(hits);
+  updateFilterCounts(draft);
   $("#resetFilters").disabled = !visibleKeys().some((k) => draft[k]) && !draft.shelf;
 }
 function drawFilters() {
@@ -248,7 +251,7 @@ function update() {
   $$("[data-time]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.time === state.time));
   $$("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === state.kind));
   const hits = ok ? games.filter((g) => fits(g, state)).length : 0;
-  $("#matches").textContent = !ok ? "" : matchesN(hits);
+  updateAvailability(ok, hits);
   const resume = rounds.length > 0 && roundKey === criteriaKey();
   $("#submit span").textContent = ok && !hits ? "Sprawdź opcje" : resume ? "Wróć do gier" : "Dobierz grę";
   $("#submit").disabled = !ok;
@@ -256,9 +259,15 @@ function update() {
   const keys = visibleKeys().filter((k) => state[k]);
   if (state.shelf) keys.unshift("shelf");
   $("#filtersN").textContent = keys.length ? "(" + keys.length + ")" : "";
+  if (state.mood) keys.unshift("mood");
   $("#active").innerHTML = keys
     .map((k) => {
-      const label = k === "shelf" ? "Tylko zapisane (" + saved.size + ")" : filterNames[k][state[k]];
+      const label =
+        k === "mood"
+          ? moods[state.mood].label
+          : k === "shelf"
+            ? "Tylko zapisane (" + saved.size + ")"
+            : filterNames[k][state[k]];
       return (
         '<button type="button" class="chip" data-unset="' +
         k +
@@ -274,6 +283,7 @@ function update() {
 }
 function sync() {
   people.value = state.people ?? "";
+  oldPeople = people.value;
   extra();
   update();
 }
@@ -292,7 +302,7 @@ timeButtons.innerHTML = times
 categories.innerHTML = Object.entries(labels)
   .map(
     ([k, label], i) =>
-      `<button type="button" data-kind="${k}"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#${symbols[i]}"/></svg>${label}</button>`,
+      `<button type="button" data-kind="${k}"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#${symbols[i]}"/></svg><span>${label}</span><small class="available"></small></button>`,
   )
   .join("");
 $("#choose").addEventListener("change", (e) => {
@@ -306,18 +316,11 @@ $("#choose").addEventListener("submit", (e) => {
   e.preventDefault();
   update();
   if (state.people) {
-    view("results");
+    dealMotion(() => view("results"));
   } else people.focus();
 });
-function notify(text) {
-  const t = $("#message");
-  t.textContent = text;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
-}
 function savedSync() {
-  $("#savedN").textContent = saved.size;
+  changeNumber($("#savedN"), saved.size);
   $(".saved").classList.toggle("has", !!saved.size);
   $(".saved").setAttribute("aria-label", "Zapisane gry, " + saved.size);
   $$("[data-save]").forEach((b) => {
@@ -340,19 +343,22 @@ function toggleSaved(id) {
     }
   }
   savedSync();
-  notify((on ? "Usunięto z zapisanych" : "Zapisano grę") + (local ? "" : " na czas tej sesji"));
+  notify(
+    (on ? "Usunięto z zapisanych" : "Zapisano grę") + (local ? "" : " na czas tej sesji"),
+    on ? id : null,
+  );
 
   if (current === "results" && state.shelf && modal.open && $("[data-again]")) {
     $("[data-again]").disabled = currentHand().ids.filter((id) => saved.has(id)).length < 2;
   }
-  if (current === "results" && state.shelf && on && !modal.open) {
+  if (current === "results" && state.shelf && !modal.open) {
     renderResults();
     ($("#results .heart") || $("#results .empty button") || $("#main")).focus();
   }
   if (current === "saved" && !modal.open) {
     const buttons = $$("#gameList .heart"),
       pos = buttons.findIndex((b) => b.dataset.save === id);
-    if (saved.size) listItems();
+    if (saved.size && !$("#list .controls").hidden) listItems();
     else renderList();
     const next = $$("#gameList .heart");
     (next[Math.min(pos, next.length - 1)] || $("#list .empty button") || $(".find input"))?.focus({
@@ -480,7 +486,7 @@ const feature = (
 ) => `${painting(g)}<div class="feature t-${g.kind[0]}"><div class="cardtop">${drawn ? `<button type="button" class="draw" data-again>${tossIcon}Losuj ponownie</button>` : typeMark(g)}${heart(g)}</div>${dialog ? '<h2 id="dialogTitle">' + (drawn ? '<span class="sr">Wylosowana gra, </span>' : "") + g.name + "</h2>" : "<h1>" + g.name + "</h1>"}${facts(g)}<p class="pitch">${g.pitch}</p><div class="bits">${detail ? "" : "<p><b>Dlaczego ta gra?</b> " + explain(g) + "</p>"}<p><b>Warto wiedzieć</b> ${g.note}</p></div>
 <p class="quiet">${[drawn ? type(g) : "", g.min === 1 ? "Solo lub " + modes[g.mode].toLowerCase() : modes[g.mode], worlds[g.world], mechanics[g.mechanic], g.age ? g.age + "+" : "", g.gm ? master[g.gm] : "", g.scale ? squads[g.scale] : "", g.format === "k" ? "Kampania" : g.format === "jk" ? "Jedna partia lub kampania" : ""].filter(Boolean).join(" · ")}</p>
 ${g.estimate ? '<p class="quiet">Czas i skład to nasze wskazówki do zaplanowania spotkania. Zależą od scenariusza i doświadczenia grupy.</p>' : ""}
-<div class="actions"><button class="primary mini" data-copy="${g.id}">${icon("copy", "small")}<span>Kopiuj propozycję</span></button><a class="source" href="${g.link}" target="_blank" rel="noopener noreferrer">Strona gry ${icon("arrow", "small")}</a></div><textarea class="manualCopy" aria-label="Tekst do skopiowania" rows="5" hidden></textarea></div>`;
+<div class="actions game-actions"><button class="primary mini" data-table="${g.id}" aria-haspopup="dialog">${tossIcon} Gramy!</button>${shareButton(g.id)}<button class="copy-game" aria-label="Kopiuj propozycję" title="Kopiuj propozycję" data-copy="${g.id}">${icon("copy", "small")}<span>Kopiuj</span></button><a class="source" href="${g.link}" target="_blank" rel="noopener noreferrer" aria-label="Strona gry (nowa karta)" title="Strona gry"><span>Strona gry</span> ${icon("arrow", "small")}</a></div><textarea class="manualCopy" aria-label="Tekst do skopiowania" rows="5" hidden></textarea></div>`;
 function card(g) {
   const h = "h2";
   return `<article class="game t-${g.kind[0]}">${painting(g, true)}<div class="info">${typeMark(g)}<${h}><button data-open="${g.id}">${g.name}</button></${h}>${facts(g)}</div><p>${g.pitch}</p>${heart(g)}<span aria-hidden="true">${icon("arrow")}</span></article>`;
@@ -506,6 +512,7 @@ function solutions() {
     );
   }
   for (const [key, text] of Object.entries({
+    mood: "Pomiń nastrój",
     weight: "Pomiń trudność",
     mechanic: "Pomiń mechanikę",
     mode: "Pomiń tryb gry",
@@ -594,6 +601,7 @@ function criteria() {
     squads[s.scale],
     s.age ? "najmłodszy gracz ma " + s.age + " lat" : "",
     s.shelf ? "Zapisane" : "",
+    s.mood ? moods[s.mood].label : "",
   ]
     .filter(Boolean)
     .join(" ·\u00a0");
@@ -632,7 +640,7 @@ function renderResults() {
   <div id="hand" class="deck" aria-label="Propozycje gier" role="group"></div>
   <div class="deck-tools">
     <div id="pinHint"></div>
-    <div class="hand-actions">${drawButton}<button id="copyHand" class="share"></button></div>
+    <div class="hand-actions">${drawButton}${shareButton("")}<button id="copyHand" class="share"></button></div>
   </div>
   <div class="manual" hidden><label>Skopiuj i wyślij grupie<textarea readonly rows="3"></textarea></label></div>
   <div class="sr" id="spoken" role="status" aria-atomic="true"></div>`;
@@ -712,7 +720,7 @@ function refreshHand(pool, direction = 1) {
   savedSync();
   $("#spoken").textContent =
     entries.map((g) => g.name).join(", ") + ". Pokazano " + hand.seen + " z " + pool.length + ".";
-  if (!reduced.matches)
+  if (!reduced.matches && !dealing)
     replaced.forEach((item, i) =>
       item.animate?.(
         [
@@ -829,7 +837,7 @@ document.addEventListener("keydown", (e) => {
     current !== "results" ||
     !$("#hand") ||
     !$("[data-next]") ||
-    modal.open ||
+    $("dialog[open]") ||
     e.altKey ||
     e.ctrlKey ||
     e.metaKey ||
@@ -935,6 +943,7 @@ const help = `<article class="help"><h2 id="dialogTitle">Jak dobieramy gry?</h2>
 <h3>Dlaczego akurat ten tytuł?</h3>
 <p>Premiujemy gry, które szczególnie polecamy w podanym składzie, w tym tytuły stworzone dla dwóch osób. Potem liczą się dopasowanie czasu, rodzaj gry i próg wejścia. Wśród podobnie ocenionych opcji pokazujemy też inne mechaniki.</p>
 <p>Preferowany skład i trudność to nasza ocena. Oznaczenie „ok.” wskazuje szacunkowy czas. Przy RPG i bitewniakach proponujemy konkretny wariant i wielkość grupy. Pojedyncze spotkanie może być przygodą w większej kampanii.</p>
+<h3>Nastrój i tryb wieczoru</h3><p>Nastrój to dodatkowy filtr według naszej oceny charakteru gry. Liczby przy rodzajach gier zmieniają się razem z wyborem. Księżyc włącza ciemne tło. Przycisk „Gramy!” otwiera stoper, punktację, losowanie i kostki. Do partii wrócisz przez „Przy stole”. Wyniki zostają w tej karcie przeglądarki do jej zamknięcia.</p>
 <h3>Co robi pinezka?</h3>
 <p>Gdy pasują więcej niż trzy gry, przypnij do dwóch tytułów. Przycisk „Następne” wymieni pozostałe. Serce zapisuje grę na później. Link do zestawu otwiera widoczne gry w tej samej kolejności. Jeśli trudno Wam się zdecydować, wylosujcie jedną z nich przyciskiem z kostką.</p>
 <h3>Skąd pochodzą dane?</h3>
@@ -982,6 +991,7 @@ modal.onclose = () => {
     renderList();
     ($("#list [data-open]") || $("#list .empty button") || $("#main")).focus({ preventScroll: true });
   } else if (dialogFrom?.isConnected) dialogFrom.focus({ preventScroll: true });
+  if (modal.contains($("#message"))) document.body.append($("#message"));
   $("#body").innerHTML = "";
 };
 function menu(open) {
@@ -1048,7 +1058,7 @@ function view(next, patch = null) {
 }
 function renderView(next, scroll = 0, focus = true) {
   clearTimeout(toastTimer);
-  $("#message").classList.remove("show");
+  clearNotice();
   if (focus) glide($("nav"), "aria-current");
   current = next;
   starterReset();
@@ -1080,6 +1090,7 @@ function restore(h, focus = false) {
   menu(false);
   if (modal.open) modal.close();
   if (more.open) more.close();
+  for (const popup of $$("#moodDialog[open],#table[open]")) popup.close();
   const route = location.hash.slice(1);
   const valid =
     h?.turlaj === 1 &&
@@ -1116,7 +1127,8 @@ if (canRoute) {
   history.scrollRestoration = "manual";
   window.addEventListener("popstate", (e) => {
     if (modal.open && !e.state?.overlay && e.state?.current === current) {
-      modal.close();
+      if ($("#table").open) $("#table").close();
+      detailMotion(dialogFrom, () => modal.close(), true);
       return;
     }
     restore(e.state, true);
@@ -1131,7 +1143,7 @@ if (canRoute) {
 }
 function dismissDetails() {
   if (canRoute && history.state?.overlay) history.back();
-  else modal.close();
+  else detailMotion(dialogFrom, () => modal.close(), true);
 }
 $(".skip").addEventListener("click", (e) => {
   e.preventDefault();
@@ -1142,6 +1154,7 @@ function changePlayers(change) {
   const val = Number.isFinite(people.valueAsNumber) ? Math.round(people.valueAsNumber) : 0;
   people.value = Math.min(30, Math.max(1, val + change));
   update();
+  rollPlayers();
   const piece = $(".buddy");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && piece.animate) {
     piece.getAnimations().forEach((a) => a.cancel());
@@ -1186,13 +1199,17 @@ document.addEventListener("click", async (e) => {
     if (open && e.detail === 0) $("nav button").focus();
     return;
   }
-  if (b.matches(".close")) return b.closest("dialog") === modal ? dismissDetails() : more.close();
+  if (b.matches(".close"))
+    return b.closest("dialog") === modal ? dismissDetails() : b.closest("dialog").close();
   if (d.view) return view(d.view);
   if ("help" in d)
     return show(help, b.closest("nav") && getComputedStyle($("nav")).display === "none" ? $(".menu") : b);
   if ("draw" in d) return drawOne(b);
   if ("again" in d) return drawOne(dialogFrom);
-  if (d.save) return toggleSaved(d.save);
+  if (d.save) {
+    pulseHeart(b);
+    return toggleSaved(d.save);
+  }
   if (d.copy) {
     const txt = invite(byId(d.copy));
     try {
@@ -1211,7 +1228,7 @@ document.addEventListener("click", async (e) => {
   }
   if (d.open) {
     const g = byId(d.open);
-    show(feature(g, current !== "results", true), b);
+    detailMotion(b, () => show(feature(g, current !== "results", true), b));
     return;
   }
   if (d.delta) return changePlayers(+d.delta);
@@ -1235,7 +1252,7 @@ document.addEventListener("click", async (e) => {
   if (d.unset) {
     state[d.unset] = d.unset === "shelf" ? false : "";
     update();
-    $("#openMore").focus({ preventScroll: true });
+    $(d.unset === "mood" ? "#openMood" : "#openMore").focus({ preventScroll: true });
     return;
   }
   if ("chooseSaved" in d) {
@@ -1294,6 +1311,8 @@ function copyConfirm(button) {
     button.dataset.copyLabel = button.querySelector("span").textContent;
   const swap = (done) => {
     button.classList.toggle("copied", done);
+    if (button.classList.contains("copy-game"))
+      button.setAttribute("aria-label", done ? "Skopiowano" : "Kopiuj propozycję");
     button.innerHTML =
       icon(done ? "check" : "copy", "small") +
       "<span>" +
@@ -1361,4 +1380,4 @@ scene.addEventListener("pointerleave", () => movePieces(0, 0));
 reduced.addEventListener?.("change", () => movePieces(0, 0));
 
 $("#total").textContent = games.length;
-restore(history.state);
+document.addEventListener("DOMContentLoaded", () => restore(history.state));
