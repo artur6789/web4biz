@@ -73,7 +73,6 @@ let state = { ...initial },
   listType = "a",
   query = "",
   displayN = 12,
-  resultPage = 0,
   previousList = 0,
   dialogFrom,
   toastTimer,
@@ -306,7 +305,7 @@ $("#choose").addEventListener("submit", (e) => {
   e.preventDefault();
   update();
   if (state.people) {
-    view("results", 0);
+    view("results");
   } else people.focus();
 });
 function notify(text) {
@@ -329,6 +328,7 @@ function savedSync() {
 }
 function toggleSaved(id) {
   const on = saved.has(id);
+  if (state.shelf && (current !== "results" || !modal.open)) rounds = [];
   if (on) saved.delete(id);
   else saved.add(id);
   if (local) {
@@ -343,7 +343,7 @@ function toggleSaved(id) {
 
   if (current === "results" && state.shelf && on && !modal.open) {
     renderResults();
-    ($("#results .winner .heart") || $("#results .empty button") || $("#main")).focus();
+    ($("#results .heart") || $("#results .empty button") || $("#main")).focus();
   }
   if (current === "saved" && !modal.open) {
     const buttons = $$("#gameList .heart"),
@@ -432,9 +432,9 @@ function explain(g) {
     why.push("W duecie możecie rozegrać potyczkę w świecie Warhammera bez kompletowania dużych armii.");
   else if (g.id === "just-one" && s.people > 3)
     why.push(
-      "Przy takim składzie powstaje do " +
+      "Na każde hasło możecie zapisać maksymalnie " +
         (s.people - 1) +
-        " podpowiedzi na hasło. Trzeba przewidzieć, co napiszą pozostali.",
+        " podpowiedzi. Trzeba przewidzieć, co napiszą pozostali.",
     );
   else if (g.gm === "yes")
     why.push("Wasz skład to jedna osoba prowadząca i drużyna bohaterów (" + (s.people - 1) + " os.).");
@@ -454,7 +454,7 @@ function explain(g) {
     why.push(
       ideal(g, s.people)
         ? "Szczególnie polecamy ten tytuł na Wasz skład."
-        : "Liczba miejsc wystarczy dla całej grupy.",
+        : "W tym składzie możecie zagrać w podstawową wersję gry.",
     );
   if (s.time) {
     const spare = s.time - g.end;
@@ -470,12 +470,12 @@ const feature = (
   g,
   detail = false,
   dialog = false,
-) => `${painting(g)}<div class="feature t-${g.kind[0]}"><div class="cardtop">${typeMark(g)}${heart(g)}</div>${dialog ? '<h2 id="dialogTitle">' + g.name + "</h2>" : "<h1>" + g.name + "</h1>"}${facts(g)}<p class="pitch">${g.pitch}</p><div class="bits">${detail ? "" : "<p><b>Dlaczego dla Was?</b> " + explain(g) + "</p>"}<p><b>Warto wiedzieć</b> ${g.note}</p></div>
+) => `${painting(g)}<div class="feature t-${g.kind[0]}"><div class="cardtop">${typeMark(g)}${heart(g)}</div>${dialog ? '<h2 id="dialogTitle">' + g.name + "</h2>" : "<h1>" + g.name + "</h1>"}${facts(g)}<p class="pitch">${g.pitch}</p><div class="bits">${detail ? "" : "<p><b>Dlaczego ta gra?</b> " + explain(g) + "</p>"}<p><b>Warto wiedzieć</b> ${g.note}</p></div>
 <p class="quiet">${[g.min === 1 ? "Solo lub " + modes[g.mode].toLowerCase() : modes[g.mode], worlds[g.world], mechanics[g.mechanic], g.age ? g.age + "+" : "", g.gm ? master[g.gm] : "", g.scale ? squads[g.scale] : "", g.format === "k" ? "Kampania" : g.format === "jk" ? "Jedna partia lub kampania" : ""].filter(Boolean).join(" · ")}</p>
 ${g.estimate ? '<p class="quiet">Czas i skład to nasze wskazówki do zaplanowania spotkania. Zależą od scenariusza i doświadczenia grupy.</p>' : ""}
 <div class="actions"><button class="primary mini" data-copy="${g.id}">${icon("copy", "small")}<span>Kopiuj propozycję</span></button><a class="source" href="${g.link}" target="_blank" rel="noopener noreferrer">Strona gry ${icon("arrow", "small")}</a></div><textarea class="manualCopy" aria-label="Tekst do skopiowania" rows="5" hidden></textarea></div>`;
 function card(g) {
-  const h = current === "results" ? "h3" : "h2";
+  const h = "h2";
   return `<article class="game t-${g.kind[0]}">${painting(g, true)}<div class="info">${typeMark(g)}<${h}><button data-open="${g.id}">${g.name}</button></${h}>${facts(g)}</div><p>${g.pitch}</p>${heart(g)}<span aria-hidden="true">${icon("arrow")}</span></article>`;
 }
 const resetChoice = '<button class="secondary" data-fresh>Zacznij od nowa</button>';
@@ -518,40 +518,276 @@ function solutions() {
     suggest({ ...initial, people: s.people, age: s.age }, "Zostaw skład i wiek bez limitu czasu");
   return `<div class="empty paper"><h1>Brak dokładnego dopasowania</h1><p>${s.shelf ? "Wśród zapisanych gier" : "W katalogu"} nie ma gry, która spełnia wszystkie warunki. ${fix.length ? "Zachowaliśmy liczbę osób. Wybierz, co chcesz zmienić." : "Spróbuj zmienić filtry albo podzielić grupę na mniejsze stoliki."}</p><ul>${fix.slice(0, 4).join("")}</ul><div class="actions"><button data-view="home" class="primary mini">Zmień wybór</button>${resetChoice}</div></div>`;
 }
-function renderResults() {
-  const found = find(),
-    s = state;
-  const tags = [
+// A hand contains at most three IDs. Keep the order and pins of earlier
+// hands so "Previous" can restore the exact comparison, even after unpinning.
+const handSize = 3;
+let rounds = [];
+const currentHand = () => rounds.at(-1);
+function deal(pool, prior) {
+  const pins = prior?.pins.slice() || [];
+  let seen = prior?.seen || 0;
+  const ids = [];
+  for (let i = 0; i < handSize; i++) {
+    const old = prior?.ids[i];
+    if (pins.includes(old)) ids.push(old);
+    else if (seen < pool.length) ids.push(pool[seen++].id);
+  }
+  // Keep a pinned third card in its column even if only one new game remains.
+  const offset = ids.length === 2 && pins.length === 1 && prior.ids[2] === pins[0] ? 1 : 0;
+  return { ids, seen, pins, offset, shelfKey: state.shelf ? pool.map((g) => g.id).join("+") : null };
+}
+
+const pinSvg =
+  '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(35 12 12)"><path d="M7 3h10m-9 0v7l-3 3v2h14v-2l-3-3V3m-4 12v7"/></g></svg>';
+function optionCard(g, canPin) {
+  const kind = current === "results" && g.kind.includes(state.kind) ? state.kind : g.kind[0];
+  const hours = (minutes) => String(minutes / 60).replace(".", ",");
+  const duration =
+    g.start >= 60 && g.end >= 120
+      ? range(hours(g.start), hours(g.end)) + " h"
+      : range(g.start, g.end) + " min";
+  const level = ["", "Proste", "Średnie", "Złożone"][g.weight];
+  return `<article class="option" data-game="${g.id}">
+    ${painting(g)}
+    <div class="option-text">
+      <div class="genre">${labels[kind]}<span aria-hidden="true"> · </span>${current === "results" && state.people === 1 ? "Solo" : modes[g.mode]}</div>
+      <h2 class="${g.name.length > 26 ? "long-name" : ""}">${g.name}</h2>
+      <div class="specs">
+        <span>${icon("people", "small")}${range(g.min, g.max)} os.</span>
+        <span>${icon("clock", "small")}${approx(g)}${duration}</span>
+        <span title="Trudność zasad">${icon("level", "small")}<span class="sr">Zasady</span>${level}</span>
+      </div>
+      <p>${g.teaser}</p>
+    </div>
+    <div class="moves">
+      ${canPin ? `<button class="pin" data-pin="${g.id}" aria-pressed="false">${pinSvg}<span>Przypnij</span></button>` : ""}
+      <button class="read" data-open="${g.id}" aria-haspopup="dialog" aria-label="Szczegóły gry ${escapeHtml(g.name)}">Szczegóły ${icon("arrow", "small")}</button>
+    </div>
+    ${heart(g)}
+  </article>`;
+}
+
+function criteria() {
+  const s = state;
+  return [
     count(s.people),
-    timeLabel(s.time),
-    s.kind === "a" ? "Wszystkie gry" : labels[s.kind],
-    levels[s.weight] ? levels[s.weight] + " zasady" : "",
+    s.time ? timeLabel(s.time).toLowerCase() : s.kind === "a" ? "bez limitu czasu" : "",
+    s.kind === "a" ? "" : labels[s.kind],
     modes[s.mode],
     worlds[s.world],
     mechanics[s.mechanic],
+    levels[s.weight] ? levels[s.weight] + " zasady" : "",
     formats[s.format],
     master[s.gm],
     setting[s.setting],
     squads[s.scale],
-    s.age ? "Wiek " + s.age + " lat" : "",
-  ].filter(Boolean);
-  resultPage = Math.max(0, Math.min(resultPage, Math.floor((found.length - 1) / 3) * 3));
-  if (s.shelf) tags.push("Tylko zapisane");
-  const pick = found.slice(resultPage, resultPage + 3);
-  const other = pick.slice(1);
-  const controls = `<div class="subhead"><button class="back" data-view="home">${icon("arrow")} Zmień wybór</button><span>${tags.join(" · ")}</span></div>`;
-  $("#results").innerHTML =
-    controls +
-    (found.length
-      ? `<article class="winner paper">${feature(pick[0])}</article>
- <div class="list-title"><h2>${other.length ? "Inne propozycje" : found.length === 1 ? "Jedno dopasowanie" : "Ostatnia propozycja"}</h2><span class="muted">${range(resultPage + 1, resultPage + pick.length)} z ${found.length}</span></div>
- ${other.length ? '<div class="grid">' + other.map(card).join("") + "</div>" : ""}
- <div class="actions paging">${resetChoice}
- ${resultPage ? '<button data-prev class="secondary">Poprzednie</button>' : ""}
- ${found.length > 3 ? `<button data-next class="primary mini">${resultPage + 3 < found.length ? "Następne propozycje" : "Wróć do pierwszych"} ${icon("arrow")}</button>` : '<button data-view="home" class="primary mini">Zmień wybór</button>'}</div>`
-      : solutions());
-  savedSync();
+    s.age ? "najmłodszy gracz ma " + s.age + " lat" : "",
+    s.shelf ? "Zapisane" : "",
+  ]
+    .filter(Boolean)
+    .join(" ·\u00a0");
 }
+
+function renderResults() {
+  const pool = find();
+  const last = currentHand();
+  if (
+    !last ||
+    last.seen > pool.length ||
+    last.ids.some((id) => !pool.some((g) => g.id === id)) ||
+    (state.shelf && last.shelfKey !== pool.map((g) => g.id).join("+"))
+  )
+    rounds = [deal(pool)];
+  const change = `<button class="back" data-view="home">${icon("arrow")} Zmień wybór</button>`;
+  if (pool.length < 2) {
+    $("#results").innerHTML =
+      `<div class="subhead">${change}<span>${criteria()}</span></div>` +
+      (pool.length ? `<article class="winner paper">${feature(pool[0])}</article>` : solutions());
+    savedSync();
+    return;
+  }
+  const pager = `<div class="flip" role="group" aria-label="Przeglądanie propozycji">
+   <span id="progress"></span>
+   <button class="previous" data-prev aria-label="Poprzednie propozycje" title="Poprzednie propozycje">${icon("arrow")}</button>
+   <button class="primary mini" data-next><span>Następne</span> ${icon("arrow")}</button></div>`;
+  $("#results").innerHTML = `<div class="deck-top">
+    <h1>Gry dla <em>${state.people === 1 ? "Ciebie" : "Was"}</em></h1>
+    <div class="criteria">${change}<span>${criteria()}</span></div>
+    ${pool.length > handSize ? pager : ""}
+  </div>
+  <div id="hand" class="deck" aria-label="Propozycje gier" role="group"></div>
+  <div class="deck-tools">
+    <div id="pinHint"></div>
+    <button id="copyHand" class="share">${icon("copy", "small")}<span>Kopiuj link do zestawu</span></button>
+  </div>
+  <div class="manual" hidden><label>Skopiuj i wyślij grupie<textarea readonly rows="3"></textarea></label></div>
+  <div class="sr" id="spoken" role="status" aria-atomic="true"></div>`;
+  refreshHand(pool);
+}
+
+function updatePins() {
+  const { pins } = currentHand();
+  const end = $("[data-next]")?.classList.contains("restart");
+  for (const btn of $$("#hand [data-pin]")) {
+    const keep = pins.includes(btn.dataset.pin);
+    const verb = keep ? "Odepnij" : "Przypnij";
+    btn.setAttribute("aria-pressed", keep);
+    btn.setAttribute("aria-label", verb + " grę " + byId(btn.dataset.pin).name);
+    btn.querySelector("span").textContent = verb;
+    btn.disabled = !keep && pins.length >= handSize - 1;
+    btn.hidden = !keep && end;
+    btn.closest(".option").classList.toggle("kept", keep);
+  }
+  const hint = $("#pinHint");
+  if (hint && end) {
+    hint.textContent = pins.length
+      ? "To już wszystkie gry. Zacznij od nowa, żeby wyczyścić przypięcia."
+      : "To już wszystkie pasujące gry.";
+  } else if (hint && $("#hand [data-pin]")) {
+    hint.textContent =
+      pins.length === 2
+        ? "Dwie gry zostają. Zmieni się tylko trzecia."
+        : pins.length === 1
+          ? "Przypięta gra zostaje przy kolejnej zmianie."
+          : "Przypnij grę, żeby porównać ją z kolejnymi.";
+  } else if (hint) hint.textContent = "";
+}
+
+function refreshHand(pool, direction = 1) {
+  const hand = currentHand();
+  const deck = $("#hand");
+  const end = hand.seen === pool.length;
+  const next = $("[data-next]");
+  if (next) {
+    const previous = $("[data-prev]");
+    previous.setAttribute("aria-disabled", rounds.length === 1);
+    next.querySelector("span").textContent = end ? "Od nowa" : "Następne";
+    next.setAttribute("aria-label", end ? "Od nowa, wróć do pierwszych propozycji" : "Następne propozycje");
+    next.classList.toggle("restart", end);
+    $("#progress").textContent = "Pokazano " + hand.seen + " z " + pool.length;
+  }
+  const entries = hand.ids.map(byId);
+  // Reuse pinned cards and controls. Only new games move.
+  const replaced = [];
+  for (const node of [...deck.children]) if (!hand.ids.includes(node.dataset.game)) node.remove();
+  entries.forEach((g, i) => {
+    let row = [...deck.children].find((el) => el.dataset.game === g.id);
+    if (!row) {
+      const tmp = document.createElement("template");
+      tmp.innerHTML = optionCard(g, pool.length > handSize);
+      row = tmp.content.firstElementChild;
+      replaced.push(row);
+    }
+    if (deck.children[i] !== row) deck.insertBefore(row, deck.children[i] || null);
+    row.style.setProperty("--slot", i + 1 + (hand.offset || 0));
+  });
+  const button = $("#copyHand");
+  clearTimeout(button.revert);
+  button.classList.remove("copied");
+  button.innerHTML =
+    icon("copy", "small") +
+    "<span>" +
+    (canRoute
+      ? entries.length > 1
+        ? "Kopiuj link do zestawu"
+        : "Kopiuj link do gry"
+      : "Kopiuj propozycje") +
+    "</span>";
+  $(".manual").hidden = true;
+  updatePins();
+  savedSync();
+  $("#spoken").textContent =
+    entries.map((g) => g.name).join(", ") + ". Pokazano " + hand.seen + " z " + pool.length + ".";
+  if (!reduced.matches)
+    replaced.forEach((item, i) =>
+      item.animate?.(
+        [
+          {
+            opacity: 0.4,
+            transform: "translate(" + direction * 14 + "px, 4px) rotate(" + direction * 0.75 + "deg)",
+          },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 195, delay: i * 28, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" },
+      ),
+    );
+}
+
+function turn(direction) {
+  const pool = find();
+  if (!currentHand() || !pool.length) return;
+  if (direction < 0) {
+    if (rounds.length === 1) return;
+    rounds.pop();
+  } else if (currentHand().seen === pool.length) {
+    rounds = [deal(pool)];
+  } else rounds.push(deal(pool, currentHand()));
+  refreshHand(pool, direction);
+  snapshot();
+}
+
+function pinGame(id) {
+  const hand = currentHand();
+  if (hand.pins.includes(id)) hand.pins = hand.pins.filter((x) => x !== id);
+  else if (hand.pins.length < handSize - 1) hand.pins.push(id);
+  updatePins();
+  snapshot();
+}
+function parseSelection(raw) {
+  if (!raw) return [];
+  const ids = raw.split("+");
+  if (ids.length > handSize || new Set(ids).size !== ids.length || !ids.every(byId)) return [];
+  return ids.map(byId);
+}
+function displayShared() {
+  const entries = parseSelection(sharedId);
+  const back = `<div class="subhead"><button class="back" data-view="home">${icon("arrow")} Dobierz grę</button></div>`;
+  $("#results").innerHTML =
+    back +
+    (entries.length === 1
+      ? `<article class="winner paper">${feature(entries[0], true)}</article>`
+      : `<h1 class="shared-title">Do wyboru</h1><div class="deck">${entries.map((g) => optionCard(g, false)).join("")}</div>`);
+}
+async function shareHand(button) {
+  const ids = currentHand().ids;
+  const txt = canRoute
+    ? location.href.split("#")[0] + "#gra/" + ids.join("+")
+    : ids.map((id) => invite(byId(id))).join("\n\n");
+  try {
+    await navigator.clipboard.writeText(txt);
+    if (button.isConnected && ids === currentHand()?.ids) copyConfirm(button);
+  } catch {
+    if (!button.isConnected || ids !== currentHand()?.ids) return;
+    const box = $(".manual");
+    if (!box) return;
+    box.hidden = false;
+    const input = box.querySelector("textarea");
+    input.value = txt;
+    input.focus();
+    input.select();
+  }
+}
+document.addEventListener("keydown", (e) => {
+  if (
+    current !== "results" ||
+    !$("#hand") ||
+    !$("[data-next]") ||
+    modal.open ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.shiftKey ||
+    e.repeat ||
+    e.target.matches("input,select,textarea")
+  )
+    return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  const dir = e.key === "ArrowRight" ? 1 : -1;
+  $(dir === 1 ? "[data-next]" : "[data-prev]").focus({ preventScroll: true });
+  turn(dir);
+});
+
 function renderList() {
   const on = current === "saved";
   const back =
@@ -638,6 +874,8 @@ const help = `<article class="help"><h2 id="dialogTitle">Jak dobieramy gry?</h2>
 <h3>Dlaczego akurat ten tytuł?</h3>
 <p>Premiujemy gry, które szczególnie polecamy w podanym składzie, w tym tytuły stworzone dla dwóch osób. Potem liczą się dopasowanie czasu, rodzaj gry i próg wejścia. Wśród podobnie ocenionych opcji pokazujemy też inne mechaniki.</p>
 <p>Preferowany skład i trudność to nasza ocena. Oznaczenie „ok.” wskazuje szacunkowy czas. Przy RPG i bitewniakach proponujemy konkretny wariant i wielkość grupy. Pojedyncze spotkanie może być przygodą w większej kampanii.</p>
+<h3>Co robi pinezka?</h3>
+<p>Gdy pasują więcej niż trzy gry, przypnij do dwóch tytułów. Przycisk „Następne” wymieni pozostałe. Serce zapisuje grę na później. Link do zestawu otwiera widoczne gry w tej samej kolejności.</p>
 <h3>Skąd pochodzą dane?</h3>
 <p>Zakres filtrów opiera się m.in. na <a href="https://boardgamegeek.com/advsearch/boardgame" target="_blank" rel="noopener noreferrer">wyszukiwarce BoardGameGeek</a>. Inspiracją do wyboru tytułów były <a href="https://boardgamegeek.com/browse/boardgame" target="_blank" rel="noopener noreferrer">ranking BGG</a> i <a href="https://www.spiel-des-jahres.de/en/games/" target="_blank" rel="noopener noreferrer">baza Spiel des Jahres</a>. Dla każdego tytułu podajemy link do wydawcy, autora lub opisu jury. Część materiałów jest po angielsku.</p>
 <p>Lista zapisanych gier zostaje w tej przeglądarce. Sercem dodasz grę do swojej kolekcji. W dodatkowych filtrach możesz ograniczyć wybór do tej listy.</p></article>`;
@@ -647,7 +885,7 @@ function show(body, source) {
   savedSync();
   modal.showModal();
   modal.scrollTop = 0;
-  $(".close").focus({ preventScroll: true });
+  $("#dialog .close").focus({ preventScroll: true });
 }
 modal.onclose = () => {
   if (
@@ -657,8 +895,9 @@ modal.onclose = () => {
     dialogFrom.dataset.open &&
     !saved.has(dialogFrom.dataset.open)
   ) {
+    rounds = [];
     renderResults();
-    $("#main").focus();
+    ($("#results .read") || $("#main")).focus({ preventScroll: true });
   } else if (
     current === "saved" &&
     dialogFrom?.isConnected &&
@@ -694,7 +933,7 @@ function capture() {
     query,
     listType,
     displayN,
-    resultPage,
+    rounds,
     previousList,
     sharedId,
     scroll: window.scrollY,
@@ -709,9 +948,9 @@ function pushView() {
   const path = current === "direct" ? "gra/" + sharedId : hashes[current];
   history.pushState(capture(), "", "#" + path);
 }
-function view(next, offset = resultPage, patch = null) {
+function view(next, patch = null) {
   snapshot();
-  resultPage = offset;
+  if (patch || (next === "results" && !["saved", "all"].includes(current))) rounds = [];
   if (patch) state = { ...state, ...patch };
   if (["saved", "all"].includes(next)) {
     if (["home", "results", "direct"].includes(current)) previousList = current;
@@ -741,9 +980,7 @@ function renderView(next, scroll = 0, focus = true) {
     else b.removeAttribute("aria-current");
   });
   if (region === "results") {
-    if (next === "direct")
-      $("#results").innerHTML =
-        `<div class="subhead"><button class="back" data-view="home">${icon("arrow")} Dobierz grę</button></div><article class="winner paper">${feature(byId(sharedId), true)}</article>`;
+    if (next === "direct") displayShared();
     else renderResults();
   }
   if (region === "list") renderList();
@@ -754,7 +991,7 @@ function renderView(next, scroll = 0, focus = true) {
     all: "Katalog gier · Turlaj!",
     saved: "Zapisane gry · Turlaj!",
     results: "Propozycje · Turlaj!",
-    direct: byId(sharedId)?.name + " · Turlaj!",
+    direct: (byId(sharedId)?.name || "Gry do wyboru") + " · Turlaj!",
   }[next];
   if (focus) $("#main").focus({ preventScroll: true });
   window.scrollTo({ top: scroll, behavior: "instant" });
@@ -771,12 +1008,12 @@ function restore(h, focus = false) {
   sharedId = route.startsWith("gra/") ? route.slice(4) : valid ? h.sharedId : null;
   state = valid ? { ...initial, ...h.filters } : { ...initial };
   previousList = valid ? h.previousList : "home";
-  resultPage = valid ? h.resultPage : 0;
+  rounds = valid && Array.isArray(h.rounds) ? structuredClone(h.rounds) : [];
   query = valid ? h.query : "";
   listType = valid ? h.listType : "a";
   displayN = valid ? h.displayN : 12;
   let dest =
-    byId(sharedId) && route.startsWith("gra/")
+    parseSelection(sharedId).length && route.startsWith("gra/")
       ? "direct"
       : Object.keys(hashes).find((k) => hashes[k] === route) || "home";
   if (dest === "results" && !valid) dest = "home";
@@ -857,7 +1094,7 @@ document.addEventListener("click", async (e) => {
   }
   if (d.open) {
     const g = byId(d.open);
-    show(feature(g, true, true), b);
+    show(feature(g, current !== "results", true), b);
     return;
   }
   if (d.delta) return changePlayers(+d.delta);
@@ -884,10 +1121,12 @@ document.addEventListener("click", async (e) => {
     $("#openMore").focus({ preventScroll: true });
     return;
   }
-  if ("fresh" in d) return view("home", 0, initial);
-  if ("prev" in d) return view("results", Math.max(0, resultPage - 3));
-  if ("next" in d) return view("results", resultPage + 3 < find().length ? resultPage + 3 : 0);
-  if (d.patch) return view("results", 0, JSON.parse(d.patch));
+  if ("fresh" in d) return view("home", initial);
+  if ("prev" in d) return turn(-1);
+  if ("next" in d) return turn(1);
+  if (d.pin) return pinGame(d.pin);
+  if (b.id === "copyHand") return shareHand(b);
+  if (d.patch) return view("results", JSON.parse(d.patch));
   if ("clear" in d) {
     query = "";
     listType = "a";
@@ -929,12 +1168,14 @@ function glide(container, attr) {
 }
 // Watermelon UI · Copy Confirm. Keep the two labels in the same footprint.
 function copyConfirm(button) {
+  if (!button.classList.contains("copied"))
+    button.dataset.copyLabel = button.querySelector("span").textContent;
   const swap = (done) => {
     button.classList.toggle("copied", done);
     button.innerHTML =
       icon(done ? "check" : "copy", "small") +
       "<span>" +
-      (done ? "Skopiowano" : "Kopiuj propozycję") +
+      (done ? "Skopiowano" : button.dataset.copyLabel) +
       "</span>";
   };
   swap(true);
@@ -958,7 +1199,7 @@ $("#roll").onclick = () => {
     return;
   }
   if (n === 1) {
-    view("results", 0);
+    view("results");
     return;
   }
   const winner = 1 + Math.floor(Math.random() * n);

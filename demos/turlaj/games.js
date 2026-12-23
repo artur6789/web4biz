@@ -18,6 +18,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/cascadia/",
+    teaser: "Połącz łososie w długi szlak i znajdź miejsce dla grup niedźwiedzi.",
   },
   {
     id: "azul",
@@ -39,6 +40,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/azul/",
+    teaser: "Zbierz płytki do mozaiki. Zostaw rywalowi te, których nie zmieści.",
   },
   {
     id: "sky-team",
@@ -60,6 +62,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/sky-team/",
+    teaser: "Wylądujcie razem. Po rzucie kośćmi piloci nie mogą już rozmawiać.",
   },
   {
     id: "carcassonne",
@@ -81,6 +84,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/carcassonne/",
+    teaser: "Dołóż drogę, domknij miasto albo przejmij łąkę tuż przed końcem.",
   },
   {
     id: "kingdomino",
@@ -102,6 +106,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/kingdomino/",
+    teaser: "Sięgniesz po cenne ziemie czy po pierwszy wybór w kolejnej rundzie?",
   },
   {
     id: "dra",
@@ -122,6 +127,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/dragomino/",
+    teaser: "Łączcie krainy i szukajcie małych smoków ukrytych w jajkach.",
   },
   {
     id: "brass",
@@ -142,6 +148,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://roxley.com/products/brass-birmingham",
+    teaser: "Rozwijaj przemysł, korzystając z kanałów i kolei konkurencji.",
   },
   {
     id: "forest",
@@ -163,6 +170,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://ledergames.com/products/root-a-game-of-woodland-might-and-right",
+    teaser: "Jedni budują fabryki, inni szykują bunt. Każda frakcja gra inaczej.",
   },
   {
     id: "sta",
@@ -184,6 +192,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://stonemaiergames.com/games/wingspan/",
+    teaser: "Zwab ptaki do rezerwatu. Jeden ruch uruchomi cały rząd kart.",
   },
   {
     id: "ti",
@@ -205,6 +214,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/zug-um-zug/",
+    teaser: "Zbieraj wagony i zajmij trasę, zanim ktoś odetnie Ci drogę.",
   },
   {
     id: "az",
@@ -226,6 +236,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/die-siedler-von-catan/",
+    teaser: "Handluj z sąsiadami i znajdź miejsce na następną osadę.",
   },
   {
     id: "sm",
@@ -246,6 +257,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/stone-age/",
+    teaser: "Wyślij ludzi na polowanie lub po surowce, póki są wolne miejsca.",
   },
   {
     id: "qu",
@@ -266,6 +278,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/die-quacksalber-von-quedlinburg/",
+    teaser: "Jeszcze jeden składnik z worka czy koniec warzenia? Kocioł może wybuchnąć.",
   },
   {
     id: "camel-up",
@@ -287,6 +300,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/camel-up/",
+    teaser: "Obstaw wyścig wielbłądów, które potrafią wjechać na metę jeden na drugim.",
   },
   {
     id: "dorfromantik-the-board-game",
@@ -307,6 +321,7 @@ const games = [
     format: "jk",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/dorfromantik-the-board-game/",
+    teaser: "Razem zbudujcie krajobraz z wiosek, lasów i wijących się rzek.",
   },
   {
     id: "mic",
@@ -327,6 +342,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/micromacro-crime-city/",
+    teaser: "Wytropcie sprawcę, śledząc ruch postaci na wielkiej mapie miasta.",
   },
   {
     id: "z",
@@ -347,6 +363,7 @@ const games = [
     format: "jk",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/die-legenden-von-andor/",
+    teaser: "Podzielcie się zadaniami, żeby obronić królestwo przed potworami.",
   },
   {
     id: "pandemic",
@@ -368,6 +385,7 @@ const games = [
     format: "k",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/pandemic-legacy-season-1/",
+    teaser: "Powstrzymajcie epidemie. Skutki decyzji zostają na kolejne partie.",
   },
   {
     id: "magic-maze",
@@ -389,6 +407,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/magic-maze/",
+    teaser: "Wyprowadźcie bohaterów z galerii handlowej, prawie bez słów.",
   },
   {
     id: "space",
@@ -409,6 +428,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/space-alert/",
+    teaser: "Alarm na pokładzie! Zgrajcie ruchy załogi, zanim skończy się czas.",
   },
   {
     id: "capt",
@@ -430,6 +450,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/captain-sonar/",
+    teaser: "Słuchajcie rozkazów rywali i namierzcie ich okręt podwodny.",
   },
   {
     id: "ca",
@@ -450,6 +471,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/klask/",
+    teaser: "Steruj magnesem pod planszą i strzel gola w pojedynku na refleks.",
   },
   {
     id: "aaa",
@@ -470,6 +492,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/next-station-london/",
+    teaser: "Te same karty, inne mapy. Zaprojektuj własną sieć londyńskiego metra.",
   },
   {
     id: "7-wonders",
@@ -491,6 +514,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/7-wonders/",
+    teaser: "Zatrzymaj jedną kartę, resztę podaj dalej. Tak zbudujesz cywilizację.",
   },
   {
     id: "7-wonders-duel",
@@ -512,6 +536,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/7-wonders-duel/",
+    teaser: "Rozwijaj swoje miasto, uważając, jakie karty odsłaniasz rywalowi.",
   },
   {
     id: "splendor",
@@ -532,6 +557,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/splendor/",
+    teaser: "Zbieraj klejnoty i kupuj karty, które obniżą koszt następnych zakupów.",
   },
   {
     id: "cr",
@@ -553,6 +579,7 @@ const games = [
     format: "jk",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/die-crew/",
+    teaser: "Każda lewa musi trafić we właściwe ręce. Jak się dogadacie bez słów?",
   },
   {
     id: "hanabi",
@@ -574,6 +601,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/hanabi/",
+    teaser: "Widzisz wszystkie karty oprócz swoich. Ułóżcie razem pokaz fajerwerków.",
   },
   {
     id: "the-mind",
@@ -595,6 +623,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/the-mind/",
+    teaser: "Zagrajcie liczby po kolei. Bez mówienia i bez ustalania kolejki.",
   },
   {
     id: "sea-salt-paper",
@@ -616,6 +645,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/sea-salt-paper/",
+    teaser: "Zbieraj morskie stworzenia i zdecyduj, kiedy zakończyć rundę.",
   },
   {
     id: "scout",
@@ -636,6 +666,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/scout/",
+    teaser: "Przebij występ rywala, nie zmieniając kolejności kart na ręce.",
   },
   {
     id: "six",
@@ -657,6 +688,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/6-nimmt/",
+    teaser: "Unikaj szóstej karty w rzędzie. Wszyscy wybierają jednocześnie.",
   },
   {
     id: "love",
@@ -677,6 +709,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/love-letter/",
+    teaser: "Dostarcz list księżniczce i odgadnij, kogo ukrywają inni gracze.",
   },
   {
     id: "bard",
@@ -697,6 +730,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/trio/",
+    teaser: "Znajdź trzy takie same liczby na stole i w rękach pozostałych osób.",
   },
   {
     id: "just-one",
@@ -718,6 +752,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/just-one/",
+    teaser: "Podpowiedz hasło jednym słowem. Powtarzające się wskazówki znikają.",
   },
   {
     id: "codenames",
@@ -738,6 +773,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/codenames/",
+    teaser: "Jedną wskazówką naprowadź drużynę na kilku tajnych agentów.",
   },
   {
     id: "dixit",
@@ -758,6 +794,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/dixit/",
+    teaser: "Opisz obrazek tak, żeby odgadła go tylko część grupy.",
   },
   {
     id: "skull",
@@ -779,6 +816,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/skull-roses/",
+    teaser: "Ile żetonów odwrócisz, zanim trafisz na ukrytą czaszkę?",
   },
   {
     id: "lead",
@@ -800,6 +838,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/so-kleever-so-clover/",
+    teaser: "Połącz słowa jednym skojarzeniem. Czy reszta odtworzy Twój układ?",
   },
   {
     id: "lane",
@@ -821,6 +860,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.spiel-des-jahres.de/en/games/mysterium-kids/",
+    teaser: "Zagraj na tamburynie tak, żeby inni rozpoznali przedmiot na obrazku.",
   },
   {
     id: "hun",
@@ -841,6 +881,7 @@ const games = [
     format: "j",
     estimate: false,
     link: "https://www.tuesdayknightgames.com/products/two-rooms-and-a-boom",
+    teaser: "Dwa pokoje, tajne role i negocjacje, kogo wysłać do drugiej grupy.",
   },
   {
     id: "bl",
@@ -862,6 +903,7 @@ const games = [
     format: "j",
     estimate: true,
     link: "https://bloodontheclocktower.com/",
+    teaser: "W miasteczku ukrywa się demon. Kto kłamie podczas narady?",
   },
   {
     id: "spe",
@@ -884,6 +926,7 @@ const games = [
     estimate: false,
     scale: "a",
     link: "https://ageofsigmar.com/spearhead/",
+    teaser: "Poprowadź gotową armię do walki o cele na niedużym polu bitwy.",
   },
   {
     id: "kt2",
@@ -906,6 +949,7 @@ const games = [
     estimate: true,
     scale: "s",
     link: "https://start-warhammer.com/kill-team/",
+    teaser: "Mały oddział specjalistów, osłony i precyzyjne ataki w świecie 40K.",
   },
   {
     id: "cp",
@@ -928,6 +972,7 @@ const games = [
     estimate: true,
     scale: "a",
     link: "https://warhammer40000.com/combat-patrol/",
+    teaser: "Wystaw gotowy patrol i przejmij kontrolę nad polem bitwy w świecie 40K.",
   },
   {
     id: "whu",
@@ -950,6 +995,7 @@ const games = [
     estimate: true,
     scale: "s",
     link: "https://start-warhammer.com/warhammer-underworlds/",
+    teaser: "Przesuwaj wojowników po heksach i zaskocz rywala kartą z ręki.",
   },
   {
     id: "moon",
@@ -972,6 +1018,7 @@ const games = [
     estimate: true,
     scale: "s",
     link: "https://www.moonstonethegame.com/",
+    teaser: "Blefuj w pojedynkach i zbieraj kamienie księżycowe dla swojej bandy.",
   },
   {
     id: "aa",
@@ -993,6 +1040,7 @@ const games = [
     estimate: false,
     scale: "s",
     link: "https://onepagerules.com/games/age-of-fantasy-skirmish",
+    teaser: "Wystaw własne figurki w potyczce dwóch małych oddziałów fantasy.",
   },
   {
     id: "ot",
@@ -1015,6 +1063,7 @@ const games = [
     estimate: false,
     scale: "s",
     link: "https://onepagerules.com/games/grimdark-future-firefight",
+    teaser: "Przeprowadź swój oddział przez ostrzał, od osłony do osłony.",
   },
   {
     id: "quest",
@@ -1037,6 +1086,7 @@ const games = [
     estimate: false,
     scale: "p",
     link: "https://onepagerules.com/games/age-of-fantasy-quest",
+    teaser: "Ruszcie drużyną na wyprawę. Przeciwnikami sterują reguły gry.",
   },
   {
     id: "sq",
@@ -1059,6 +1109,7 @@ const games = [
     estimate: false,
     scale: "p",
     link: "https://onepagerules.com/games/grimdark-future-star-quest",
+    teaser: "Wykonajcie misję w odległej galaktyce. Wszyscy walczycie po jednej stronie.",
   },
   {
     id: "dn",
@@ -1081,6 +1132,7 @@ const games = [
     estimate: true,
     gm: "yes",
     link: "https://www.dndbeyond.com/en/how-to-play-dnd",
+    teaser: "Mistrz gry prowadzi drużynę przez przygodę pełną ryzykownych decyzji.",
   },
   {
     id: "whfr",
@@ -1103,6 +1155,7 @@ const games = [
     estimate: true,
     gm: "yes",
     link: "https://cubicle7games.com/our-games/warhammer-fantasy-roleplay",
+    teaser: "Zbadajcie intrygę w Starym Świecie z perspektywy zwykłych ludzi.",
   },
   {
     id: "bear",
@@ -1124,6 +1177,7 @@ const games = [
     estimate: true,
     gm: "yes",
     link: "https://gshowitt.itch.io/honey-heist",
+    teaser: "Planujecie skok na miód. Każdy z Was gra niedźwiedziem.",
   },
   {
     id: "laser",
@@ -1146,6 +1200,7 @@ const games = [
     estimate: true,
     gm: "yes",
     link: "http://www.onesevendesign.com/laserfeelings/",
+    teaser: "Kapitan jest niedysponowany. Przejmijcie stery statku kosmicznego.",
   },
   {
     id: "rpg2",
@@ -1168,6 +1223,7 @@ const games = [
     estimate: false,
     gm: "no",
     link: "https://bullypulpitgames.com/products/fiasco",
+    teaser: "Odegrajcie historię wielkich ambicji i planu, który fatalnie się sypie.",
   },
   {
     id: "q",
@@ -1190,6 +1246,7 @@ const games = [
     estimate: false,
     gm: "no",
     link: "https://buriedwithoutceremony.com/the-quiet-year",
+    teaser: "Narysujcie wspólną mapę osady i zdecydujcie, jak przetrwa rok.",
   },
   {
     id: "ir",
@@ -1212,6 +1269,7 @@ const games = [
     estimate: true,
     gm: "no",
     link: "https://tomkinpress.com/pages/ironsworn",
+    teaser: "Złóż przysięgę i ruszaj w surowy świat fantasy bez mistrza gry.",
   },
   {
     id: "star",
@@ -1233,6 +1291,7 @@ const games = [
     estimate: true,
     gm: "no",
     link: "https://tomkinpress.com/pages/ironsworn-starforged",
+    teaser: "Odkrywaj obce planety i podejmuj zlecenia bez mistrza gry.",
   },
   {
     id: "pa",
@@ -1255,5 +1314,6 @@ const games = [
     estimate: true,
     gm: "yes",
     link: "https://evilhat.com/product/blades-in-the-dark/",
+    teaser: "Zacznijcie skok od razu. Przygotowania dogracie w retrospekcjach.",
   },
 ];
