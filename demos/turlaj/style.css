@@ -1055,7 +1055,7 @@ h3 {
   padding: 0;
 }
 .empty h1,
-.empty h3 {
+.empty h2 {
   font-size: clamp(29px, 4vw, 47px);
 }
 .quiet {
@@ -2833,5 +2833,208 @@ footer button:focus-visible {
   .flip .previous[aria-disabled="false"]:hover,
   .option .heart:hover {
     background: #ffebb2;
+  }
+}
+
+/* Compact brand and touch targets */
+.logo {
+  min-height: 44px;
+  gap: 7px;
+  letter-spacing: -0.02em;
+}
+.logo svg {
+  flex: none;
+  height: auto;
+}
+.logo span {
+  display: block;
+  padding-bottom: 0.06em;
+}
+.saved,
+.stepper input,
+.subhead .back,
+.reset {
+  min-height: 44px;
+}
+.stepper input {
+  border-radius: 8px;
+}
+.stepper input:focus-visible {
+  outline-offset: -3px;
+}
+#toTop {
+  min-width: 44px;
+}
+.game :is(h2, h3) button:active:not(:disabled) {
+  transform: none;
+}
+.close {
+  width: 44px;
+  height: 44px;
+}
+#dialog .close {
+  margin-bottom: -44px;
+}
+@media (max-width: 710px) {
+  .logo {
+    gap: 5px;
+    font-size: 28px;
+  }
+  .logo svg {
+    width: 36px;
+  }
+  .players .stepper {
+    min-width: 132px;
+  }
+  .players .stepper button {
+    min-width: 44px;
+  }
+  .players .stepper input {
+    flex: 1;
+  }
+}
+@media (max-width: 365px) {
+  .players {
+    gap: 6px;
+  }
+  .players .stepper {
+    min-width: 128px;
+  }
+}
+.menu .cross,
+.menu[aria-expanded="true"] .bars {
+  display: none;
+}
+.menu[aria-expanded="true"] .cross {
+  display: block;
+}
+.chip {
+  min-height: 44px;
+}
+#choose {
+  scroll-margin-block: 94px 16px;
+}
+.hand-actions,
+.draw,
+.shared-heading,
+.shelf-links {
+  display: flex;
+  align-items: center;
+}
+.shelf-links,
+.shared-heading {
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.shelf-links {
+  margin-top: 14px;
+}
+.shelf-links .primary {
+  font-size: 16px;
+  min-height: 46px;
+  padding: 10px 18px;
+  gap: 10px;
+}
+.shared-heading {
+  margin-bottom: 24px;
+}
+.shared-heading .shared-title {
+  margin: 0;
+}
+.hand-actions {
+  flex-shrink: 0;
+  gap: 23px;
+  margin-left: auto;
+}
+.draw {
+  gap: 7px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 760;
+  font-size: 16px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.draw .toss {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  transition: transform 0.19s var(--ease);
+}
+.hand-actions .draw,
+.shared-heading .draw {
+  padding: 6px 14px 6px 9px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+  border-radius: 11px;
+  background: var(--cream);
+}
+#pinHint:empty {
+  display: none;
+}
+#dialog .draw {
+  align-self: center;
+}
+#dialog .draw + .heart {
+  flex-shrink: 0;
+}
+#dialog .draw + .heart[aria-pressed="true"] {
+  color: #a53622;
+}
+@media (hover: hover) and (pointer: fine) {
+  .draw:hover:not(:disabled) .toss {
+    transform: rotate(15deg);
+  }
+  .draw:hover:not(:disabled) {
+    color: var(--green);
+  }
+  .hand-actions .draw:hover,
+  .shared-heading .draw:hover {
+    background: #ffedbb;
+  }
+}
+@media (max-width: 860px) {
+  .hand-actions {
+    gap: 16px;
+  }
+  .draw {
+    font-size: 15px;
+  }
+  .deck-tools {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+}
+@media (max-width: 710px) {
+  .hand-actions {
+    gap: 16px;
+    margin: 0 auto;
+  }
+  .deck-tools {
+    margin-top: 17px;
+  }
+  .shared-heading {
+    gap: 8px;
+  }
+  .shared-heading .draw {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .hand-actions {
+    gap: 12px;
+  }
+  .hand-actions .draw,
+  .share {
+    font-size: 14px;
+  }
+  .hand-actions .draw {
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  .hand-actions .toss {
+    width: 23px;
+    height: 23px;
   }
 }

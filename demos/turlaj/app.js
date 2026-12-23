@@ -249,15 +249,16 @@ function update() {
   $$("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === state.kind));
   const hits = ok ? games.filter((g) => fits(g, state)).length : 0;
   $("#matches").textContent = !ok ? "" : matchesN(hits);
-  $("#submit span").textContent = ok && !hits ? "Sprawdź opcje" : "Dobierz grę";
+  const resume = rounds.length > 0 && roundKey === criteriaKey();
+  $("#submit span").textContent = ok && !hits ? "Sprawdź opcje" : resume ? "Wróć do gier" : "Dobierz grę";
   $("#submit").disabled = !ok;
   $("#openMore").disabled = !ok;
   const keys = visibleKeys().filter((k) => state[k]);
-  if (state.shelf) keys.push("shelf");
+  if (state.shelf) keys.unshift("shelf");
   $("#filtersN").textContent = keys.length ? "(" + keys.length + ")" : "";
   $("#active").innerHTML = keys
     .map((k) => {
-      const label = k === "shelf" ? "Tylko zapisane" : filterNames[k][state[k]];
+      const label = k === "shelf" ? "Tylko zapisane (" + saved.size + ")" : filterNames[k][state[k]];
       return (
         '<button type="button" class="chip" data-unset="' +
         k +
@@ -341,6 +342,9 @@ function toggleSaved(id) {
   savedSync();
   notify((on ? "Usunięto z zapisanych" : "Zapisano grę") + (local ? "" : " na czas tej sesji"));
 
+  if (current === "results" && state.shelf && modal.open && $("[data-again]")) {
+    $("[data-again]").disabled = currentHand().ids.filter((id) => saved.has(id)).length < 2;
+  }
   if (current === "results" && state.shelf && on && !modal.open) {
     renderResults();
     ($("#results .heart") || $("#results .empty button") || $("#main")).focus();
@@ -466,12 +470,15 @@ function explain(g) {
   } else if (s.people > 1 && g.mode === "vs" && g.min !== 2) why.push("Każdy gra na własny wynik.");
   return why.join(" ");
 }
+const tossIcon = '<svg class="toss" viewBox="0 0 40 40" aria-hidden="true"><use href="#toss"/></svg>';
+const drawButton = `<button type="button" class="draw" data-draw aria-haspopup="dialog">${tossIcon}<span>Losuj grę</span></button>`;
 const feature = (
   g,
   detail = false,
   dialog = false,
-) => `${painting(g)}<div class="feature t-${g.kind[0]}"><div class="cardtop">${typeMark(g)}${heart(g)}</div>${dialog ? '<h2 id="dialogTitle">' + g.name + "</h2>" : "<h1>" + g.name + "</h1>"}${facts(g)}<p class="pitch">${g.pitch}</p><div class="bits">${detail ? "" : "<p><b>Dlaczego ta gra?</b> " + explain(g) + "</p>"}<p><b>Warto wiedzieć</b> ${g.note}</p></div>
-<p class="quiet">${[g.min === 1 ? "Solo lub " + modes[g.mode].toLowerCase() : modes[g.mode], worlds[g.world], mechanics[g.mechanic], g.age ? g.age + "+" : "", g.gm ? master[g.gm] : "", g.scale ? squads[g.scale] : "", g.format === "k" ? "Kampania" : g.format === "jk" ? "Jedna partia lub kampania" : ""].filter(Boolean).join(" · ")}</p>
+  drawn = false,
+) => `${painting(g)}<div class="feature t-${g.kind[0]}"><div class="cardtop">${drawn ? `<button type="button" class="draw" data-again>${tossIcon}Losuj ponownie</button>` : typeMark(g)}${heart(g)}</div>${dialog ? '<h2 id="dialogTitle">' + (drawn ? '<span class="sr">Wylosowana gra, </span>' : "") + g.name + "</h2>" : "<h1>" + g.name + "</h1>"}${facts(g)}<p class="pitch">${g.pitch}</p><div class="bits">${detail ? "" : "<p><b>Dlaczego ta gra?</b> " + explain(g) + "</p>"}<p><b>Warto wiedzieć</b> ${g.note}</p></div>
+<p class="quiet">${[drawn ? type(g) : "", g.min === 1 ? "Solo lub " + modes[g.mode].toLowerCase() : modes[g.mode], worlds[g.world], mechanics[g.mechanic], g.age ? g.age + "+" : "", g.gm ? master[g.gm] : "", g.scale ? squads[g.scale] : "", g.format === "k" ? "Kampania" : g.format === "jk" ? "Jedna partia lub kampania" : ""].filter(Boolean).join(" · ")}</p>
 ${g.estimate ? '<p class="quiet">Czas i skład to nasze wskazówki do zaplanowania spotkania. Zależą od scenariusza i doświadczenia grupy.</p>' : ""}
 <div class="actions"><button class="primary mini" data-copy="${g.id}">${icon("copy", "small")}<span>Kopiuj propozycję</span></button><a class="source" href="${g.link}" target="_blank" rel="noopener noreferrer">Strona gry ${icon("arrow", "small")}</a></div><textarea class="manualCopy" aria-label="Tekst do skopiowania" rows="5" hidden></textarea></div>`;
 function card(g) {
@@ -522,6 +529,10 @@ function solutions() {
 // hands so "Previous" can restore the exact comparison, even after unpinning.
 const handSize = 3;
 let rounds = [];
+let roundKey = "";
+function criteriaKey() {
+  return JSON.stringify(Object.keys(initial).map((k) => state[k]));
+}
 const currentHand = () => rounds.at(-1);
 function deal(pool, prior) {
   const pins = prior?.pins.slice() || [];
@@ -589,6 +600,9 @@ function criteria() {
 }
 
 function renderResults() {
+  const nextKey = criteriaKey();
+  if (nextKey !== roundKey) rounds = [];
+  roundKey = nextKey;
   const pool = find();
   const last = currentHand();
   if (
@@ -618,7 +632,7 @@ function renderResults() {
   <div id="hand" class="deck" aria-label="Propozycje gier" role="group"></div>
   <div class="deck-tools">
     <div id="pinHint"></div>
-    <button id="copyHand" class="share">${icon("copy", "small")}<span>Kopiuj link do zestawu</span></button>
+    <div class="hand-actions">${drawButton}<button id="copyHand" class="share"></button></div>
   </div>
   <div class="manual" hidden><label>Skopiuj i wyślij grupie<textarea readonly rows="3"></textarea></label></div>
   <div class="sr" id="spoken" role="status" aria-atomic="true"></div>`;
@@ -681,18 +695,18 @@ function refreshHand(pool, direction = 1) {
     if (deck.children[i] !== row) deck.insertBefore(row, deck.children[i] || null);
     row.style.setProperty("--slot", i + 1 + (hand.offset || 0));
   });
+  const draw = $("#hand + .deck-tools [data-draw]");
+  draw.hidden = entries.length < 2;
+  draw.querySelector("span").textContent = entries.length === 2 ? "Losuj z dwóch" : "Losuj z trzech";
   const button = $("#copyHand");
   clearTimeout(button.revert);
   button.classList.remove("copied");
   button.innerHTML =
-    icon("copy", "small") +
-    "<span>" +
-    (canRoute
-      ? entries.length > 1
-        ? "Kopiuj link do zestawu"
-        : "Kopiuj link do gry"
-      : "Kopiuj propozycje") +
-    "</span>";
+    icon("copy", "small") + "<span>" + (canRoute ? "Kopiuj link" : "Kopiuj propozycje") + "</span>";
+  button.setAttribute(
+    "aria-label",
+    canRoute ? (entries.length > 1 ? "Kopiuj link do zestawu" : "Kopiuj link do gry") : "Kopiuj propozycje",
+  );
   $(".manual").hidden = true;
   updatePins();
   savedSync();
@@ -746,8 +760,48 @@ function displayShared() {
     back +
     (entries.length === 1
       ? `<article class="winner paper">${feature(entries[0], true)}</article>`
-      : `<h1 class="shared-title">Do wyboru</h1><div class="deck">${entries.map((g) => optionCard(g, false)).join("")}</div>`);
+      : `<div class="shared-heading"><h1 class="shared-title">Do wyboru</h1>${drawButton}</div><div class="deck">${entries.map((g) => optionCard(g, false)).join("")}</div>`);
 }
+// A fresh draw starts a small shuffle bag. Exhaust it before repeating any game.
+let drawKey = "",
+  lastDraw = "",
+  remaining = [];
+function drawOne(source) {
+  if (!source?.isConnected) return;
+  const ids =
+    current === "direct"
+      ? parseSelection(sharedId).map((g) => g.id)
+      : currentHand().ids.filter((id) => !state.shelf || saved.has(id));
+  if (ids.length < 2) return;
+  const key = ids.join("+");
+  if (key !== drawKey) {
+    drawKey = key;
+    lastDraw = "";
+    remaining = [];
+  }
+  if (!remaining.length) remaining = ids.slice();
+  const possible = remaining.filter((id) => id !== lastDraw);
+  const chosen = possible[Math.floor(Math.random() * possible.length)];
+  remaining = remaining.filter((id) => id !== chosen);
+  lastDraw = chosen;
+  const repeat = modal.open;
+  show(feature(byId(chosen), current === "direct", true, true), source);
+  if (repeat) $("#dialog [data-again]").focus({ preventScroll: true });
+  if (!reduced.matches) {
+    $("#dialog .toss").animate?.([{ transform: "rotate(-100deg) scale(.8)" }, { transform: "none" }], {
+      duration: 280,
+      easing: "cubic-bezier(.22,1,.36,1)",
+    });
+    $("#dialog .paint svg").animate?.(
+      [
+        { transform: "scale(.9) rotate(-5deg)", opacity: 0.4 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 220, easing: "ease-out" },
+    );
+  }
+}
+
 async function shareHand(button) {
   const ids = currentHand().ids;
   const txt = canRoute
@@ -755,7 +809,10 @@ async function shareHand(button) {
     : ids.map((id) => invite(byId(id))).join("\n\n");
   try {
     await navigator.clipboard.writeText(txt);
-    if (button.isConnected && ids === currentHand()?.ids) copyConfirm(button);
+    if (button.isConnected && ids === currentHand()?.ids) {
+      copyConfirm(button);
+      $("#spoken").textContent = canRoute ? "Skopiowano link." : "Skopiowano propozycje.";
+    }
   } catch {
     if (!button.isConnected || ids !== currentHand()?.ids) return;
     const box = $(".manual");
@@ -797,9 +854,9 @@ function renderList() {
         ? "Wróć do gry"
         : "Wróć do wyboru";
   $("#list").innerHTML =
-    `<div class="subhead"><button class="back" data-view="${previousList || "home"}">${icon("arrow")} ${back}</button></div><h1 class="result-title">${on ? "Zapisane gry" : "Katalog gier"}</h1>${on ? '<p class="muted">' + (local ? "Twoja lista w tej przeglądarce." : "Lista będzie dostępna do odświeżenia strony.") + "</p>" : ""}` +
+    `<div class="subhead"><button class="back" data-view="${previousList || "home"}">${icon("arrow")} ${back}</button></div><h1 class="result-title">${on ? "Zapisane gry" : "Katalog gier"}</h1>${on && saved.size ? `<div class="shelf-links"><p class="muted">${local ? "Lista zapisana w tej przeglądarce." : "Lista jest dostępna do odświeżenia strony."}</p><button class="mini primary" data-choose-saved>Dobierz z zapisanych ${icon("arrow", "small")}</button></div>` : ""}` +
     `
- <div class="controls" ${on && !saved.size ? "hidden" : ""}><label class="find">${icon("search")}<input type="search" aria-label="Wyszukaj grę" placeholder="Szukaj po tytule…" value="${escapeHtml(query)}"></label><label class="field"><span class="sel"><select aria-label="Rodzaj gry" id="listKind">${opt(Object.fromEntries(Object.entries(labels).slice(1)), listType, "Wszystkie rodzaje")}${""}</select>${icon("down")}</span></label></div>
+ <div class="controls" ${on && !saved.size ? "hidden" : ""}><label class="find">${icon("search")}<input type="search" aria-label="Wyszukaj grę" placeholder="Szukaj po tytule…" enterkeyhint="search" value="${escapeHtml(query)}"></label><label class="field"><span class="sel"><select aria-label="Rodzaj gry" id="listKind">${opt(Object.fromEntries(Object.entries(labels).slice(1)), listType, "Wszystkie rodzaje")}${""}</select>${icon("down")}</span></label></div>
  <div id="gameList"></div>`;
   $(".find input").oninput = (e) => {
     query = e.target.value;
@@ -846,22 +903,26 @@ const aliases = {
   pa: "Ostrza w mroku",
 };
 function listItems() {
-  const term = norm(query);
+  const words = query.trim().split(/\s+/).map(norm).filter(Boolean);
+  function matchesTitle(g) {
+    const spellings = [norm(g.name), norm(aliases[g.id] || "")];
+    return words.every((word) => spellings.some((name) => name.includes(word)));
+  }
   const a = games
     .filter(
       (g) =>
         (current !== "saved" || saved.has(g.id)) &&
         (listType === "a" || g.kind.includes(listType)) &&
-        [g.name, aliases[g.id] || ""].some((name) => norm(name).includes(term)),
+        matchesTitle(g),
     )
     .sort((a, b) => a.name.localeCompare(b.name, "pl", { numeric: true }));
   const target = $("#gameList");
   if (current === "saved" && !saved.size)
     target.innerHTML =
-      '<div class="empty paper"><h3>Tu trafią ulubione gry</h3><p>Wybierz serce przy tytule, żeby łatwo znaleźć go na kolejne spotkanie.</p><button class="primary mini" data-view="all">Przejrzyj gry</button></div>';
+      '<div class="empty paper"><h2>Tu trafią ulubione gry</h2><p>Wybierz serce przy tytule, żeby łatwo znaleźć go na kolejne spotkanie.</p><button class="primary mini" data-view="all">Przejrzyj gry</button></div>';
   else if (!a.length)
     target.innerHTML =
-      '<div class="empty paper"><h3>Nie ma takiej gry na liście</h3><p>Sprawdź tytuł lub spróbuj innego rodzaju gry.</p><button class="secondary" data-clear>Wyczyść wyszukiwanie</button></div>';
+      '<div class="empty paper"><h2>Nie ma takiej gry na liście</h2><p>Sprawdź tytuł lub spróbuj innego rodzaju gry.</p><button class="secondary" data-clear>Wyczyść wyszukiwanie</button></div>';
   else
     target.innerHTML = `<p class="muted" role="status">${matchesN(a.length)}</p><div class="grid">${a.slice(0, displayN).map(card).join("")}</div>${a.length > displayN ? '<button class="secondary center" data-load>Pokaż kolejne ' + Math.min(12, a.length - displayN) + "</button>" : ""}`;
   savedSync();
@@ -875,25 +936,39 @@ const help = `<article class="help"><h2 id="dialogTitle">Jak dobieramy gry?</h2>
 <p>Premiujemy gry, które szczególnie polecamy w podanym składzie, w tym tytuły stworzone dla dwóch osób. Potem liczą się dopasowanie czasu, rodzaj gry i próg wejścia. Wśród podobnie ocenionych opcji pokazujemy też inne mechaniki.</p>
 <p>Preferowany skład i trudność to nasza ocena. Oznaczenie „ok.” wskazuje szacunkowy czas. Przy RPG i bitewniakach proponujemy konkretny wariant i wielkość grupy. Pojedyncze spotkanie może być przygodą w większej kampanii.</p>
 <h3>Co robi pinezka?</h3>
-<p>Gdy pasują więcej niż trzy gry, przypnij do dwóch tytułów. Przycisk „Następne” wymieni pozostałe. Serce zapisuje grę na później. Link do zestawu otwiera widoczne gry w tej samej kolejności.</p>
+<p>Gdy pasują więcej niż trzy gry, przypnij do dwóch tytułów. Przycisk „Następne” wymieni pozostałe. Serce zapisuje grę na później. Link do zestawu otwiera widoczne gry w tej samej kolejności. Jeśli trudno Wam się zdecydować, wylosujcie jedną z nich przyciskiem z kostką.</p>
 <h3>Skąd pochodzą dane?</h3>
 <p>Zakres filtrów opiera się m.in. na <a href="https://boardgamegeek.com/advsearch/boardgame" target="_blank" rel="noopener noreferrer">wyszukiwarce BoardGameGeek</a>. Inspiracją do wyboru tytułów były <a href="https://boardgamegeek.com/browse/boardgame" target="_blank" rel="noopener noreferrer">ranking BGG</a> i <a href="https://www.spiel-des-jahres.de/en/games/" target="_blank" rel="noopener noreferrer">baza Spiel des Jahres</a>. Dla każdego tytułu podajemy link do wydawcy, autora lub opisu jury. Część materiałów jest po angielsku.</p>
 <p>Lista zapisanych gier zostaje w tej przeglądarce. Sercem dodasz grę do swojej kolekcji. W dodatkowych filtrach możesz ograniczyć wybór do tej listy.</p></article>`;
 function show(body, source) {
+  if (canRoute) {
+    const gameId = source.dataset.open;
+    const overlay = gameId
+      ? { gameId }
+      : source.hasAttribute("data-draw")
+        ? { draw: lastDraw }
+        : { help: true };
+    if (!history.state?.overlay) {
+      snapshot();
+      history.pushState({ ...capture(), overlay }, "");
+    } else {
+      history.replaceState({ ...capture(), overlay }, "");
+    }
+  }
   dialogFrom = source;
   $("#body").innerHTML = body;
   savedSync();
-  modal.showModal();
+  if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
   $("#dialog .close").focus({ preventScroll: true });
 }
 modal.onclose = () => {
+  if (modal.open) return;
   if (
     current === "results" &&
     state.shelf &&
     dialogFrom?.isConnected &&
-    dialogFrom.dataset.open &&
-    !saved.has(dialogFrom.dataset.open)
+    currentHand()?.ids.some((id) => !saved.has(id))
   ) {
     rounds = [];
     renderResults();
@@ -905,13 +980,14 @@ modal.onclose = () => {
     !saved.has(dialogFrom.dataset.open)
   ) {
     renderList();
-    $("#main").focus({ preventScroll: true });
+    ($("#list [data-open]") || $("#list .empty button") || $("#main")).focus({ preventScroll: true });
   } else if (dialogFrom?.isConnected) dialogFrom.focus({ preventScroll: true });
   $("#body").innerHTML = "";
 };
 function menu(open) {
   $("nav").classList.toggle("open", open);
   $(".menu").setAttribute("aria-expanded", open);
+  $(".menu").setAttribute("aria-label", open ? "Zamknij menu" : "Menu");
 }
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("nav").classList.contains("open")) {
@@ -919,6 +995,7 @@ document.addEventListener("keydown", (e) => {
     $(".menu").focus();
   }
 });
+matchMedia("(max-width: 710px)").addEventListener?.("change", () => menu(false));
 document.addEventListener("focusin", (e) => {
   if (!e.target.closest("header")) menu(false);
 });
@@ -934,6 +1011,7 @@ function capture() {
     listType,
     displayN,
     rounds,
+    roundKey,
     previousList,
     sharedId,
     scroll: window.scrollY,
@@ -941,7 +1019,7 @@ function capture() {
 }
 function snapshot() {
   if (!canRoute) return;
-  history.replaceState(capture(), "");
+  history.replaceState({ ...capture(), overlay: modal.open ? history.state?.overlay : null }, "");
 }
 function pushView() {
   if (!canRoute) return;
@@ -950,15 +1028,17 @@ function pushView() {
 }
 function view(next, patch = null) {
   snapshot();
-  if (patch || (next === "results" && !["saved", "all"].includes(current))) rounds = [];
-  if (patch) state = { ...state, ...patch };
+  if (patch) {
+    rounds = [];
+    state = { ...state, ...patch };
+  }
   if (["saved", "all"].includes(next)) {
     if (["home", "results", "direct"].includes(current)) previousList = current;
     listType = "a";
     query = "";
     displayN = 12;
   }
-  if (next === current && next === "home" && !patch) {
+  if (next === current && ["home", "all", "saved"].includes(next) && !patch) {
     renderView(next);
     snapshot();
     return;
@@ -1008,7 +1088,8 @@ function restore(h, focus = false) {
   sharedId = route.startsWith("gra/") ? route.slice(4) : valid ? h.sharedId : null;
   state = valid ? { ...initial, ...h.filters } : { ...initial };
   previousList = valid ? h.previousList : "home";
-  rounds = valid && Array.isArray(h.rounds) ? structuredClone(h.rounds) : [];
+  rounds = valid && Array.isArray(h.rounds) ? h.rounds.map((r) => ({ ...r, pins: [...r.pins] })) : [];
+  roundKey = valid ? h.roundKey || criteriaKey() : "";
   query = valid ? h.query : "";
   listType = valid ? h.listType : "a";
   displayN = valid ? h.displayN : 12;
@@ -1018,13 +1099,45 @@ function restore(h, focus = false) {
       : Object.keys(hashes).find((k) => hashes[k] === route) || "home";
   if (dest === "results" && !valid) dest = "home";
   renderView(dest, valid ? h.scroll : 0, focus);
+  if (!valid || !h.overlay) return;
+  // Forward and reload can restore a detail without drawing again.
+  const overlay = h.overlay;
+  const game = byId(overlay.gameId || overlay.draw);
+  const source = overlay.draw
+    ? $("#results [data-draw]")
+    : $$("[data-open]").find((el) => el.dataset.open === overlay.gameId && el.offsetWidth);
+  if (overlay.help) show(help, $("nav").offsetWidth ? $("nav [data-help]") : $(".menu"));
+  else if (game && source?.offsetWidth)
+    show(feature(game, current !== "results", true, !!overlay.draw), source);
+  else snapshot();
 }
 const canRoute = location.protocol === "http:" || location.protocol === "https:";
 if (canRoute) {
   history.scrollRestoration = "manual";
-  window.addEventListener("popstate", (e) => restore(e.state, true));
+  window.addEventListener("popstate", (e) => {
+    if (modal.open && !e.state?.overlay && e.state?.current === current) {
+      modal.close();
+      return;
+    }
+    restore(e.state, true);
+  });
   window.addEventListener("pagehide", snapshot);
+  modal.addEventListener("cancel", (e) => {
+    if (history.state?.overlay) {
+      e.preventDefault();
+      dismissDetails();
+    }
+  });
 }
+function dismissDetails() {
+  if (canRoute && history.state?.overlay) history.back();
+  else modal.close();
+}
+$(".skip").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#main").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
 function changePlayers(change) {
   const val = Number.isFinite(people.valueAsNumber) ? Math.round(people.valueAsNumber) : 0;
   people.value = Math.min(30, Math.max(1, val + change));
@@ -1062,7 +1175,8 @@ document.addEventListener("click", async (e) => {
   if (!e.target.closest(".menu")) menu(false);
   if (e.target === modal) {
     const r = modal.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      dismissDetails();
   }
   if (!b) return;
   const d = b.dataset;
@@ -1072,10 +1186,12 @@ document.addEventListener("click", async (e) => {
     if (open && e.detail === 0) $("nav button").focus();
     return;
   }
-  if (b.matches(".close")) return b.closest("dialog").close();
+  if (b.matches(".close")) return b.closest("dialog") === modal ? dismissDetails() : more.close();
   if (d.view) return view(d.view);
   if ("help" in d)
     return show(help, b.closest("nav") && getComputedStyle($("nav")).display === "none" ? $(".menu") : b);
+  if ("draw" in d) return drawOne(b);
+  if ("again" in d) return drawOne(dialogFrom);
   if (d.save) return toggleSaved(d.save);
   if (d.copy) {
     const txt = invite(byId(d.copy));
@@ -1083,6 +1199,7 @@ document.addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(txt);
       copyConfirm(b);
     } catch {
+      if (!b.isConnected) return;
       const field = b.closest(".feature").querySelector(".manualCopy");
       field.hidden = false;
       field.value = txt;
@@ -1119,6 +1236,11 @@ document.addEventListener("click", async (e) => {
     state[d.unset] = d.unset === "shelf" ? false : "";
     update();
     $("#openMore").focus({ preventScroll: true });
+    return;
+  }
+  if ("chooseSaved" in d) {
+    view("home", { shelf: true });
+    $("#choose").scrollIntoView({ block: "nearest" });
     return;
   }
   if ("fresh" in d) return view("home", initial);
