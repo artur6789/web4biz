@@ -1275,6 +1275,118 @@ window.WEB4BIZ_DATA = {
         "it": "App per scegliere i giochi da tavolo"
       },
       "shareImage": "assets/turlaj-preview.webp"
+    },
+    {
+      "id": "daruma",
+      "concept": true,
+      "num": "12",
+      "year": "2026",
+      "categories": [
+        "tools"
+      ],
+      "url": "demos/daruma/index.html",
+      "external": false,
+      "demoLanguage": "pl",
+      "liveLabel": {
+        "pl": "Otwórz aplikację",
+        "en": "Open app",
+        "it": "Apri l’app"
+      },
+      "shortName": {
+        "pl": "Daruma",
+        "en": "Daruma",
+        "it": "Daruma"
+      },
+      "cardTitle": {
+        "pl": "Daruma – rytuał intencji",
+        "en": "Daruma – a ritual for setting goals",
+        "it": "Daruma – il rito delle intenzioni"
+      },
+      "cardDesc": {
+        "pl": "Pierwsze oko malujesz, gdy wyznaczasz cel. Drugie, gdy go osiągniesz. W międzyczasie na wirtualnej półce zapisujesz kolejne kroki i notatki.",
+        "en": "Paint one eye when you set a goal and the other when you reach it. In between, visit your virtual shelf to tick off milestones and jot down notes.",
+        "it": "Dipingi un occhio quando scegli un obiettivo e l’altro quando lo raggiungi. Nel frattempo, sulla mensola virtuale puoi segnare le tappe e prendere appunti."
+      },
+      "title": {
+        "pl": "Daruma – od intencji do drugiego oka",
+        "en": "Daruma – from a first intention to the second eye",
+        "it": "Daruma – dall’intenzione al secondo occhio"
+      },
+      "subtitle": {
+        "pl": "Jak zachęcić do powrotu do własnego postanowienia? Na półce czeka Daruma z jednym okiem. To użytkownik decyduje, kiedy domalować drugie.",
+        "en": "What brings someone back to a goal? A Daruma with one painted eye waits on the shelf. Its owner decides when to paint the other.",
+        "it": "Cosa ci fa tornare a un proposito? Sulla mensola ci aspetta una Daruma con un solo occhio dipinto. Sta a noi decidere quando dipingere l’altro."
+      },
+      "tag": {
+        "pl": "12 · Rozwój osobisty",
+        "en": "12 · Personal development",
+        "it": "12 · Crescita personale"
+      },
+      "technology": {
+        "pl": "HTML · CSS · JavaScript · SVG · Canvas",
+        "en": "HTML · CSS · JavaScript · SVG · Canvas",
+        "it": "HTML · CSS · JavaScript · SVG · Canvas"
+      },
+      "sections": {
+        "pl": [
+          {
+            "heading": "Po co wybierać kolor?",
+            "body": "Zaprojektowałem rytuał wokół jednej figurki. Podczas przewijania zmienia się krajobraz, a Daruma zostaje w polu widzenia. Każdy z siedmiu kolorów ma krótkie objaśnienie. Po wyborze nadajesz figurce imię, wpisujesz cel i ruchem palca lub myszy malujesz jej lewe oko."
+          },
+          {
+            "heading": "Co widać po powrocie?",
+            "body": "Każda Daruma ma własną listę etapów i dziennik. Aplikacja zapisuje je w tej przeglądarce, więc po powrocie na tym samym urządzeniu możesz kontynuować bez logowania. Gdy osiągniesz cel, malujesz drugie oko i na ekranie opadają płatki wiśni."
+          },
+          {
+            "heading": "Figurka na własne biurko",
+            "body": "W konfiguratorze możesz zachować wybrany kolor, porównać trzy rozmiary i dodać napis na drewnianej tabliczce ema lub spodzie figurki. Cena zmienia się wraz z wyborem dodatków. Wersja demonstracyjna pozwala pobrać specyfikację bez płatności i wysyłki."
+          }
+        ],
+        "en": [
+          {
+            "heading": "Why start with colour?",
+            "body": "I built the ritual around a single figure. As you scroll, the landscape shifts and the Daruma stays in view. A short note explains each of the seven colours. Pick one, give the figure a name, write down a goal and paint its left eye with a finger or mouse."
+          },
+          {
+            "heading": "What happens when you return?",
+            "body": "Each Daruma has a journal and a list of milestones. The app saves both in your browser, so you can pick up where you left off on the same device without signing in. When you reach your goal, paint the second eye and cherry blossoms drift across the screen."
+          },
+          {
+            "heading": "A Daruma for your desk",
+            "body": "The configurator carries over your chosen colour. You can compare three sizes and add an inscription to a wooden ema plaque or the base of the figure. The price updates as you choose extras. The demo lets you download the specifications without payment or shipping."
+          }
+        ],
+        "it": [
+          {
+            "heading": "Perché partire dal colore?",
+            "body": "Ho costruito il rito attorno a un’unica statuetta. Mentre scorri la pagina, cambia il paesaggio e la Daruma resta in vista. Una breve nota spiega il significato di ciascuno dei sette colori. Scegline uno, dai un nome alla Daruma, scrivi il tuo obiettivo e dipingi il suo occhio sinistro con il dito o il mouse."
+          },
+          {
+            "heading": "Cosa trovi al ritorno?",
+            "body": "Ogni Daruma ha un diario e una lista di tappe. L’app salva tutto nel browser, così sullo stesso dispositivo puoi riprendere da dove avevi lasciato senza accedere a un account. Quando raggiungi l’obiettivo, dipingi il secondo occhio e sullo schermo cadono petali di ciliegio."
+          },
+          {
+            "heading": "Una Daruma per la scrivania",
+            "body": "Il configuratore mantiene il colore scelto. Puoi confrontare tre misure e aggiungere una scritta su una tavoletta di legno ema o sulla base della statuetta. Il prezzo si aggiorna in base agli extra. La demo permette di scaricare la scheda della statuetta senza pagamenti né spedizioni."
+          }
+        ]
+      },
+      "industry": {
+        "pl": "Rozwój osobisty",
+        "en": "Personal development",
+        "it": "Crescita personale"
+      },
+      "tool": {
+        "pl": "Dziennik celów i konfigurator figurki",
+        "en": "Goal journal and figure configurator",
+        "it": "Diario degli obiettivi e configuratore"
+      },
+      "seoTopic": {
+        "pl": "Interaktywny dziennik celów",
+        "en": "Interactive goal journal",
+        "it": "Diario interattivo degli obiettivi"
+      },
+      "shareImage": "assets/daruma-preview.webp"
     }
   ]
 };

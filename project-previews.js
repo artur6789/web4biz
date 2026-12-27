@@ -165,10 +165,15 @@
       <img class="pv-turlaj-compact" src="${assetRoot}assets/turlaj-compact.webp" width="960" height="960" alt="" loading="lazy" decoding="async">`;
   }
 
+  function daruma() {
+    return `<img class="pv-daruma-wide" src="${assetRoot}assets/daruma-preview.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
+      <img class="pv-daruma-compact" src="${assetRoot}assets/daruma-compact.webp" width="960" height="960" alt="" loading="lazy" decoding="async">`;
+  }
+
   const render = new Map([
     ['adremt2', route], ['ckadrem', accounting],
     ['kubatura', kubatura], ['gemba', gemba], ['superagents', superagents],
-    ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough], ['forma', forma], ['turlaj', turlaj]
+    ['hauhaus', daycare], ['piec', piec], ['dalej-razem', dalejRazem], ['more-dough', moreDough], ['forma', forma], ['turlaj', turlaj], ['daruma', daruma]
   ]);
 
   window.projectPreview = function projectPreview(id, language = 'pl') {

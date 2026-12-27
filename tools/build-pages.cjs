@@ -323,6 +323,10 @@ const gameFinder = 'demos/turlaj/index.html';
 write(gameFinder, read(gameFinder).replace(/(<meta property="og:image" content=")[^"]+(")/,
   '$1' + esc(caseImages.pl.turlaj.url) + '$2'));
 
+const darumaDemo = 'demos/daruma/index.html';
+write(darumaDemo, read(darumaDemo).replace(/(<meta property="og:image" content=")[^"]+(")/,
+  '$1' + esc(caseImages.pl.daruma.url) + '$2'));
+
 const pizzaTitles = {
   'index.html': 'More Dough | Pizza alta al taglio',
   'menu/pepperoni-po-uszy/index.html': 'Pepperoni a volontà | More Dough',
