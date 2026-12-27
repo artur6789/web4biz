@@ -491,6 +491,77 @@ footer .brand{margin-right:auto}
  @keyframes settle{0%{rotate:-9deg;opacity:0;scale:.91}45%{rotate:3deg;opacity:1}72%{rotate:-1.3deg}100%{rotate:0deg;scale:1}}
 }
 
+
+/* Model selector and collection */
+#colors,.modelNav{display:flex;align-items:center;gap:6px;max-width:100%}
+.modelNav{margin:22px 0 0;width:fit-content}
+:is(#colors,.modelNav) button{border:1px solid #3928193d;background:#fcf8efe6;border-radius:28px;min-height:46px}
+:is(#colors,.modelNav) .circle{flex:0 0 46px}
+.browse{font-size:15px;line-height:1.16;padding:7px 17px;gap:10px}
+.browse small{border-left:1px solid #4d392744;padding-left:9px;font-size:12px;color:#664f3f}
+.browse .icon{color:var(--accent);width:17px}
+#formArea h2.modelName{font-size:clamp(48px,5.1vw,76px);margin:12px 0}
+#formArea .provenance{font-size:14px;color:var(--accent);margin-bottom:10px;font-weight:600}
+#sheet:has(.catalog){width:min(944px,95vw)}
+#sheet:has(.catalog) .head{height:80px}
+.filterrow{position:sticky;top:79px;z-index:2;display:flex;align-items:center;gap:14px;background:#faf6ed;padding:0 0 14px}
+.filterrow label{margin:0}
+.filterrow select{width:auto;flex:0 1 270px;background:#fffaf0;cursor:pointer}
+.collection{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sample{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;border-radius:15px;border:1px solid #40230e21;background:#f4ede0;padding:13px 6px;line-height:1.2}
+.sample[hidden]{display:none}
+.sample .icon{position:absolute;top:8px;right:7px;color:white;background:var(--red);padding:3px;border-radius:50%;width:21px;height:21px}
+.sample[aria-pressed=true]{border-color:var(--red);background:#f9e6d5}
+.sample small{font-weight:400;color:#6b5240}
+.sample .doll{width:80%;margin:0 auto 6px;filter:drop-shadow(0 5px 3px #4f2c161e);transition:transform .35s var(--ease)}
+#shopStyle{margin-bottom:15px}
+@media(hover:hover){
+ :is(#colors,.modelNav) button:hover,.sample:hover{background:#fffcf6;border-color:var(--accent)}
+ .sample:hover .doll{transform:rotate(-6deg) scale(1.05)}
+}
+@media(max-width:900px){.collection{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #colors{top:0;bottom:auto;transform:none}
+ #intro{padding-top:60px}
+ #sheet:has(.catalog){width:100%}
+ .modelNav{margin:13px 0 8px}
+ #formArea .modelName+p{margin:3px 0 6px}
+ #formArea h2.modelName{font-size:clamp(39px,6svh,60px);margin:10px 0}
+ #formArea:has(.modelName) p{font-size:15px;line-height:1.45}
+}
+@media(max-width:610px){
+ .collection{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .sample{font-size:13px;padding:8px 3px 12px}
+ .sample .icon{right:1px;top:1px}
+ .sample small{font-size:12px}
+ .browse{font-size:14px;padding-inline:12px;gap:7px}
+ .filterrow select{flex:auto}
+ #colors{padding-inline:6px}
+}
+@media(max-width:374px){
+ .collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #colors .browse small{display:none}#colors .browse{width:53vw}
+ .browse{padding-inline:8px}
+ dialog:has(.catalog) h2{font-size:32px}
+}
+
+#colors .browse{width:242px;justify-content:space-between}
+#colors .browse span{flex:auto}
+#colors .browse small{min-width:43px}
+#formArea .modelName~p:last-child{min-height:4.7em}
+#sheet:has(.catalog){scroll-padding-top:150px}
+@media(max-width:410px){
+ #colors .browse{width:min(232px,65vw);gap:5px;font-size:13px}
+}
+@media(max-width:740px) and (max-height:690px){
+ #intro{padding-top:58px}
+ #intro p{margin-bottom:10px}
+ #intro .cta,#formArea .next .cta{min-height:44px}
+ #formArea:has(.modelName) p{font-size:14px;line-height:1.32}
+ #formArea h2.modelName{font-size:35px;margin:6px 0}
+ .modelNav{margin:6px 0}
+ #formArea .modelName~p:last-child{min-height:0}
+}
 </style></head>
 <body>
 <header><a class="brand" href="#start"><span class="stamp" lang="ja">達<br>磨</span>Daruma</a>
@@ -528,7 +599,7 @@ footer .brand{margin-right:auto}
 <a class="cta" href="#ritual">Stwórz swoją Darumę <i data-i="arrow"></i></a>
 </div>
 <a id="down" href="#tradition"><i><i data-i="down"></i></i>Poznaj tradycję</a>
-<div id="colors" class="picker" role="group" aria-label="Kolor Darumy"></div>
+<div id="colors" class="picker" role="group" aria-label="Wybór wzoru Darumy"></div>
 </section>
 <section class="chapter" id="tradition"><div class="copy">
 <div class="kicker">Nanakorobi yaoki</div>
@@ -539,7 +610,7 @@ footer .brand{margin-right:auto}
 <div class="kicker">Takasaki</div><h2>Zapisane<br>na twarzy.</h2>
 <p>W pociągnięciach pędzla ukryły się dwa zwierzęta. Spójrz na brwi Darumy. Widzisz rozpostarte skrzydła żurawia?</p>
 <p>Łuki wąsów przypominają skorupę żółwia. W Japonii oba zwierzęta symbolizują długowieczność.</p>
-<a href="#ritual" class="link">Wybierz kolor <i data-i="arrow"></i></a>
+<a href="#ritual" class="link">Przejdź do rytuału <i data-i="arrow"></i></a>
 </div></section>
 <section class="chapter" id="ritual"><div class="copy"><div id="steps"></div><div id="formArea"></div></div></section>
 </div>
@@ -607,33 +678,187 @@ const accents=`<path d="M295 94Q171 36 83 180Q144 48 258 78L249 74Z M238 66Q166 
 <path d="M103 350Q128 382 190 408L179 431Q144 396 103 350M112 384Q141 421 181 438L171 456Q132 427 112 384M134 434Q153 458 179 466L168 481Q148 470 134 434M204 411L194 482Q201 451 218 417Z"/>
 <path d="M131 516Q162 509 193 500L179 517Q198 514 206 499L230 508Q159 526 131 516M93 308Q127 378 235 390Q119 387 93 308M136 109Q93 145 79 207Q79 146 136 109"/>`;
 const mirrored=s=>s+`<g transform="translate(600 0) scale(-1 1)">${s}</g>`;
-function doll(c=0,eyes=0,main=false){
+// Stable keys keep saved goals independent of the order of the catalogue.
+const regions=['Kantō','Tōhoku','Chūbu','Zachód','Współczesne'];
+const designs=[
+ // key, name, prefecture or motif, region, silhouette, expression, ornament, guide labels, description, initial colour
+ ['takasaki','Takasaki','Gunma',0,'round','crane','fortune','Żuraw','Żółw','W brwiach rozpoznasz rozpostarte skrzydła żurawia, a w wąsach skorupę żółwia. Oba zwierzęta symbolizują długowieczność.'],
+ ['matsukawa','Matsukawa','Miyagi',1,'high','storm','ship','Indygo','Statek','Błękit otacza twarz jak zatoka. Na brzuchu płynie takarabune, statek ze skarbami. W Sendai Daruma zwykle ma już namalowane oba oczy.'],
+ ['shirakawa','Shirakawa','Fukushima',1,'pear','crane','plum','Sosna','Śliwa','W Shirakawie do żurawia i żółwia dołączają sosna, bambus i śliwa. W naszym wzorze kwitnąca gałązka zdobi szatę.'],
+ ['taketa','Hime z Takety','Ōita',3,'bell','princess','kimono','Włosy','Kołnierz','Małe czerwone usta, gładko uczesane włosy i warstwy szaty. W Takecie Hime to noworoczny upominek z życzeniami pomyślności dla domu.'],
+ ['sankaku','Sankaku','Niigata',2,'peak','plain','ribbons','Stożek','Usta','W Agano Daruma ma spiczasty czubek i mocno zaciśnięte usta. Jej nazwa oznacza trójkąt. Tradycyjne figurki zerkają figlarnie w bok.',6],
+ ['miharu','Miharu','Fukushima',1,'flat','storm','folds','Błękit','Broda','Płaski czubek, długie brwi i niebieska obwódka wokół rumianej twarzy. W Miharu oczy maluje się zwykle od razu.'],
+ ['mihara','Mihara','Hiroshima',3,'high','plain','band','Opaska','Węzeł','Kropkowana opaska hachimaki oplata czoło wysokiej Darumy. W Mihara przypomina o wysiłku i wdzięczności.'],
+ ['kachi','Kachi','Osaka',3,'round','bold','win','Brwi','Zwycięstwo','Daruma ze świątyni Katsuo-ji przypomina o zwycięstwie nad własnymi słabościami. Na szacie umieściliśmy znak zwycięstwa.',0],
+ ['iwaki','Iwaki','Fukushima',1,'wide','curl','sea','Brwi','Fale','Nadmorskie Iwaki przenosi na figurkę motywy oceanu. W tej interpretacji fale biegną przez całą szerokość szaty.',6],
+ ['futaba','Futaba','Fukushima',1,'pear','bold','bamboo','Morze','Bambus','Błękit obwódki przywołuje morze, a kwiaty wiśni przypominają o Futabie. Elastyczna łodyga bambusa ugina się, lecz nie łamie.'],
+ ['fukushima','Fukushima','Fukushima',1,'flat','crane','vine','Brwi','Pnącza','W okolicach Maruko i Yanome zachowano stare formy do papierowych figurek. Boki tej Darumy oplatają złote zawijasy karakusa.'],
+ ['yamagata','Yamagata','Yamagata',1,'egg','soft','fans','Łuki','Wachlarze','W Yamagacie z warstw papieru powstawały maski i lalki. Nasza wersja łączy łagodne rysy z rytmem rozłożonych wachlarzy.'],
+ ['koshigaya','Koshigaya','Saitama',0,'wide','soft','veil','Jasna twarz','Policzki','Jasna, pełna twarz i wydatny nos nadają tej Darumie pogodny wyraz. To charakterystyczne rysy figurek z Koshigayi.'],
+ ['kawagoe','Kawagoe','Saitama',0,'pear','bold','longlife','Brwi','Długie życie','W tradycji Kawagoe znak długowieczności można wypatrzyć w brwiach i uszach. Tutaj powtarza się także na szacie.'],
+ ['bushu','Bushū','Saitama',0,'egg','soft','bloom','Łagodne brwi','Kwiaty','Smukły nos i spokojne brwi to cechy stylu Bushū. Nasz wzór z okolic Iwatsuki dopełnia gałąź kwitnącej śliwy.',4],
+ ['tama','Tama','Tokio',0,'high','plain','cocoon','Obwódka','Kokon','Biała twarz, wyraźnie obrysowane oczy i oszczędne wąsy. Motyw kokonu przywołuje dawną hodowlę jedwabników w regionie Tama.',3],
+ ['soshu','Sōshū','Kanagawa',0,'round','curl','gold','Złoto','Loki','Złote powieki odbijają światło na tle białej twarzy. W Hiratsuce każda pracownia nadaje Darumie własny wyraz.',2],
+ ['hige','Hige','Kanagawa',0,'high','long','stream','Brwi','Wąsy','Ta odmiana z Hiratsuki wyróżnia się długimi pasmami zarostu. W naszej wersji złote smugi podążają za ruchem wąsów.',1],
+ ['koshu','Kōshū','Yamanashi',2,'flat','bold','diamond','Brwi','Herb','Głębokie rysy i wyrazisty nos nawiązują do wojownika Takedy Shingena. Ten styl z Kōfu nosi też nazwę Yokozawa.',2],
+ ['suzukawa','Suzukawa','Shizuoka',2,'round','soft','fuji','Cienkie brwi','Fuji','Drobne wąsy nadają twarzy łagodny wyraz. Na szacie umieściliśmy zarys góry Fuji, u której stóp odbywa się targ Darum.'],
+ ['fujieda','Fujieda','Shizuoka',2,'egg','eight','stripes','Łuki','Ósemka','Wąsy zakręcają jak położona ósemka. Figurkę z Fujiedy nazywa się także Yakumo, od japońskiego imienia pisarza Lafcadia Hearna.'],
+ ['mikawa','Mikawa','Aichi',2,'bell','curl','bells','Brwi','Dzwonki','W Toyohashi można spotkać papierowe Darumy, które grzechoczą po przechyleniu. Przypominają o tym dzwonki na szacie.',1],
+ ['nagoya','Nagoya','Aichi',2,'egg','bold','sash','Opaska','Splot','Opaska hachimaki występuje w wielu zachodnich odmianach. Tutaj gruby splot tkaniny kontrastuje z cienkimi liniami na szacie.'],
+ ['matsuyama','Hime z Matsuyamy','Ehime',3,'round','princess','brocade','Grzywka','Brokat','W Matsuyamie Hime bywa prezentem ślubnym lub podarunkiem z okazji narodzin. Drobne kwiaty i romby naśladują brokatową tkaninę.',4],
+ ['uwajima','Uwajima','Ehime',3,'pear','long','dots','Opaska','Broda','W Uwajimie na wyspie Shikoku twarz Darumy maluje się na czerwono. Spod jasnej opaski wyłaniają się mocne brwi i gęsta broda.'],
+ ['hakata','Hakata','Fukuoka',3,'high','long','sun','Zarost','Słońce','W Hakacie papier washi z Yame układa się warstwami na formie. Zdecydowane pociągnięcia tuszu podkreślają gęsty zarost.'],
+ ['hakata-hime','Hime z Hakaty','Fukuoka',3,'egg','princess','petals','Przedziałek','Płatki','Kobieca odmiana papierowej Darumy z Hakaty. Długie włosy okalają twarz, a na ramiona opadają płatki śliwy.',5],
+ ['hissho','Hisshō','Gunma',0,'wide','bold','victory','Brwi','Sztandar','Wariant z Takasaki z życzeniem zwycięstwa, znany między innymi z kampanii wyborczych. U nas możesz poświęcić go własnemu wyzwaniu.',1],
+ ['neko','Neko','Kot',4,'ears','cat','coin','Uszy','Moneta','Kocia Daruma z długimi wibrysami i monetą na szczęście. Autorska interpretacja współczesnych figurek z motywem czarnego kota.',2],
+ ['usagi','Usagi','Królik',4,'rabbit','rabbit','moon','Uszy','Księżyc','Królik i księżyc spotykają się w japońskich opowieściach. W naszej wersji półksiężyc otacza drobne gwiazdy.',3],
+ ['fukuro','Fukurō','Sowa',4,'wide','owl','feathers','Pióra','Skrzydła','Dwa kręgi piór, złoty dziób i skrzydła z drobnych łusek. Nasza sowa powstała z myślą o celach związanych z nauką.',6],
+ ['inu','Inu','Pies',4,'pup','dog','paw','Uszy','Łapka','Czujne uszy i jasny pyszczek psa. Własny wzór dla tych, którzy chcą codziennie wracać do małego rytuału.',1]
+].map(([id,name,place,region,shape,expression,motif,upper,lower,story,color=0])=>({id,name,place,region,shape,expression,motif,upper,lower,story,color}));
+const designOf=key=>designs.find(d=>d.id===key)||designs[0];
+let design=designs[0],pinnedColor=false;
+
+// Each outline stays inside the same stage. The eyes share fixed brush anchors.
+const outlines={
+ round:blank,
+ high:'M300 10C462 10 501 164 510 309S516 579 300 579S81 473 90 309S142 10 300 10Z',
+ pear:'M300 34C440 34 449 143 501 245C600 430 555 574 300 574S0 427 99 245C151 143 160 34 300 34Z',
+ bell:'M300 20C450 20 469 128 488 272Q498 385 556 489Q506 567 300 575Q94 567 44 489Q102 385 112 272C131 128 150 20 300 20Z',
+ peak:'M300 16Q323 15 353 53C438 160 553 373 559 481Q549 564 300 575Q51 564 41 481C47 373 162 160 247 53Q277 15 300 16Z',
+ flat:'M300 59C436 59 510 68 545 258S551 562 300 562S20 449 55 258S164 59 300 59Z',
+ wide:'M300 60C466 60 583 199 583 355S463 550 300 550S17 510 17 355S134 60 300 60Z',
+ egg:'M300 17C453 17 529 192 529 340S435 584 300 584S71 488 71 340S147 17 300 17Z',
+ ears:'M300 90Q250 88 199 101Q80 -12 79 46L83 213C-33 470 62 567 300 567S633 470 517 213L521 46Q520 -12 401 101Q350 88 300 90Z',
+ rabbit:'M300 103C378 -88 487 21 431 141C602 303 540 568 300 568S-2 303 169 141C113 21 222 -88 300 103Z',
+ pup:'M300 73Q351 73 393 86Q492 3 510 48Q534 98 516 223C613 459 515 565 300 565S-13 459 84 223Q66 98 90 48Q108 3 207 86Q249 73 300 73Z'
+};
+const sumi='#241914',scarlet='#bf321d',foil='var(--gold)';
+const shape=(d,fill=sumi)=>`<path fill="${fill}" d="${d}"/>`;
+const line=(d,w=5,c=foil)=>`<path stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+const disk=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const flower=(x,y,s,c=foil)=>`<g transform="translate(${x} ${y}) scale(${s})">${repeat(5,i=>`<ellipse rx="11" ry="15" cy="-14" transform="rotate(${i*72})" fill="${c}"/>`)}${disk(0,0,6,scarlet)}</g>`;
+function portrait(d,url){
+ const {expression:e,motif:m}=d,princess=e==='princess',animal=d.region===4;
+ const blue=['ship','bamboo','folds'].includes(m);
+ const border=blue?'#244d83':m==='gold'?url('g'):foil;
+ const skin=princess||['gold','cocoon','veil'].includes(m)?'#fff4dc':m==='dots'?'#d64c32':m==='folds'?'#f5b38a':url('f');
+ const mask=d.shape==='peak'?'M300 110Q382 101 438 254Q477 358 300 362Q123 358 162 254Q218 101 300 110Z':
+ princess?'M300 78C498 78 493 354 300 367C107 354 102 78 300 78Z':
+ ['wide','flat','round'].includes(d.shape)?face:'M300 97C519 85 541 374 300 371C59 374 81 85 300 97Z';
+ let art=shape(mask,skin)+line(mask,blue?24:7,border)+line(mask,2,'#733223');
+ const stroke=shape('M85 333Q122 417 212 419Q115 424 85 333M86 374Q118 446 197 450Q114 463 86 374M116 437Q148 480 196 487Q145 493 116 437M153 109Q191 51 292 69Q200 67 153 109',foil);
+ if(!animal)art=mirrored(stroke)+art;
+ if(princess){
+  const fringe=m==='brocade'?'M301 67Q173 65 130 200L242 147L251 119L256 147L301 143Z':'M304 78Q189 43 118 216Q264 165 304 78Z';
+  return art+mirrored(shape(fringe+'M208 93Q81 160 101 385L158 348L151 405L210 347Q132 272 208 93')+
+   line('M127 294Q92 180 215 107',3,'#765039')+shape('M179 175Q216 135 248 163Q207 153 179 175')+
+   disk(185,274,19,'#ec967d99')+flower(145,164,.84,'#eeaa4a')+flower(126,199,.5,'#fff6df'))+
+   line('M298 238q-7 12 4 14',3,'#c2755d')+shape('M271 292Q291 276 300 285Q309 276 329 292Q299 316 271 292',scarlet);
+ }
+ if(animal){
+  if(e==='owl')return mirrored(disk(220,224,109,foil)+disk(220,224,97,url('f'))+line('M154 244Q138 160 224 151',5,sumi)+shape('M284 185Q225 92 116 124L83 88Q120 186 180 181Q195 147 284 185'))+shape('M265 279Q300 239 335 279L300 340Z',url('g'));
+  let ear=e==='rabbit'?'M202 123C150 23 211 -19 273 97Z':e==='cat'?'M109 167L100 50L185 130Z':'M119 168Q76 18 174 114Z';
+  return art+mirrored(shape(ear,'#cd8068')+shape('M178 174Q192 133 232 155Q209 155 178 174')+
+   disk(255,287,50,'#fff6df')+line('M300 274Q280 326 250 295',6,sumi)+
+   (e==='cat'?line('M190 280L83 255M190 298L79 316M206 310L129 355',5,sumi):disk(194,284,14,'#de8468')))+
+   shape('M275 259Q300 244 325 259Q303 304 275 259',e==='rabbit'?scarlet:sumi);
+ }
+ if(e==='crane')art+=mirrored(beard);
+ else {
+  const brow={
+   storm:'M292 202Q257 139 230 128L250 152Q176 93 141 171Q179 144 202 154Q182 154 164 179Q217 154 292 202',
+   bold:'M298 201Q279 141 183 131L202 148L146 144Q196 178 269 183L249 167Z',
+   plain:'M203 176Q207 148 267 154Q242 159 203 176',
+   soft:'M164 184Q209 115 256 159Q211 143 164 184',
+   long:'M287 192Q241 100 149 175L185 166L172 181Q225 153 287 192'
+  };
+  const hair={
+   long:'M287 281Q248 257 221 301L236 293Q193 364 98 291Q154 366 226 333L176 357Q218 364 263 312L227 363Q261 347 287 281',
+   bold:'M291 268C230 237 222 354 132 259Q158 327 216 311L182 329Q225 336 254 299Q275 296 291 268',
+   soft:'M286 276Q251 259 228 300Q254 277 286 286',
+   plain:'M288 276Q259 261 253 276Q253 290 288 276',
+   storm:'M285 278Q249 247 211 289L227 286Q182 321 145 259Q151 324 202 314L168 322Q210 337 257 293L229 342Z'
+  };
+  art+=mirrored(shape(brow[e]||brow.soft)+shape(hair[e]||'')+
+   (e==='curl'?line('M280 279C229 260 219 334 171 301C145 279 186 252 192 283',13,sumi):'')+
+   (e==='eight'?line('M301 292C178 174 158 406 301 292',14,sumi):'')+
+   (e==='long'||e==='storm'||e==='bold'?line('M284 180Q252 120 193 129M279 292Q219 371 150 311',3,sumi)+shape('M301 335L288 377L279 363L251 370Q270 355 268 333'):'')+
+   (m==='gold'?disk(224,218,54,url('g')):'')+(m==='veil'?disk(176,273,19,'#fa937580'):''));
+ }
+ art+=shape('M272 234Q288 248 300 242Q312 248 328 234Q300 266 272 234')+
+ shape(m==='ribbons'?'M239 313L361 309L358 319L243 320':'M256 319Q302 293 344 319Q308 315 300 326Q291 315 256 319',m==='dots'?sumi:scarlet);
+ if(['dots','sash','band'].includes(m)){
+  art+=line('M96 148Q300 41 504 148',36,'#fff5dc')+
+   repeat(13,i=>disk(120+i*30,95+(i-6)**2,8,m==='sash'?scarlet:'#223852'))+
+   shape('M439 124L517 72L498 134L563 186L451 147Z','#fff4db');
+ }
+ return art
+}
+function ornament(d,url){
+ const m=d.motif;
+ const sprig=line('M189 516Q250 420 377 441L440 397M256 459L235 410',7,foil)+flower(250,431,.95,'#fffada')+flower(350,447,1.3)+flower(377,408,.7,'#ffbfa2')+flower(288,488,.72);
+ const waves=repeat(3,j=>repeat(7,i=>line(`M${i*80+j%2*40-42} ${467+j*31}q40 -74 80 0m-65 0q25 -44 50 0`,6)));
+ const badge=disk(300,458,68,foil)+disk(300,458,60,'var(--base)');
+ switch(m){
+  case 'ship':return shape('M151 469Q312 509 455 453L405 505Q265 552 205 508Z',foil)+line('M295 384V490M199 460Q223 432 219 400Q292 379 366 400Q407 427 403 466Z',6,'#ffebc1')+shape('M227 408Q302 392 359 407L393 458L211 453Z','#fff2cd')+disk(302,428,21,scarlet);
+  case 'plum':return sprig+mirrored(shape('M136 250L121 231Q108 246 72 229Q98 229 108 207Q91 209 82 199L118 171L155 209L131 206Z','#426749')+flower(151,350,.65,'#fff8df'));
+  case 'bloom':return sprig;
+  case 'kimono':case 'petals':case 'brocade':return mirrored(shape('M151 355L342 451L312 475L118 375Z','#faf1d4')+line('M135 386L300 483',12,'#243852'))+line('M110 458Q300 526 490 458',38,foil)+
+   (m==='brocade'?repeat(7,i=>shape(`M${177+i*41} 466l20 20-20 20-20-20Z`,scarlet)):repeat(5,i=>flower(166+i*69,442+(i%2)*61,.77,i%2?'#fff':'#fab1b5')));
+  case 'win':return line('M231 514Q246 488 243 405L279 402V514L266 509M249 440H277M249 465H277M301 397l9 15M358 394l-11 17M298 425H361M297 449H368M336 391Q324 446 290 471M336 430Q345 456 377 468M306 478H356L351 514L334 509M329 461Q326 502 299 515',10);
+  case 'longlife':return line('M247 402L350 400M254 428L342 422M230 453L370 449M305 383Q293 458 239 495M272 478H354M326 457V524L307 519M280 491L290 506',13);
+  case 'sea':return waves;
+  case 'bamboo':return mirrored(line('M242 510L219 404M226 427L196 393M236 466L270 439',6)+shape('M236 465Q253 401 273 407ZM216 431Q178 460 154 440ZM217 439Q174 402 171 414Z',foil))+flower(300,478,1.1,'#ffb7a9');
+  case 'vine':return mirrored(line('M300 512C111 516 189 363 257 409S202 506 215 444M186 456Q113 413 120 478',10))+flower(300,498,.8);
+  case 'fans':return repeat(3,i=>`<g transform="translate(${200+i*100} ${500+i%2*25}) rotate(${i*25-25})">${shape('M0 0L-54 -79Q0 -119 54 -79Z',foil)}${repeat(5,j=>line(`M0 0L${j*21-42} -77`,3,'var(--shade)'))}</g>`);
+  case 'gold':case 'veil':return badge+`<text x="300" y="497" text-anchor="middle" class="j foil" font-size="108">福</text>`;
+  case 'cocoon':return repeat(6,i=>`<ellipse cx="300" cy="456" rx="40" ry="71" fill="none" stroke="${foil}" stroke-width="4" transform="rotate(${i*24-60} 300 456)"/>`);
+  case 'stream':case 'folds':case 'stripes':return mirrored(repeat(4,i=>shape(`M${145+i*29} 387q15 88 ${137-i*25} 137q-87 -56 ${-137+i*25} -137Z`,foil)));
+  case 'diamond':return repeat(4,i=>shape(`M${[300,249,351,300][i]} ${[391,425,425,459][i]}l45 29-45 29-45-29Z`,foil));
+  case 'fuji':return disk(374,427,30,foil)+shape('M128 498L271 403H327L472 498Z','#274975')+shape('M216 442L271 403H327L387 442L328 429L304 451L281 428Z','#fffbe7')+line('M170 507H426M221 524H337',5);
+  case 'bells':return mirrored(disk(238,454,44,foil)+line('M198 454L277 454M238 454V475',5,sumi)+disk(238,475,8,sumi)+line('M236 409L300 383',8));
+  case 'band':case 'sash':case 'dots':case 'ribbons':return mirrored(line('M147 411Q259 459 300 442L240 530M300 440Q154 375 230 472Z',14,m==='band'?'#ffebcc':foil))+disk(300,446,19,foil);
+  case 'sun':return disk(300,457,36,foil)+repeat(16,i=>`<path transform="rotate(${22.5*i} 300 457)" d="M296 411L300 383L304 411Z" fill="${foil}"/>`);
+  case 'victory':return shape('M243 381H357V516L300 494L243 516Z','#fff3d4')+disk(300,439,31,scarlet);
+  case 'coin':return badge+disk(300,458,55,foil)+shape('M278 436H322V480H278Z',sumi);
+  case 'moon':return shape('M305 391A69 69 0 1 0 371 487A65 65 0 0 1 305 391Z',foil)+shape('M353 388L360 421L390 428L360 435L353 468L346 435L316 428L346 421Z',foil);
+  case 'feathers':return mirrored(shape('M99 280Q154 392 236 413Q97 441 99 280Z',foil))+`<g transform="translate(125 90) scale(.58 .75)">${waves}</g>`;
+  case 'paw':return shape('M237 479Q301 379 363 479Q375 520 300 496Q225 520 237 479Z',foil)+repeat(4,i=>disk(234+i*44,402+((i-1.5)**2)*14,18,foil));
+  default:return ''
+ }
+}
+
+function doll(c=0,eyes=0,main=false,d=designs[0]){
+ const silhouette=outlines[d.shape];
  const u='d'+(++uid),url=n=>'url(#'+u+n+')';
- return `<svg class="doll" viewBox="0 0 600 600" style="${theme(c)}" aria-hidden="true">
+ return `<svg class="doll" data-style="${d.id}" viewBox="0 0 600 600" style="${theme(c)}" aria-hidden="true">
  <defs>
- <clipPath id="${u}b"><path d="${blank}"/></clipPath>
+ <clipPath id="${u}b"><path d="${silhouette}"/></clipPath>
  <radialGradient id="${u}r" cx=".35" cy=".25" r=".75"><stop class="shine" stop-opacity=".85"/><stop offset=".55" class="shine" stop-opacity="0"/><stop offset=".82" class="shadow" stop-opacity=".38"/><stop offset="1" class="shadow" stop-opacity=".96"/></radialGradient>
  <radialGradient id="${u}v" cx=".48" cy=".3" r=".72"><stop offset=".52" stop-opacity="0"/><stop offset=".89" stop-color="#31130b" stop-opacity=".18"/><stop offset="1" stop-color="#1b0905" stop-opacity=".57"/></radialGradient>
  <radialGradient id="${u}f" cx=".46" cy=".3" r=".74"><stop stop-color="#fff3cd"/><stop offset=".82" stop-color="#f0cd98"/><stop offset="1" stop-color="#c89360"/></radialGradient>
  <linearGradient id="${u}g" x2=".95" y2=".6"><stop stop-color="#fff7bf"/><stop offset=".38" stop-color="#b97922"/><stop offset=".61" stop-color="#fff29d"/><stop offset="1" stop-color="#aa7122"/></linearGradient>
  <linearGradient id="${u}white" x2=".2" y2="1"><stop stop-color="#f1debb"/><stop offset=".35" stop-color="#fffbea"/><stop offset="1" stop-color="#fff4d8"/></linearGradient>
  </defs>
- <g clip-path="${url('b')}"><path class="paint" d="${blank}"/>${main?'<path class="bloom" opacity="0" d="'+blank+'"/>':''}<path fill="${url('r')}" d="${blank}"/>
- <g class="foil">${mirrored(accents)}</g>
+ <g clip-path="${url('b')}"><path class="paint" d="${silhouette}"/>${main?'<path class="bloom" opacity="0" d="'+silhouette+'"/>':''}<path fill="${url('r')}" d="${silhouette}"/>
+${d.id==='takasaki'?` <g class="foil">${mirrored(accents)}</g>
  <path d="${face}" fill="${url('f')}" stroke="#611b10" stroke-opacity=".5" stroke-width="3"/>
  <path d="M114 239Q88 156 191 117Q146 123 114 163M152 322Q207 367 267 362M322 354Q374 372 409 332" fill="#aa411e" opacity=".8"/>
  ${mirrored(beard)}
  <path d="M275 193Q300 204 325 193L300 211Z M265 227Q300 245 335 227Q311 248 300 249Q284 247 265 227M245 318Q288 286 300 299Q317 286 355 318Q322 309 300 324Q281 309 245 318Z" fill="#231814"/>
  <path d="M253 318Q301 290 347 318L302 316Z M284 265Q302 255 316 265Q309 289 300 295Q296 279 284 265" fill="#bd321e"/>
  <path d="M284 214Q300 221 316 214M267 320Q300 333 333 320" stroke="#733422" fill="none" stroke-width="3"/>
+`:portrait(d,url)}
  ${[376,224].map((x,i)=>`<g transform="translate(${x} 218)">
  <ellipse rx="45" ry="43" fill="#211913"/>
  <ellipse rx="42" ry="40" fill="${url('white')}"/>
  <g class="eyeArt ${eyes>i?'filled':''}"><path class="stroke" pathLength="1" d="M-17 16C-31 0 -21 -25 2 -24C33 -21 29 24 1 23C-23 23 -19 -13 1 -12C13 -12 15 14 -1 12Q-15 0 5 0" stroke-linecap="round" stroke-width="16" stroke="#191714" fill="none"/></g>
  </g>`).join('')}
- <g transform="translate(298 467) rotate(-5)"><text text-anchor="middle" class="j foil" font-size="145" font-weight="900" y="52">福</text></g>
+${d.id==='takasaki'?` <g transform="translate(298 467) rotate(-5)"><text text-anchor="middle" class="j foil" font-size="145" font-weight="900" y="52">福</text></g>
  <path d="M190 523Q288 555 420 519Q308 566 190 523M105 492Q95 470 88 465Q130 477 152 491" fill="${url('g')}" opacity=".72"/>
- <path d="${blank}" fill="${url('v')}"/>
+`:ornament(d,url)}
+ <path d="${silhouette}" fill="${url('v')}"/>
  <path d="M85 148Q120 44 260 40Q137 69 85 148M131 86Q170 48 220 50Q167 61 131 86M46 300Q55 185 75 180L58 292Z" fill="#fff5ce" opacity=".28"/>
  ${main?`<image class="texture" width="600" height="600" style="mix-blend-mode:overlay;opacity:.67"/>`:''}
  </g></svg>`}
@@ -643,6 +868,7 @@ function paper(){
  for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}
  g.putImageData(d,0,0);document.body.style.setProperty('--grain','url('+a.toDataURL()+')')
 }
+let grainURL;
 function texture(){
  let el=document.createElement('canvas'),g=el.getContext('2d',{willReadFrequently:true}),rnd=randgen(4);el.width=el.height=700;
  g.fillStyle='#888';g.fillRect(0,0,700,700);
@@ -650,7 +876,7 @@ function texture(){
  let x=rnd()*700,y=rnd()*700;g.beginPath();g.ellipse(x,y,rnd()*16,.5+rnd()*3,rnd()*3,0,7);g.fillStyle='rgba(20,10,5,'+(rnd()*.085)+')';g.fill();g.strokeStyle='#ffffff22';g.stroke()
  }
  let d=g.getImageData(0,0,700,700);for(let i=0;i<d.data.length;i+=4){let v=d.data[i]+(rnd()-.5)*108;d.data[i]=d.data[i+1]=d.data[i+2]=v}
- g.putImageData(d,0,0);document.querySelector('.texture').setAttribute('href',el.toDataURL('image/jpeg',.77))
+ g.putImageData(d,0,0);grainURL=el.toDataURL('image/jpeg',.77);rock.querySelector('.texture').setAttribute('href',grainURL)
 }
 function landscape(){
  for(let near of [0,1]){
@@ -684,7 +910,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('
 const storage='daruma.ritual.v1';
 let data={items:[],cart:[],posts:[]},volatile=false;
 try{data=JSON.parse(localStorage.getItem(storage))||data;localStorage.setItem(storage,JSON.stringify(data))}catch{volatile=true}
-let step=0,col=0,draft={name:'',goal:''},created=null,selected=null,view='',cartItem,undoTimer,actionUndo,closing,serial=0;
+let step=-1,col=0,draft={name:'',goal:''},created=null,selected=null,view='',cartItem,undoTimer,actionUndo,closing,serial=0;
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const pick=k=>data.items.find(o=>o.id===k),day=t=>new Date(t).toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
 const note=()=>volatile?'<p class="muted">Pamięć jest niedostępna. Dane znikną po zamknięciu karty.</p>':'';
@@ -747,15 +973,86 @@ function jump(to,instant=false){
 function picker(c,act='color'){
  return palette.map(([n,b],i)=>button(act,'','swatch',`data-n="${i}" style="--sw:${b}" title="${n}" aria-label="${n}" aria-pressed="${c===i}"`)).join('')
 }
-function changeColor(i){
- if(step===3){created=null;draft={name:'',goal:''};step=0;updateStage()}
+paths.grid='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z';
+const navDesign=title=>sym('prevDesign','back','Poprzedni wzór')+
+ button('gallery',icon('grid')+title,'browse','aria-haspopup="dialog" title="Wybierz wzór Darumy"')+
+ sym('nextDesign','arrow','Następny wzór');
+const galleryButton=()=>navDesign(`<span aria-live="polite">${design.name}</span><small>${designs.indexOf(design)+1}/${designs.length}</small>`);
+const origin=d=>d.region===4?d.place+' · Wzór autorski':d.place+' · '+regions[d.region];
+function gallery(){
+ sheet.returnButton=document.activeElement?.closest("#colors,#formArea");
+ modal('Wybierz Darumę',`<div class="catalog">
+ <div class="filterrow"><label for="filter">Kolekcja</label><select id="filter">
+ <option value="all">Wszystkie wzory (${designs.length})</option>
+ ${regions.map((r,i)=>`<option value="${i}">${r} (${designs.filter(d=>d.region===i).length})</option>`).join('')}
+ <option value="hime">Hime (3)</option></select></div>
+ <div class="collection">${designs.map(d=>button('selectDesign',doll(d.color,0,false,d)+`<span>${d.name}</span><small>${d.place}</small>${design===d?icon('tick'):''}`,'sample',`data-id="${d.id}" aria-pressed="${d===design}"`)).join('')}</div>
+ <p class="muted">Ilustracje inspirowane japońskimi figurkami. W niektórych tradycjach oczy są już namalowane. Tutaj oba zostawiamy dla Ciebie. Kolor wybierzesz osobno.</p>
+ </div>`,'gallery');
+ $('filter').onchange=e=>{
+  const v=e.target.value;
+  for(const el of panel.querySelectorAll('.sample')){
+   const d=designOf(el.dataset.id);
+   el.hidden=!(v==='all'||(v==='hime'?d.expression==='princess':d.region===+v))
+  }
+  sheet.scrollTop=0
+ }
+}
+function shopOptions(){
+ return regions.map((r,i)=>`<optgroup label="${r}">${designs.filter(d=>d.region===i).map(d=>`<option value="${d.id}" ${d.id===cartItem.styleId?'selected':''}>${d.name} · ${d.place}</option>`).join('')}</optgroup>`).join('')
+}
+function trio(){
+ const companions=designs.filter(d=>d!==design&&['matsukawa','taketa','neko'].includes(d.id));
+ return [design,...companions.slice(0,2)].map((d,i)=>doll(i?d.color:col,0,false,d)).join('')
+}
+const detailsCopy=document.querySelector('#symbols .copy');
+const originalStory=detailsCopy.innerHTML;
+function showDesign(d){
+ const current=document.activeElement;
+ const container=current?.closest('#colors,#formArea');
+ const focusAction=current?.dataset.a;
+ design=d;
+ if(!pinnedColor)col=d.color;
+ rock.innerHTML=doll(col,0,true,d);
+ if(grainURL)rock.querySelector('.texture').setAttribute('href',grainURL);
+ if(!reduced.matches)rock.firstElementChild.animate([{transform:'scale(.94) rotate(-5deg)',opacity:.46},{transform:'scale(1.015) rotate(1deg)',offset:.62},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'});
+ $('colors').innerHTML=galleryButton();
+ detailsCopy.innerHTML=d===designs[0]?originalStory:`<div class="kicker">${d.name}</div><h2>Znaki<br>i detale.</h2><p>${d.story}</p><a href="#ritual" class="link">Przejdź do rytuału ${icon('arrow')}</a>`;
+ const texts=all('text',guides),pins=all('circle',guides);
+ texts[0].textContent=d.upper;texts[1].textContent=d.lower;
+ const [bx,by]=({
+  ears:[129,110],pup:[110,110],rabbit:[226,75],peak:[279,58]
+ })[d.shape]||(['sash','dots','band'].includes(d.motif)?[182,109]:d.motif==='plum'?[121,207]:[209,136]);
+ marks[0].setAttribute('d',`M${bx} ${by}L150 98H29`);
+ pins[0].setAttribute('cx',bx);pins[0].setAttribute('cy',by);
+ const belly=!['fortune','folds','veil','gold','dots','stream','stripes','ribbons','band'].includes(d.motif);
+ const [x,y]=({band:[471,127],ribbons:[351,312],gold:[402,295],stripes:[380,294],folds:[335,337],dots:[335,337],feathers:[421,389]})[d.motif]||(belly?[333,451]:[399,277]);
+ marks[1].setAttribute('d',`M${x} ${y}L460 ${y+47}H572`);
+ pins[1].setAttribute('cx',x);pins[1].setAttribute('cy',y);texts[1].setAttribute('y',y+37);
+ if(family.firstElementChild)family.innerHTML=trio();
+ changeColor(col,true);updateStage();
+ if(container&&focusAction)container.querySelector(`[data-a="${focusAction}"]`)?.focus({preventScroll:true})
+}
+function selectDesign(d){
+ if(view){
+  const opener=sheet.returnButton;
+  closeSheet();
+  setTimeout(()=>{if(!sheet.open)opener?.querySelector('.browse')?.focus({preventScroll:true})},260)
+ }
+ if(d===design)return;
+ if(step===3){draft={name:'',goal:''};created=null;pinnedColor=false}
+ step=-1;showDesign(d)
+}
+
+function changeColor(i,refresh=false){
+ if(!refresh&&step===3){created=null;draft={name:'',goal:''};step=0;updateStage()}
  col=i;let p=palette[i];
  document.documentElement.style.setProperty('--accent',p[4]);
  const figure=rock.querySelector('svg');
  const before=figure.querySelector('.paint');
  const ink=getComputedStyle(before).fill;
  figure.style.cssText=theme(col);
- if(!reduced.matches){
+ if(!refresh&&!reduced.matches){
   let bloom=figure.querySelector('.bloom');
   bloom.setAttribute('fill',ink);
   bloom.getAnimations().forEach(a=>a.cancel());
@@ -769,29 +1066,30 @@ function changeColor(i){
 const describe=()=>`<h3>${palette[col][0]}</h3><p>${palette[col][6]}</p>`;
 function moreColor(){
  let p=palette[col];
- modal(p[0],`<div class="feature">${doll(col)}</div><h3>${p[5]}</h3><p>${p[6]}</p><p class="muted">Skojarzenia kolorów różnią się zależnie od pracowni. W tradycji Takasaki brwi żurawia i wąsy żółwia są życzeniem długiego życia. Obciążony spód przypomina o wytrwałości.</p>${button('choose','Wybieram ten kolor '+icon('arrow'),'cta')}`,'color')
+ modal(p[0],`<div class="feature">${doll(col,0,false,design)}</div><h3>${p[5]}</h3><p>${p[6]}</p><p class="muted">Skojarzenia kolorów różnią się zależnie od pracowni. ${design.name} · ${design.story}</p>${button('choose','Wybieram ten kolor '+icon('arrow'),'cta')}`,'color')
 }
 const nextRow=(a,t,back=true)=>`<div class="row next wrap">${back?button('back',icon('back')+' Wstecz','link'):''}${button(a,t+icon('arrow'),'cta')}</div>`;
 
 const target=(second=false)=>button(second?'second':'first','',second?'eye second':'eye',`aria-label="Pomaluj ${second?'drugie':'pierwsze'} oko"`);
 function updateStage(){
- $('steps').innerHTML=Array.from({length:4},(_,i)=>`<i class="${i<=step?'done':''}"></i>`).join('');
+ $('steps').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<=step+1?'done':''}"></i>`).join('');
  rock.querySelector('.eye')?.remove();
  let o=pick(created),art=all('.eyeArt',rock);
  scene.dataset.step=step;
  art[0].classList.toggle('filled',step===3&&!!o);art[1].classList.toggle('filled',!!o?.done);
- if(step===0)area.innerHTML=`<div class="kicker">01 / Kolor</div><h2>Wybierz intencję.</h2><p class="chooseCopy">Każdy kolor ma swoje znaczenie. Wybierz ten, który jest Ci teraz najbliższy.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię',false)}`;
- if(step===1)area.innerHTML=`<div class="kicker">02 / Imię i cel</div><h2>Nazwij swój cel.</h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do oka ${icon('arrow')}</button></div></form>`;
+ if(step===-1)area.innerHTML=`<div class="kicker">01 / Wybierz wzór</div><div aria-live="polite"><h2 class="modelName">${design.name}</h2><p class="provenance">${origin(design)}</p><p>${design.story}</p></div><div class="modelNav">${navDesign('Wszystkie wzory ('+designs.length+')')}</div>${nextRow('nextColor','Wybierz kolor',false)}`;
+ if(step===0)area.innerHTML=`<div class="kicker">02 / Kolor · ${design.name}</div><h2>Wybierz intencję.</h2><p class="chooseCopy">Każdy kolor ma swoje znaczenie. Wybierz ten, który jest Ci teraz najbliższy.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię')}`;
+ if(step===1)area.innerHTML=`<div class="kicker">03 / Imię i cel</div><h2>Nazwij swój cel.</h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do oka ${icon('arrow')}</button></div></form>`;
  if(step===2){
- area.innerHTML=`<div class="kicker">03 / Rytuał</div><h2>Pierwsze oko.</h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Dotknij oka po swojej prawej stronie lub przeciągnij po nim jak pędzlem. To lewe oko Darumy.</p>${nextRow('first','Pomaluj oko')}`;
+ area.innerHTML=`<div class="kicker">04 / Rytuał</div><h2>Pierwsze oko.</h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Dotknij oka po swojej prawej stronie lub przeciągnij po nim jak pędzlem. To lewe oko Darumy.</p>${nextRow('first','Pomaluj oko')}`;
  rock.insertAdjacentHTML('beforeend',target())
  }
- if(step===3)area.innerHTML=`<div class="kicker">04 / ${o?.done?'Cel osiągnięty':'Intencja zapisana'}</div><h2>${esc(draft.name)}</h2><p>${esc(draft.goal)}</p><p style="margin-top:16px">${o?(o.done?'Oba oczy są już pomalowane.':'Twoja Daruma czeka na półce. Wróć do niej, by zapisać kolejny krok.'):'Możesz przywrócić figurkę na półkę.'}</p>${note()}<div class="row wrap next">${button('trackCreated',icon('bookmark')+(o?'Zobacz postępy':'Zapisz na półce'),'cta')}${button('orderCreated','Zamów figurkę','cta outline')}</div>${button('restart','Zacznij nowy rytuał','link')}`;
+ if(step===3)area.innerHTML=`<div class="kicker">05 / ${o?.done?'Cel osiągnięty':'Intencja zapisana'}</div><h2>${esc(draft.name)}</h2><p>${esc(draft.goal)}</p><p style="margin-top:16px">${o?(o.done?'Oba oczy są już pomalowane.':'Twoja Daruma czeka na półce. Wróć do niej, by zapisać kolejny krok.'):'Możesz przywrócić figurkę na półkę.'}</p>${note()}<div class="row wrap next">${button('trackCreated',icon('bookmark')+(o?'Zobacz postępy':'Zapisz na półce'),'cta')}${button('orderCreated','Zamów figurkę','cta outline')}</div>${button('restart','Zacznij nowy rytuał','link')}`;
  animate(area);onScroll()
 }
 function stage(n){step=n;tilt(0);updateStage();jump('ritual')}
 function createItem(){
- let item={id:id(),...draft,c:col,created:Date.now(),steps:[],notes:[]};
+ let item={id:id(),...draft,c:col,styleId:design.id,created:Date.now(),steps:[],notes:[]};
  data.items.unshift(item);created=item.id;save();return item
 }
 function paint(second){
@@ -817,11 +1115,11 @@ function celebrate(){
 }
 const days=o=>Math.max(1,Math.floor(((o.done||Date.now())-o.created)/86400000)+1),progress=o=>o.done?100:o.steps.length?Math.round(o.steps.filter(x=>x.ok).length*100/o.steps.length):0;
 function shelf(){
- modal('Moja półka',note()+(data.items.map(o=>`<div class="tile">${button('track',doll(o.c,o.done?2:1)+`<span class="grow left"><b class="serif" style="font-size:29px">${esc(o.name)}</b><br><small>${o.done?'Cel osiągnięty':palette[o.c][0]+' · dzień '+days(o)} · ${progress(o)}%</small></span>`,'grow',`data-id="${o.id}"`)}${sym('del', 'trash','Usuń Darumę',`data-id="${o.id}"`)}</div>`).join('')||'<p>Twoja półka jest pusta. Wybierz kolor, nadaj imię i pomaluj pierwsze oko.</p>')+button('new','Nowa Daruma '+icon('plus'),'cta')+'<p class="muted">Półka jest zapisana tylko w tej przeglądarce.</p>','shelf')
+ modal('Moja półka',note()+(data.items.map(o=>`<div class="tile">${button('track',doll(o.c,o.done?2:1,false,designOf(o.styleId))+`<span class="grow left"><b class="serif" style="font-size:29px">${esc(o.name)}</b><br><small>${designOf(o.styleId).name} · ${o.done?'Cel osiągnięty':palette[o.c][0]+' · dzień '+days(o)} · ${progress(o)}%</small></span>`,'grow',`data-id="${o.id}"`)}${sym('del', 'trash','Usuń Darumę',`data-id="${o.id}"`)}</div>`).join('')||'<p>Twoja półka jest pusta. Wybierz wzór i kolor, nadaj imię i pomaluj pierwsze oko.</p>')+button('new','Nowa Daruma '+icon('plus'),'cta')+'<p class="muted">Półka jest zapisana tylko w tej przeglądarce.</p>','shelf')
 }
 function tracker(k,keep=false){
  let o=pick(k);if(!o)return shelf();selected=k;let y=sheet.scrollTop;
- modal('Moja Daruma',`<div class="tile">${doll(o.c,o.done?2:1)}<div class="grow"><h3>${esc(o.name)}</h3><small>${day(o.created)} · ${o.done?'Ukończono '+day(o.done):'Dzień '+days(o)}</small></div></div><p style="margin:15px 0">${esc(o.goal)}</p>
+ modal('Moja Daruma',`<div class="tile">${doll(o.c,o.done?2:1,false,designOf(o.styleId))}<div class="grow"><h3>${esc(o.name)}</h3><small>${designOf(o.styleId).name} · ${day(o.created)} · ${o.done?'Ukończono '+day(o.done):'Dzień '+days(o)}</small></div></div><p style="margin:15px 0">${esc(o.goal)}</p>
  <div class="split"><b>Kamienie milowe</b><span>${progress(o)}%</span></div><div class="bar"><i style="width:${progress(o)}%"></i></div>
  ${o.steps.map((s,i)=>`<div class="split"><label class="check grow"><input type="checkbox" data-step="${i}" ${s.ok?'checked':''} ${o.done?'disabled':''}>${esc(s.t)}</label>${!o.done?sym('dropStep','x','Usuń etap','data-n="'+i+'"'):''}</div>`).join('')}
  ${!o.done?`<form class="row" id="milestone"><input id="mile" required maxlength="90" aria-label="Nowy etap" placeholder="Dodaj mały krok"><button class="circle" aria-label="Dodaj etap">${icon('plus')}</button></form>
@@ -833,7 +1131,7 @@ function tracker(k,keep=false){
 }
 function finish(){
  let o=pick(selected);if(!o||o.done)return;
- modal('Drugie oko',`<div class="feature">${doll(o.c,1)}${target(true)}</div><div id="finish"><p>${esc(o.goal)}</p><p class="muted">Jeśli cel jest już osiągnięty, pomaluj prawe oko Darumy, po Twojej lewej. Zapiszemy datę ukończenia.</p>${button('second','Pomaluj drugie oko '+icon('brush'),'cta')}${button('current','Jeszcze nie','link')}</div>`,'finish')
+ modal('Drugie oko',`<div class="feature">${doll(o.c,1,false,designOf(o.styleId))}${target(true)}</div><div id="finish"><p>${esc(o.goal)}</p><p class="muted">Jeśli cel jest już osiągnięty, pomaluj prawe oko Darumy, po Twojej lewej. Zapiszemy datę ukończenia.</p>${button('second','Pomaluj drugie oko '+icon('brush'),'cta')}${button('current','Jeszcze nie','link')}</div>`,'finish')
 }
 function removeFrom(list,i,render,txt){
  const [o]=list.splice(i,1);if(!o)return;
@@ -849,8 +1147,9 @@ function post(t=''){
 const money=n=>n.toLocaleString('pl-PL')+' zł',sizes=['S · 6 cm','M · 12 cm','L · 18 cm'];
 const cost=q=>[89,149,219][q.size]+[0,35,25][q.place]+(q.gift?24:0);
 function shop(o=null){
- cartItem={c:o?.c??col,size:1,place:0,gift:false,text:o?.name||'',name:o?.name||'',goal:o?.goal||''};
- modal('Daruma do domu',`<div class="feature" style="max-width:182px" id="product">${doll(cartItem.c)}</div>
+ cartItem={styleId:o?designOf(o.styleId).id:design.id,c:o?.c??col,size:1,place:0,gift:false,text:o?.name||'',name:o?.name||'',goal:o?.goal||''};
+ modal('Daruma do domu',`<div class="feature" style="max-width:182px" id="product">${doll(cartItem.c,0,false,designOf(cartItem.styleId))}</div>
+ <label for="shopStyle">Wzór figurki</label><select id="shopStyle">${shopOptions()}</select>
  <div class="split"><b id="hue">${palette[cartItem.c][0]}</b><span class="price" id="price"></span></div>
  <div class="picker">${picker(cartItem.c,'buyColor')}</div>
  <form id="shopform"><fieldset><legend>Rozmiar</legend><div class="pills">${sizes.map((x,i)=>button('size',x,'',`data-n="${i}" aria-pressed="${i===1}"`)).join('')}</div></fieldset>
@@ -868,7 +1167,7 @@ function reprice(){
  for(let b of all('[data-a=buyColor],[data-a=size]',panel))b.setAttribute('aria-pressed',+b.dataset.n===(b.dataset.a==='size'?q.size:q.c))
 }
 function summary(edit){
- return data.cart.map((q,i)=>`<div class="tile">${doll(q.c)}<div class="grow"><b>${palette[q.c][0]} · ${sizes[q.size]}</b><p>${q.place?['','Ema','Spód'][q.place]+' „'+esc(q.text)+'”':'Bez napisu'}${q.gift?' · pudełko prezentowe':''}</p><b>${money(cost(q))}</b></div>${edit?sym('remove','trash','Usuń produkt','data-n="'+i+'"'):''}</div>`).join('')+`<div class="split" style="margin-top:14px"><b>Razem z dostawą</b><b class="price">${money(data.cart.reduce((n,q)=>n+cost(q),0)+15)}</b></div><small>Dostawa krajowa · 15 zł</small>`
+ return data.cart.map((q,i)=>`<div class="tile">${doll(q.c,0,false,designOf(q.styleId))}<div class="grow"><b>${designOf(q.styleId).name} · ${palette[q.c][0]} · ${sizes[q.size]}</b><p>${q.place?['','Ema','Spód'][q.place]+' „'+esc(q.text)+'”':'Bez napisu'}${q.gift?' · pudełko prezentowe':''}</p><b>${money(cost(q))}</b></div>${edit?sym('remove','trash','Usuń produkt','data-n="'+i+'"'):''}</div>`).join('')+`<div class="split" style="margin-top:14px"><b>Razem z dostawą</b><b class="price">${money(data.cart.reduce((n,q)=>n+cost(q),0)+15)}</b></div><small>Dostawa krajowa · 15 zł</small>`
 }
 function cart(quick=false){
  function content(){return data.cart.length?summary(true)+button('checkout','Do podsumowania '+icon('arrow'),'cta')+`<div class="split">${button('shop','Dodaj kolejną','link')}${button('empty','Opróżnij koszyk','link')}</div>`:
@@ -877,7 +1176,7 @@ function cart(quick=false){
  let n=serial;if(!quick)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(n===serial){panel.innerHTML=content();animate(panel)}}))
 }
 function orderFile(){
- const list=data.cart.map((q,i)=>[(i+1)+'. Daruma '+palette[q.c][0]+' · '+sizes[q.size],q.place?['','Tabliczka ema','Spód figurki'][q.place]+' - '+q.text:'Bez napisu',q.gift?'Pudełko prezentowe':'Standardowe opakowanie',money(cost(q))].join('\n'));
+ const list=data.cart.map((q,i)=>[(i+1)+'. Daruma '+designOf(q.styleId).name+' · '+palette[q.c][0]+' · '+sizes[q.size],q.place?['','Tabliczka ema','Spód figurki'][q.place]+' - '+q.text:'Bez napisu',q.gift?'Pudełko prezentowe':'Standardowe opakowanie',money(cost(q))].join('\n'));
  list.push('Dostawa krajowa · 15 zł','Łącznie · '+money(15+data.cart.reduce((n,q)=>n+cost(q),0)),'Projekt poglądowy. Ceny przykładowe. Zamówienie nie zostało wysłane.');
  const link=document.createElement('a');link.download='daruma-specyfikacja.txt';
  link.href=URL.createObjectURL(new Blob(['\uFEFFDARUMA\n\n'+list.join('\n\n')],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
@@ -890,13 +1189,13 @@ function checkout(){
 
 
 function openMenu(){
- const links=[['tradition','Tradycja'],['ritual',step===3?'Twój rytuał':step?'Kontynuuj rytuał':'Stwórz Darumę'],['wall','Ściana intencji'],['store','Sklep']];
+ const links=[['tradition','Tradycja'],['ritual',step===3?'Twój rytuał':step>=0?'Kontynuuj rytuał':'Stwórz Darumę'],['wall','Ściana intencji'],['store','Sklep']];
  modal('Menu','<nav class="sections" aria-label="Sekcje">'+links.map(([key,title])=>'<a href="#'+key+'">'+title+icon('arrow')+'</a>').join('')+'</nav>','menu')
 }
 function startAgain(){
- const prev={step,col,draft,created};if(view)closeSheet();
- draft={name:'',goal:''};created=null;stage(0);
- if(prev.step>0)setTimeout(()=>message('Rozpoczęto nowy rytuał.',()=>{draft=prev.draft;created=prev.created;step=prev.step;col=prev.col;rock.querySelector('svg').style.cssText=theme(col);document.documentElement.style.setProperty('--accent',palette[col][4]);stage(step)}),250)
+ const prev={step,col,draft,created,design,pinnedColor};if(view)closeSheet();
+ draft={name:'',goal:''};created=null;pinnedColor=false;stage(-1);
+ if(prev.step>0)setTimeout(()=>message('Rozpoczęto nowy rytuał.',()=>{draft=prev.draft;created=prev.created;step=prev.step;col=prev.col;pinnedColor=prev.pinnedColor;showDesign(prev.design);jump('ritual')}),250)
 }
 document.addEventListener('input',e=>{
  e.target.setCustomValidity?.('');
@@ -904,6 +1203,10 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  let t=e.target;
+ if(t.id==='shopStyle'){
+  const d=designOf(t.value);cartItem.styleId=d.id;
+  $('product').innerHTML=doll(cartItem.c,0,false,d);animate($('product'));reprice()
+ }
  if(t.matches('#place,#gift'))reprice();
  if(t.hasAttribute('data-step')){
  let o=pick(selected);if(!o||o.done)return;
@@ -920,7 +1223,7 @@ document.addEventListener('submit',e=>{
  case 'milestone':pick(selected).steps.push({t:$('mile').value.trim(),ok:false});save();tracker(selected,true);break;
  case 'journal':pick(selected).notes.unshift({t:$('entry').value.trim(),at:Date.now()});save();tracker(selected,true);break;
  case 'ema':data.posts.unshift($('wish').value.trim());save();wall();jump('wall');break;
- case 'shopform':reprice();let {c,size,place,gift}=cartItem;data.cart.push({c,size,place,gift,text:place?$('ink').value.trim():''});save();cart(true);message('Dodano do koszyka.');break;
+ case 'shopform':reprice();let {styleId,c,size,place,gift}=cartItem;data.cart.push({styleId,c,size,place,gift,text:place?$('ink').value.trim():''});save();cart(true);message('Dodano do koszyka.');break;
  case 'checkout':data.cart=[];save();modal('Gotowe.','<p>Symulacja zakończona. Dane adresowe nie zostały zapisane. Nie złożono rzeczywistego zamówienia.</p>'+button('close','Zamknij','cta'),'done');break
  }
 });
@@ -942,10 +1245,14 @@ document.addEventListener('click',e=>{
  case 'close':closeSheet();break;
  case 'undo':let fn=actionUndo;clearToast();fn?.();break;
 
- case 'restart':startAgain();break;
- case 'color':changeColor(n);break;
+ case 'gallery':gallery();break;
+ case 'prevDesign':case 'nextDesign':selectDesign(designs[(designs.indexOf(design)+(a==='nextDesign'?1:-1)+designs.length)%designs.length]);break;
+ case 'selectDesign':selectDesign(designOf(k));break;
+ case 'nextColor':stage(0);break;
+ case 'new':case 'restart':startAgain();break;
+ case 'color':pinnedColor=true;changeColor(n);break;
  case 'moreColor':moreColor();break;
- case 'choose':if(view)closeSheet();stage(1);break;
+ case 'choose':pinnedColor=true;if(view)closeSheet();stage(1);break;
  case 'back':let old=step;stage(step-1);message('Wrócono o krok.',()=>stage(old));break;
  case 'first':case 'second':paint(a==='second');break;
  case 'shelf':shelf();break;
@@ -957,7 +1264,7 @@ document.addEventListener('click',e=>{
  case 'dropNote':removeFrom(pick(selected).notes,n,()=>tracker(selected,true),'Usunięto wpis.');break;
  case 'finish':finish();break;
  case 'shop':shop();break;
- case 'orderCreated':shop({c:col,...draft});break;
+ case 'orderCreated':shop({c:col,styleId:design.id,...draft});break;
  case 'orderCurrent':shop(pick(selected));break;
  case 'buyColor':cartItem.c=n;reprice();break;
  case 'size':cartItem.size=n;all('[data-a=size]',panel).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===n));reprice();break;
@@ -970,7 +1277,14 @@ document.addEventListener('click',e=>{
  case 'postCurrent':post(pick(selected).goal);break;
  case 'post':post();break;
  case 'removePost':removeFrom(data.posts,n,wall,'Zdjęto tabliczkę.');break;
- case 'info':modal('O projekcie',`<p>To interaktywny rytuał inspirowany tradycją Takasaki. Znaczenia kolorów są ilustracyjne. Sklep i ściana są demonstracją bez połączenia z serwerem.</p><p>Półka, koszyk i wpisy na ścianie pozostają w pamięci tej przeglądarki. Wyczyszczenie danych strony je usunie. Na urządzeniu współdzielonym ktoś może je odczytać.</p><a class="link" href="https://www.visit-gunma.jp/en/spots/takasaki-daruma/" target="_blank" rel="noopener">O tradycji Takasaki · Visit Gunma ${icon('arrow')}</a>`,'info');break
+ case 'info':modal('O projekcie',`<p>Kolekcja zawiera autorskie ilustracje inspirowane japońskimi Darumami. Kształty i zdobienia są uproszczone. Nie wszystkie tradycje zaczynają się od pustych oczu. Tutaj każdy wzór ma dwoje pustych oczu i siedem kolorów do wyboru.</p>
+ <details><summary>Źródła i inspiracje</summary>
+ <a class="link" href="https://japan-toy-museum.org/archives/6116" target="_blank" rel="noopener">Japońskie Muzeum Zabawek</a><br>
+ <a class="link" href="https://www.city.takasaki.gunma.jp/page/3053.html" target="_blank" rel="noopener">Miasto Takasaki</a><br>
+ <a class="link" href="https://www.arukunet.jp/236051/" target="_blank" rel="noopener">Darumy prefektury Fukushima</a><br>
+ <a class="link" href="https://agano-spot.com/archives/specialty/320" target="_blank" rel="noopener">Sankaku z Agano</a><br>
+ <a class="link" href="https://www.pref.oita.jp/site/archive/201052.html" target="_blank" rel="noopener">Hime z Takety</a>
+ </details><p> Sklep i ściana są demonstracją bez połączenia z serwerem.</p><p>Półka, koszyk i wpisy na ścianie pozostają w pamięci tej przeglądarki. Wyczyszczenie danych strony je usunie. Na urządzeniu współdzielonym ktoś może je odczytać.</p><a class="link" href="https://www.visit-gunma.jp/en/spots/takasaki-daruma/" target="_blank" rel="noopener">O tradycji Takasaki · Visit Gunma ${icon('arrow')}</a>`,'info');break
  }
 });
 const clamp=x=>Math.min(1,Math.max(0,x));
@@ -1070,9 +1384,9 @@ function embers(){
  new IntersectionObserver(([en])=>{visible=en.isIntersecting;restart()}).observe(el);
  reduced.addEventListener('change',restart)
 }
-paper();rock.innerHTML=doll(0,0,true);rock.classList.remove('loading');$('colors').innerHTML=picker(col);const familyLoader=new IntersectionObserver(([entry])=>{
+paper();rock.innerHTML=doll(0,0,true);rock.classList.remove('loading');$('colors').innerHTML=galleryButton();const familyLoader=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return;
- const f=$('family');f.innerHTML=doll(col)+doll(2)+doll(3);f.classList.remove('loading');f.removeAttribute('aria-busy');familyLoader.disconnect()
+ const f=$('family');f.innerHTML=trio();f.classList.remove('loading');f.removeAttribute('aria-busy');familyLoader.disconnect()
 },{rootMargin:'650px'});familyLoader.observe($('family'));
 save();wall();updateStage();scrollFX();embers();
 requestAnimationFrame(()=>{
