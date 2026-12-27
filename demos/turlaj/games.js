@@ -899,7 +899,7 @@ const games = [
     age: 0,
     pitch:
       "W miasteczku ukrywa się demon. Rozmawiacie, łączycie tropy i staracie się przejrzeć kłamstwa drugiej strony.",
-    note: "Jedna osoba z grupy prowadzi grę. Pozostałe 5–20 osób dostaje tajne role. Nawet po śmierci nadal bierzecie udział.",
+    note: "Jedna osoba z grupy prowadzi grę. Pozostałe 5-20 osób dostaje tajne role. Nawet po śmierci nadal bierzecie udział.",
     format: "j",
     estimate: true,
     link: "https://bloodontheclocktower.com/",
@@ -1035,7 +1035,7 @@ const games = [
     ideal: [1, 2],
     age: 0,
     pitch: "Małe bandy fantasy walczą wśród przeszkód. Możecie wystawić modele z własnej kolekcji.",
-    note: "One Page Rules podaje 10–15 modeli. Do gry w pojedynkę pobierzcie również zasady Solo & Co-Op.",
+    note: "One Page Rules podaje 10-15 modeli. Do gry w pojedynkę pobierzcie również zasady Solo & Co-Op.",
     format: "j",
     estimate: false,
     scale: "s",
@@ -1058,7 +1058,7 @@ const games = [
     age: 0,
     pitch:
       "Oddział futurystycznych żołnierzy porusza się od osłony do osłony. Można wykorzystać posiadane figurki różnych producentów.",
-    note: "Przydadzą się teren i około 10–15 modeli. Wariant solo wymaga osobnego, bezpłatnego dodatku do zasad.",
+    note: "Przydadzą się teren i około 10-15 modeli. Wariant solo wymaga osobnego, bezpłatnego dodatku do zasad.",
     format: "j",
     estimate: false,
     scale: "s",
@@ -1081,7 +1081,7 @@ const games = [
     age: 0,
     pitch:
       "Każda osoba prowadzi bohatera, a przeciwnikami sterują reguły gry. Wspólnie wypełniacie cele misji.",
-    note: "To propozycja na wspólną przygodę z figurkami. Przygotujcie teren oraz około 12–15 modeli, wliczając wrogów.",
+    note: "To propozycja na wspólną przygodę z figurkami. Przygotujcie teren oraz około 12-15 modeli, wliczając wrogów.",
     format: "jk",
     estimate: false,
     scale: "p",
@@ -1104,7 +1104,7 @@ const games = [
     age: 0,
     pitch:
       "Drużyna specjalistów wykonuje misję w odległej galaktyce. Zasady kierują wrogami, więc wszyscy gracie po jednej stronie.",
-    note: "Możecie użyć własnych figurek. Przygotujcie teren i około 12–15 modeli na bohaterów i przeciwników.",
+    note: "Możecie użyć własnych figurek. Przygotujcie teren i około 12-15 modeli na bohaterów i przeciwników.",
     format: "jk",
     estimate: false,
     scale: "p",
@@ -1127,7 +1127,7 @@ const games = [
     age: 0,
     pitch:
       "Jedna osoba opisuje świat i zagrożenia. Bohaterowie reszty grupy wyruszają razem w podróż, a kości rozstrzygają ryzykowne akcje.",
-    note: "W składzie jest mistrz gry i 3–6 bohaterów. Na pierwsze spotkanie wybierzcie gotowe postacie i krótką przygodę.",
+    note: "W składzie jest mistrz gry i 3-6 bohaterów. Na pierwsze spotkanie wybierzcie gotowe postacie i krótką przygodę.",
     format: "jk",
     estimate: true,
     gm: "yes",

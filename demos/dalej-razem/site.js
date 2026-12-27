@@ -61,10 +61,10 @@
     if (event.date === event.endDate) return format.format(new Date(event.date));
     const first = event.date.slice(0,7) === event.endDate.slice(0,7)
       ? Number(event.date.slice(8)) : format.format(new Date(event.date));
-    return first + '–' + format.format(new Date(event.endDate));
+    return first + '-' + format.format(new Date(event.endDate));
   }
   function timeText(event) {
-    return event.date === event.endDate ? event.time + '–' + event.end
+    return event.date === event.endDate ? event.time + '-' + event.end
       : 'od ' + event.time + ' do ' + event.end + ' ostatniego dnia';
   }
   function introduction() {
@@ -107,7 +107,7 @@
     const save = create('button','Dodaj do kalendarza','save');
     save.type = 'button';
     save.prepend(icon('cal'));
-    save.setAttribute('aria-label','Dodaj do kalendarza — '+event.title+', '+range(event,dayMonth));
+    save.setAttribute('aria-label','Dodaj do kalendarza - '+event.title+', '+range(event,dayMonth));
     save.addEventListener('click', () => download('dalej-razem-'+event.date+'.ics',toIcs(event),'text/calendar;charset=utf-8'));
     row.append(date,copy,save);
     return row;

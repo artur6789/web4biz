@@ -24,19 +24,19 @@ const web4bizSeo = (() => {
       it: ["Informativa sulla privacy", "Scopri come web4biz.pl tratta i dati del modulo di contatto e della corrispondenza e-mail."]
     },
     superagents: {
-      pl: ['Superagents – szkolenia dla call center', 'Zobacz, jak zespoły call center mogą ćwiczyć obsługę reklamacji, sprzedaż i rozmowy coachingowe.'],
-      en: ['Superagents – call centre training', 'Practise handling complaints, answering sales enquiries and coaching contact centre teams.'],
-      it: ['Superagents – formazione per call center', 'Scopri come esercitarti nella gestione dei reclami, nella vendita e nel coaching del team.']
+      pl: ['Superagents - szkolenia dla call center', 'Zobacz, jak zespoły call center mogą ćwiczyć obsługę reklamacji, sprzedaż i rozmowy coachingowe.'],
+      en: ['Superagents - call centre training', 'Practise handling complaints, answering sales enquiries and coaching contact centre teams.'],
+      it: ['Superagents - formazione per call center', 'Scopri come esercitarti nella gestione dei reclami, nella vendita e nel coaching del team.']
     },
     hauhaus: {
       pl: ['HAUHAUS - psie przedszkole w Warszawie', 'Poznaj plan dnia, ogród i opiekę w warszawskim psim przedszkolu HAUHAUS. Sprawdź warunki pobytu i przygotuj wizytę adaptacyjną.'],
       en: ['HAUHAUS - dog daycare in Warsaw', 'Explore the daily routine, garden and care at HAUHAUS dog daycare in Warsaw. Review the options and plan an introductory visit for your dog.'],
-      it: ["HAUHAUS – Centro diurno per cani a Varsavia", "Scopri una giornata tipo, il giardino e l’assistenza di HAUHAUS, centro diurno per cani a Varsavia. Esplora i piani e organizza una prima visita."]
+      it: ["HAUHAUS - Centro diurno per cani a Varsavia", "Scopri una giornata tipo, il giardino e l’assistenza di HAUHAUS, centro diurno per cani a Varsavia. Esplora i piani e organizza una prima visita."]
     },
     kubatura: {
       pl: ['KUBATURA - przeprowadzki biur i kalkulator ładunku', 'Zaplanuj relokację biura lub archiwum. Dodaj wyposażenie, sprawdź objętość i masę ładunku oraz przygotuj zapytanie o wizję lokalną.'],
       en: ['KUBATURA - office moves and load calculator', 'Plan an office or archive move. Add items, estimate load volume and weight, and prepare a request for an on-site survey.'],
-      it: ["KUBATURA – Traslochi per uffici e calcolo del carico", "Organizza il trasloco di un ufficio o archivio. Aggiungi le attrezzature, stima volume e peso del carico e prepara una richiesta di sopralluogo."]
+      it: ["KUBATURA - Traslochi per uffici e calcolo del carico", "Organizza il trasloco di un ufficio o archivio. Aggiungi le attrezzature, stima volume e peso del carico e prepara una richiesta di sopralluogo."]
     },
   };
   const languages = ['pl', 'en', 'it'];

@@ -95,7 +95,7 @@ function updateAvailability(ok, hits) {
   changeNumber($("#matches"), ok ? matchesN(hits) : "");
   for (const button of $$("#cats button")) {
     const n = ok ? gameCount(kindState(state, button.dataset.kind)) : 0;
-    changeNumber(button.querySelector("small"), ok ? gamesN(n) : "–");
+    changeNumber(button.querySelector("small"), ok ? gamesN(n) : "-");
     button.classList.toggle("none-left", ok && !n);
   }
   if (ok) updateFilterCounts(state);

@@ -51,7 +51,7 @@ const matchesN = (n) =>
     : n +
       " " +
       ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n) ? "pasujące gry" : "pasujących gier");
-const range = (min, max) => (min === max ? String(min) : min + "–" + max);
+const range = (min, max) => (min === max ? String(min) : min + "-" + max);
 const byId = (id) => games.find((g) => g.id === id);
 const initial = {
   people: 4,
@@ -1077,7 +1077,7 @@ function renderView(next, scroll = 0, focus = true) {
   if (next === "home") sync();
   savedSync();
   document.title = {
-    home: "Turlaj! — W co dziś gramy?",
+    home: "Turlaj! - W co dziś gramy?",
     all: "Katalog gier · Turlaj!",
     saved: "Zapisane gry · Turlaj!",
     results: "Propozycje · Turlaj!",

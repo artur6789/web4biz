@@ -75,7 +75,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "AD REM T2 - Transport, logistyka i spedycja",
         "en": "AD REM T2 - Transport, Logistics & Freight",
-        "it": "AD REM T2 – Trasporti, logistica e spedizioni"
+        "it": "AD REM T2 - Trasporti, logistica e spedizioni"
       },
       "cardDesc": {
         "pl": "Klient wybiera miasto na mapie, sprawdza odległość drogową z Warszawy i przenosi trasę do formularza wyceny.",
@@ -165,7 +165,7 @@ window.WEB4BIZ_DATA = {
     {
       "id": "ckadrem",
       "num": "02",
-      "year": "2024–2025",
+      "year": "2024-2025",
       "categories": [
         "b2b"
       ],
@@ -179,7 +179,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "Ad Rem Centrum Księgowe",
         "en": "Ad Rem Accounting Centre",
-        "it": "CK Ad Rem – Studio contabile"
+        "it": "CK Ad Rem - Studio contabile"
       },
       "cardDesc": {
         "pl": "Klient porównuje zakres usług i stawki. Gdy wybiera ofertę w cenniku, formularz od razu zaznacza właściwy temat zapytania.",
@@ -189,7 +189,7 @@ window.WEB4BIZ_DATA = {
       "title": {
         "pl": "Ad Rem Centrum Księgowe",
         "en": "Ad Rem Accounting Centre",
-        "it": "CK Ad Rem – Studio contabile"
+        "it": "CK Ad Rem - Studio contabile"
       },
       "subtitle": {
         "pl": "Dwujęzyczna strona rodzinnego biura rachunkowego na Saskiej Kępie. Klient poznaje zespół, sprawdza stawki i pyta o wybraną usługę.",
@@ -293,9 +293,9 @@ window.WEB4BIZ_DATA = {
         "it": "KUBATURA"
       },
       "cardTitle": {
-        "pl": "KUBATURA – przeprowadzki biur i archiwów",
-        "en": "KUBATURA – office and archive moves",
-        "it": "KUBATURA – traslochi di uffici e archivi"
+        "pl": "KUBATURA - przeprowadzki biur i archiwów",
+        "en": "KUBATURA - office and archive moves",
+        "it": "KUBATURA - traslochi di uffici e archivi"
       },
       "cardDesc": {
         "pl": "Kalkulator przelicza listę wyposażenia na objętość i masę ładunku. Szacuje liczbę kursów, wielkość ekipy i koszt przeprowadzki.",
@@ -303,9 +303,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dall’elenco degli arredi il calcolatore ricava volume e peso del carico e stima il numero di viaggi, gli addetti necessari e il costo del trasloco."
       },
       "title": {
-        "pl": "KUBATURA – kalkulator przeprowadzki biura",
-        "en": "KUBATURA – office move calculator",
-        "it": "KUBATURA – calcolatore per traslochi aziendali"
+        "pl": "KUBATURA - kalkulator przeprowadzki biura",
+        "en": "KUBATURA - office move calculator",
+        "it": "KUBATURA - calcolatore per traslochi aziendali"
       },
       "subtitle": {
         "pl": "Ile kursów zajmie przeprowadzka biura? Po wpisaniu liczby stanowisk, szaf i innych sprzętów można przenieść wynik i spis wyposażenia do zapytania o wizję lokalną.",
@@ -405,7 +405,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "玄 GEMBA - Diagnostyka Lean & Six Sigma",
         "en": "玄 GEMBA - Lean & Six Sigma Workspace",
-        "it": "玄 GEMBA – Strumenti Lean e Six Sigma"
+        "it": "玄 GEMBA - Strumenti Lean e Six Sigma"
       },
       "cardDesc": {
         "pl": "Wystarczy opisać problem z pracy. GEMBA proponuje metodę Lean lub Six Sigma i rozpisuje działania na pięć etapów.",
@@ -415,7 +415,7 @@ window.WEB4BIZ_DATA = {
       "title": {
         "pl": "玄 GEMBA - Diagnostyka Lean, TPS & Six Sigma",
         "en": "玄 GEMBA - Lean, TPS & Six Sigma Diagnostic Workspace",
-        "it": "玄 GEMBA – Diagnosi Lean, TPS e Six Sigma"
+        "it": "玄 GEMBA - Diagnosi Lean, TPS e Six Sigma"
       },
       "subtitle": {
         "pl": "Anglojęzyczna aplikacja dobiera metodę usprawnienia na podstawie opisu problemu. Analiza odbywa się w przeglądarce, a plan pracy można uzupełniać własnymi notatkami.",
@@ -513,9 +513,9 @@ window.WEB4BIZ_DATA = {
         "it": "Superagents"
       },
       "cardTitle": {
-        "pl": "Superagents – szkolenia dla call center",
-        "en": "Superagents – call centre training",
-        "it": "Superagents – formazione per call center"
+        "pl": "Superagents - szkolenia dla call center",
+        "en": "Superagents - call centre training",
+        "it": "Superagents - formazione per call center"
       },
       "cardDesc": {
         "pl": "Trzy komiksowe scenariusze pokazują, jak przejąć reklamację, odpowiedzieć na pytanie o cenę i omówić trudną rozmowę z konsultantem.",
@@ -523,9 +523,9 @@ window.WEB4BIZ_DATA = {
         "it": "Tre scenari a fumetti mostrano come gestire un reclamo, rispondere a una domanda sul prezzo e fare coaching dopo una chiamata difficile."
       },
       "title": {
-        "pl": "Superagents – szkolenia dla call center",
-        "en": "Superagents – call centre training",
-        "it": "Superagents – formazione per call center"
+        "pl": "Superagents - szkolenia dla call center",
+        "en": "Superagents - call centre training",
+        "it": "Superagents - formazione per call center"
       },
       "subtitle": {
         "pl": "Trzy scenki z rozmów telefonicznych prowadzą do odpowiednich szkoleń. Lider może połączyć kilka programów w jednym zapytaniu o warsztat.",
@@ -620,7 +620,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "HAUHAUS - kameralne psiedszkole",
         "en": "HAUHAUS - neighbourhood dog daycare",
-        "it": "HAUHAUS – Centro diurno di quartiere per cani"
+        "it": "HAUHAUS - Centro diurno di quartiere per cani"
       },
       "cardDesc": {
         "pl": "Opiekun poznaje rytm dnia, dobiera wariant pobytu i przenosi profil psa do formularza dnia adaptacyjnego.",
@@ -630,7 +630,7 @@ window.WEB4BIZ_DATA = {
       "title": {
         "pl": "HAUHAUS - psiedszkole, ogród i opieka nad psami",
         "en": "HAUHAUS - dog daycare, garden and care",
-        "it": "HAUHAUS – Centro diurno per cani, giardino e assistenza"
+        "it": "HAUHAUS - Centro diurno per cani, giardino e assistenza"
       },
       "subtitle": {
         "pl": "Opiekun sprawdza, do jakiej grupy trafiłby pies i ile kosztowałby pobyt. W formularzu wizyty adaptacyjnej może wykorzystać profil z planera.",
@@ -732,7 +732,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "PIEC® - Niegrzeczny chleb",
         "en": "PIEC® - No-Nonsense Sourdough",
-        "it": "PIEC® – Pane a lievitazione naturale"
+        "it": "PIEC® - Pane a lievitazione naturale"
       },
       "cardDesc": {
         "pl": "Cztery wypieki, każdy z własną stroną. Z katalogu można przejść do zdjęć i opisów, a z karty produktu do pytań o składniki i zakwas.",
@@ -740,9 +740,9 @@ window.WEB4BIZ_DATA = {
         "it": "Quattro prodotti, ciascuno con una pagina dedicata. Dal catalogo si accede a foto e descrizioni e da ogni scheda alle domande su ingredienti e lievito madre."
       },
       "title": {
-        "pl": "PIEC® – strona piekarni i katalog wypieków",
-        "en": "PIEC® – bakery website and product catalogue",
-        "it": "PIEC® – sito del forno e catalogo dei prodotti"
+        "pl": "PIEC® - strona piekarni i katalog wypieków",
+        "en": "PIEC® - bakery website and product catalogue",
+        "it": "PIEC® - sito del forno e catalogo dei prodotti"
       },
       "subtitle": {
         "pl": "Strona piekarni prowadzi od wypieku chleba na zakwasie do katalogu czterech produktów. Każdy ma własną kartę ze zdjęciem i odsyłaczem do FAQ.",
@@ -855,7 +855,7 @@ window.WEB4BIZ_DATA = {
       "cardTitle": {
         "pl": "More Dough - pizzeria z kreatorem blachy",
         "en": "More Dough - pizza shop and interactive tray",
-        "it": "More Dough – Pizzeria e teglia interattiva"
+        "it": "More Dough - Pizzeria e teglia interattiva"
       },
       "cardDesc": {
         "pl": "Kreator sumuje ceny maksymalnie czterech kawałków. Skopiowany link otwiera tę samą blachę u znajomych, także gdy zostały na niej wolne miejsca.",
@@ -865,7 +865,7 @@ window.WEB4BIZ_DATA = {
       "title": {
         "pl": "More Dough - strona pizzerii i kreator blachy",
         "en": "More Dough - pizza website and tray builder",
-        "it": "More Dough – Sito per pizzeria con configuratore della teglia"
+        "it": "More Dough - Sito per pizzeria con configuratore della teglia"
       },
       "subtitle": {
         "pl": "Znajomi wybierają spośród trzech smaków, układają kawałki na wspólnej blasze i sprawdzają łączną cenę. Swój wybór mogą przesłać w jednym linku.",
@@ -960,9 +960,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dalej, razem"
       },
       "cardTitle": {
-        "pl": "Dalej, razem – strona grupy wsparcia",
-        "en": "Dalej, razem – support group website",
-        "it": "Dalej, razem – sito per un gruppo di supporto"
+        "pl": "Dalej, razem - strona grupy wsparcia",
+        "en": "Dalej, razem - support group website",
+        "it": "Dalej, razem - sito per un gruppo di supporto"
       },
       "cardDesc": {
         "pl": "Najbliższy termin widać tuż pod zdjęciem sali. W kalendarzu można wybrać spotkanie, warsztat lub wyjazd i pobrać termin na telefon.",
@@ -970,9 +970,9 @@ window.WEB4BIZ_DATA = {
         "it": "La data del prossimo incontro compare sotto la foto della sala. Dal calendario si può scegliere un incontro, un laboratorio o un’uscita e salvare la data sul telefono."
       },
       "title": {
-        "pl": "Dalej, razem – kalendarz grupy wsparcia",
-        "en": "Dalej, razem – a calendar for a support group",
-        "it": "Dalej, razem – il calendario di un gruppo di supporto"
+        "pl": "Dalej, razem - kalendarz grupy wsparcia",
+        "en": "Dalej, razem - a calendar for a support group",
+        "it": "Dalej, razem - il calendario di un gruppo di supporto"
       },
       "subtitle": {
         "pl": "Strona grupy wsparcia po psychoterapii. Przed pierwszym spotkaniem można poznać zasady grupy, przejrzeć ćwiczenia i zapisać wybrany termin w kalendarzu.",
@@ -1069,9 +1069,9 @@ window.WEB4BIZ_DATA = {
         "it": "FORMA"
       },
       "cardTitle": {
-        "pl": "FORMA – konfigurator mebli",
-        "en": "FORMA – furniture configurator",
-        "it": "FORMA – configuratore di mobili"
+        "pl": "FORMA - konfigurator mebli",
+        "en": "FORMA - furniture configurator",
+        "it": "FORMA - configuratore di mobili"
       },
       "cardDesc": {
         "pl": "Klient wybiera komodę lub stół, dopasowuje wymiary i sprawdza detale na rysunku. Gotowy projekt może zapisać jako PDF lub wysłać do wyceny.",
@@ -1079,9 +1079,9 @@ window.WEB4BIZ_DATA = {
         "it": "Chi sceglie una madia o un tavolo può modificare le misure e controllare il disegno. Poi può salvare il progetto in PDF o chiedere un preventivo via email."
       },
       "title": {
-        "pl": "FORMA – od wyboru mebla do wyceny",
-        "en": "FORMA – from choosing furniture to requesting a quote",
-        "it": "FORMA – dalla scelta del mobile al preventivo"
+        "pl": "FORMA - od wyboru mebla do wyceny",
+        "en": "FORMA - from choosing furniture to requesting a quote",
+        "it": "FORMA - dalla scelta del mobile al preventivo"
       },
       "subtitle": {
         "pl": "Czy stół zmieści się w jadalni? Jak będzie wyglądać komoda z czterema szufladami? Konfigurator pokazuje, jak każda zmiana wpływa na proporcje mebla.",
@@ -1175,20 +1175,15 @@ window.WEB4BIZ_DATA = {
       "url": "demos/turlaj/index.html",
       "external": false,
       "demoLanguage": "pl",
-      "liveLabel": {
-        "pl": "Otwórz aplikację",
-        "en": "Open app",
-        "it": "Apri l’app"
-      },
       "shortName": {
         "pl": "Turlaj!",
         "en": "Turlaj!",
         "it": "Turlaj!"
       },
       "cardTitle": {
-        "pl": "Turlaj! – w co dziś gramy?",
-        "en": "Turlaj! – what shall we play?",
-        "it": "Turlaj! – a cosa giochiamo?"
+        "pl": "Turlaj! - w co dziś gramy?",
+        "en": "Turlaj! - what shall we play?",
+        "it": "Turlaj! - a cosa giochiamo?"
       },
       "cardDesc": {
         "pl": "Gracze podają liczbę osób, czas i nastrój. Mogą przypiąć jedną z trzech propozycji, wymienić pozostałe i wysłać znajomym link do całego zestawu.",
@@ -1196,9 +1191,9 @@ window.WEB4BIZ_DATA = {
         "it": "I giocatori indicano in quanti sono, quanto tempo hanno e di cosa hanno voglia. Possono tenere una proposta, cambiare le altre due e condividere la selezione con un link."
       },
       "title": {
-        "pl": "Turlaj! – jak wybrać grę na wspólny wieczór",
-        "en": "Turlaj! – picking a game for game night",
-        "it": "Turlaj! – come scegliere un gioco per la serata"
+        "pl": "Turlaj! - jak wybrać grę na wspólny wieczór",
+        "en": "Turlaj! - picking a game for game night",
+        "it": "Turlaj! - come scegliere un gioco per la serata"
       },
       "subtitle": {
         "pl": "Cztery osoby, godzina do końca wieczoru. W co zdążymy zagrać? Turlaj! dobiera gry do składu grupy i pomaga porównać trzy tytuły naraz.",
@@ -1287,20 +1282,15 @@ window.WEB4BIZ_DATA = {
       "url": "demos/daruma/index.html",
       "external": false,
       "demoLanguage": "pl",
-      "liveLabel": {
-        "pl": "Otwórz aplikację",
-        "en": "Open app",
-        "it": "Apri l’app"
-      },
       "shortName": {
         "pl": "Daruma",
         "en": "Daruma",
         "it": "Daruma"
       },
       "cardTitle": {
-        "pl": "Daruma – rytuał intencji",
-        "en": "Daruma – a ritual for setting goals",
-        "it": "Daruma – il rito delle intenzioni"
+        "pl": "Daruma - rytuał intencji",
+        "en": "Daruma - a ritual for setting goals",
+        "it": "Daruma - il rito delle intenzioni"
       },
       "cardDesc": {
         "pl": "Pierwsze oko malujesz, gdy wyznaczasz cel. Drugie, gdy go osiągniesz. W międzyczasie na wirtualnej półce zapisujesz kolejne kroki i notatki.",
@@ -1308,9 +1298,9 @@ window.WEB4BIZ_DATA = {
         "it": "Dipingi un occhio quando scegli un obiettivo e l’altro quando lo raggiungi. Nel frattempo, sulla mensola virtuale puoi segnare le tappe e prendere appunti."
       },
       "title": {
-        "pl": "Daruma – od intencji do drugiego oka",
-        "en": "Daruma – from a first intention to the second eye",
-        "it": "Daruma – dall’intenzione al secondo occhio"
+        "pl": "Daruma - od intencji do drugiego oka",
+        "en": "Daruma - from a first intention to the second eye",
+        "it": "Daruma - dall’intenzione al secondo occhio"
       },
       "subtitle": {
         "pl": "Jak zachęcić do powrotu do własnego postanowienia? Na półce czeka Daruma z jednym okiem. To użytkownik decyduje, kiedy domalować drugie.",

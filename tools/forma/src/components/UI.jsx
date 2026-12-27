@@ -14,7 +14,7 @@ const icons={
  ruler:'M2 8h20v9H2zM6 8v4m4-4v2m4-2v4m4-4v2',cube:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10'
 }
 export function Icon({name,size=20}){return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]}/></svg>}
-export function Brand(){return <a className="brand inline-flex items-center gap-2" href="#model" aria-label="Forma — początek strony"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M2 2H32L26 8H8V26L2 32ZM11 11H25L19 17H17V23L11 29Z"/></svg>FORMA</a>}
+export function Brand(){return <a className="brand inline-flex items-center gap-2" href="#model" aria-label="Forma - początek strony"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M2 2H32L26 8H8V26L2 32ZM11 11H25L19 17H17V23L11 29Z"/></svg>FORMA</a>}
 export function Swatches({wood,choose}){
  return <div className="swatches flex items-center" role="group" aria-label="Wykończenie drewna">{woods.map((label,i)=>
    <button key={i} className={'wood w'+i} aria-label={label} title={label} aria-pressed={i===wood} onClick={()=>choose(i)}><span style={{backgroundImage:'url("'+asset((i?'oak':'walnut')+'.webp')+'")'}}/></button>)}</div>
@@ -78,9 +78,9 @@ export function Range({name,label,c,update}){
  return <div className="range">
    <label htmlFor={name}>{label}</label>
    <div className="counter">
-    <button disabled={v===min} aria-label={'Zmniejsz — '+label} onClick={()=>set(v-step)}><Icon name="minus" size={14}/></button>
+    <button disabled={v===min} aria-label={'Zmniejsz - '+label} onClick={()=>set(v-step)}><Icon name="minus" size={14}/></button>
     <span>{v} cm</span>
-    <button disabled={v===max} aria-label={'Zwiększ — '+label} onClick={()=>set(v+step)}><Icon name="plus" size={14}/></button>
+    <button disabled={v===max} aria-label={'Zwiększ - '+label} onClick={()=>set(v+step)}><Icon name="plus" size={14}/></button>
    </div>
    <div className="scrubber" style={{'--progress':percent}}>
     <input id={name} type="range" min={min} max={max} step={step} value={v} aria-valuetext={v+' cm'} onChange={e=>set(+e.target.value)}/>

@@ -53,7 +53,7 @@ function caseRelativePaths(html) {
 const caseImages = Object.fromEntries(locales.map(lang => {
   const images = { default: {
     url: lang === 'it' ? italianShareImage : shareImage,
-    alt: { pl: 'web4biz.pl – strony i narzędzia dla firm B2B', en: 'web4biz.pl – websites and tools for B2B companies', it: 'web4biz.pl – siti e strumenti per aziende B2B' }[lang]
+    alt: { pl: 'web4biz.pl - strony i narzędzia dla firm B2B', en: 'web4biz.pl - websites and tools for B2B companies', it: 'web4biz.pl - siti e strumenti per aziende B2B' }[lang]
   } };
   for (const project of projects) {
     const file = typeof project.shareImage === 'string' ? project.shareImage : project.shareImage?.[lang];

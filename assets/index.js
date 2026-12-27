@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
           pl: {
             inquiryLabel: 'Podobny projekt',
             removeInquiry: 'Usuń wybrany projekt',
-            enquirySubject: "Nowe zapytanie o projekt – web4biz.pl",
+            enquirySubject: "Nowe zapytanie o projekt - web4biz.pl",
             process: {
               kicker: "02 / TEMPO PRACY",
               title: "Pierwszy prototyp w",
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
           en: {
             inquiryLabel: 'Similar project',
             removeInquiry: 'Remove selected project',
-            enquirySubject: "New project enquiry – web4biz.pl",
+            enquirySubject: "New project enquiry - web4biz.pl",
             process: {
               kicker: "02 / HOW WE WORK",
               title: "Your first prototype in",
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
           it: {
             inquiryLabel: 'Progetto simile',
             removeInquiry: 'Rimuovi il progetto selezionato',
-            enquirySubject: "Nuova richiesta per un progetto – web4biz.pl",
+            enquirySubject: "Nuova richiesta per un progetto - web4biz.pl",
             process: {
               kicker: "02 / COME LAVORIAMO",
               title: "Il primo prototipo in",

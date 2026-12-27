@@ -176,7 +176,7 @@
   };
   function paintDie(animate = false) {
     const { side, rolls } = session;
-    const val = rolls[0]?.side === side ? rolls[0].value : "–";
+    const val = rolls[0]?.side === side ? rolls[0].value : "-";
     const result = inside("#die");
     result.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${shapes[side]}" fill="#ffcf50" stroke="#0c251e" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${shapes[side]}" transform="translate(7 7) scale(.86)" stroke="#ad7120" fill="none" stroke-width="1.2"/></svg><strong>${val}</strong>`;
     if (animate && !reduced.matches)

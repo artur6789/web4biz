@@ -261,7 +261,7 @@ function Panel({mode,c,close,update}){
    </>:<>
      <label>Uwagi do wyceny (opcjonalnie)<textarea rows="3" maxLength="400" value={note} onChange={e=>setNote(e.target.value)} placeholder="Np. miejscowość dostawy lub pytanie o materiał"/></label>
      <p className="fine">Projekt demonstracyjny web4biz. Otworzymy szkic e-maila z konfiguracją do {address}. Zdecydujesz o wysyłce w swojej poczcie.</p>
-     <a className="action full" href={'mailto:'+address+'?subject='+encodeURIComponent('FORMA — wycena / '+type+' '+name)+'&body='+encodeURIComponent(inquiry)}>Otwórz e-mail <Icon name="up"/></a>
+     <a className="action full" href={'mailto:'+address+'?subject='+encodeURIComponent('FORMA - wycena / '+type+' '+name)+'&body='+encodeURIComponent(inquiry)}>Otwórz e-mail <Icon name="up"/></a>
      <CopyButton value={inquiry} label="Kopiuj treść zapytania" className="link"/>
    </>}
    <p role="status">{msg}</p>

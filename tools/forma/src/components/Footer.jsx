@@ -42,7 +42,7 @@ function WoodMark({wood}){
    })
    return ()=>mm.revert()
  },[])
- return <div ref={ref} className={'wood-mark finish-'+wood} role="img" aria-label={'FORMA — '+woods[wood]}>
+ return <div ref={ref} className={'wood-mark finish-'+wood} role="img" aria-label={'FORMA - '+woods[wood]}>
   <svg viewBox="-8 -2 1114 231" aria-hidden="true">
    <defs>
     <pattern id="veneer" width="1110" height="555" patternUnits="userSpaceOnUse">

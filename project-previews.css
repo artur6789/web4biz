@@ -146,12 +146,22 @@
 }
 
 .pv-daruma { --paper: #f6f1e7; }
-.pv-daruma .pv-canvas { width: 100%; height: 100%; padding: 0; }
-.pv-daruma img { width: 100%; height: 100%; object-fit: contain; }
-.pv-daruma-compact { display: none; }
-@container (max-aspect-ratio: 7/5) {
-  .pv-daruma-wide { display: none; }
-  .pv-daruma-compact { display: block; }
+.pv-daruma .pv-canvas { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; }
+.pv-daruma img { width: 100%; height: 100%; display: none; object-fit: cover; object-position: center; }
+.pv-daruma .pv-daruma-wide { display: block; }
+@container (max-aspect-ratio: 7/4) {
+  .pv-daruma .pv-daruma-wide { display: none; }
+  .pv-daruma .pv-daruma-medium { display: block; object-position: 50% 70%; }
+}
+@container (max-aspect-ratio: 59/50) {
+  .pv-daruma .pv-daruma-medium { display: none; }
+  .pv-daruma .pv-daruma-compact { display: block; object-position: 50% 45%; }
+}
+@container (max-aspect-ratio: 9/10) {
+  .pv-daruma .pv-daruma-compact { object-fit: contain; object-position: center bottom; }
+}
+@container (min-aspect-ratio: 11/5) {
+  .pv-daruma .pv-daruma-wide { object-fit: contain; mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent); }
 }
 
 .pv-forma { --paper: #e9ddce; }

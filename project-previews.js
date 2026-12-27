@@ -166,8 +166,9 @@
   }
 
   function daruma() {
-    return `<img class="pv-daruma-wide" src="${assetRoot}assets/daruma-preview.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
-      <img class="pv-daruma-compact" src="${assetRoot}assets/daruma-compact.webp" width="960" height="960" alt="" loading="lazy" decoding="async">`;
+    return `<img class="pv-daruma-wide" src="${assetRoot}assets/daruma-preview.webp?v=5fd2b3dbf39f" width="1200" height="630" alt="" loading="lazy" decoding="async">
+      <img class="pv-daruma-medium" src="${assetRoot}assets/daruma-medium.webp?v=e9934cd69d1b" width="1200" height="900" alt="" loading="lazy" decoding="async">
+      <img class="pv-daruma-compact" src="${assetRoot}assets/daruma-compact.webp?v=5678e562371f" width="960" height="960" alt="" loading="lazy" decoding="async">`;
   }
 
   const render = new Map([
