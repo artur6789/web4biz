@@ -1,6 +1,6 @@
 // Only the public application shell is cached. Journals stay in localStorage.
 const prefix = 'web4biz-daruma-';
-const cacheName = prefix + 'journey-2';
+const cacheName = prefix + 'panorama-3';
 const base = self.registration.scope;
 const home = new URL('index.html', base).href;
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',

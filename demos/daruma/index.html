@@ -27,7 +27,6 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
 
-
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
@@ -129,7 +128,6 @@ svg{display:block;flex:none}
 .icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,h3,.serif,.brand{font-family:Ink,'Times New Roman',serif;font-weight:400;line-height:1;text-wrap:balance;letter-spacing:-.032em}
 h1{font-size:clamp(98px,min(14.2vw,24vh),236px);margin:14px 0 20px;letter-spacing:-.048em;margin-left:-.025em}
-h1 span{color:var(--red)}
 h2{font-size:clamp(54px,min(6.6vw,12svh),110px)}
 h3{font-size:clamp(32px,3vw,49px)}
 p{line-height:1.62;text-wrap:pretty}
@@ -141,7 +139,7 @@ button,a,input,textarea,summary{corner-shape:squircle}
 .split{justify-content:space-between}
 .stack{flex-direction:column;align-items:stretch}
 .wrap{flex-wrap:wrap}
-body:after{content:'';position:fixed;inset:0;z-index:20;pointer-events:none;mix-blend-mode:multiply}
+body:after{content:'';position:fixed;inset:0;z-index:20;pointer-events:none;}
 header{height:calc(var(--nav) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--side) 0;position:sticky;top:0;z-index:10;background:#f7f2e8;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #261e151c}
 .brand{font-size:36px;letter-spacing:-.03em;gap:11px}
 .stamp{display:inline-grid;place-items:center;line-height:1.08;background:var(--red);color:#fff3dc;font:16px/1.04 Japan,serif;border:1px solid var(--red);outline:1px solid #fff4dcaa;outline-offset:-3px;border-radius:4px 2px 6px 3px;padding:5px 6px;transform:rotate(-4deg);letter-spacing:0}
@@ -159,8 +157,8 @@ header a,header button,footer{font-size:14px;letter-spacing:-.015em}
 .kicker{color:var(--accent);gap:13px;transition:color .4s}
 .kicker:before{content:'';width:38px;height:1px;background:currentColor}
 #journey{position:relative;isolation:isolate}
-#scene{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));margin-bottom:calc(var(--nav) - 100svh);overflow:hidden;pointer-events:none;z-index:0;background:#f6f1e7;transition:background .6s}
-#scene:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 68% 47%,#fff8e980,transparent 58%),linear-gradient(120deg,#fff8eb4a,#f8f3e400)}
+#scene{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));margin-bottom:calc(var(--nav) - 100svh);pointer-events:none;z-index:0}
+#vista:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 68% 47%,#fff8e980,transparent 58%),linear-gradient(120deg,#fff8eb4a,#f8f3e400)}
 #hills{position:absolute;inset:auto 0 0;height:48%;opacity:1}
 #hills canvas{position:absolute;width:100%;height:100%;bottom:0;left:0}
 #birds{position:absolute;width:13vw;left:45%;top:13%;opacity:.74}
@@ -201,7 +199,7 @@ header a,header button,footer{font-size:14px;letter-spacing:-.015em}
 #tradition .copy{max-width:570px}
 .chapter h2{margin:26px 0}
 #saying{font-size:clamp(56px,6.65vw,115px)}
-#saying span{opacity:.18;transition:opacity .2s}
+#saying>span{opacity:.18;transition:opacity .2s}
 #tradition p{margin:16px 0;font-size:17px;max-width:430px}
 #ritual{min-height:calc(100svh - var(--nav));padding-block:72px}
 #ritual .copy{max-width:510px}
@@ -219,22 +217,15 @@ header a,header button,footer{font-size:14px;letter-spacing:-.015em}
 .appear{animation:appear .38s var(--ease)}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}}
 .section{padding:clamp(76px,10vw,160px) var(--side);position:relative}
-#store{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;color:var(--paper);background:#292822;overflow:hidden}
 #store .kicker,#ending .kicker{color:#e6bb77}
 #store h2,#ending h2{margin:22px 0}
 #store p{max-width:440px;color:#e3ddcf}
 #store .cta{background:#f4ecdc;color:#201f1d;margin-top:30px}
-#family{height:min(38vw,600px);position:relative;isolation:isolate}
-#family:before{content:'';position:absolute;inset:-40%;background:radial-gradient(closest-side,#ae7a4f5c,transparent)}
-#family:after{content:'';position:absolute;bottom:8%;height:11%;width:100%;background:#0007;filter:blur(22px);z-index:-1;border-radius:50%}
 #family .doll{position:absolute;width:68%;left:13%;bottom:12%;filter:drop-shadow(0 10px 8px #15050244)}
 #family .doll:nth-child(2){width:48%;left:57%;bottom:4%}
 #family .doll:nth-child(3){width:36%;left:0;bottom:1%}
-#ending{background:linear-gradient(transparent 73%,#211c19),radial-gradient(ellipse at 85% 130%,#9f391a,transparent 59%),#211c19;color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:6%;overflow:hidden}
 #ending p{max-width:540px;color:#e6ddd1}
-#ending .j{font-size:min(12vw,210px);letter-spacing:.05em;color:#eeb76e;white-space:nowrap;opacity:.84}
 #ending .link{margin-top:20px}
-footer{padding:32px var(--side) calc(32px + env(safe-area-inset-bottom))}
 #embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 label,legend{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
 fieldset{padding:0;border:none;min-width:0}
@@ -275,7 +266,7 @@ body:has(dialog[open]){overflow:hidden}
 #toast button{margin-left:14px;color:#ffca91;text-decoration:underline}
 .flower{position:fixed;top:-20px;width:15px;height:10px;z-index:25;background:#f6baba;border-radius:80% 6% 75% 4%;pointer-events:none}
 .loading{border-radius:16px;background:linear-gradient(110deg,#47361709 30%,#fff8 44%,#47361709 60%) 0 0/250% 100%;animation:shine 1.4s linear infinite}
-body:after{background-image:var(--grain,none);opacity:.043}#rock:empty{aspect-ratio:1;filter:blur(18px);border-radius:50%;background:#cc483944}
+body:after{background-image:var(--grain,none);opacity:.033;transform:translateZ(0)}#rock:empty{aspect-ratio:1;filter:blur(18px);border-radius:50%;background:#cc483944}
 @keyframes shine{to{background-position:-200% 0}}
 [hidden]{display:none!important}
 @media(hover:hover){
@@ -291,9 +282,6 @@ header button:hover,header a:hover,.link:hover,.sections a:hover{color:var(--red
 @media(max-width:820px){
 header nav,#shelf span{display:none}#menu{display:inline-flex}
 #shelf{width:44px}.actions{gap:0}
-#store{grid-template-columns:1fr;gap:40px}
-#family{width:min(85%,450px);height:min(64vw,355px);margin:auto;grid-row:1}
-#ending .j{font-size:11vw}
 }
 @media(max-width:740px),(max-aspect-ratio:4/5){
 :root{--side:6vw;--nav:64px}
@@ -308,7 +296,7 @@ header::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height
 }
 @media(max-width:740px),(max-aspect-ratio:4/5){
 .brand{font-size:31px;gap:8px}.stamp{font-size:13px}
-#scene{height:43svh;margin-bottom:0;z-index:2;mask-image:linear-gradient(#000 85%,transparent);transition:background-color .5s}
+#scene{height:43svh;margin-bottom:0;z-index:2}
 #model{width:min(78vw,40svh);left:50%;right:auto;transform:translate(-50%,-50%);transform-origin:0 0;top:48%}
 #poem{right:6%;top:10%;gap:10px}#poem b{font-size:17px}
 #poem:before{height:20px}#birds{width:26%;left:1%;top:16%}
@@ -332,9 +320,6 @@ h1{font-size:clamp(76px,min(26vw,13svh),132px);margin:7px 0 12px}
 #ritual .picker button{min-width:0;flex:1}
 #ritual .next{margin-top:8px}
 #ritual .next .cta{min-height:49px;font-size:14px;padding:0 17px}
-#ending{flex-direction:column-reverse;align-items:flex-start;gap:22px}
-#ending .j{font-size:17vw}
-footer .brand{display:none}
 .section{padding:65px var(--side)}
 dialog{top:auto;margin:0;width:100%;max-height:91svh;border-radius:25px 25px 0 0;transform:translateY(calc(100% + var(--drag,0px)));padding-bottom:env(safe-area-inset-bottom)}
 dialog .head{padding:26px 20px 10px}
@@ -349,7 +334,6 @@ dialog .head:before{content:'';position:absolute;top:10px;width:40px;height:4px;
 #sheet .head{position:sticky}#sheet #panel input[type=checkbox]{accent-color:var(--accent)}
 #sheet .head .circle:focus:not(:focus-visible){outline:0}
 #ritual p,.tile p,.check{overflow-wrap:anywhere}
-#family:empty{background:radial-gradient(closest-side,#ae7a4f5c,transparent)}
 #panel .tile .serif{line-height:1.13}
 @media(min-width:741px) and (max-width:885px){#colors{gap:0}#ritual .picker{gap:0}}
 @media(max-width:740px) and (max-height:740px){
@@ -394,8 +378,7 @@ dialog .head:before{content:'';position:absolute;top:10px;width:40px;height:4px;
 #symbols p{margin:16px 0;font-size:17px;max-width:415px}
 #symbols .link{margin-top:8px;color:var(--accent)}
 #scene{--horizon:0;--dusk:0}
-#scene:after{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--dusk);pointer-events:none}
-#scene:before{opacity:calc(1 - var(--horizon))}
+#vista:before{opacity:calc(1 - var(--horizon))}
 #sun,.sunrise{position:absolute;aspect-ratio:1;border-radius:50%;width:min(21vw,33vh);left:45%;top:32%;background:linear-gradient(180deg,#c44928,#e98757 65%,#f3d9b500);opacity:0}
 #sun:before{content:"";position:absolute;inset:-8%;border:1px solid #aa734850;border-radius:50%}
 #model{transform-origin:50% 50%}
@@ -408,27 +391,13 @@ dialog .head:before{content:'';position:absolute;top:10px;width:40px;height:4px;
 #guides circle{fill:#b72b12}
 #guides text:first-of-type{transform:translateX(42px)}
 .bloom{transform-origin:30% 26%;pointer-events:none}
-#scene.ritual-in-frame[data-step="2"] #focus{scale:1.17;translate:0 6%}
+
 #scene.ritual-in-frame[data-step="2"] #rock{transform:none!important}
-#scene.ritual-in-frame[data-step="2"] #focus:before{content:"";position:absolute;inset:-32%;background:radial-gradient(closest-side,#aa65324a,transparent 83%);pointer-events:none}
+
 #scene.ritual-in-frame[data-step="2"] #hills{opacity:.26!important}
 #hills{transition:opacity .42s}
 #scene.ritual-in-frame[data-step="2"] #poem{opacity:0!important}
-#store{isolation:isolate;min-height:96svh;background:radial-gradient(ellipse at 79% 50%,#493628,transparent 54%),#292822}
-#store:before{content:'';position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(#292822,transparent);z-index:-1}
-#family:before{inset:-5% 0 auto 2%;aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,#b984477a,#b9844714 65%,transparent);border-top:1px solid #ffe6aa94;transform:translateY(var(--moon,0));z-index:-1}
 #family .doll{transform-origin:50% 95%}
-#ending{min-height:82svh;isolation:isolate}
-#ending:before{content:'';position:absolute;inset:0;background:#eee1cd;opacity:var(--veil,0);pointer-events:none;z-index:1;pointer-events:none}
-#ending .j{writing-mode:vertical-rl;font-size:clamp(46px,min(7.5vw,10svh),110px);margin-right:12vw;line-height:1.15;z-index:0}
-#ending:after{content:'';position:absolute;right:-2%;bottom:-15%;width:min(46vw,73vh);aspect-ratio:1;border-radius:50%;border:1px solid #ecb06c48;box-shadow:0 0 0 1.8vw #efa46108,0 0 0 5vw #efa46108;background:linear-gradient(#d2532040,#fb89370d);transform:translateY(var(--ember-y,0));z-index:-1}
-#dawn{position:relative;height:clamp(190px,33svh,440px);overflow:hidden;background:linear-gradient(#211c19 0%,#864327 36%,#f3bc81 69%,#f7f2e8)}
-#dawn canvas{position:absolute;bottom:0;left:0;width:100%;height:100%}
-#dawn .sunrise{top:26%;left:50%;margin-left:max(-8vw,-11vh);width:min(16vw,22vh);opacity:.94;background:linear-gradient(#ffdaa0,#fff0cf00)}
-#ending{background:radial-gradient(ellipse at 86% 60%,#91331599,transparent 56%),#211c19}
-#dawn:before{content:'';position:absolute;inset:0;background:linear-gradient(#211c19,transparent 62%),linear-gradient(90deg,transparent,#8e392822)}
-footer{gap:12px}
-footer .brand{margin-right:auto}
 @media(min-width:741px) and (min-aspect-ratio:4/5){
  #symbols .copy{width:42%}
  #symbols p{max-width:min(37vw,395px)}
@@ -438,11 +407,6 @@ footer .brand{margin-right:auto}
  #tradition,#symbols{min-height:66svh}
  #symbols p{font-size:15px;margin:12px 0}
  #sun{width:40vw;left:9%;top:32%}
- #store{min-height:0}
- #ending{min-height:auto;gap:42px}
- #ending .j{writing-mode:horizontal-tb;margin:0;font-size:15vw}
- #ending:after{width:90vw;bottom:55%}
- #dawn .sunrise{width:24vw;margin-left:-12vw}
  #guides text{font-size:24px}
  #ritual .copy{scroll-margin:20px}
 }
@@ -458,17 +422,13 @@ footer .brand{margin-right:auto}
 #model{transform:none;translate:0 -50%}
 @media(max-width:740px),(max-aspect-ratio:4/5){
  #model{translate:-50% -50%}
- #scene{mask-image:linear-gradient(black 92%,transparent)}
+
  #hills{mask-image:linear-gradient(black 66%,transparent 99%)}
- #scene.ritual-in-frame[data-step="2"] #focus{scale:1.09;translate:0 1%}
+
  #guides text:last-of-type{transform:translateX(-20px)}
  #intro .copy{margin-inline:auto}
  #birds{left:5%;top:17%}
 }
-#ending{background:radial-gradient(ellipse at 86% 54%,#91331599,transparent 58%),linear-gradient(0deg,#211c19 10%,#201a18)}
-#ending:after{bottom:1%;mask-image:linear-gradient(black 60%,transparent)}
-#ending:before{background:linear-gradient(#ede0ca,#ede0ca 92%,transparent)}
-#dawn:before{background:linear-gradient(#211c19,transparent 55%)}
 #down i{background:#fffaee9c}
 #guides path{stroke-width:2.4}
 #guides text{stroke:#361404bb;stroke-width:5}
@@ -481,7 +441,6 @@ footer .brand{margin-right:auto}
  @keyframes arrival{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
  @keyframes settle{0%{rotate:-9deg;opacity:0;scale:.91}45%{rotate:3deg;opacity:1}72%{rotate:-1.3deg}100%{rotate:0deg;scale:1}}
 }
-
 
 /* Model selector and collection */
 #colors,.modelNav{display:flex;align-items:center;gap:6px;max-width:100%}
@@ -560,7 +519,6 @@ footer .brand{margin-right:auto}
 #shrine{--accent:var(--red);display:grid;grid-template-columns:43% 55%;column-gap:2%;align-items:center;background:radial-gradient(ellipse at 75% 38%,#fff5cd,transparent 58%),linear-gradient(130deg,#f8f2e7,#ebd6b4);overflow:hidden;padding-block:clamp(54px,7vw,125px) 38px}
 .sanTitle{align-self:end}
 #templeTitle{font-size:clamp(52px,6.1vw,106px);margin:18px 0 24px}
-#templeTitle span{color:var(--red)}
 #alcove{position:relative;grid-column:2;grid-row:1/3;aspect-ratio:700/560;width:105%;isolation:isolate}
 .roundView{position:absolute;inset:4% 16% auto;aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#b4c6c1,#ffe6bc 49%,#ebe0c2);box-shadow:0 0 0 3px #44281b,0 0 0 9px #774833,0 0 0 11px #493024,0 14px 28px #44291a55}
 #shrine[data-light=evening] .roundView{background:linear-gradient(#8d7b76,#f3a05f 50%,#fce5a2)}
@@ -640,14 +598,10 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 #phoneDoll:before{content:'';position:absolute;bottom:-2%;height:12%;inset-inline:11%;border-radius:50%;background:radial-gradient(ellipse,#572c1d69,transparent 71%)}
 #phoneName{max-width:87%;font-size:10cqw;line-height:1.12;position:relative;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 #phoneCaption{font:4.7cqw Japan,Arial;letter-spacing:.08em;position:relative;margin-top:4cqw}
-#ending{min-height:77svh}
 #ending .link{color:#ffdca4}
-#store{background:radial-gradient(ellipse at 75% 47%,#573e2f,transparent 62%),#211c19;min-height:88svh;padding-block:clamp(68px,8vw,146px)}
-#store:before{height:100%;background:linear-gradient(#211c19,transparent 30%,transparent 73%,#211c19)}
 #store h2{font-size:clamp(52px,6vw,104px)}
 #store .shopHint{font-size:13px;color:#dccbb7;margin-top:14px}
 #store .cta{gap:16px}
-#dawn{margin-top:-1px}
 #intro .phoneLink:hover,#shrine .phoneLink:hover{color:var(--red)}
 #install:active,.phoneLink:active{transition:transform .12s}
 @media(min-width:741px) and (max-width:1080px){
@@ -669,8 +623,6 @@ nav .phoneLink{font-size:14px;text-decoration:none}
  .handset{width:min(43vw,21svh,200px)}
  #install,#openShrine{margin-top:20px}
  #appState{font-size:12px;margin-top:12px}
- #ending{gap:26px}
- #store{gap:25px}
  #store h2{font-size:clamp(50px,12vw,72px)}
 }
 @media(max-width:740px),(max-aspect-ratio:4/5){
@@ -690,6 +642,102 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 #ending p+p{margin-top:16px}
 :root.installed [data-install-link]{display:none}
 @media(display-mode:standalone){[data-install-link]{display:none}}
+/* The landscape stays clipped. The figure can travel past the chapter boundary. */
+.stop{color:#d3442e}
+#ritualRing{position:absolute;width:108%;inset:-4%;color:var(--accent);opacity:0;pointer-events:none}
+#progressArc,#bead{transition:stroke-dashoffset .6s var(--ease),transform .6s var(--ease);transform-origin:center}
+@media(min-width:741px) and (max-height:550px){
+ #alcove{width:min(100%,94svh);justify-self:center}
+ #shrine{padding-block:30px}
+}
+#journey{z-index:2}
+#scene{overflow:visible}
+#vista{position:absolute;inset:0;overflow:hidden;background:var(--paper);transition:background-color .5s}
+#vista:after{content:'';position:absolute;inset:0;background:var(--paper);opacity:var(--dusk)}
+#model{isolation:isolate}
+#model:after{opacity:var(--ground,1)}
+#model.departing,#model.departing .eye{pointer-events:none}
+#scene.ritual-in-frame[data-step="2"] #focus{scale:calc(1 + .14 * var(--ground,1));translate:0 calc(4% * var(--ground,1))}
+#scene.departure #focus{transition:none}
+#scene.departure .eye,#scene.departure #focus:before{opacity:var(--ground,1)}
+.roundView{transform-origin:50% 65%}
+.altar,.flame,.wick{translate:0 var(--shift,0px)}
+.wick,.flame{translate:-50% calc(-50% + var(--shift,0px))}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #vista{mask-image:linear-gradient(black 92%,transparent)}
+ #scene.ritual-in-frame[data-step="2"] #focus{scale:calc(1 + .08 * var(--ground,1));translate:none}
+ #alcove{grid-row:1}
+ .sanTitle{grid-row:2}
+ #shrine{padding-top:32px}
+}
+/* Two chapters share a single sky, moon and cluster of sparks. */
+#night{position:relative;isolation:isolate;overflow:clip;color:var(--paper);background:radial-gradient(ellipse at 75% 39%,#64301d,transparent 50%),linear-gradient(#211b19,#2c1f19 60%,#211c19)}
+#night:before{content:'';position:absolute;inset:-1px 0 auto;height:56svh;background:linear-gradient(#eee1cd 20%,transparent);pointer-events:none;opacity:var(--veil,0);z-index:4}
+#ending,#store{display:grid;grid-template-columns:46% 50%;gap:4%;align-items:center;min-height:91svh;padding-block:clamp(54px,8vh,108px)}
+#ending>div:first-child,#store>div:first-child{position:relative;z-index:3}
+#moonSeat,#showcase{position:relative;width:min(38vw,64svh,646px);aspect-ratio:1;justify-self:center;pointer-events:none}
+#moon{position:absolute;inset:0;display:grid;place-items:center}
+.disc,#orbit,.haze{position:absolute;width:100%;height:100%;overflow:visible}
+.disc{inset:5%;width:90%;height:90%;border-radius:50%;box-shadow:0 0 70px #ef74352e,inset 0 0 45px #f99f5a46;background:radial-gradient(ellipse at 37% 12%,#fba251,#c95327 53%,#722f20 88%);border:1px solid #ffc280}
+.disc:before{content:'';position:absolute;inset:0;background:var(--grain);mix-blend-mode:overlay;opacity:.26;border-radius:inherit}
+#moon .j{writing-mode:vertical-rl;font-size:clamp(28px,min(5.45vw,8.8svh),88px);line-height:1;letter-spacing:.085em;color:#fff4d8;position:relative;text-shadow:0 2px 6px #52251596}
+.haze{color:#ffd18b}
+#embers{z-index:1}
+#showcase{z-index:2}
+#family{position:absolute;inset:0}
+#showcase:after{content:'';position:absolute;inset:auto -4% -1% -4%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#080605b8,transparent 70%);z-index:-1;opacity:var(--rise)}
+#family .doll{bottom:13%}
+#family .doll:nth-child(2){bottom:6%}
+#family .doll:nth-child(3){bottom:3%}
+@media(max-width:820px),(max-aspect-ratio:4/5){
+ #ending,#store{grid-template-columns:100%;min-height:0;gap:40px}
+ #ending{padding:70px var(--side) 0}
+ #store{padding:0 var(--side) 74px}
+ #showcase{grid-row:1}
+ #moonSeat,#showcase{width:min(70vw,43svh,420px)}
+ #moon .j{font-size:min(10vw,6.1svh,58px)}
+ #night{background:radial-gradient(ellipse at 50% 48%,#773a22,transparent 50%),#211c19}
+}
+/* A sunrise cut from three silhouettes, with a large movable wordmark. */
+#colophon{background:#1b1b19;color:#fff1d7;padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+#dawn{position:relative;isolation:isolate;overflow:hidden;height:clamp(415px,48vw,79svh);background:linear-gradient(#211c19 0%,#773e30 12%,#d58555 26%,#f8c384 46%,#f8deb4 73%,#f9b168)}
+#dawn .sunrise{left:50%;top:23%;width:min(48vw,77svh);translate:-50% 0;margin:0;opacity:1;background:linear-gradient(#ffe8b7,#ffcb81 50%,#d4532c 80%);box-shadow:0 0 125px #fecd7a85}
+#dawn canvas{position:absolute;inset:auto 0 0;width:100%;height:58%;pointer-events:none}
+#ridge{opacity:.72;mix-blend-mode:multiply}
+#pines{filter:sepia(.4) brightness(.42)}
+#gate{overflow:visible;position:absolute;right:9%;bottom:7%;width:min(16vw,24svh);color:#1b1b19}
+.bank{position:absolute;inset:auto 0 -1px;height:24%;background:linear-gradient(transparent,#1b1b19 95%);pointer-events:none}
+#flock{position:absolute;top:30%;left:5%;width:14%;color:#39211c}
+.signature{position:absolute;inset:19% 0 27%;display:flex;align-items:center;justify-content:center;gap:1.9vw}
+.signature a{color:#2c1b15;font-size:min(23vw,37svh);letter-spacing:-.06em;line-height:1.06;display:block;padding-bottom:.06em}
+.signature .stamp{font-size:min(2.35vw,4svh);padding:.32em .24em;outline-offset:-.13em;margin-bottom:6vw}
+.signature .stop{display:inline-block;transition:transform .24s var(--ease)}
+.signature a:hover .stop{transform:translateY(-.05em)}
+#colophon .return,#colophon nav{margin-inline:var(--side);display:flex;align-items:center;justify-content:space-between}
+#colophon .return{padding:28px 0 32px;border-bottom:1px solid #f8d4a640;gap:20px}
+.pledge{display:flex;gap:26px;align-items:center;text-wrap:balance;font-size:clamp(16px,1.35vw,22px)}
+.pledge .j{font-size:1.6em;letter-spacing:.16em;color:#f3bd83;white-space:nowrap}
+.returnTop{gap:16px;flex-shrink:0}
+.returnTop .icon{width:48px;height:48px;border:1px solid #f8d4a680;border-radius:50%;padding:12px;transition:background .22s,transform .25s var(--ease)}
+.returnTop:hover .icon{transform:translateY(-4px);background:#b33220}
+#colophon nav{justify-content:flex-start;gap:4px 34px;padding-top:16px;flex-wrap:wrap}
+#colophon nav button{margin-left:auto;color:#e4c6a9}
+#colophon nav>*:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #dawn{height:clamp(340px,78vw,550px)}
+ #dawn canvas{width:142%;left:-24%;height:53%}
+ #dawn .sunrise{width:68vw;top:26%}
+ .signature a{font-size:min(29vw,220px)}
+ .signature .stamp{font-size:3.75vw}
+ #gate{width:25vw;right:8%;bottom:7%}
+ #flock{top:19%;width:20%}
+ .pledge{display:grid;gap:10px}
+ #colophon .return{padding:18px 0 24px}
+ .returnTop{flex-direction:column-reverse;font-size:12px;gap:6px}
+ #colophon nav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ #colophon nav>*{justify-content:start;text-align:left}
+ #colophon nav button{margin-left:0;grid-column:span 2}
+}
 </style></head>
 <body>
 <header><a class="brand" href="#start"><span class="stamp" lang="ja">達<br>磨</span>Daruma</a>
@@ -700,17 +748,22 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 <button id="menu" class="circle" data-a="menu" aria-haspopup="dialog" aria-label="Menu"><i data-i="menu"></i></button></div></header>
 <main id="start">
 <div id="journey">
-<div id="scene">
+<div id="scene"><div id="vista">
 <div id="sun" aria-hidden="true"></div><div id="hills"><canvas id="far"></canvas><canvas id="near"></canvas></div>
 <svg id="birds" viewBox="0 0 200 130" aria-hidden="true"><g fill="#382f25"><path id="wing" d="M1 22Q14 2 34 15Q43 1 69 1Q48 6 36 21L31 19Q20 9 1 22Z"/><use href="#wing" transform="translate(95 49) rotate(9) scale(.66)"/><use href="#wing" transform="translate(51 92) rotate(-6) scale(.43)"/></g></svg>
 <div id="poem" aria-hidden="true"><b class="j" lang="ja">七転八起</b><span class="stamp" lang="ja">福</span></div>
-<div id="model">
+</div><div id="model">
 <svg id="enso" viewBox="0 0 640 640" fill="none" aria-hidden="true">
  <g stroke="currentColor" pathLength="1" stroke-linecap="round" transform="rotate(-36 320 320)">
  <path pathLength="1" stroke-width="14" d="M296 36C131 34 8 179 28 354S211 644 396 598C674 531 673 117 410 42Q373 31 339 33"/>
  <path pathLength="1" stroke-width="3" d="M275 48C82 74 -1 273 64 438S332 674 494 550C676 405 625 111 390 45"/>
  <path pathLength="1" stroke-width="2" d="M242 29C28 92 -60 383 113 545C286 699 588 592 612 380C644 125 441 13 328 24"/>
  </g></svg>
+<svg id="ritualRing" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+ <circle cx="320" cy="320" r="304" stroke="#9e612e" stroke-opacity=".35" stroke-width="1.5"/>
+ <circle id="progressArc" cx="320" cy="320" r="304" pathLength="1" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="1" style="transform:rotate(-90deg)"/>
+ <g id="bead" fill="currentColor"><circle cx="320" cy="16" r="9"/><circle cx="320" cy="16" r="15" opacity=".23"/></g>
+</svg>
 <div id="focus"><div id="rock" class="loading"></div>
 <svg id="guides" viewBox="0 0 600 600" aria-hidden="true">
  <g fill="none" stroke="#fff2cd" stroke-width="2">
@@ -722,7 +775,7 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 </div>
 <section class="chapter" id="intro"><div class="copy">
 <div class="kicker">Japoński rytuał intencji</div>
-<h1>Daruma<span>.</span></h1>
+<h1>Daruma<span class="stop">.</span></h1>
 <p>Jedno oko dla intencji.<br>Drugie dla spełnionego celu.</p>
 <div class="heroActions"><a class="cta" href="#ritual">Stwórz Darumę online <i data-i="arrow"></i></a>
 <a class="phoneLink" href="#app" data-install-link><i data-i="phone"></i> Zainstaluj aplikację</a></div>
@@ -732,11 +785,11 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 </section>
 <section class="chapter" id="tradition"><div class="copy">
 <div class="kicker">Nanakorobi yaoki</div>
-<h2 id="saying">Siedem razy upadnij. Osiem razy wstań.</h2>
+<h2 id="saying">Siedem razy upadnij. Osiem razy wstań<span class="stop">.</span></h2>
 <p>Przechyl Darumę, a sama wróci do pionu. Pomaga jej w tym ciężka podstawa. W Japonii ten prosty ruch przypomina o wytrwałości.</p>
 </div></section>
 <section class="chapter" id="symbols"><div class="copy">
-<div class="kicker">Takasaki</div><h2>Zapisane<br>na twarzy.</h2>
+<div class="kicker">Takasaki</div><h2>Zapisane<br>na twarzy<span class="stop">.</span></h2>
 <p>Spójrz na brwi Darumy. Przypominają rozpostarte skrzydła żurawia.</p>
 <p>W łukach wąsów kryje się skorupa żółwia. W Japonii oba zwierzęta symbolizują długowieczność.</p>
 <a href="#ritual" class="link">Przejdź do rytuału <i data-i="arrow"></i></a>
@@ -746,7 +799,7 @@ nav .phoneLink{font-size:14px;text-decoration:none}
 <section class="section" id="shrine" aria-labelledby="templeTitle">
  <div class="sanTitle">
   <div class="kicker" id="roomTime">Chwila dla siebie</div>
-  <h2 id="templeTitle">Moja świątynia<span>.</span></h2>
+  <h2 id="templeTitle">Moja świątynia<span class="stop">.</span></h2>
  </div>
  <div id="alcove">
   <div class="roundView" aria-hidden="true">
@@ -826,7 +879,7 @@ nav .phoneLink{font-size:14px;text-decoration:none}
  </div>
  <div class="appCopy">
   <div class="kicker" id="appLabel">Aplikacja na telefon</div>
-  <h2 id="appTitle">Daruma zawsze<br>pod ręką.</h2>
+  <h2 id="appTitle">Daruma zawsze<br>pod ręką<span class="stop">.</span></h2>
   <p id="appText">Dodaj aplikację do ekranu głównego telefonu. Jednym dotknięciem otworzysz świątynię. Zapalisz świecę i zapiszesz postępy także offline.</p>
   <button data-a="install" id="install" class="cta"><i data-i="download"></i> Zainstaluj aplikację</button>
   <a id="openShrine" class="cta" href="#shrine" hidden>Otwórz świątynię <i data-i="temple"></i></a>
@@ -836,27 +889,80 @@ nav .phoneLink{font-size:14px;text-decoration:none}
   <small id="appState" role="status">Twoje cele są zapisane lokalnie.</small>
  </div>
 </section>
+<div id="night"><canvas id="embers" aria-hidden="true"></canvas>
 <section class="section" id="ending"><div><div class="kicker">Otakiage</div>
-<h2>Drugie oko.</h2>
+<h2>Drugie oko<span class="stop">.</span></h2>
 <p>Kiedy osiągniesz cel, wróć do dziennika i pomaluj drugie oko. Zajrzyj do pierwszej notatki. Co zmieniło się od tamtego dnia?</p>
 <p>W Japonii po roku lub spełnieniu życzenia wiele osób oddaje figurkę do świątyni. Podczas ceremonii Otakiage Darumy płoną w geście wdzięczności.</p>
 <a class="link" href="#shrine">Wróć do świątyni <i data-i="up"></i></a></div>
-<div class="j" lang="ja">お焚き上げ</div><canvas id="embers"></canvas></section>
+<div id="moonSeat" aria-hidden="true">
+ <div id="moon">
+  <div class="disc"></div>
+  <svg id="orbit" viewBox="0 0 500 500" fill="none" stroke="#fdd393" aria-hidden="true">
+   <circle cx="250" cy="250" r="238" opacity=".38" stroke-dasharray="1 9"/>
+   <circle cx="250" cy="250" r="247" opacity=".35"/>
+   <path d="M250 3a247 247 0 0 1 199 101M250 497A247 247 0 0 1 51 396" stroke-width="2"/>
+   <g fill="#fadb99"><circle cx="250" cy="3" r="4"/><circle cx="250" cy="497" r="4"/></g>
+  </svg>
+  <svg class="haze" viewBox="0 0 500 500" fill="none" stroke="currentColor">
+   <defs>
+    <g id="mist" stroke-linecap="round">
+     <path d="M-25 136H92a6 6 0 0 0 0-12H73a6 6 0 0 1 0-12h57a6 6 0 0 1 0 12h-8a6 6 0 0 0 0 12h63a6 6 0 0 1 0 12H54a6 6 0 0 0 0 12h54M26 160h-49M126 160h24M9 112h39"/>
+     <path d="M-2 143h128m-80-13H25m68-12h27m18 25h23" stroke-width="3" opacity=".55"/>
+    </g>
+   </defs>
+   <use href="#mist"/><use href="#mist" transform="rotate(180 250 250)"/>
+  </svg>
+  <div class="j" lang="ja">お焚き上げ</div>
+ </div>
+</div></section>
 <section class="section" id="store"><div>
 <div class="kicker">Sklep · Figurka do domu</div>
-<h2>Z ekranu<br>na półkę.</h2>
+<h2>Z ekranu<br>na półkę<span class="stop">.</span></h2>
 <p>Chcesz mieć swoją Darumę także w domu? Wybierz rozmiar i dodaj imię lub cel na drewnianej tabliczce ema. Oba oczy zostawimy puste, żeby rytuał zaczął się u Ciebie.</p>
 <button class="cta" data-a="shop">Skonfiguruj figurkę <i data-i="arrow"></i></button>
 <p class="shopHint">Od 89 zł · Sklep demonstracyjny. Zamówienia są symulowane.</p>
-</div><div id="family" class="loading" aria-busy="true"></div></section>
-<div id="dawn" aria-hidden="true"><div class="sunrise"></div><canvas id="ridge"></canvas><canvas id="pines"></canvas></div>
+</div><div id="showcase" aria-hidden="true"><div id="family" class="loading" aria-busy="true"></div></div></section>
+</div>
 </main>
-<footer class="split"><a href="#start" class="brand">Daruma.</a><button data-a="info">O projekcie i danych</button><a href="#ending">Otakiage</a><a href="#start" aria-label="Wróć do góry" class="circle"><i data-i="up"></i></a></footer>
+<footer id="colophon">
+ <div id="dawn">
+  <div class="sunrise"></div>
+  <div class="signature">
+   <a class="serif" href="#start" aria-label="Daruma, wróć na początek">Daruma<span class="stop">.</span></a>
+   <span class="stamp" lang="ja">達<br>磨</span>
+  </div>
+  <svg id="flock" aria-hidden="true" viewBox="0 0 240 145" fill="currentColor">
+   <use href="#wing" transform="translate(40 20) rotate(-8)"/>
+   <use href="#wing" transform="translate(117 47) scale(.7) rotate(9)"/>
+   <use href="#wing" transform="translate(15 86) scale(.48) rotate(-12)"/>
+   <use href="#wing" transform="translate(178 94) scale(.44) rotate(4)"/>
+  </svg>
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <canvas id="pines" aria-hidden="true"></canvas>
+  <svg id="gate" aria-hidden="true" viewBox="0 0 300 285" fill="currentColor">
+   <path d="M4 23Q145 55 296 23L284 44Q147 71 16 44Z M24 48Q155 73 276 48L270 57Q147 82 30 57Z M32 93H268V105H32Z"/>
+   <path d="M61 49H82L72 265H43ZM218 49H239L257 265H228ZM138 59H162V96H138Z"/>
+   <path d="M45 221H75V229H45ZM225 221H255V229H225ZM47 85H92L87 93H52ZM208 85H253L248 93H213Z"/>
+   <path d="M69 106Q150 146 231 106" stroke="currentColor" fill="none" stroke-width="4"/>
+   <path id="paperTag" d="M100 117l-5 14 6 2-4 12 10-10-6-4 5-12Z"/>
+   <use href="#paperTag" transform="translate(31 6)"/><use href="#paperTag" transform="translate(64 6)"/><use href="#paperTag" transform="translate(95)"/>
+   <path d="M-240 372L-54 313 -18 278 28 250 83 248 99 242 168 247 194 238 231 240 302 226 342 208 381 201 457 170 495 161 586 127 1040 155V418H-240Z"/>
+  </svg>
+  <div class="bank"></div>
+ </div>
+ <div class="return">
+  <div class="pledge"><span class="j" lang="ja">七転八起</span> Siedem razy upadnij. Osiem razy wstań.</div>
+  <a class="returnTop" href="#start">Na początek <i data-i="up"></i></a>
+ </div>
+ <nav aria-label="Skróty w stopce">
+  <a href="#ritual">Stwórz Darumę</a><a href="#shrine">Moja świątynia</a><a href="#app">Aplikacja</a><a href="#store">Sklep</a><button data-a="info">O projekcie i danych</button>
+ </nav>
+</footer>
 <div id="toast" role="status"></div>
 <dialog id="sheet" aria-labelledby="modalName"><div class="head split"><h2 id="modalName"></h2><button class="circle" data-a="close" aria-label="Zamknij"><i data-i="x"></i></button></div><div id="panel"></div></dialog>
 <script>
 'use strict';
-
 
 const $=id=>document.getElementById(id),all=(s,r=document)=>[...r.querySelectorAll(s)],esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
 const paths={
@@ -1123,7 +1229,6 @@ function landscape(){
  }
 }
 
-
 const sheet=$('sheet'),panel=$('panel'),rock=$('rock'),scene=$('scene'),area=$('formArea');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:740px),(max-aspect-ratio:4/5)');
 const storage='daruma.ritual.v1';
@@ -1283,7 +1388,7 @@ function showDesign(d){
  if(grainURL)rock.querySelector('.texture').setAttribute('href',grainURL);
  if(!reduced.matches)rock.firstElementChild.animate([{transform:'scale(.94) rotate(-5deg)',opacity:.46},{transform:'scale(1.015) rotate(1deg)',offset:.62},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'});
  $('colors').innerHTML=galleryButton();
- detailsCopy.innerHTML=d===designs[0]?originalStory:`<div class="kicker">${d.name}</div><h2>Znaki<br>i detale.</h2><p>${d.story}</p><a href="#ritual" class="link">Przejdź do rytuału ${icon('arrow')}</a>`;
+ detailsCopy.innerHTML=d===designs[0]?originalStory:`<div class="kicker">${d.name}</div><h2>Znaki<br>i detale<span class="stop">.</span></h2><p>${d.story}</p><a href="#ritual" class="link">Przejdź do rytuału ${icon('arrow')}</a>`;
  const texts=all('text',guides),pins=all('circle',guides);
  texts[0].textContent=d.upper;texts[1].textContent=d.lower;
  const [bx,by]=({
@@ -1324,9 +1429,16 @@ function changeColor(i,refresh=false){
   bloom.getAnimations().forEach(a=>a.cancel());
   bloom.animate([{transform:'scale(1.05)',opacity:1},{transform:'scale(.64,.83)',opacity:.87,offset:.36},{transform:'scale(.03)',opacity:0}],{duration:680,easing:'cubic-bezier(.15,.55,.3,1)'})
  }
- if(family.firstElementChild&&!residentItem())family.firstElementChild.style.cssText=theme(col);
+ if(!residentItem()){
+  for(const id of ['resident','phoneDoll']){
+   const node=$(id);
+   if(node.dataset.design!==design.id){node.innerHTML=doll(col,0,false,design);node.dataset.design=design.id}
+   node.firstElementChild.style.cssText=theme(col)
+  }
+  if(family.firstElementChild)family.firstElementChild.style.cssText=theme(col)
+ }
  all('[data-a=color]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===col));
- scene.style.backgroundColor=`color-mix(in oklab, var(--paper), ${p[1]} ${i?7:2}%)`;
+ $('vista').style.backgroundColor=`color-mix(in oklab, var(--paper), ${p[1]} ${i?7:2}%)`;
  if($('colorCopy')){$('colorCopy').innerHTML=describe();animate($('colorCopy'))}
 }
 const describe=()=>`<h3>${palette[col][0]}</h3><p>${palette[col][6]}</p>`;
@@ -1342,12 +1454,15 @@ function updateStage(){
  rock.querySelector('.eye')?.remove();
  let o=pick(created),art=all('.eyeArt',rock);
  scene.dataset.step=step;
+ const fraction=(step+2)/5;
+ $('progressArc').style.strokeDashoffset=1-fraction;
+ $('bead').style.transform='rotate('+360*fraction+'deg)';
  art[0].classList.toggle('filled',step===3&&!!o);art[1].classList.toggle('filled',!!o?.done);
  if(step===-1)area.innerHTML=`<div class="kicker">01 / Wybierz wzór</div><div aria-live="polite"><h2 class="modelName">${design.name}</h2><p class="provenance">${origin(design)}</p><p>${design.story}</p></div><div class="modelNav">${navDesign('Wszystkie wzory ('+designs.length+')')}</div>${nextRow('nextColor','Wybierz kolor',false)}`;
- if(step===0)area.innerHTML=`<div class="kicker">02 / Kolor · ${design.name}</div><h2>Kolor intencji.</h2><p class="chooseCopy">Sprawdź, co oznaczają kolory, i wybierz ten, który pasuje do Twojego celu.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię')}`;
- if(step===1)area.innerHTML=`<div class="kicker">03 / Imię i cel</div><h2>Nazwij swój cel.</h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do malowania ${icon('arrow')}</button></div></form>`;
+ if(step===0)area.innerHTML=`<div class="kicker">02 / Kolor · ${design.name}</div><h2>Kolor intencji<span class="stop">.</span></h2><p class="chooseCopy">Sprawdź, co oznaczają kolory, i wybierz ten, który pasuje do Twojego celu.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię')}`;
+ if(step===1)area.innerHTML=`<div class="kicker">03 / Imię i cel</div><h2>Nazwij swój cel<span class="stop">.</span></h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do malowania ${icon('arrow')}</button></div></form>`;
  if(step===2){
- area.innerHTML=`<div class="kicker">04 / Rytuał</div><h2>Pierwsze oko.</h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Pomaluj lewe oko Darumy. Znajdziesz je po swojej prawej stronie. Dotknij go lub przeciągnij po nim palcem.</p>${nextRow('first','Pomaluj oko')}`;
+ area.innerHTML=`<div class="kicker">04 / Rytuał</div><h2>Pierwsze oko<span class="stop">.</span></h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Pomaluj lewe oko Darumy. Znajdziesz je po swojej prawej stronie. Dotknij go lub przeciągnij po nim palcem.</p>${nextRow('first','Pomaluj oko')}`;
  rock.insertAdjacentHTML('beforeend',target())
  }
  if(step===3)area.innerHTML=`<div class="kicker">05 / ${o?.done?'Cel osiągnięty':'Intencja zapisana'}</div><h2>${esc(draft.name)}</h2><p>${esc(draft.goal)}</p><p style="margin-top:16px">${o?(o.done?'Oba oczy są już pomalowane.':'Twoja Daruma jest już w świątyni. Zapisz pierwszy krok w dzienniku. Drugie oko pomalujesz po osiągnięciu celu.'):'Możesz przywrócić figurkę do świątyni.'}</p>${note()}<div class="row wrap next">${button('trackCreated',icon('temple')+(o?'Do świątyni':'Przywróć Darumę'),'cta')}<a href="#app" class="phoneLink" data-install-link>${icon('phone')}Zainstaluj na telefonie</a></div>${button('restart','Zacznij nowy rytuał','link')}`;
@@ -1426,11 +1541,11 @@ function renderShrine(){
  const faceKey=o?o.id+'-'+!!o.done:'preview';
  if($('resident').dataset.key!==faceKey){
   $('resident').dataset.key=faceKey;
-  $('phoneDoll').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(0);
+  $('phoneDoll').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(col,0,false,design);
   $('phoneName').textContent=o?.name||'Moja świątynia';
   $('phoneCaption').textContent=o?(o.done?'Cel osiągnięty':'Dzień '+days(o)):'七転八起';
   if(family.firstElementChild){family.innerHTML=trio();onScroll()}
-  $('resident').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(0)
+  $('resident').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(col,0,false,design)
  }
  $('resident').setAttribute('aria-label',o?o.name+(lit?' - zakołysz figurką':' - zapal świecę'):'Stwórz pierwszą Darumę');
  const copy=$('residentCopy'),actions=$('sanActions');
@@ -1514,7 +1629,6 @@ function checkout(){
  modal('Podsumowanie',`<p>Sklep demonstracyjny. Niczego nie wysyłamy i nie pobieramy płatności. Użyj danych przykładowych.</p>${summary(false)}<br>${button('download','Pobierz specyfikację figurki','link')}
  <form id="checkout" autocomplete="off"><label for="user">Odbiorca</label><input required id="user" maxlength="60" placeholder="Jan Kowalski"><label for="street">Ulica, numer domu i mieszkania</label><input required id="street" maxlength="100" placeholder="ul. Przykładowa 1"><div class="row"><div><label for="zip">Kod pocztowy</label><input id="zip" placeholder="00-000" pattern="[0-9]{2}-[0-9]{3}" required></div><div><label for="town">Miejscowość</label><input id="town" maxlength="70" required></div></div><label for="mail">E-mail</label><input type="email" required id="mail" placeholder="jan@example.com"><button class="cta">Zakończ symulację ${icon('tick')}</button></form>${button('cart','Wróć do koszyka','link')}`,'checkout')
 }
-
 
 function openMenu(){
  const links=[['tradition','Tradycja'],['ritual',step===3?'Twój rytuał':step>=0?'Kontynuuj rytuał':'Stwórz Darumę'],['app','Aplikacja na telefon'],['store','Sklep']];
@@ -1630,9 +1744,9 @@ function tilt(v){tar=v;if(!spin)spin=requestAnimationFrame(spring)}
 $('model').onpointermove=e=>{if(step===2&&scene.classList.contains('ritual-in-frame'))return;let r=$('model').getBoundingClientRect();tilt(((e.clientX-r.left)/r.width-.5)*12)};
 $('model').onpointerleave=()=>tilt(0);
 $('model').onpointerdown=e=>{if(!e.target.closest('.eye')&&step!==2){vel=3;tilt(0)}};
-const words=$('saying').textContent.split(' ');
+const words=$('saying').textContent.split(' ').map(w=>w.replace(/\.$/,'<span class="stop">.</span>'));
 $('saying').innerHTML=words.map((w,i)=>'<span>'+w+'</span>'+(i===2?'<br>':' ')).join('');
-const spans=all('#saying span');
+const spans=all('#saying>span');
 // Map each chapter to the actual reading area below the pinned illustration.
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
 const model=$('model'),guides=$('guides'),enso=$('enso'),family=$('family');
@@ -1651,7 +1765,10 @@ function scrollFX(){
  const t=center(box('tradition')),s=center(box('symbols')),ritual=box('ritual');
  const room=box('shrine'),app=box('app'),end=box('ending'),store=box('store'),dawn=box('dawn');
  const art=box('alcove'),hand=phoneArt.getBoundingClientRect();
- const familyBox=family.getBoundingClientRect();
+ const familyBox=box('showcase'),moonBox=box('moonSeat');
+ const stageBox=box('scene'),landing=box('resident');
+ const width=model.offsetWidth,homeLeft=model.offsetLeft,homeTop=model.offsetTop;
+ const flight=still?0:smooth((nav+stageBox.height-room.top)/(stageBox.height*.93));
  const appear=(rect,length=.38)=>still?1:smooth((h-rect.top)/((h-nav)*length));
  const pass=rect=>still?.5:clamp((h-rect.top)/(h-nav+rect.height));
  const visible=rect=>rect.top<h+40&&rect.bottom>nav-40;
@@ -1664,19 +1781,24 @@ function scrollFX(){
   entry.el.style.opacity=.45+.55*progress;
   entry.el.style.transform=progress===1?'none':'translateY('+((1-progress)*19)+'px)'
  });
+ // The sticky stage has a negative margin in wide layouts. Only its
+ // landscape clips to the end of the journey, never the moving doll.
+ const crop=Math.max(0,stageBox.bottom-room.top);
+ $('vista').style.clipPath=crop>0?'inset(0 0 '+crop+'px)':'none';
+ model.style.clipPath=still&&crop>0?'inset(0 0 '+Math.max(0,crop-(stageBox.height-width)/2)+'px)':'none';
  scene.classList.toggle('ritual-in-frame',ritual.top<line+(h-line)*.65);
- if(room.top>=nav-40||still){
+ if(flight<1||!model.classList.contains('departing')){
  const ramp=(a,b)=>smooth((line-a)/(b-a||1));
  const wake=still?0:ramp(line-scrollY,t);
  const zoom=still?0:ramp(t,s),settle=still?0:ramp(s,Math.min(center(ritual),ritual.top+(h-line)*.65));
  const detail=zoom-settle;
  const bow=still?0:Math.sin(wake*Math.PI)*-24+Math.sin(zoom*Math.PI)*7;
- const exit=still?0:smooth((h-room.top)/(h-nav));
+ const exit=still?0:smooth((h-room.top)/((h-nav)*.74));
  const intro=still?0:clamp(scrollY/Math.max(1,t+scrollY-line));
  const wordsShown=still?1:clamp((line-t)/((h-line)*1.25)+1.08);
  const sun=still?0:Math.sin(Math.PI*(wake+zoom+settle)/3);
  spans.forEach((el,i)=>el.style.opacity=.21+.79*clamp(wordsShown*spans.length-i));
- scene.style.setProperty('--dusk',exit*.68);
+ scene.style.setProperty('--dusk',exit);
  scene.style.setProperty('--horizon',wake);
  $('far').style.transform='translate3d(0,'+(12*intro-21*zoom+10*settle)+'%,0) scale('+(1+.26*zoom)+')';
  $('near').style.transform='translate3d(0,'+(37*intro-46*zoom+25*settle)+'%,0) scale('+(1+.47*zoom)+')';
@@ -1688,19 +1810,37 @@ function scrollFX(){
  $('poem').style.opacity=1-wake;
  enso.style.opacity=.64*(wake-zoom);
  rings.forEach(p=>p.style.strokeDashoffset=1-wake);
- model.style.scale=1-.17*wake+(m?.28:.39)*zoom-(m?.15:.26)*settle-.15*exit;
- model.style.rotate=bow+'deg';
- model.style.translate=((m?-50:0)-2*zoom+2*settle)+'% '+(-50+detail*(m?3:6)+exit*7+2*wake)+'%';
+ // The pinned figure leaves the landscape and lands on the cushion.
+ // Read its untransformed home so reversing the scroll cannot accumulate drift.
+ const lift=Math.sin(Math.PI*flight);
+ const homeX=stageBox.left+homeLeft+(m?0:width*.5);
+ const homeY=(still?stageBox.top:nav)+homeTop+width*(detail*(m?3:6)+2*wake)/100;
+ const base=1-.17*wake+(m?.28:.39)*zoom-(m?.15:.26)*settle;
+ const x=flight*(landing.left+landing.width/2-homeX)+lift*width*(m?.08:-.08);
+ const glide=homeY+flight*(center(landing)-homeY)-lift*width*(m?.09:.19);
+ const scale=base+(landing.width/width-base)*flight;
+ const safeY=flight>0?Math.min(glide,h-width*scale*.59):glide;
+ const y=safeY-stageBox.top-homeTop;
+ model.style.scale=scale;
+ $('ritualRing').style.opacity=still?0:smooth((settle-.3)/.7)*(1-smooth(flight*1.6));
+ $('ritualRing').style.rotate=(-90*(1-settle)+flight*125)+'deg';
+ model.style.rotate=(bow+lift*13*Math.cos(flight*Math.PI))+'deg';
+ model.style.translate=`calc(${(m?-50:0)-2*zoom+2*settle}% + ${x}px) calc(-50% + ${y}px)`;
+ model.style.setProperty('--ground',1-smooth(flight*3));
+ model.classList.toggle('departing',flight>.1);
+ scene.classList.toggle('departure',flight>0);
  guides.style.opacity=smooth((detail-.42)*2);
  marks.forEach((p,i)=>p.style.strokeDashoffset=1-smooth((detail-.39-i*.14)*2.65));
  }
+ const land=still?1:smooth((flight-.96)/.04);
+ model.style.opacity=still?1:1-land;
+ $('resident').style.opacity=land;
  if(visible(room)||still){
-  const arrival=appear(art,.54),drift=pass(art)-.5;
-  $('orb').style.translate='0 '+((1-arrival)*118-drift*54)+'%';
-  $('valley').style.translate='0 '+(Math.max(-drift,0)*26)+'%';
-  $('resident').style.translate='0 '+((arrival-1)*21)+'%';
-  $('resident').style.opacity=arrival;
-  $('resident').style.rotate=arrival===1?'':((1-arrival)*-12)+'deg';
+  const arrival=still?1:smooth((h-art.top)/Math.min(h-nav,art.height*.91)),drift=pass(art)-.5;
+  $('orb').style.translate='0 '+((1-arrival)*240-drift*92)+'%';
+  $('valley').style.translate='0 '+(Math.max(-drift,0)*65)+'%';
+  document.querySelector('.roundView').style.scale=.48+.52*arrival;
+  $('alcove').style.setProperty('--shift',(1-arrival)*art.height*.17+'px');
  }
  if(visible(app)||still){
   const lift=appear(hand,.54),drift=pass(hand)-.5;
@@ -1710,24 +1850,43 @@ function scrollFX(){
   ringStrokes.forEach((path,i)=>path.style.strokeDashoffset=1-smooth((lift-i*.09)/(1-i*.09)));
  }
  const dusk=appear(end,.32);
- $('ending').style.setProperty('--veil',still?0:(1-dusk)*.9);
- $('ending').style.setProperty('--ember-y',(1-dusk)*62+'%');
- $('ending').querySelector('.j').style.translate='0 '+((1-dusk)*22)+'%';
- if(visible(store)||still){
-  const rise=appear(familyBox,.53),drift=pass(familyBox)-.5;
-  family.style.setProperty('--moon',(1-rise)*20+'%');
+ $('night').style.setProperty('--veil',still?0:(1-dusk)*.9);
+ if(visible(end)||visible(store)||still){
+  // Hold a single disc between two layout anchors. Its path and the
+  // figurines' path agree even when the columns stack in portrait.
+  const distance=center(familyBox)-center(moonBox);
+  const position=clamp(((nav+h)/2-center(moonBox))/Math.max(1,distance));
+  const move=still?0:smooth(position);
+  const rise=still?1:smooth((position-.28)/.68);
+  const dx=familyBox.left-moonBox.left;
+  const moon=$('moon');
+  moon.style.transform=`translate3d(${dx*move}px,${distance*move+(1-dusk)*55}px,0) scale(${.78+dusk*.22-.1*move})`;
+  $('orbit').style.rotate=(still?0:((1-dusk)*-76+position*174))+'deg';
+  moon.querySelector('.disc').style.opacity=1-.55*move;
+  moon.querySelector('.haze').style.transform=`translateX(${(1-dusk)*18-22*move}%)`;
+  moon.querySelector('.haze').style.opacity=.82*(1-move);
+  const script=moon.querySelector('.j');
+  script.style.opacity=still?1:1-smooth(position/.44);
+  script.style.translate='0 '+((1-dusk)*34-38*move)+'%';
+  $('showcase').style.setProperty('--rise',rise);
+  family.style.transform=still?'none':`translate3d(${dx*(move-1)}px,${distance*(move-1)}px,0)`;
   Array.from(family.children).forEach((el,i)=>{
-   const open=smooth((rise-.15*i)/(1-.15*i));
-   el.style.transform=`translate3d(${[0,-68,72][i]*(1-open)}%,${(1-open)*32-drift*(i+1)*9}%,0) rotate(${(1-open)*[3,-13,15][i]}deg)`;
-   el.style.opacity=open
+   const open=smooth((rise-.16*i)/(1-.16*i));
+   el.style.transform=`translate3d(${[0,-68,72][i]*(1-open)}%,${(1-open)*[29,16,24][i]}%,0) rotate(${(1-open)*[9,-24,23][i]}deg) scale(${.5+.5*open})`;
+   el.style.opacity=smooth(open*3.4)
   })
  }
- const morning=still?1:smooth((h-dawn.top)/dawn.height);
- $('ridge').style.transform='translateY('+((1-morning)*22)+'%)';
- $('pines').style.transform='translateY('+((1-morning)*57)+'%)';
- $('dawn').querySelector('.sunrise').style.translate='0 '+((1-morning)*98)+'%';
+ if(visible(dawn)||still){
+  const morning=still?1:smooth((h-dawn.top)/Math.min(h-nav,dawn.height*.97));
+  const left=1-morning;
+  $('ridge').style.transform='translateY('+left*16+'%)';
+  $('pines').style.transform='translateY('+left*48+'%)';
+  $('gate').style.transform='translateY('+left*78+'%)';
+  $('flock').style.transform=`translate3d(${-90*left}%,${38*left}%,0)`;
+  $('dawn').querySelector('.sunrise').style.transform='translateY('+left*68+'%)';
+  $('dawn').querySelector('.signature').style.transform='translateY('+left*64+'%)';
+ }
 }
-
 function onScroll(){if(!frame)frame=requestAnimationFrame(scrollFX)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 reduced.addEventListener('change',onScroll);
@@ -1737,11 +1896,17 @@ function embers(){
  const el=$('embers'),g=el.getContext('2d'),rnd=randgen(8);
  let spots=Array.from({length:85},()=>[rnd(),rnd(),rnd()*1.7+.3]),handle;
  function tick(t){
- g.clearRect(0,0,1100,500);g.fillStyle='#ffbc63';
- for(let [x,y,r] of spots){let v=(y+t*.000034*r)%1;g.globalAlpha=(1-v)*x;g.beginPath();g.arc(x*1100+Math.sin(v*14)*17,500-v*500,r,0,7);g.fill()}
+ const {width,height}=el;g.clearRect(0,0,width,height);g.fillStyle='#ffbc63';
+ for(let [x,y,r] of spots){let v=(y+t*.000021*r)%1;g.globalAlpha=Math.sin(v*Math.PI)*x;g.beginPath();g.arc(x*width+Math.sin(v*14)*17,height*(1-v),r,0,7);g.fill()}
  if(!reduced.matches)handle=requestAnimationFrame(tick)
  }
- el.width=1100;el.height=500;
+ new ResizeObserver(([entry])=>{
+  const {width,height}=entry.contentRect;
+  if(!width||!height)return;
+  const scale=Math.min(1,1120/width,1500/height);
+  el.width=Math.round(width*scale);el.height=Math.round(height*scale);
+  restart()
+ }).observe(el);
  let visible=false;
  function restart(){cancelAnimationFrame(handle);if(visible)tick(reduced.matches?0:performance.now())}
  new IntersectionObserver(([en])=>{visible=en.isIntersecting;restart()}).observe(el);
@@ -1750,7 +1915,7 @@ function embers(){
 paper();rock.innerHTML=doll(0,0,true);rock.classList.remove('loading');$('colors').innerHTML=galleryButton();const familyLoader=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return;
  const f=$('family');f.innerHTML=trio();f.classList.remove('loading');f.removeAttribute('aria-busy');familyLoader.disconnect();onScroll()
-},{rootMargin:'650px'});familyLoader.observe($('family'));
+},{rootMargin:'1500px'});familyLoader.observe($('showcase'));
 roomLight();save();updateStage();scrollFX();embers();
 requestAnimationFrame(()=>{
  landscape();texture();
@@ -1814,7 +1979,5 @@ if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:'){
   if(ready.scope===registration.scope){offlineReady=true;installState()}
  }).catch(()=>{if(!volatile)$('appState').textContent='Tryb offline niedostępny · Cele zapisane lokalnie'})
 }
-
-
 
 </script></body></html>
