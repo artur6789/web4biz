@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Daruma - Moja świątynia",
+  "short_name": "Daruma",
+  "lang": "pl",
+  "description": "Twoja Daruma, codzienny rytuał i prywatny dziennik postępów.",
+  "start_url": "./index.html#shrine",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#f7f2e8",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
