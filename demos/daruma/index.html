@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="pl"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Wybierz kolor Darumy, nazwij swój cel i namaluj pierwsze oko. Zapisuj postępy w swojej świątyni i sprawdź konfigurator figurki.">
+<meta name="description" content="Stwórz własną Darumę, pomaluj pierwsze oko i zapisuj postępy w prywatnej świątyni. Zainstaluj aplikację na telefonie i korzystaj z niej także offline.">
 <link rel="canonical" href="https://www.web4biz.pl/demos/daruma/index.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Daruma - Rytuał intencji">
-<meta property="og:description" content="Wybierz kolor Darumy, nazwij swój cel i namaluj pierwsze oko. Zapisuj postępy w swojej świątyni i sprawdź konfigurator figurki.">
+<meta property="og:description" content="Stwórz własną Darumę, pomaluj pierwsze oko i zapisuj postępy w prywatnej świątyni. Zainstaluj aplikację na telefonie i korzystaj z niej także offline.">
 <meta property="og:image" content="https://artur6789.github.io/web4biz/assets/daruma-preview.webp?v=5fd2b3dbf39f">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f2e8"><title>Daruma - Rytuał intencji</title>
@@ -230,7 +230,7 @@ header a,header button,footer{font-size:14px;letter-spacing:-.015em}
 #family .doll{position:absolute;width:68%;left:13%;bottom:12%;filter:drop-shadow(0 10px 8px #15050244)}
 #family .doll:nth-child(2){width:48%;left:57%;bottom:4%}
 #family .doll:nth-child(3){width:36%;left:0;bottom:1%}
-#ending{background:radial-gradient(ellipse at 85% 130%,#9f391a,transparent 59%),#211c19;color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:6%;overflow:hidden}
+#ending{background:linear-gradient(transparent 73%,#211c19),radial-gradient(ellipse at 85% 130%,#9f391a,transparent 59%),#211c19;color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:6%;overflow:hidden}
 #ending p{max-width:540px;color:#e6ddd1}
 #ending .j{font-size:min(12vw,210px);letter-spacing:.05em;color:#eeb76e;white-space:nowrap;opacity:.84}
 #ending .link{margin-top:20px}
@@ -394,7 +394,7 @@ dialog .head:before{content:'';position:absolute;top:10px;width:40px;height:4px;
 #symbols p{margin:16px 0;font-size:17px;max-width:415px}
 #symbols .link{margin-top:8px;color:var(--accent)}
 #scene{--horizon:0;--dusk:0}
-#scene:after{content:"";position:absolute;inset:0;background:#292822;opacity:var(--dusk);pointer-events:none}
+#scene:after{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--dusk);pointer-events:none}
 #scene:before{opacity:calc(1 - var(--horizon))}
 #sun,.sunrise{position:absolute;aspect-ratio:1;border-radius:50%;width:min(21vw,33vh);left:45%;top:32%;background:linear-gradient(180deg,#c44928,#e98757 65%,#f3d9b500);opacity:0}
 #sun:before{content:"";position:absolute;inset:-8%;border:1px solid #aa734850;border-radius:50%}
@@ -449,8 +449,6 @@ footer .brand{margin-right:auto}
 @media(min-width:741px) and (max-width:960px){#shelf span{display:none}#shelf{width:44px}}
 @media(min-width:741px) and (max-width:820px) and (min-aspect-ratio:4/5){
  dialog:has(.sections){top:auto;margin:0;width:100%;border-radius:24px 24px 0 0}
-}
-@media(prefers-reduced-motion:no-preference){
 }
 @media(prefers-reduced-motion:reduce){
  #scene.ritual-in-frame[data-step="2"] #focus{scale:1;translate:none}
@@ -590,20 +588,17 @@ footer .brand{margin-right:auto}
 #residentCopy p{margin:8px 0 12px}
 #residentCopy small{display:block;font-size:14px}
 .sanLinks{gap:4px 24px;margin-top:8px}
-.sanLinks button,.appNote{font-size:14px}
-.sanLinks .icon,.appNote .icon{width:18px}
+.sanLinks button{font-size:14px}
+.sanLinks .icon .icon{width:18px}
 #sanActions{margin-top:22px;gap:12px}
 #sanActions button{gap:12px;padding:0 20px;min-height:50px}
-.appNote{grid-column:1/-1;margin-top:30px;border-top:1px solid #54301934;padding-top:16px;gap:6px 16px}
-#appState{color:#594633;font-size:13px}
-#install{border:0}
 #shelf .icon{width:24px;height:24px}
 #panel .danger{color:#972d1c}
 #panel .installSteps{padding-left:22px;line-height:1.55}
 .installSteps li{padding:4px}
 @media(max-width:820px),(max-aspect-ratio:4/5){
  #shrine{grid-template-columns:100%;padding-block:46px 26px;text-align:center}
- #shrine .kicker,#sanActions,.sanLinks,.appNote{justify-content:center}
+ #shrine .kicker,#sanActions,.sanLinks{justify-content:center}
  #templeTitle{font-size:clamp(43px,12vw,70px);margin:10px 0 8px}
  #alcove{grid-row:2;grid-column:1;width:min(108%,480px);justify-self:center;margin-top:10px}
  #residentCopy{margin:auto}
@@ -611,12 +606,94 @@ footer .brand{margin-right:auto}
  #sanActions{margin-top:16px}
  #sanActions button{font-size:14px;min-height:48px;gap:8px;padding:0 15px}
  .sanLinks{gap:0 14px}
- .appNote{margin-top:20px}
 }
+/* One continuous scroll. Interactive controls keep their normal hit areas. */
+.heroActions{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.phoneLink{font-size:15px;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#7d544866}
+.phoneLink .icon{width:18px}
+nav .phoneLink{font-size:14px;text-decoration:none}
+#shrine{min-height:calc(94svh - var(--nav));padding-block:clamp(50px,7vw,125px);isolation:isolate}
+#shrine:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--paper),transparent 30%,transparent 72%,#f5ecdc);z-index:-1}
+#shrine .sanBody>.phoneLink{margin-top:12px}
+#shrine #sanActions{scroll-margin:30px}
+#app{background:linear-gradient(#f5ecdc,#f9f2e7 57%,#eee1cd);min-height:93svh;display:grid;grid-template-columns:48% 46%;column-gap:6%;align-items:center;padding-block:clamp(55px,7vw,115px);overflow:hidden;--accent:var(--red)}
+.appCopy{position:relative;max-width:530px}
+.appCopy h2{margin:22px 0;font-size:clamp(52px,6.1vw,106px)}
+.appCopy>p{max-width:430px}
+#install,#openShrine{margin-top:26px;gap:16px}
+#appState{display:block;margin-top:18px;font-size:13px;color:#60493b}
+#scan{align-items:center;gap:16px;margin-top:25px;display:flex}
+#scan p{font-size:14px;max-width:205px;color:#5a483f}
+#scan strong{color:var(--ink)}
+#scan img{width:108px;height:108px;image-rendering:pixelated}
+.pocketArt{display:grid;place-items:center;position:relative;isolation:isolate;perspective:1100px;pointer-events:none}
+.brushRing{position:absolute;width:106%;color:#b5371d;transform:rotate(-26deg);opacity:.86;overflow:visible}
+.brushRing path{stroke-dasharray:1}
+.handset{width:clamp(214px,min(22vw,34svh),370px);aspect-ratio:1/1.94;position:relative;border-radius:16% / 8.25%;background:linear-gradient(120deg,#1b1411,#574a40 44%,#201914 68%,#5a4434);box-shadow:inset 0 0 0 2px #806e5b,inset 0 0 0 4px #251d17,0 30px 45px -18px #3a170d80,0 8px 14px -3px #24100840;container-type:inline-size}
+.phoneScreen{position:absolute;inset:2% 4%;border-radius:14% / 7%;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#fff9e7,#eee2cb);text-align:center;display:flex;flex-direction:column;align-items:center}
+.phoneScreen:before,.phoneScreen:after{content:'';position:absolute;top:3%;width:30%;height:3.9%;border-radius:99px;background:#1a1511}
+.phoneScreen:after{top:auto;bottom:2%;height:.8%;width:38%}
+.phoneBrand{display:flex;align-items:center;gap:3cqw;font-size:13cqw;margin-top:22cqw}
+.phoneBrand .stamp{font-size:4cqw;padding:1.5cqw}
+#phoneHills{position:absolute;width:170%;height:44%;bottom:0;opacity:.65}
+#phoneDoll{width:79%;position:relative;margin:8cqw auto 5cqw}
+#phoneDoll:before{content:'';position:absolute;bottom:-2%;height:12%;inset-inline:11%;border-radius:50%;background:radial-gradient(ellipse,#572c1d69,transparent 71%)}
+#phoneName{max-width:87%;font-size:10cqw;line-height:1.12;position:relative;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#phoneCaption{font:4.7cqw Japan,Arial;letter-spacing:.08em;position:relative;margin-top:4cqw}
+#ending{min-height:77svh}
+#ending .link{color:#ffdca4}
+#store{background:radial-gradient(ellipse at 75% 47%,#573e2f,transparent 62%),#211c19;min-height:88svh;padding-block:clamp(68px,8vw,146px)}
+#store:before{height:100%;background:linear-gradient(#211c19,transparent 30%,transparent 73%,#211c19)}
+#store h2{font-size:clamp(52px,6vw,104px)}
+#store .shopHint{font-size:13px;color:#dccbb7;margin-top:14px}
+#store .cta{gap:16px}
+#dawn{margin-top:-1px}
+#intro .phoneLink:hover,#shrine .phoneLink:hover{color:var(--red)}
+#install:active,.phoneLink:active{transition:transform .12s}
+@media(min-width:741px) and (max-width:1080px){
+ .heroActions{gap:6px 16px}
+ .heroActions .cta{padding-inline:19px;gap:16px}
+ #app{grid-template-columns:44% 51%;gap:5%}
+}
+@media(max-width:820px),(max-aspect-ratio:4/5){
+ #shrine,#store,#ending,#app{min-height:auto}
+ #shrine{padding-block:56px 28px}
+ #shrine .sanBody>.phoneLink{margin-top:3px}
+ #app{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px;padding-block:40px 72px;text-align:center}
+ #scan{display:none}
+ .appCopy h2{font-size:clamp(47px,12vw,72px);margin:14px 0}
+ .appCopy>p{margin:auto;max-width:390px;font-size:15px}
+ .appCopy .kicker{justify-content:center}
+ .appCopy .kicker:after{content:'';height:1px;width:38px;background:currentColor}
+ .pocketArt{width:min(94%,400px)}
+ .handset{width:min(43vw,21svh,200px)}
+ #install,#openShrine{margin-top:20px}
+ #appState{font-size:12px;margin-top:12px}
+ #ending{gap:26px}
+ #store{gap:25px}
+ #store h2{font-size:clamp(50px,12vw,72px)}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ .heroActions{flex-direction:column;gap:2px}
+ #intro .copy{padding-bottom:0}
+ #intro{padding-bottom:12px}
+ #intro p{margin-bottom:14px}
+ #intro .phoneLink{font-size:14px}
+}
+@media(max-height:740px) and (max-width:740px){
+ #intro p{font-size:16px;line-height:1.28;margin-bottom:9px}
+ #intro h1{font-size:clamp(60px,11svh,82px);margin:4px 0 6px}
+ #intro .cta{min-height:46px}
+ #intro .kicker{font-size:10px}
+}
+
+#ending p+p{margin-top:16px}
+:root.installed [data-install-link]{display:none}
+@media(display-mode:standalone){[data-install-link]{display:none}}
 </style></head>
 <body>
 <header><a class="brand" href="#start"><span class="stamp" lang="ja">達<br>磨</span>Daruma</a>
-<nav aria-label="Nawigacja główna"><a href="#tradition">Tradycja</a><a href="#ritual">Rytuał</a><a href="#store">Sklep</a></nav>
+<nav aria-label="Nawigacja główna"><a href="#tradition">Tradycja</a><a href="#ritual">Rytuał</a><a href="#app" class="phoneLink"><i data-i="phone"></i>Aplikacja</a><a href="#store">Sklep</a></nav>
 <div class="actions">
 <button id="shelf" data-a="shelf" aria-label="Moja świątynia"><i data-i="temple"></i><span>Świątynia</span></button>
 <button id="bag" class="circle" data-a="cart" aria-label="Koszyk"><i data-i="bag"></i><span id="count" hidden></span></button>
@@ -647,7 +724,8 @@ footer .brand{margin-right:auto}
 <div class="kicker">Japoński rytuał intencji</div>
 <h1>Daruma<span>.</span></h1>
 <p>Jedno oko dla intencji.<br>Drugie dla spełnionego celu.</p>
-<a class="cta" href="#ritual">Stwórz swoją Darumę <i data-i="arrow"></i></a>
+<div class="heroActions"><a class="cta" href="#ritual">Stwórz Darumę online <i data-i="arrow"></i></a>
+<a class="phoneLink" href="#app" data-install-link><i data-i="phone"></i> Zainstaluj aplikację</a></div>
 </div>
 <a id="down" href="#tradition"><i><i data-i="down"></i></i>Poznaj tradycję</a>
 <div id="colors" class="picker" role="group" aria-label="Wybór wzoru Darumy"></div>
@@ -655,23 +733,16 @@ footer .brand{margin-right:auto}
 <section class="chapter" id="tradition"><div class="copy">
 <div class="kicker">Nanakorobi yaoki</div>
 <h2 id="saying">Siedem razy upadnij. Osiem razy wstań.</h2>
-<p>Daruma ma obciążoną podstawę. Gdy ją przechylisz, wróci do pionu. Przypomina, że po każdym upadku możesz spróbować jeszcze raz.</p>
+<p>Przechyl Darumę, a sama wróci do pionu. Pomaga jej w tym ciężka podstawa. W Japonii ten prosty ruch przypomina o wytrwałości.</p>
 </div></section>
 <section class="chapter" id="symbols"><div class="copy">
 <div class="kicker">Takasaki</div><h2>Zapisane<br>na twarzy.</h2>
-<p>W pociągnięciach pędzla ukryły się dwa zwierzęta. Spójrz na brwi Darumy. Widzisz rozpostarte skrzydła żurawia?</p>
-<p>Łuki wąsów przypominają skorupę żółwia. W Japonii oba zwierzęta symbolizują długowieczność.</p>
+<p>Spójrz na brwi Darumy. Przypominają rozpostarte skrzydła żurawia.</p>
+<p>W łukach wąsów kryje się skorupa żółwia. W Japonii oba zwierzęta symbolizują długowieczność.</p>
 <a href="#ritual" class="link">Przejdź do rytuału <i data-i="arrow"></i></a>
 </div></section>
 <section class="chapter" id="ritual"><div class="copy"><div id="steps"></div><div id="formArea"></div></div></section>
 </div>
-<section class="section" id="store"><div>
-<div class="kicker">Daruma do domu</div>
-<h2>Z ekranu<br>na Twoją półkę.</h2>
-<p>Wybierz rozmiar figurki, dodaj napis na drewnianej tabliczce ema lub na spodzie Darumy. Stwórz prezent dla siebie albo kogoś bliskiego.</p>
-<button class="cta" data-a="shop">Skonfiguruj figurkę <i data-i="arrow"></i></button>
-<p style="font-size:12px;margin-top:14px">Sklep demonstracyjny · od 89 zł</p>
-</div><div id="family" class="loading" aria-busy="true"></div></section>
 <section class="section" id="shrine" aria-labelledby="templeTitle">
  <div class="sanTitle">
   <div class="kicker" id="roomTime">Chwila dla siebie</div>
@@ -733,17 +804,51 @@ footer .brand{margin-right:auto}
    <button data-a="new" id="sanNew" hidden><i data-i="plus"></i> Nowa Daruma</button>
    <button data-a="archive" id="archiveLink" hidden>Moje dawne intencje</button>
   </div>
+  <a class="phoneLink" href="#app" data-install-link><i data-i="phone"></i> Zabierz Darumę na telefon</a>
  </div>
- <div class="appNote split wrap">
-  <span id="appState" role="status">Twoje cele są zapisane lokalnie.</span>
-  <button data-a="install" id="install" class="link"><i data-i="download"></i> Dodaj do ekranu głównego</button>
+</section>
+<section class="section" id="app" aria-labelledby="appTitle">
+ <div class="pocketArt" aria-hidden="true">
+  <svg class="brushRing" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-linecap="round">
+   <path pathLength="1" stroke-width="31" d="M383 88C274 -12 54 48 38 232C20 429 256 531 401 389C514 277 439 98 284 81"/>
+   <path pathLength="1" stroke-width="4" d="M380 97C254 -24 16 70 27 253C41 489 342 519 436 341C502 213 392 77 264 90"/>
+   <path pathLength="1" stroke-width="3" d="M196 34C-94 128 8 514 312 467M463 312C491 206 406 74 298 69"/>
+  </svg>
+  <div class="handset">
+   <div class="phoneScreen">
+    <div class="phoneBrand serif"><span class="stamp j" lang="ja">達<br>磨</span>Daruma</div>
+    <canvas id="phoneHills" width="560" height="400"></canvas>
+    <div id="phoneDoll"></div>
+    <span class="serif" id="phoneName">Moja świątynia</span>
+    <span id="phoneCaption">七転八起</span>
+   </div>
+  </div>
+ </div>
+ <div class="appCopy">
+  <div class="kicker" id="appLabel">Aplikacja na telefon</div>
+  <h2 id="appTitle">Daruma zawsze<br>pod ręką.</h2>
+  <p id="appText">Dodaj aplikację do ekranu głównego telefonu. Jednym dotknięciem otworzysz świątynię. Zapalisz świecę i zapiszesz postępy także offline.</p>
+  <button data-a="install" id="install" class="cta"><i data-i="download"></i> Zainstaluj aplikację</button>
+  <a id="openShrine" class="cta" href="#shrine" hidden>Otwórz świątynię <i data-i="temple"></i></a>
+  <div id="scan" hidden><img width="112" height="112" alt="Kod QR do otwarcia Darumy na telefonie">
+   <p><strong>Zainstaluj na telefonie</strong><br>Zeskanuj kod aparatem. Otworzysz tę stronę bez przenoszenia swoich celów.</p>
+  </div>
+  <small id="appState" role="status">Twoje cele są zapisane lokalnie.</small>
  </div>
 </section>
 <section class="section" id="ending"><div><div class="kicker">Otakiage</div>
-<h2>Pożegnanie.</h2>
-<p>Po roku lub po spełnieniu życzenia wiele osób oddaje Darumę do świątyni. Podczas ceremonii Otakiage figurki trafiają do rytualnego ognia w geście wdzięczności. Jeśli chcesz pożegnać swoją figurkę w ten sposób, sprawdź zasady wybranej świątyni.</p>
-<a class="link" href="#start">Wróć do początku <i data-i="up"></i></a></div>
+<h2>Drugie oko.</h2>
+<p>Kiedy osiągniesz cel, wróć do dziennika i pomaluj drugie oko. Zajrzyj do pierwszej notatki. Co zmieniło się od tamtego dnia?</p>
+<p>W Japonii po roku lub spełnieniu życzenia wiele osób oddaje figurkę do świątyni. Podczas ceremonii Otakiage Darumy płoną w geście wdzięczności.</p>
+<a class="link" href="#shrine">Wróć do świątyni <i data-i="up"></i></a></div>
 <div class="j" lang="ja">お焚き上げ</div><canvas id="embers"></canvas></section>
+<section class="section" id="store"><div>
+<div class="kicker">Sklep · Figurka do domu</div>
+<h2>Z ekranu<br>na półkę.</h2>
+<p>Chcesz mieć swoją Darumę także w domu? Wybierz rozmiar i dodaj imię lub cel na drewnianej tabliczce ema. Oba oczy zostawimy puste, żeby rytuał zaczął się u Ciebie.</p>
+<button class="cta" data-a="shop">Skonfiguruj figurkę <i data-i="arrow"></i></button>
+<p class="shopHint">Od 89 zł · Sklep demonstracyjny. Zamówienia są symulowane.</p>
+</div><div id="family" class="loading" aria-busy="true"></div></section>
 <div id="dawn" aria-hidden="true"><div class="sunrise"></div><canvas id="ridge"></canvas><canvas id="pines"></canvas></div>
 </main>
 <footer class="split"><a href="#start" class="brand">Daruma.</a><button data-a="info">O projekcie i danych</button><a href="#ending">Otakiage</a><a href="#start" aria-label="Wróć do góry" class="circle"><i data-i="up"></i></a></footer>
@@ -755,6 +860,7 @@ footer .brand{margin-right:auto}
 
 const $=id=>document.getElementById(id),all=(s,r=document)=>[...r.querySelectorAll(s)],esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
 const paths={
+phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M11 19h2',
 temple:'M2 5Q12 8 22 5M5 8h14M3 11h18M7 8L5.5 21M17 8l1.5 13M12 8v3M4 20h4M16 20h4',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 arrow:'M3 12h17m-7-7 7 7-7 7',down:'M12 3v18m-6-7 6 7 6-7',up:'M12 21V3m-6 7 6-7 6 7',back:'M21 12H3m7-7-7 7 7 7',bookmark:'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z',bag:'M4 7h16l1 14H3ZM8 9V6a4 4 0 0 1 8 0v3',menu:'M3 8h18M3 16h18',x:'M5 5l14 14m0-14L5 19',plus:'M4 12h16M12 4v16',minus:'M4 12h16',tick:'M4 13l5 5L20 6',trash:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6',brush:'M7 14 18 3q4-3 3 2L11 17M3 21q2-1 2-4c0-6 9-4 6 1-1 3-5 3-8 3Z',heart:'M12 21S2 15 2 8a5.6 5.6 0 0 1 10-3 5.6 5.6 0 0 1 10 3c0 7-10 13-10 13Z'};
 const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
@@ -1081,7 +1187,9 @@ function jump(to,instant=false){
  let y=to==='start'?0:el.getBoundingClientRect().top+scrollY-off;
  if(to==='tradition')y+=Math.max(0,(el.offsetHeight-innerHeight+off)*.5);
  if(to==='ritual')tilt(0);
- scrollTo({top:y,behavior:reduced.matches||instant?'instant':'smooth'})
+ const direct=reduced.matches||instant;
+ scrollTo({top:y,behavior:direct?'instant':'smooth'});
+ if(direct)onScroll()
 }
 function picker(c,act='color'){
  return palette.map(([n,b],i)=>button(act,'','swatch',`data-n="${i}" style="--sw:${b}" title="${n}" aria-label="${n}" aria-pressed="${c===i}"`)).join('')
@@ -1159,8 +1267,9 @@ function shopOptions(){
  return regions.map((r,i)=>`<optgroup label="${r}">${designs.filter(d=>d.region===i).map(d=>`<option value="${d.id}" ${d.id===cartItem.styleId?'selected':''}>${d.name} · ${d.place}</option>`).join('')}</optgroup>`).join('')
 }
 function trio(){
- const companions=designs.filter(d=>d!==design&&['matsukawa','taketa','neko'].includes(d.id));
- return [design,...companions.slice(0,2)].map((d,i)=>doll(i?d.color:col,0,false,d)).join('')
+ const saved=residentItem(),primary=saved?designOf(saved.styleId):design;
+ const companions=designs.filter(d=>d!==primary&&['matsukawa','taketa','neko'].includes(d.id));
+ return [primary,...companions.slice(0,2)].map((d,i)=>doll(i?d.color:(saved?.c??col),0,false,d)).join('')
 }
 const detailsCopy=document.querySelector('#symbols .copy');
 const originalStory=detailsCopy.innerHTML;
@@ -1215,7 +1324,7 @@ function changeColor(i,refresh=false){
   bloom.getAnimations().forEach(a=>a.cancel());
   bloom.animate([{transform:'scale(1.05)',opacity:1},{transform:'scale(.64,.83)',opacity:.87,offset:.36},{transform:'scale(.03)',opacity:0}],{duration:680,easing:'cubic-bezier(.15,.55,.3,1)'})
  }
- if($('family').firstElementChild)$('family').firstElementChild.style.cssText=theme(col);
+ if(family.firstElementChild&&!residentItem())family.firstElementChild.style.cssText=theme(col);
  all('[data-a=color]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===col));
  scene.style.backgroundColor=`color-mix(in oklab, var(--paper), ${p[1]} ${i?7:2}%)`;
  if($('colorCopy')){$('colorCopy').innerHTML=describe();animate($('colorCopy'))}
@@ -1235,13 +1344,13 @@ function updateStage(){
  scene.dataset.step=step;
  art[0].classList.toggle('filled',step===3&&!!o);art[1].classList.toggle('filled',!!o?.done);
  if(step===-1)area.innerHTML=`<div class="kicker">01 / Wybierz wzór</div><div aria-live="polite"><h2 class="modelName">${design.name}</h2><p class="provenance">${origin(design)}</p><p>${design.story}</p></div><div class="modelNav">${navDesign('Wszystkie wzory ('+designs.length+')')}</div>${nextRow('nextColor','Wybierz kolor',false)}`;
- if(step===0)area.innerHTML=`<div class="kicker">02 / Kolor · ${design.name}</div><h2>Wybierz intencję.</h2><p class="chooseCopy">Każdy kolor ma swoje znaczenie. Wybierz ten, który jest Ci teraz najbliższy.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię')}`;
- if(step===1)area.innerHTML=`<div class="kicker">03 / Imię i cel</div><h2>Nazwij swój cel.</h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do oka ${icon('arrow')}</button></div></form>`;
+ if(step===0)area.innerHTML=`<div class="kicker">02 / Kolor · ${design.name}</div><h2>Kolor intencji.</h2><p class="chooseCopy">Sprawdź, co oznaczają kolory, i wybierz ten, który pasuje do Twojego celu.</p><div class="picker" role="group" aria-label="Wybór koloru">${picker(col)}</div><div id="colorCopy" aria-live="polite">${describe()}</div>${button('moreColor','Symbolika figurki','link')}${nextRow('choose','Nadaj imię')}`;
+ if(step===1)area.innerHTML=`<div class="kicker">03 / Imię i cel</div><h2>Nazwij swój cel.</h2><form id="intention"><label for="name">Imię Darumy</label><input id="name" required maxlength="34" placeholder="Np. Haru" value="${esc(draft.name)}"><label for="goal">Co chcesz osiągnąć?</label><textarea id="goal" maxlength="180" required placeholder="Np. Do końca lata przebiegnę 5 km.">${esc(draft.goal)}</textarea><div class="row next wrap">${button('back',icon('back')+' Wstecz','link')}<button class="cta">Przejdź do malowania ${icon('arrow')}</button></div></form>`;
  if(step===2){
- area.innerHTML=`<div class="kicker">04 / Rytuał</div><h2>Pierwsze oko.</h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Dotknij oka po swojej prawej stronie lub przeciągnij po nim jak pędzlem. To lewe oko Darumy.</p>${nextRow('first','Pomaluj oko')}`;
+ area.innerHTML=`<div class="kicker">04 / Rytuał</div><h2>Pierwsze oko.</h2><h3>${esc(draft.name)}</h3><p>${esc(draft.goal)}</p><p style="margin-top:16px">Pomaluj lewe oko Darumy. Znajdziesz je po swojej prawej stronie. Dotknij go lub przeciągnij po nim palcem.</p>${nextRow('first','Pomaluj oko')}`;
  rock.insertAdjacentHTML('beforeend',target())
  }
- if(step===3)area.innerHTML=`<div class="kicker">05 / ${o?.done?'Cel osiągnięty':'Intencja zapisana'}</div><h2>${esc(draft.name)}</h2><p>${esc(draft.goal)}</p><p style="margin-top:16px">${o?(o.done?'Oba oczy są już pomalowane.':'Twoja Daruma czeka w świątyni. Zapal świecę i zapisz pierwszy krok.'):'Możesz przywrócić figurkę do świątyni.'}</p>${note()}<div class="row wrap next">${button('trackCreated',icon('temple')+(o?'Do świątyni':'Przywróć Darumę'),'cta')}${button('orderCreated','Zamów figurkę','cta outline')}</div>${button('restart','Zacznij nowy rytuał','link')}`;
+ if(step===3)area.innerHTML=`<div class="kicker">05 / ${o?.done?'Cel osiągnięty':'Intencja zapisana'}</div><h2>${esc(draft.name)}</h2><p>${esc(draft.goal)}</p><p style="margin-top:16px">${o?(o.done?'Oba oczy są już pomalowane.':'Twoja Daruma jest już w świątyni. Zapisz pierwszy krok w dzienniku. Drugie oko pomalujesz po osiągnięciu celu.'):'Możesz przywrócić figurkę do świątyni.'}</p>${note()}<div class="row wrap next">${button('trackCreated',icon('temple')+(o?'Do świątyni':'Przywróć Darumę'),'cta')}<a href="#app" class="phoneLink" data-install-link>${icon('phone')}Zainstaluj na telefonie</a></div>${button('restart','Zacznij nowy rytuał','link')}`;
  animate(area);onScroll()
 }
 function stage(n){step=n;tilt(0);updateStage();jump('ritual')}
@@ -1283,7 +1392,7 @@ function tracker(k,keep=false){
  ${button('finish','Cel osiągnięty · drugie oko '+icon('brush'),'cta')}`:''}
  <form id="journal"><label for="entry">Dziennik postępów</label><textarea id="entry" maxlength="480" placeholder="Co udało się dzisiaj?" required></textarea><button class="link">Zapisz notatkę</button></form>
  ${o.notes.map((s,i)=>`<div class="tile"><div class="grow"><time>${day(s.at)}</time><p>${esc(s.t)}</p></div>${sym('dropNote','trash','Usuń notatkę','data-n="'+i+'"')}</div>`).join('')}
- ${button('orderCurrent','Zamów tę figurkę '+icon('bag'),'cta outline')}<div class="split">${button('shelf','Do świątyni','link')}${button('collection','Moje Darumy','link')}</div>`,'tracker');
+ <div class="split">${button('shelf','Do świątyni','link')}${button('collection','Moje Darumy','link')}</div>`,'tracker');
  if(keep)sheet.scrollTop=y
 }
 function finish(){
@@ -1317,12 +1426,16 @@ function renderShrine(){
  const faceKey=o?o.id+'-'+!!o.done:'preview';
  if($('resident').dataset.key!==faceKey){
   $('resident').dataset.key=faceKey;
+  $('phoneDoll').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(0);
+  $('phoneName').textContent=o?.name||'Moja świątynia';
+  $('phoneCaption').textContent=o?(o.done?'Cel osiągnięty':'Dzień '+days(o)):'七転八起';
+  if(family.firstElementChild){family.innerHTML=trio();onScroll()}
   $('resident').innerHTML=o?doll(o.c,o.done?2:1,false,designOf(o.styleId)):doll(0)
  }
  $('resident').setAttribute('aria-label',o?o.name+(lit?' - zakołysz figurką':' - zapal świecę'):'Stwórz pierwszą Darumę');
  const copy=$('residentCopy'),actions=$('sanActions');
  if(!o){
-  copy.innerHTML=note()+'<p>Tu zamieszka Twoja Daruma. Pomaluj pierwsze oko, a potem wracaj, żeby zapalić świecę i zapisać, co udało Ci się zrobić.</p>';
+  copy.innerHTML=note()+'<p>Gdy pomalujesz pierwsze oko, Twoja Daruma zamieszka tutaj. Możesz do niej wracać, zapalać świecę i prowadzić dziennik.</p>';
   actions.innerHTML=button('resume', 'Przejdź do rytuału '+icon('arrow'),'cta');
   return
  }
@@ -1404,7 +1517,7 @@ function checkout(){
 
 
 function openMenu(){
- const links=[['tradition','Tradycja'],['ritual',step===3?'Twój rytuał':step>=0?'Kontynuuj rytuał':'Stwórz Darumę'],['shrine','Moja świątynia'],['store','Sklep']];
+ const links=[['tradition','Tradycja'],['ritual',step===3?'Twój rytuał':step>=0?'Kontynuuj rytuał':'Stwórz Darumę'],['app','Aplikacja na telefon'],['store','Sklep']];
  modal('Menu','<nav class="sections" aria-label="Sekcje">'+links.map(([key,title])=>'<a href="#'+key+'">'+title+icon('arrow')+'</a>').join('')+'</nav>','menu')
 }
 function startAgain(){
@@ -1484,9 +1597,7 @@ document.addEventListener('click',e=>{
  case 'dropStep':removeFrom(pick(selected).steps,n,()=>tracker(selected,true),'Usunięto etap.');break;
  case 'dropNote':removeFrom(pick(selected).notes,n,()=>tracker(selected,true),'Usunięto wpis.');break;
  case 'finish':finish();break;
- case 'shop':shop();break;
- case 'orderCreated':shop({c:col,styleId:design.id,...draft});break;
- case 'orderCurrent':shop(pick(selected));break;
+ case 'shop':shop(residentItem());break;
  case 'buyColor':cartItem.c=n;reprice();break;
  case 'size':cartItem.size=n;all('[data-a=size]',panel).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===n));reprice();break;
  case 'useName':case 'useGoal':$('ink').value=cartItem[a==='useName'?'name':'goal'];$('ink').setCustomValidity('');break;
@@ -1526,32 +1637,46 @@ const spans=all('#saying span');
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
 const model=$('model'),guides=$('guides'),enso=$('enso'),family=$('family');
 const rings=all('path',enso),marks=all('path',guides);
+// All poses are functions of viewport position. Reversing the scroll reverses the motion.
+const phoneArt=document.querySelector('.pocketArt'),phone=document.querySelector('.handset'),ringStrokes=all('.brushRing path');
+const passages=['#tradition .copy','#symbols .copy','#ritual .copy','.sanTitle','.sanBody','.appCopy','#ending>div:first-child','#store>div:first-child'].map(q=>document.querySelector(q));
+const textMotion=passages.map(el=>({el,previous:-1}));
 function scrollFX(){
  frame=0;
  const h=innerHeight,m=mobile.matches,still=reduced.matches;
  const nav=document.querySelector('header').offsetHeight;
  const line=(h+nav+(m?scene.offsetHeight:0))/2;
- const center=id=>{const r=$(id).getBoundingClientRect();return r.top+r.height/2};
- const t=center('tradition'),s=center('symbols'),r=center('ritual');
- const ritualInFrame=$('ritual').getBoundingClientRect().top < line+(h-line)*.65;
- scene.classList.toggle('ritual-in-frame',ritualInFrame);
-
+ const box=id=>$(id).getBoundingClientRect();
+ const center=rect=>rect.top+rect.height*.5;
+ const t=center(box('tradition')),s=center(box('symbols')),ritual=box('ritual');
+ const room=box('shrine'),app=box('app'),end=box('ending'),store=box('store'),dawn=box('dawn');
+ const art=box('alcove'),hand=phoneArt.getBoundingClientRect();
+ const familyBox=family.getBoundingClientRect();
+ const appear=(rect,length=.38)=>still?1:smooth((h-rect.top)/((h-nav)*length));
+ const pass=rect=>still?.5:clamp((h-rect.top)/(h-nav+rect.height));
+ const visible=rect=>rect.top<h+40&&rect.bottom>nav-40;
+ // Read all geometry before writing styles. The motion wrapper itself stays in flow.
+ const textPositions=textMotion.map(({el,previous})=>el.getBoundingClientRect().top-(previous===-1?0:(1-previous)*19));
+ textMotion.forEach((entry,i)=>{
+  const progress=still?1:smooth((h-textPositions[i])/Math.min(150,(h-nav)*.2));
+  if(progress===entry.previous)return;
+  entry.previous=progress;
+  entry.el.style.opacity=.45+.55*progress;
+  entry.el.style.transform=progress===1?'none':'translateY('+((1-progress)*19)+'px)'
+ });
+ scene.classList.toggle('ritual-in-frame',ritual.top<line+(h-line)*.65);
+ if(room.top>=nav-40||still){
  const ramp=(a,b)=>smooth((line-a)/(b-a||1));
  const wake=still?0:ramp(line-scrollY,t);
- const zoom=still?0:ramp(t,s),settle=still?0:ramp(s,Math.min(r,$('ritual').getBoundingClientRect().top+(h-line)*.65));
+ const zoom=still?0:ramp(t,s),settle=still?0:ramp(s,Math.min(center(ritual),ritual.top+(h-line)*.65));
  const detail=zoom-settle;
- const bow=still?0:Math.sin(wake*Math.PI)*-16+Math.sin(zoom*Math.PI)*7;
- const store=$('store').getBoundingClientRect(),room=$('shrine').getBoundingClientRect(),end=$('ending').getBoundingClientRect();
- const night=still?0:smooth((h-store.top)/(h-nav));
+ const bow=still?0:Math.sin(wake*Math.PI)*-24+Math.sin(zoom*Math.PI)*7;
+ const exit=still?0:smooth((h-room.top)/(h-nav));
  const intro=still?0:clamp(scrollY/Math.max(1,t+scrollY-line));
  const wordsShown=still?1:clamp((line-t)/((h-line)*1.25)+1.08);
- const rise=still?1:smooth((h-store.top)/(h*.5));
- const dusk=still?1:smooth((h-end.top)/(h*.5));
- const morning=still?1:smooth((h-$('dawn').getBoundingClientRect().top)/(h*.42));
- const roomY=still?1:clamp((h-room.top)/(h+room.height));
  const sun=still?0:Math.sin(Math.PI*(wake+zoom+settle)/3);
  spans.forEach((el,i)=>el.style.opacity=.21+.79*clamp(wordsShown*spans.length-i));
- scene.style.setProperty('--dusk',night*.88);
+ scene.style.setProperty('--dusk',exit*.68);
  scene.style.setProperty('--horizon',wake);
  $('far').style.transform='translate3d(0,'+(12*intro-21*zoom+10*settle)+'%,0) scale('+(1+.26*zoom)+')';
  $('near').style.transform='translate3d(0,'+(37*intro-46*zoom+25*settle)+'%,0) scale('+(1+.47*zoom)+')';
@@ -1563,32 +1688,51 @@ function scrollFX(){
  $('poem').style.opacity=1-wake;
  enso.style.opacity=.64*(wake-zoom);
  rings.forEach(p=>p.style.strokeDashoffset=1-wake);
- model.style.scale=1-.17*wake+(m?.28:.39)*zoom-(m?.15:.26)*settle-.2*night;
+ model.style.scale=1-.17*wake+(m?.28:.39)*zoom-(m?.15:.26)*settle-.15*exit;
  model.style.rotate=bow+'deg';
- model.style.translate=((m?-50:0)-2*zoom+2*settle)+'% '+(-50+detail*(m?3:6)+night*8+2*wake)+'%';
+ model.style.translate=((m?-50:0)-2*zoom+2*settle)+'% '+(-50+detail*(m?3:6)+exit*7+2*wake)+'%';
  guides.style.opacity=smooth((detail-.42)*2);
  marks.forEach((p,i)=>p.style.strokeDashoffset=1-smooth((detail-.39-i*.14)*2.65));
- if(store.top<h*1.25&&store.bottom>-h*.25){
+ }
+ if(visible(room)||still){
+  const arrival=appear(art,.54),drift=pass(art)-.5;
+  $('orb').style.translate='0 '+((1-arrival)*118-drift*54)+'%';
+  $('valley').style.translate='0 '+(Math.max(-drift,0)*26)+'%';
+  $('resident').style.translate='0 '+((arrival-1)*21)+'%';
+  $('resident').style.opacity=arrival;
+  $('resident').style.rotate=arrival===1?'':((1-arrival)*-12)+'deg';
+ }
+ if(visible(app)||still){
+  const lift=appear(hand,.54),drift=pass(hand)-.5;
+  phone.style.transform=`translate3d(0,${(1-lift)*12-drift*13}%,0) rotateY(${(1-lift)*19}deg) rotate(${still?0:-6+(1-lift)*15+drift*6}deg)`;
+  $('phoneDoll').style.translate='0 '+(drift*-12)+'%';
+  $('phoneHills').style.translate='0 '+(Math.max(0,-drift)*28)+'%';
+  ringStrokes.forEach((path,i)=>path.style.strokeDashoffset=1-smooth((lift-i*.09)/(1-i*.09)));
+ }
+ const dusk=appear(end,.32);
+ $('ending').style.setProperty('--veil',still?0:(1-dusk)*.9);
+ $('ending').style.setProperty('--ember-y',(1-dusk)*62+'%');
+ $('ending').querySelector('.j').style.translate='0 '+((1-dusk)*22)+'%';
+ if(visible(store)||still){
+  const rise=appear(familyBox,.53),drift=pass(familyBox)-.5;
   family.style.setProperty('--moon',(1-rise)*20+'%');
   Array.from(family.children).forEach((el,i)=>{
-   const open=still?1:smooth((rise-.17*i)/(1-.17*i));
-   el.style.transform='translate3d('+([0,-70,70][i]*(1-open))+'%,'+((1-open)*36-roomY*(i+1)*16)+'%,0) rotate('+((1-open)*[3,-13,15][i])+'deg)';
+   const open=smooth((rise-.15*i)/(1-.15*i));
+   el.style.transform=`translate3d(${[0,-68,72][i]*(1-open)}%,${(1-open)*32-drift*(i+1)*9}%,0) rotate(${(1-open)*[3,-13,15][i]}deg)`;
    el.style.opacity=open
   })
  }
- $('orb').style.translate='0 '+((1-smooth(roomY*2.7))*95)+'%';
- $('ending').style.setProperty('--veil',still?0:1-dusk);
- $('ending').style.setProperty('--ember-y',(1-dusk)*62+'%');
- $('ending').querySelector('.j').style.translate='0 '+((1-dusk)*22)+'%';
+ const morning=still?1:smooth((h-dawn.top)/dawn.height);
  $('ridge').style.transform='translateY('+((1-morning)*22)+'%)';
  $('pines').style.transform='translateY('+((1-morning)*57)+'%)';
  $('dawn').querySelector('.sunrise').style.translate='0 '+((1-morning)*98)+'%';
 }
+
 function onScroll(){if(!frame)frame=requestAnimationFrame(scrollFX)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 reduced.addEventListener('change',onScroll);
-new ResizeObserver(onScroll).observe($('journey'));
-new ResizeObserver(onScroll).observe($('shrine'));
+const chapterSizes=new ResizeObserver(onScroll);
+for(const id of ['journey','app','store','ending','shrine'])chapterSizes.observe($(id));
 function embers(){
  const el=$('embers'),g=el.getContext('2d'),rnd=randgen(8);
  let spots=Array.from({length:85},()=>[rnd(),rnd(),rnd()*1.7+.3]),handle;
@@ -1605,12 +1749,14 @@ function embers(){
 }
 paper();rock.innerHTML=doll(0,0,true);rock.classList.remove('loading');$('colors').innerHTML=galleryButton();const familyLoader=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return;
- const f=$('family');f.innerHTML=trio();f.classList.remove('loading');f.removeAttribute('aria-busy');familyLoader.disconnect()
+ const f=$('family');f.innerHTML=trio();f.classList.remove('loading');f.removeAttribute('aria-busy');familyLoader.disconnect();onScroll()
 },{rootMargin:'650px'});familyLoader.observe($('family'));
 roomLight();save();updateStage();scrollFX();embers();
 requestAnimationFrame(()=>{
  landscape();texture();
  const valley=$('valley').getContext('2d');
+ const hills=$('phoneHills').getContext('2d');
+ for(const id of ['far','near'])hills.drawImage($(id),0,0,560,400);
  for(const id of ['far','near'])valley.drawImage($(id),0,0,1000,420);
  for(const [to,from] of [['ridge','far'],['pines','near']]){
   const canvas=$(to);canvas.width=2000;canvas.height=600;
@@ -1627,18 +1773,29 @@ window.addEventListener('storage',e=>{
  }catch{}
 });
 const initial=location.hash==='#wall'?'shrine':location.hash.slice(1);
-if(['ritual','store','shrine','ending','tradition'].includes(initial))requestAnimationFrame(()=>jump(initial,true));
-let installPrompt,offlineReady=false;
+if(['ritual','store','shrine','app','ending','tradition'].includes(initial))requestAnimationFrame(()=>jump(initial,true));
+let installPrompt,offlineReady=false,appAdded=false;
+const qr={"ovh": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAABlklEQVR42u1ZwY3DMAwT6gEyklf3SB4ggCqSdpBXvwXbGPfwWR8pJinKjfy4znjiT/zH44HV48CmzX4eIyeOWsVf8Xl9O478K8+stFlFmyih/tW5R/47Z3z8qO9fJx21WOXfclTChaLMwo9h/pMUKPDb5U/81x7MRTmoxQj/sZh7/3PSHy0iJ+sKatMufTXBDygA/g7oT1BLDxv8nIc+NtoW9XPUyamQif5A/EmEnDt/wckDP0v5iZkh5cR12PB3XEBqIjJ7gY9+Ls8mFwQWE0JpxN+J5iX8k8VhhB9RFYBB28IVlAoZ6b+Q0yRB6l+0c+njH1TFNnJ0DrwCF/0hZpC/uBDgr5V+UjM5UKIEeSEb/6D5N4h5OX/o/zDyz40qqv5L5rId2OiPDH/X2KvmZaQ/9Gyp+ZHOU7OY0/yl+VGyQzpoHHCav9oeJJOZawQ2mn+X5t/0J83e33bORL4Rf6/3KyFH/DXS//1+KPOsTYSP/7/eP0GB6GuK8eGv8J8cu+T/lbyZ/sgwswTtvfT/+X3nif9f/A3bKygKPu7XOQAAAABJRU5ErkJggg==", "github": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAAB6ElEQVR42u1ZQW4EMQhDzQPypHw9T5oHRKJgk7Q9jdRTXSXKYXaXw1oYYxjzt7PshtyQG/IeYnmGdfdnrD7xYO3Jb1uEfNjr+UshiSj+dmDBtbgLAFt8xE+SiDIjY2WaZmCJh+YzACYuZUQBJ7LD1CwwUB6R5U0sPuVz5JWRZF0POB7iIF1HtqXg5xXWOh7IQkCYIN43gddkHUqJz5MkTA3vuup92mu0XEv1fpJvqQ+qOUq+EU4I3QL3AqN1VdatXsTLA7lL8xD0Aw8ltQ69dVWaBnXP8I2q1j0GUImCZpXoMlmirKP5gb7RM6DPpsdz2RylYmfhkHIwrn2Wx5PM0VhfI1ISr8FILFlfR5WmTbUz8bl0HWURpXrDoDZUFjR8CKs32hDVG+1psqB0tW7tB6JzuAjdHDl8HViH1Dj7ESyrrHqvPcyyK3GM1e1HXDKckXxBE5qyr6NhwG7BMB/NtotLdz6qlULKuNWaq7uwC/It2lVQNSI1Ya1LZTselb2Vvk7XBe0NJIwQBDy3KLLKwNNK38bRBN1+xH0drtECbYDC2y0Yngm3cBZB/h82+dyZ7PmoXJ/u25atCdzUUcbFEVVXPXXkui7Ia6HaqtXOcg6yrLOzZIBNpfnhG0zpdxP3jfsNuSG/DfkEfTYoMdXZ5xIAAAAASUVORK5CYII="};
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installState(){
- $('install').hidden=standalone();
+ const added=standalone()||appAdded;
+ document.documentElement.classList.toggle('installed',added);
+ $('install').hidden=added;
+ $('openShrine').hidden=!added;
+ $('scan').hidden=added;
+ if(added){
+  $('appLabel').textContent='Twoja aplikacja';
+  $('appText').textContent='Otwórz świątynię, zapal świecę i zapisz mały krok w dzienniku. Możesz wracać tu także bez internetu.'
+ }else{
+  $('scan').querySelector('img').src=location.hostname==='artur6789.github.io'?qr.github:qr.ovh
+ }
  $('appState').textContent=volatile?'Pamięć jest niedostępna. Dane znikną po zamknięciu strony.':
- offlineReady?'Działa offline · Cele zapisane na tym urządzeniu':'Cele zapisane w tej przeglądarce'
+ offlineReady?'Działa offline · Cele pozostają na tym urządzeniu':'Cele zapisane w tej przeglądarce'
 }
 function installHelp(){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const instructions=apple?
- '<li>Otwórz tę stronę w Safari i wybierz „Udostępnij”.</li><li>Wybierz „Do ekranu początkowego”. Jeśli tej opcji nie widać, rozwiń listę czynności.</li><li>Jeśli pojawi się opcja otwierania jako aplikacja, włącz ją i stuknij „Dodaj”.</li>':
+ '<li>Otwórz tę stronę w Safari i wybierz „Udostępnij”.</li><li>Wybierz „Do ekranu początkowego” lub „Dodaj do ekranu głównego”. Jeśli tej opcji nie widać, rozwiń listę czynności.</li><li>Jeśli pojawi się opcja otwierania jako aplikacja, włącz ją i stuknij „Dodaj”.</li>':
  '<li>Otwórz menu przeglądarki.</li><li>Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” i potwierdź.</li><li>Jeśli opcji brakuje, spróbuj w Chrome lub Edge. Na iPhonie otwórz stronę w Safari i użyj „Udostępnij”.</li>';
  modal('Daruma na ekranie',`<p>${offlineReady?'Świątynia jest gotowa do pracy bez internetu.':'Aby korzystać z trybu offline, otwórz stronę przez HTTPS i poczekaj na komunikat „Działa offline”.'}</p><ol class="installSteps">${instructions}</ol>
  <p class="muted">Dane są lokalne. Na iPhonie aplikacja może mieć osobną pamięć. Jeśli nie widzisz swoich celów, wróć do przeglądarki, w której powstały.</p>`,'install')
@@ -1649,7 +1806,7 @@ async function installApp(){
  try{await prompt.prompt();await prompt.userChoice}catch{installHelp()}
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installState()});
-addEventListener('appinstalled',()=>{$('install').hidden=true;message('Dodano Darumę do aplikacji.')});
+addEventListener('appinstalled',()=>{appAdded=true;installState();message('Dodano Darumę do aplikacji.')});
 installState();
 if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(async registration=>{
